@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-sand-50 text-charcoal-900 font-sans leading-relaxed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+    line-height: 1.2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* MapLibre popup override to match the design system */
+.maplibregl-popup-content {
+  @apply rounded-lg shadow-xl !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.maplibregl-popup-tip {
+  @apply border-t-charcoal-900 !important;
+}
