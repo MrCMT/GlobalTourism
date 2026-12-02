@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { ArrowRight, Bird, BookOpen, Bug, GitBranch, Megaphone, Mountain } from 'lucide-react';
-import { PageHeader } from '../components/common/PageHeader';
-import { useSpecies, useHabitatsThreats, useEvidence, useBulletins } from '../hooks/useIntelligence';
+import { PageHeader } from '../../components/common/PageHeader';
+import { useSpecies, useHabitatsThreats, useEvidence, useBulletins } from '../../hooks/useIntelligence';
 
 const SECTIONS = [
   { to: '/intelligence/species', label: 'Species Intelligence', icon: Bird, desc: 'The migratory wildlife of the ecosystem, with sourced profiles.' },
