@@ -34,6 +34,15 @@ const NAV_ITEMS: NavItem[] = [
       { label: 'Stories & Media', to: '/stories' },
     ],
   },
+  {
+    label: 'Observations',
+    to: '/observations',
+    children: [
+      { label: 'Verified Observations', to: '/observations' },
+      { label: 'Submit an Observation', to: '/participate/observe' },
+      { label: 'My Observations', to: '/participate/my-observations' },
+    ],
+  },
   { label: 'Participate', to: '/participate' },
   { label: 'About', to: '/about' },
 ];
@@ -116,10 +125,10 @@ export function Navigation() {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/participate"
+              to="/participate/observe"
               className="hidden sm:inline-flex rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-savannah-950 hover:bg-gold-300 transition-colors"
             >
-              Participate
+              Report a sighting
             </Link>
             <button
               className="lg:hidden text-sand-50 p-1"
@@ -162,10 +171,10 @@ export function Navigation() {
             </div>
           ))}
           <Link
-            to="/participate"
+            to="/participate/observe"
             className="mt-2 inline-flex rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-savannah-950"
           >
-            Participate
+            Report a sighting
           </Link>
         </nav>
       )}

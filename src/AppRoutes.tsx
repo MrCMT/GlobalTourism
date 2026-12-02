@@ -13,6 +13,11 @@ import { CyclePage } from './pages/intelligence/CyclePage';
 import { HabitatsThreatsPage } from './pages/intelligence/HabitatsThreatsPage';
 import { EvidencePage } from './pages/intelligence/EvidencePage';
 import { BulletinsPage } from './pages/intelligence/BulletinsPage';
+import { AuthPage } from './pages/auth/AuthPage';
+import { SubmitObservationPage } from './pages/observations/SubmitObservationPage';
+import { MyObservationsPage } from './pages/observations/MyObservationsPage';
+import { ObservationsPage } from './pages/observations/ObservationsPage';
+import { RequireAuth } from './components/common/RequireAuth';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -33,7 +38,6 @@ const PLACEHOLDER_PAGES = [
   { path: '/stories', title: 'Stories & Media', eyebrow: 'Stories & Media', description: 'Wildlife photography, documentary material, research stories, community stories and campaign updates — published only with appropriate rights.' },
   { path: '/participate', title: 'Participate', eyebrow: 'Participate', description: 'Report wildlife observations, contribute expertise, teach, research, volunteer or partner. The campaign is built by many hands.' },
   { path: '/about', title: 'About the 2027 Campaign', eyebrow: 'About the Campaign', description: 'The national ambition, ecological foundation and independent institutional model of the 2027 inaugural campaign — clearly labelled planning information, no invented approvals.' },
-  { path: '/participate/observe', title: 'Submit a Wildlife Observation', eyebrow: 'Participate', description: 'Share what you saw — species, date, region and description. Authenticated submissions enter a review process, and only verified observations appear publicly.' },
 ];
 
 export function AppRoutes() {
@@ -52,6 +56,25 @@ export function AppRoutes() {
                 <Route path="/intelligence/habitats-threats" element={<HabitatsThreatsPage />} />
                 <Route path="/intelligence/evidence" element={<EvidencePage />} />
                 <Route path="/intelligence/bulletins" element={<BulletinsPage />} />
+                <Route path="/observations" element={<ObservationsPage />} />
+                <Route path="/auth/sign-in" element={<AuthPage initialMode="signin" />} />
+                <Route path="/auth/sign-up" element={<AuthPage initialMode="signup" />} />
+                <Route
+                  path="/participate/observe"
+                  element={
+                    <RequireAuth>
+                      <SubmitObservationPage />
+                    </RequireAuth>
+                  }
+                />
+                <Route
+                  path="/participate/my-observations"
+                  element={
+                    <RequireAuth>
+                      <MyObservationsPage />
+                    </RequireAuth>
+                  }
+                />
                 {PLACEHOLDER_PAGES.map((p) => (
                   <Route
                     key={p.path}
