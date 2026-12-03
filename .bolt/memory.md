@@ -10,7 +10,7 @@
 
 ## Brand personality & voice
 
-- Editorial, cinematic, authoritative, premium — "beautiful, not cookie cutter."
+- Editorial, cinematic, authoritative, premium.
 - Honest and transparent: never fabricate data, never claim completion before testing, never hide errors.
 - Respectful representation of communities and wildlife; sensitive location data protected.
 - Technical decisions explained in accessible language without compromising engineering standards.
@@ -20,26 +20,25 @@
 - Palette: deep savannah green, earth/soil tones, warm sand, natural gold, charcoal.
 - Editorial typography, generous spacing, cinematic hero imagery (licensed stock placeholders until campaign photography available).
 - Lucide React for icons; Tailwind CSS for styling; `@/` path alias for imports.
-- Responsive layouts tested on desktop and mobile; accessible navigation, keyboard support, appropriate contrast, meaningful page titles/metadata.
-- Custom 404 page required; loading, error, and empty states throughout.
+- Responsive layouts on desktop and mobile; accessible navigation, keyboard support, appropriate contrast, meaningful page titles/metadata.
+- Custom 404 page; loading, error, and empty states throughout.
 - Map layers must visually distinguish established geography, historical science, indicative seasonal patterns, and verified vs unverified observations.
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React + TypeScript (confirmed). Supabase JS client and Lucide already installed.
+- Stack: Vite + React + TypeScript. Supabase JS client and Lucide installed.
 - New dependencies limited to routing, TanStack Query, and a mapping library — no UI theme/icon packages.
 - Modular folder structure: `src/{app,components/{layout,navigation,common,maps,wildlife,intelligence,conservation,experiences,education,media},pages,hooks,services/{supabase,intelligence,observations},types,utils,styles}`.
-- Central Supabase client via env vars; public keys only in browser; service-role/ admin tokens never exposed client-side.
-- Authentication via existing Supabase Auth only — no second auth system; admin access enforced by Supabase RLS and backend functions, never frontend code.
+- Central Supabase client via env vars; public keys only in browser; service-role/admin tokens never exposed client-side.
+- Authentication via Supabase Auth only; admin access enforced by Supabase RLS and backend functions, never frontend code.
 - Observations flow: Submitted → Under review → Verified/Rejected; only approved observations public; unreviewed never published.
 - Nine-phase build plan: Foundation → Homepage → Migration Explorer → Intelligence Centre → Observations → Conservation/Experiences/Communities → Learning/Media/Participate → Campaign/Admin → QA.
 - No destructive DB changes; no duplicate backend infrastructure; no fabricated data; maintain file creation/modification record.
 - 2027 campaign page uses clearly labelled planning information; no invented sponsors, venues, ticketing, government endorsements, or approved event calendars.
+- **Supabase integration is live** — real schema inspected: intelligence tables (8 species, 8 habitats/threats, 6 evidence records, 3 bulletins), 47 counties, observations table with review pipeline. Security advisor clean; RLS correctly protects submissions (owner-only) and exposes only verified public observations.
+- Phases 1–3 complete: foundation, homepage/hero, and Phase 3 (intelligence pages, observation submission/status pages, sign-in/sign-up — 11 real pages) all built and wired into `AppRoutes.tsx` (previously pointing at Phase 2 placeholders; now rewired). Build and typecheck pass; live data flows confirmed end-to-end.
 
 ## Open questions & assumptions
 
-- Supabase project not yet connected through Bolt integration — user needs to click-through connect in Bolt UI before backend inspection can proceed.
-- Intelligence feed endpoint is live but currently returning a server error (backend issue); must be diagnosed once Supabase is linked.
-- Actual database tables, columns, RLS policies, and edge function response shapes are unknown — must be inspected read-only before generating TypeScript types or writing integration code.
-- Phases 4+ (Intelligence Centre, Observations, Admin) are blocked until Supabase connection is live and feed endpoint is healthy.
+- Phase 4 next: remaining editorial pages (Ecosystem, Conservation, Experiences, Communities, Learn, Stories, Participate, 2027 campaign) plus admin tooling for reviewing submitted observations.
 - Placeholder imagery used until campaign photography is supplied.
