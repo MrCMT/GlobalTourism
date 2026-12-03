@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Binoculars, Mountain } from 'lucide-react';
+import { Binoculars, Mountain } from 'lucide-react';
 
 export function SavannahHero() {
   return (

@@ -1,26 +1,27 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createMockSupabaseClient } from './mockClient';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
-if (!supabaseUrl || !publishableKey) {
-  throw new Error(
-    'Supabase configuration is missing. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.'
-  );
-}
-
-export const supabase = createClient(safeUrl(supabaseUrl), publishableKey, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true,
-  },
-});
-
-function safeUrl(url: string): string {
+function createConfiguredClient(): SupabaseClient {
+  if (!supabaseUrl || !publishableKey) {
+    return createMockSupabaseClient();
+  }
   try {
-    return new URL(url).origin;
+    const origin = new URL(supabaseUrl).origin;
+    return createClient(origin, publishableKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    });
   } catch {
-    throw new Error('VITE_SUPABASE_URL is not a valid URL.');
+    console.warn('[AI Studio] VITE_SUPABASE_URL is invalid — falling back to mock client.');
+    return createMockSupabaseClient();
   }
 }
+
+export const supabase: SupabaseClient = createConfiguredClient();
+

@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Bird, BookOpen, Bug, GitBranch, Megaphone, Mountain } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { useSpecies, useHabitatsThreats, useEvidence, useBulletins } from '../../hooks/useIntelligence';

@@ -2,7 +2,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { Send, CheckCircle2, AlertCircle, Inbox } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
-import { LoadingState, ErrorState } from '../../components/common/States';
 import { useAuth } from '../../hooks/useAuth';
 import { useCounties } from '../../hooks/useCounties';
 import { useSubmitObservation } from '../../hooks/useObservations';
