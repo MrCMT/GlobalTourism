@@ -306,6 +306,23 @@ export function MediaUpdatesPage() {
       <PageIntro eyebrow="Media & Updates" title="The story of Kenya, told with evidence and imagination." lede="The media centre will bring together official announcements, campaign stories, press resources, photography and film — with clear publication status and usage rights." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2"><PillarCard icon={Newspaper} title="News & announcements" body="Official event information, programme releases, public notices and campaign updates." /><PillarCard icon={Camera} title="Photography & film" body="Approved media assets with captions, creator attribution, rights status and permitted usage." /></div>
+        <section className="mt-12 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[.25em] text-gold-300">Global broadcast concept</p>
+          <h2 className="mt-3 max-w-3xl font-serif text-3xl">One flagship story. Continuous coverage. A global audience.</h2>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/80">The adopted broadcast model combines a 30-minute global flagship programme with continuous live coverage and short-form storytelling across the three event days. Distribution will depend on production readiness, rights clearance, platform requirements and agreements with broadcasters and media partners.</p>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['00–03', 'The Great Migration'],
+              ['03–08', 'The Mara and shared ecosystem'],
+              ['08–13', 'Kenya’s people and culture'],
+              ['13–18', 'Food, agriculture and enterprise'],
+              ['18–23', 'Destinations and landscapes'],
+              ['23–27', 'African celebration'],
+              ['27–30', 'The invitation to experience Africa'],
+            ].map(([time, label]) => <div key={time} className="rounded-xl border border-white/15 bg-white/5 p-4"><p className="text-xs font-semibold tracking-wider text-gold-300">{time} MIN</p><p className="mt-2 text-sm text-sand-50">{label}</p></div>)}
+          </div>
+          <p className="mt-6 text-xs leading-relaxed text-sand-100/60">No broadcaster, streaming partner, filming permit or distribution agreement is represented as confirmed at this stage.</p>
+        </section>
         <div className="mt-14"><SectionHeading eyebrow="Official updates" title="Latest announcements" />{announcements.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : announcements.error ? <EmptyPublicState title="Announcements unavailable" text="The newsroom feed could not be loaded." /> : announcements.data?.length ? <div className="space-y-4">{announcements.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-6"><p className="text-xs uppercase tracking-wider text-earth-600">{item.audience}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-charcoal-600">{item.body}</p>{item.publish_at && <p className="mt-4 text-xs text-charcoal-400">{new Date(item.publish_at).toLocaleDateString()}</p>}</article>)}</div> : <EmptyPublicState title="Official announcements will appear here" text="There are no public announcements at this time. Draft notices are not visible to visitors." />}</div>
         <div className="mt-14"><SectionHeading eyebrow="Cleared media" title="Campaign media library" />{media.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : media.error ? <EmptyPublicState title="Media library unavailable" text="The media library could not be loaded." /> : media.data?.length ? <div className="grid gap-4 md:grid-cols-3">{media.data.map((asset) => <article key={asset.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{asset.asset_type}</p><h3 className="mt-2 font-serif text-lg text-savannah-950">{asset.title || 'Campaign asset'}</h3><p className="mt-2 text-sm text-charcoal-600">{asset.description}</p></article>)}</div> : <EmptyPublicState title="Media library is being prepared" text="No media assets have been cleared for public release yet. Images and video will be published only when their ownership, licences and usage permissions have been documented." />}</div>
       </section>
