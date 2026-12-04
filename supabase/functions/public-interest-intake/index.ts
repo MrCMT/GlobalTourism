@@ -51,6 +51,7 @@ Deno.serve(async (req: Request) => {
   const category = clean(body.category, 100);
   const website = clean(body.website, 300);
   const message = clean(body.message, 4000);
+  const participantCount = Number.isInteger(body.participant_count) ? Number(body.participant_count) : 1;
   const consent = body.privacy_consent === true;
 
   if (!applicationType || !allowedTypes.has(applicationType)) {
@@ -61,6 +62,7 @@ Deno.serve(async (req: Request) => {
     return respond(400, { error: "Enter a valid email address." });
   }
   if (!/^[A-Z]{2}$/.test(countryCode)) return respond(400, { error: "Choose a valid country code." });
+  if (participantCount < 1 || participantCount > 1000) return respond(400, { error: "Group size must be between 1 and 1,000 participants." });
   if (!consent) return respond(400, { error: "Privacy consent is required to submit this application." });
 
   if (applicationType !== "visitor" && !organisationName) {
@@ -118,6 +120,7 @@ Deno.serve(async (req: Request) => {
     category,
     website,
     message,
+    participant_count: participantCount,
     privacy_consent: true,
     status: "pending_review",
   });
