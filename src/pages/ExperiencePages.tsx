@@ -13,6 +13,7 @@ type Row = {
   id: string;
   title?: string | null;
   description?: string | null;
+  body?: string | null;
   activity_category?: string | null;
   venue_name?: string | null;
   starts_at?: string | null;
