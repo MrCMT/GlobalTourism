@@ -92,9 +92,9 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
 }
 
 const DAYS = [
-  { day: 'Friday', title: 'The Grand Opening', body: 'A national and international welcome, the opening story of Kenya, cultural presentation, media moments and a platform for partners and enterprise.', items: ['Opening ceremony and national welcome', 'Kenya showcase and cultural presentations', 'Media, partner and business engagements'] },
-  { day: 'Saturday', title: 'The Great Experience', body: 'The central day of discovery: the Great Migration and conservation story alongside culture, food, family participation and enterprise.', items: ['Migration and responsible wildlife experiences', 'Culture, music, food and family activities', 'Agriculture, enterprise and investment showcases'] },
-  { day: 'Sunday', title: 'The Kenya Celebration', body: 'A collective celebration of communities, counties, schools, youth, creativity, conservation and the future.', items: ['County, community, school and youth participation', 'Creative showcases and conservation commitments', 'Recognition and closing celebration'] },
+  { day: 'Friday', title: 'The Great Migration Spectacle', body: 'The natural-world opening: authorised Mara-region visitor experiences, conservation storytelling, guided wildlife viewing and the first global broadcast moments.', items: ['Authorised, guided Mara-region experiences', 'Migration science, conservation and community stories', 'Opening broadcast and international welcome'] },
+  { day: 'Saturday', title: 'Africa Takes the World Stage', body: 'The Nairobi flagship festival brings together culture, music, food, fashion, technology, agriculture, tourism, enterprise and international participation.', items: ['Nairobi flagship festival and main stage', 'Culture, music, food, fashion and family experiences', 'Agriculture, innovation, tourism and investment showcases'] },
+  { day: 'Sunday', title: 'The Great Kenya Celebration', body: 'A national celebration connecting counties, communities, schools, youth, creatives, conservationists, entrepreneurs and visitors.', items: ['County and community showcases across Kenya', 'Schools, youth, entrepreneurs and cultural creators', 'Conservation commitments and closing celebration'] },
 ];
 
 export function GreatExperiencePage() {
@@ -111,7 +111,7 @@ export function GreatExperiencePage() {
     <div>
       <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="Three days. One country. A world of experiences." lede="The Great Kenya Experience is conceived as a national and global gathering around the Great Migration — and a wider invitation to discover Kenya's people, culture, landscapes, productive economy and possibilities." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <StatusNote><strong>Programme status: in development.</strong> The three-day structure is the founding framework. Dates, venues, performers, partners, access arrangements and individual activities will be published only after formal confirmation. The event dates remain configurable within 2027.</StatusNote>
+        <StatusNote><strong>Programme status: in development.</strong> The founding model connects a Nairobi flagship festival, authorised Mara-region experiences, county participation and a global digital stage. Dates, the specific Nairobi venue, performers, partners, access arrangements and individual activities will be published only after formal confirmation.</StatusNote>
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {DAYS.map((day) => (
             <article key={day.day} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
