@@ -121,7 +121,16 @@ export function ParticipationPage() {
       setReference(data.reference as string);
       setForm(EMPTY_FORM);
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'We could not submit your application. Please try again.';
+      let message = error instanceof Error ? error.message : 'We could not submit your application. Please try again.';
+      const context = (error as { context?: Response } | null)?.context;
+      if (context && typeof context.json === 'function') {
+        try {
+          const responseBody = await context.json() as { error?: string };
+          if (responseBody.error) message = responseBody.error;
+        } catch {
+          // Keep the original network or invocation error.
+        }
+      }
       setErrorMessage(message.includes('Failed to fetch')
         ? 'The application service could not be reached. Please check your connection and try again.'
         : message);
