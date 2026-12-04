@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
-  ArrowRight, CalendarDays, Globe2, Leaf, MapPin, Music2, Sprout,
+  ArrowRight, CalendarDays, Globe2, Leaf, Music2, Sprout,
   Building2, Users, Plane, BedDouble, CarFront, Newspaper, Handshake,
   ShieldCheck, Camera, HeartHandshake,
 } from 'lucide-react';
