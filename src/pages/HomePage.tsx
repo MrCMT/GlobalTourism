@@ -52,9 +52,9 @@ const PILLARS: Pillar[] = [
 ];
 
 const PROGRAMME = [
-  { day: 'Friday', title: 'The Grand Opening', desc: 'Opening ceremony, cinematic presentation of Kenya, cultural performances and international welcome.' },
-  { day: 'Saturday', title: 'The Great Experience', desc: 'Wildlife experiences, cultural celebrations, food exhibitions, enterprise showcases and family activities.' },
-  { day: 'Sunday', title: 'The Kenya Celebration', desc: 'County showcases, schools and youth participation, conservation commitments and the closing celebration.' },
+  { day: 'Friday', title: 'The Great Migration Spectacle', desc: 'Authorised Mara-region experiences, guided wildlife viewing, conservation storytelling and the opening global broadcast.' },
+  { day: 'Saturday', title: 'Africa Takes the World Stage', desc: 'The Nairobi flagship festival: culture, music, food, fashion, technology, tourism, agriculture and enterprise.' },
+  { day: 'Sunday', title: 'The Great Kenya Celebration', desc: 'County and community showcases, schools, youth, creatives, entrepreneurs, conservation and the national closing celebration.' },
 ];
 
 export function HomePage() {
