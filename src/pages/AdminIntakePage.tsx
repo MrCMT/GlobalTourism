@@ -14,6 +14,7 @@ type IntakeRow = {
   phone: string | null;
   organisation_name: string | null;
   country_code: string;
+  participant_count: number;
   county: string | null;
   role_title: string | null;
   category: string | null;
@@ -49,7 +50,7 @@ export function AdminIntakePage() {
     enabled: authorised,
     queryFn: async () => {
       let query = supabase.from('public_intake_applications')
-        .select('id,reference_code,application_type,full_name,email,phone,organisation_name,country_code,county,role_title,category,website,message,status,created_at')
+        .select('id,reference_code,application_type,full_name,email,phone,organisation_name,country_code,participant_count,county,role_title,category,website,message,status,created_at')
         .order('created_at', { ascending: false })
         .limit(100);
       if (filter !== 'all') query = query.eq('application_type', filter);
@@ -118,7 +119,7 @@ export function AdminIntakePage() {
                 <div><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-gold-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-earth-800">{row.application_type}</span><span className="text-xs text-charcoal-500">{new Date(row.created_at).toLocaleString()}</span></div><h2 className="mt-3 font-serif text-xl text-savannah-950">{row.full_name}</h2><p className="mt-1 text-sm text-charcoal-600">{row.email}{row.phone ? ` · ${row.phone}` : ''}</p></div>
                 <div className="text-right"><p className="font-mono text-xs font-semibold text-savannah-800">{row.reference_code}</p><p className="mt-1 text-xs capitalize text-charcoal-500">{row.status.replace(/_/g, ' ')}</p></div>
               </div>
-              {(row.organisation_name || row.role_title || row.category || row.county) && <p className="mt-4 text-sm text-charcoal-700">{[row.organisation_name, row.role_title, row.category, row.county, row.country_code].filter(Boolean).join(' · ')}</p>}
+              {(row.organisation_name || row.role_title || row.category || row.county) && <p className="mt-4 text-sm text-charcoal-700">{[row.organisation_name, row.role_title, row.category, row.county, row.country_code, `${row.participant_count} participants`].filter(Boolean).join(' · ')}</p>}
               {row.website && <a href={row.website} target="_blank" rel="noreferrer" className="mt-2 inline-block break-all text-xs text-savannah-700 underline">{row.website}</a>}
               {row.message && <p className="mt-4 whitespace-pre-wrap rounded-lg bg-sand-50 p-4 text-sm leading-relaxed text-charcoal-700">{row.message}</p>}
               <div className="mt-5 flex flex-wrap gap-2">
