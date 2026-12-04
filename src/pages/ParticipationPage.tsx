@@ -13,6 +13,7 @@ type FormState = {
   organisation_name: string;
   country_code: string;
   county: string;
+  participant_count: number;
   role_title: string;
   category: string;
   website: string;
@@ -29,6 +30,7 @@ const EMPTY_FORM: FormState = {
   organisation_name: '',
   country_code: 'KE',
   county: '',
+  participant_count: 1,
   role_title: '',
   category: '',
   website: '',
@@ -225,6 +227,9 @@ export function ParticipationPage() {
                       {COUNTIES.map((county) => <option key={county} value={county}>{county}</option>)}
                     </select>
                   </Field>
+                  {(form.application_type === 'visitor' || form.application_type === 'institution') && <Field label="Expected group size *" htmlFor="participant_count">
+                    <input id="participant_count" type="number" required min={1} max={1000} step={1} value={form.participant_count} onChange={(event) => update('participant_count', Number(event.target.value))} className={inputClass} />
+                  </Field>}
                   {form.application_type !== 'visitor' && <Field label="Your role / position" htmlFor="role_title">
                     <input id="role_title" maxLength={120} value={form.role_title} onChange={(event) => update('role_title', event.target.value)} className={inputClass} />
                   </Field>}
