@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { ArrowLeft, ShieldCheck, Leaf, FileText } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, FileText } from 'lucide-react';
 
 function PolicyShell({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children: ReactNode }) {
   return <div className="min-h-[70vh] bg-sand-50"><section className="bg-savannah-950 px-4 py-14 text-sand-50 sm:px-6 lg:px-8"><div className="mx-auto max-w-4xl"><Link to="/" className="inline-flex items-center gap-2 text-sm text-sand-200 hover:text-gold-200"><ArrowLeft className="h-4 w-4" /> Home</Link><p className="mt-8 text-xs font-semibold uppercase tracking-[.25em] text-gold-300">{eyebrow}</p><h1 className="mt-3 font-serif text-4xl sm:text-5xl">{title}</h1><p className="mt-5 max-w-3xl text-base leading-relaxed text-sand-100/80">{intro}</p></div></section><article className="prose prose-slate mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">{children}</article></div>;
