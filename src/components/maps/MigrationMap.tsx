@@ -30,7 +30,9 @@ const PHASE_COLORS: Record<string, string> = {
   'return-south': '#785242',
 };
 
-const hostedMapStyle = import.meta.env.VITE_MAP_STYLE_URL as string | undefined;\n\nconst STYLE: StyleSpecification = {
+const hostedMapStyle = import.meta.env.VITE_MAP_STYLE_URL as string | undefined;
+
+const STYLE: StyleSpecification = {
   version: 8,
   sources: {
     'openstreetmap-raster': {
