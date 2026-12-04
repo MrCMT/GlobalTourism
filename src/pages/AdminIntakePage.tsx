@@ -23,7 +23,7 @@ type IntakeRow = {
   created_at: string;
 };
 
-const STAFF_ROLES = ['super_admin', 'platform_steward', 'edition_manager', 'registration_manager', 'partner_manager', 'media_manager'];
+const STAFF_ROLES = ['super_admin', 'platform_steward', 'edition_manager', 'registration_manager', 'partner_manager', 'media_manager', 'finance_manager'];
 const FILTERS = ['all', 'visitor', 'partner', 'sponsor', 'media', 'institution'] as const;
 
 export function AdminIntakePage() {
