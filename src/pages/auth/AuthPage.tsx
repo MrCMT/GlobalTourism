@@ -169,7 +169,7 @@ export function AuthPage({ initialMode = 'signin' }: { initialMode?: Mode }) {
               By continuing you agree to submit only observations you genuinely made. False or
               fabricated reports may be rejected and accounts that abuse the process may be
               suspended. See our{' '}
-              <Link to="/participate" className="text-savannah-700 underline hover:text-gold-700">
+              <Link to="/attend" className="text-savannah-700 underline hover:text-gold-700">
                 participation guidelines
               </Link>.
             </p>

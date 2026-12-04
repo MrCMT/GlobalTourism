@@ -3,29 +3,29 @@ import { Feather, Mail, MapPin, ExternalLink } from 'lucide-react';
 
 const FOOTER_SECTIONS: { heading: string; links: { label: string; to: string }[] }[] = [
   {
-    heading: 'Explore',
+    heading: 'The Experience',
     links: [
-      { label: 'The Migration', to: '/explore' },
+      { label: 'The Great Experience', to: '/experience' },
+      { label: 'The Great Migration', to: '/migration' },
+      { label: 'Discover Kenya', to: '/discover' },
+      { label: 'Culture & Food', to: '/culture' },
+    ],
+  },
+  {
+    heading: 'Opportunity & Travel',
+    links: [
+      { label: 'Business & Opportunities', to: '/business' },
+      { label: 'Travel & Stay', to: '/travel' },
+      { label: 'Attend', to: '/attend' },
+      { label: 'Partners', to: '/partners' },
+    ],
+  },
+  {
+    heading: 'Media & Participation',
+    links: [
+      { label: 'Media & Updates', to: '/media' },
       { label: 'Migration Intelligence', to: '/intelligence' },
-      { label: 'The Ecosystem', to: '/ecosystem' },
-      { label: 'Conservation', to: '/conservation' },
-    ],
-  },
-  {
-    heading: 'Experience & Learn',
-    links: [
-      { label: 'Experiences', to: '/experiences' },
-      { label: 'Culture & Communities', to: '/communities' },
-      { label: 'Learning Centre', to: '/learn' },
-      { label: 'Stories & Media', to: '/stories' },
-    ],
-  },
-  {
-    heading: 'Get Involved',
-    links: [
-      { label: 'Participate', to: '/participate' },
       { label: 'Submit an Observation', to: '/participate/observe' },
-      { label: 'About the Campaign', to: '/about' },
     ],
   },
 ];
@@ -45,8 +45,8 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-sand-200/80 leading-relaxed">
-              One great natural journey, two countries, an extraordinary ecosystem — understood,
-              protected and shared with the world.
+              A three-day national and global celebration of Kenya's natural wonders, people,
+              culture, enterprise and future. The world is invited.
             </p>
           </div>
 
@@ -94,10 +94,12 @@ export function Footer() {
         </div>
 
         <p className="mt-6 text-xs text-sand-200/50 leading-relaxed">
-          An independent initiative under development for 2027. This platform presents established
-          geography, historical science and clearly labelled indicative information. It is not
-          affiliated with any government body, and no partnership is implied by any organisation
-          named or referenced.{' '}
+          Africa Spectacle — The Great Kenya Experience, Inaugural 2027. An independent initiative
+          under development; event dates and programme elements are subject to formal approval.
+          Registration is not permission to enter any national park, reserve or conservancy —
+          protected-area access remains subject to the relevant authorities, permits, fees and
+          rules. This platform is not affiliated with any government body, and no partnership is
+          implied by any organisation named or referenced.{' '}
           <a
             href="https://www.maptiler.com"
             target="_blank"

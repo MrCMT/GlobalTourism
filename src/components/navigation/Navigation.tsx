@@ -10,41 +10,28 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Explore the Migration', to: '/explore' },
+  { label: 'The Great Experience', to: '/experience' },
   {
-    label: 'Migration Intelligence',
-    to: '/intelligence',
+    label: 'The Great Migration',
+    to: '/migration',
     children: [
+      { label: 'Migration Explorer', to: '/migration' },
       { label: 'Species', to: '/intelligence/species' },
       { label: 'Migration Cycle', to: '/intelligence/cycle' },
       { label: 'Habitats & Threats', to: '/intelligence/habitats-threats' },
       { label: 'Evidence Library', to: '/intelligence/evidence' },
       { label: 'Bulletins', to: '/intelligence/bulletins' },
-    ],
-  },
-  { label: 'The Ecosystem', to: '/ecosystem' },
-  { label: 'Conservation', to: '/conservation' },
-  { label: 'Experiences', to: '/experiences' },
-  {
-    label: 'Communities',
-    to: '/communities',
-    children: [
-      { label: 'Culture & Heritage', to: '/communities' },
-      { label: 'Learn', to: '/learn' },
-      { label: 'Stories & Media', to: '/stories' },
-    ],
-  },
-  {
-    label: 'Observations',
-    to: '/observations',
-    children: [
       { label: 'Verified Observations', to: '/observations' },
       { label: 'Submit an Observation', to: '/participate/observe' },
-      { label: 'My Observations', to: '/participate/my-observations' },
     ],
   },
-  { label: 'Participate', to: '/participate' },
-  { label: 'About', to: '/about' },
+  { label: 'Discover Kenya', to: '/discover' },
+  { label: 'Culture & Food', to: '/culture' },
+  { label: 'Business & Opportunities', to: '/business' },
+  { label: 'Attend', to: '/attend' },
+  { label: 'Travel & Stay', to: '/travel' },
+  { label: 'Media & Updates', to: '/media' },
+  { label: 'Partners', to: '/partners' },
 ];
 
 export function Navigation() {
@@ -125,10 +112,10 @@ export function Navigation() {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/participate/observe"
+              to="/attend"
               className="hidden sm:inline-flex rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-savannah-950 hover:bg-gold-300 transition-colors"
             >
-              Report a sighting
+              Join the Experience
             </Link>
             <button
               className="lg:hidden text-sand-50 p-1"
@@ -171,10 +158,10 @@ export function Navigation() {
             </div>
           ))}
           <Link
-            to="/participate/observe"
+            to="/attend"
             className="mt-2 inline-flex rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-savannah-950"
           >
-            Report a sighting
+            Join the Experience
           </Link>
         </nav>
       )}
