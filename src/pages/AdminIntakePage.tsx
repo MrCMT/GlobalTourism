@@ -116,13 +116,13 @@ export function AdminIntakePage() {
             {applications.data.map((row) => <article key={row.id} className="rounded-2xl border border-savannah-200 bg-white p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-gold-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-earth-800">{row.application_type}</span><span className="text-xs text-charcoal-500">{new Date(row.created_at).toLocaleString()}</span></div><h2 className="mt-3 font-serif text-xl text-savannah-950">{row.full_name}</h2><p className="mt-1 text-sm text-charcoal-600">{row.email}{row.phone ? ` · ${row.phone}` : ''}</p></div>
-                <div className="text-right"><p className="font-mono text-xs font-semibold text-savannah-800">{row.reference_code}</p><p className="mt-1 text-xs capitalize text-charcoal-500">{row.status.replaceAll('_', ' ')}</p></div>
+                <div className="text-right"><p className="font-mono text-xs font-semibold text-savannah-800">{row.reference_code}</p><p className="mt-1 text-xs capitalize text-charcoal-500">{row.status.replace(/_/g, ' ')}</p></div>
               </div>
               {(row.organisation_name || row.role_title || row.category || row.county) && <p className="mt-4 text-sm text-charcoal-700">{[row.organisation_name, row.role_title, row.category, row.county, row.country_code].filter(Boolean).join(' · ')}</p>}
               {row.website && <a href={row.website} target="_blank" rel="noreferrer" className="mt-2 inline-block break-all text-xs text-savannah-700 underline">{row.website}</a>}
               {row.message && <p className="mt-4 whitespace-pre-wrap rounded-lg bg-sand-50 p-4 text-sm leading-relaxed text-charcoal-700">{row.message}</p>}
               <div className="mt-5 flex flex-wrap gap-2">
-                {['pending_review','in_review','approved','declined'].map((status) => <button key={status} type="button" disabled={updateStatus.isPending || row.status === status} onClick={() => updateStatus.mutate({ id: row.id, status })} className="rounded-full border border-savannah-300 px-3 py-1.5 text-xs font-semibold capitalize text-savannah-800 hover:bg-savannah-50 disabled:opacity-40">{status.replaceAll('_', ' ')}</button>)}
+                {['pending_review','in_review','approved','declined'].map((status) => <button key={status} type="button" disabled={updateStatus.isPending || row.status === status} onClick={() => updateStatus.mutate({ id: row.id, status })} className="rounded-full border border-savannah-300 px-3 py-1.5 text-xs font-semibold capitalize text-savannah-800 hover:bg-savannah-50 disabled:opacity-40">{status.replace(/_/g, ' ')}</button>)}
               </div>
             </article>)}
           </div>
