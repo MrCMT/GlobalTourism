@@ -80,6 +80,30 @@ Deno.serve(async (req: Request) => {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
+  const forwardedFor = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    ?? req.headers.get("cf-connecting-ip")
+    ?? "unknown";
+  const ipDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(forwardedFor));
+  const ipHash = Array.from(new Uint8Array(ipDigest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const rateWindowStart = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+  const { count, error: rateCheckError } = await supabase
+    .from("public_intake_rate_limits")
+    .select("id", { count: "exact", head: true })
+    .eq("ip_hash", ipHash)
+    .gte("created_at", rateWindowStart);
+  if (rateCheckError) {
+    console.error("Public intake rate check failed:", rateCheckError.code);
+    return respond(503, { error: "The application service is temporarily unavailable. Please try again later." });
+  }
+  if ((count ?? 0) >= 5) {
+    return respond(429, { error: "Too many submissions from this connection. Please wait 15 minutes before trying again." });
+  }
+  const { error: rateInsertError } = await supabase.from("public_intake_rate_limits").insert({ ip_hash: ipHash });
+  if (rateInsertError) {
+    console.error("Public intake rate record failed:", rateInsertError.code);
+    return respond(503, { error: "The application service is temporarily unavailable. Please try again later." });
+  }
+
   const reference = `AS-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
   const { error } = await supabase.from("public_intake_applications").insert({
     reference_code: reference,
