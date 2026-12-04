@@ -9,7 +9,38 @@ import {
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 
-type Row = {\n  id: string;\n  title?: string | null;\n  description?: string | null;\n  activity_category?: string | null;\n  venue_name?: string | null;\n  starts_at?: string | null;\n  ends_at?: string | null;\n  exhibitor_name?: string | null;\n  cultural_category?: string | null;\n  county_id?: number | null;\n  legal_name?: string | null;\n  trading_name?: string | null;\n  organisation_type?: string | null;\n  town?: string | null;\n  website?: string | null;\n  name?: string | null;\n  code?: string | null;\n  fee_amount?: number | null;\n  currency?: string | null;\n  capacity?: number | null;\n  property_name?: string | null;\n  accommodation_type?: string | null;\n  indicative_price?: number | null;\n  transport_type?: string | null;\n  service_area?: string | null;\n  passenger_capacity?: number | null;\n  audience?: string | null;\n  publish_at?: string | null;\n  asset_type?: string | null;\n  storage_path?: string | null;\n};
+type Row = {
+  id: string;
+  title?: string | null;
+  description?: string | null;
+  activity_category?: string | null;
+  venue_name?: string | null;
+  starts_at?: string | null;
+  ends_at?: string | null;
+  exhibitor_name?: string | null;
+  cultural_category?: string | null;
+  county_id?: number | null;
+  legal_name?: string | null;
+  trading_name?: string | null;
+  organisation_type?: string | null;
+  town?: string | null;
+  website?: string | null;
+  name?: string | null;
+  code?: string | null;
+  fee_amount?: number | null;
+  currency?: string | null;
+  capacity?: number | null;
+  property_name?: string | null;
+  accommodation_type?: string | null;
+  indicative_price?: number | null;
+  transport_type?: string | null;
+  service_area?: string | null;
+  passenger_capacity?: number | null;
+  audience?: string | null;
+  publish_at?: string | null;
+  asset_type?: string | null;
+  storage_path?: string | null;
+};
 
 function PageIntro({ eyebrow, title, lede, image }: { eyebrow: string; title: string; lede: string; image?: string }) {
   return (
