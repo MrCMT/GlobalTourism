@@ -64,7 +64,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-savannah-800 pt-8 md:flex-row md:items-center">
           <div className="flex flex-col gap-3 text-sm text-sand-200/70 sm:flex-row sm:gap-6">
-            <span className="inline-flex items-center gap-1.5"><Mail className="h-4 w-4" /> Contact details announced with launch</span>
+            <a href="mailto:info@africaspectacle.com" className="inline-flex items-center gap-1.5 hover:text-gold-200"><Mail className="h-4 w-4" /> info@africaspectacle.com</a>
+            <a href="tel:+254728538676" className="inline-flex items-center gap-1.5 hover:text-gold-200">+254 728 538 676</a>
             <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" /> Kenya</span>
           </div>
           <div className="flex flex-wrap gap-5 text-sm text-sand-200/70">
