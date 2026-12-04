@@ -8,6 +8,7 @@ import { ExplorePage } from './pages/ExplorePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ParticipationPage } from './pages/ParticipationPage';
 import { AdminIntakePage } from './pages/AdminIntakePage';
+import { PrivacyPage, TermsPage, ResponsibleTourismPage } from './pages/PolicyPages';
 import { AuthPage } from './pages/auth/AuthPage';
 import { IntelligenceHubPage } from './pages/intelligence/IntelligenceHubPage';
 import { SpeciesPage } from './pages/intelligence/SpeciesPage';
@@ -57,6 +58,9 @@ export function AppRoutes() {
                 <Route path="/attend" element={<AttendPage />} />
                 <Route path="/participate" element={<ParticipationPage />} />
                 <Route path="/admin/intake" element={<AdminIntakePage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/responsible-tourism" element={<ResponsibleTourismPage />} />
                 <Route path="/travel" element={<TravelStayPage />} />
                 <Route path="/media" element={<MediaUpdatesPage />} />
                 <Route path="/partners" element={<PartnersPage />} />
