@@ -76,7 +76,7 @@ export function Footer() {
 
         <p className="mt-6 text-xs leading-relaxed text-sand-200/50">
           Africa Spectacle — The Great Kenya Experience, Inaugural 2027. An independent initiative under development; event dates and programme elements remain subject to formal approval. Registration is not permission to enter any national park, reserve or conservancy. Protected-area access remains subject to the relevant authorities, permits, fees, capacity and rules. The Great Migration is a shared Serengeti–Mara ecosystem across Kenya and Tanzania; wildlife movements and river crossings cannot be guaranteed to a fixed date. No government endorsement or partnership is implied.
-          {' '}Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-gold-200">OpenStreetMap contributors <ExternalLink className="h-3 w-3" /></a>.
+          {' '}Map imagery and data attribution are displayed in the map controls.
         </p>
       </div>
     </footer>
