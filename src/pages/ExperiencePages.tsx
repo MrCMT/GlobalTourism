@@ -1,13 +1,15 @@
+import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight, CalendarDays, Globe2, Leaf, MapPin, Music2, Sprout,
   Building2, Users, Plane, BedDouble, CarFront, Newspaper, Handshake,
-  ShieldCheck, Camera, Compass, HeartHandshake,
+  ShieldCheck, Camera, HeartHandshake,
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 
-type Row = Record<string, any>;
+type Row = Record<string, unknown>;
 
 function PageIntro({ eyebrow, title, lede, image }: { eyebrow: string; title: string; lede: string; image?: string }) {
   return (
@@ -33,7 +35,7 @@ function SectionHeading({ eyebrow, title, text }: { eyebrow?: string; title: str
   );
 }
 
-function PillarCard({ icon: Icon, title, body }: { icon: typeof Globe2; title: string; body: string }) {
+function PillarCard({ icon: Icon, title, body }: { icon: LucideIcon; title: string; body: string }) {
   return (
     <article className="rounded-2xl border border-savannah-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-gold-200 bg-gold-50 text-savannah-800"><Icon className="h-5 w-5" strokeWidth={1.6} /></span>
@@ -43,7 +45,7 @@ function PillarCard({ icon: Icon, title, body }: { icon: typeof Globe2; title: s
   );
 }
 
-function StatusNote({ children }: { children: React.ReactNode }) {
+function StatusNote({ children }: { children: ReactNode }) {
   return <div className="rounded-xl border border-gold-300/70 bg-gold-50 px-5 py-4 text-sm leading-relaxed text-charcoal-700">{children}</div>;
 }
 
