@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
@@ -186,7 +186,7 @@ export function ParticipationPage() {
               <h2 className="mt-2 font-serif text-2xl text-savannah-950">Tell us about yourself.</h2>
               <p className="mt-2 text-sm text-charcoal-600">Fields marked with * are required. Please do not submit payment details or sensitive personal information.</p>
 
-              <form className="mt-7 space-y-5" onSubmit={handleSubmit} noValidate>
+              <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
                 <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                   <label htmlFor="company_website">Leave this field empty</label>
                   <input id="company_website" tabIndex={-1} autoComplete="off" value={form.company_website} onChange={(event) => update('company_website', event.target.value)} />
@@ -257,6 +257,6 @@ export function ParticipationPage() {
 
 const inputClass = 'mt-1 w-full rounded-lg border border-savannah-300 bg-white px-3 py-2.5 text-sm text-charcoal-900 outline-none transition placeholder:text-charcoal-400 focus:border-gold-500 focus:ring-2 focus:ring-gold-200';
 
-function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
+function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return <div className="min-w-0"><label htmlFor={htmlFor} className="block text-sm font-medium text-savannah-900">{label}</label>{children}</div>;
 }
