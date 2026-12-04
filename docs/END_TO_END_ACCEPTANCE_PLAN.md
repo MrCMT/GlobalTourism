@@ -90,6 +90,25 @@
 - Acceptance target: at least 99% of the agreed automated acceptance checks pass, with zero open critical security issues and zero failed critical user journeys. Remaining noncritical items are listed transparently.
 - Provide a runnable preview on port 3000 and/or a verified hosted preview URL. A preview link is not a production launch.
 
+## Current implementation status (4 December 2026)
+
+| Work package | Status | Evidence / remaining |
+|---|---|---|
+| WP0 — Baseline and change control | In progress | Separate feature branch and draft PR #2; production branch and original PR untouched |
+| WP1 — Brand, content and public experience | Partial | Foundation pages exist; homepage and three-day programme aligned to approved decisions; full route, accessibility and device QA pending |
+| WP2 — Participation gateway | Implemented, not fully verified | Five-pathway form, Edge Function, private intake table, consent, server validation, honeypot and connection rate limiting; live HTTP/browser submission tests pending |
+| WP3 — Secure administration | Partial | Protected intake review queue and category-scoped RLS; full admin modules and account-by-account tests pending |
+| WP4 — Supabase integrity and security | Partial | New intake tables use RLS, least-privilege grants and category-scoped policies; existing Auth leaked-password warning remains |
+| WP5 — Migration intelligence | Existing foundation | Existing migration pages and functions retained; source quality, observations and protected-location tests pending |
+| WP6 — Nairobi, Mara and counties | Planning/content only | Approved model represented in programme content; venue feasibility, authority approvals, capacity and operational plan pending |
+| WP7 — Broadcast and media | Planning/content only | 30-minute + continuous coverage concept represented; rights, production and distribution agreements pending |
+| WP8 — Travel, partners and marketplace | Existing foundation | Existing verified-listing safeguards retained; application workflows, verification and booking flows pending |
+| WP9 — Email and payment safety | Disabled by design | No SMTP activation or payment provider; simulation and release controls still need comprehensive tests |
+| WP10 — Analytics and impact | Pending | Definitions, provenance, dashboards and baseline measures not yet delivered |
+| WP11 — Quality assurance and preview | Partial | CI typecheck/lint/build passed on earlier iteration; repeat after latest content/doc changes; live browser, E2E, accessibility and hosted preview pending |
+
+This status is intentionally conservative. The programme is not 99% complete and must not be represented as production-ready.
+
 ## Required test matrix
 - Routes: home, migration, experience, discover, culture, business, attend, travel, media, partners, authentication, observations, not-found and legacy redirect.
 - Forms: each of the five pathways; required fields; email/phone format; lengths; select values; consent; honeypot/rate controls where available; duplicate; network failure; server validation; success reference.
