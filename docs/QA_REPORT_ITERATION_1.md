@@ -23,6 +23,8 @@ This confirms compilation, lint and production bundling. It does not by itself p
 - Project is active and healthy.
 - Added `public.public_intake_applications` with application types visitor, partner, sponsor, media and institution.
 - Added `public.public_intake_rate_limits` for hashed-IP rate limiting.
+- Added validated expected group size (1–1,000) for visitor and institutional applications.
+- Public intake Edge Function is ACTIVE at version 3.
 - RLS is enabled on both new tables.
 - Anonymous SELECT and INSERT privileges are absent on both tables.
 - Authenticated users have SELECT on the applications table, but RLS limits visible records by staff role and application type.
@@ -30,6 +32,10 @@ This confirms compilation, lint and production bundling. It does not by itself p
 - The server-side service role has the required write permissions.
 - New Edge Function `public-interest-intake` is ACTIVE at version 2, with JWT verification disabled because it is a public intake endpoint and performs its own validation.
 - No test or applicant records have been inserted; both new tables currently contain zero rows.
+
+## Dependency audit result
+
+A compatible npm remediation run (`47409278322`) updated the lockfile and passed typecheck, lint, production build and a zero-critical audit gate. The post-fix audit reported **12 remaining advisories: 2 low, 9 moderate and 1 high; 0 critical**. Continue remediation before production release.
 
 ## Security and operational boundaries
 
@@ -57,6 +63,7 @@ This confirms compilation, lint and production bundling. It does not by itself p
 ## Iteration 1 acceptance result
 
 - Repository build gates: **4/4 pass**.
+- Compatible dependency update validation: **typecheck, lint, build and zero-critical gate pass**.
 - Supabase permission checks: **pass for the inspected table and column grants**.
 - Live browser and role-based end-to-end tests: **not yet run**.
 - Overall programme completion: **not 99%**. This iteration completes a foundation for the five-pathway intake workflow, not the full event platform.
