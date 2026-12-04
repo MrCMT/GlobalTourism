@@ -29,14 +29,15 @@ const queryClient = new QueryClient({
 });
 
 const PLACEHOLDER_PAGES = [
-  { path: '/ecosystem', title: 'The Serengeti–Mara Ecosystem', eyebrow: 'The Ecosystem', description: 'One connected landscape spanning two countries: short-grass plains, river crossings, woodlands and the Maasai Mara at its northern reach — and why its wholeness is the migration&apos;s survival.' },
-  { path: '/conservation', title: 'Conservation', eyebrow: 'Conservation', description: 'Why the migration matters, what threatens it, and the corridors, habitats and community partnerships that protect it — built on existing evidence records, never unsupported claims.' },
-  { path: '/experiences', title: 'Experiences & Responsible Tourism', eyebrow: 'Experiences', description: 'Well-managed wildlife viewing, community-led tourism and educational visits — with honest verification status and no invented prices, ratings or endorsements.' },
-  { path: '/communities', title: 'Culture & Communities', eyebrow: 'Communities', description: 'The Maasai heritage, pastoral livelihoods and community conservation connected to the migration landscape — represented respectfully and accurately.' },
-  { path: '/learn', title: 'Learning Centre', eyebrow: 'Learn', description: 'Articles, learning modules, species explainers and research references for students, teachers, guides and curious minds worldwide.' },
-  { path: '/stories', title: 'Stories & Media', eyebrow: 'Stories & Media', description: 'Wildlife photography, documentary material, research stories, community stories and campaign updates — published only with appropriate rights.' },
-  { path: '/participate', title: 'Participate', eyebrow: 'Participate', description: 'Report wildlife observations, contribute expertise, teach, research, volunteer or partner. The campaign is built by many hands.' },
-  { path: '/about', title: 'About the 2027 Campaign', eyebrow: 'About the Campaign', description: 'The national ambition, ecological foundation and independent institutional model of the 2027 inaugural campaign — clearly labelled planning information, no invented approvals.' },
+  { path: '/experience', title: 'The Great Experience', eyebrow: 'The Experience', description: 'The full three-day programme — what happens across Friday, Saturday and Sunday, and how to be part of it.' },
+  { path: '/migration', title: 'The Great Migration', eyebrow: 'The Migration', description: 'The wildebeest migration through the Serengeti–Mara ecosystem: the cycle, the species, the river crossings and the science behind the spectacle.' },
+  { path: '/discover', title: 'Discover Kenya', eyebrow: 'Destinations', description: 'From Amboseli to the coast, Mount Kenya to the Rift Valley — the destinations and adventure that extend the experience beyond the Mara.' },
+  { path: '/culture', title: 'Culture & Food', eyebrow: 'Culture & Food', description: "Kenya's communities, music, art, fashion, culinary traditions and contemporary creativity — the people at the heart of the experience." },
+  { path: '/business', title: 'Business & Opportunities', eyebrow: 'Business & Investment', description: "Agriculture, enterprise, investment and Kenya's modern development — the economic dimension of the experience." },
+  { path: '/attend', title: 'Attend', eyebrow: 'Attend', description: 'Registration, participation categories and everything you need to join the inaugural 2027 experience.' },
+  { path: '/travel', title: 'Travel & Stay', eyebrow: 'Travel & Stay', description: 'Where to stay, how to move around, and how to extend your journey across Kenya.' },
+  { path: '/media', title: 'Media & Updates', eyebrow: 'Media', description: 'Announcements, press releases, stories and campaign media.' },
+  { path: '/partners', title: 'Partners', eyebrow: 'Partners', description: 'Partnership opportunities for institutions, sponsors and organisations.' },
 ];
 
 export function AppRoutes() {

@@ -41,7 +41,7 @@ export function Footer() {
                 <Feather className="h-4.5 w-4.5 text-gold-300" strokeWidth={1.75} />
               </span>
               <span className="font-serif text-base font-semibold text-sand-50">
-                Great Kenya Migration
+                Great Kenya Experience
               </span>
             </div>
             <p className="text-sm text-sand-200/80 leading-relaxed">

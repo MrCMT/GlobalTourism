@@ -82,7 +82,7 @@ export function Navigation() {
             </span>
             <span className="leading-tight">
               <span className="block font-serif text-[15px] font-semibold text-sand-50">
-                Great Kenya Migration
+                Great Kenya Experience
               </span>
               <span className="block text-[10px] uppercase tracking-[0.2em] text-sand-200/70">
                 Experience · 2027
