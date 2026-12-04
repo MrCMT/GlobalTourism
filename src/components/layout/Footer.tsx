@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, ExternalLink } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 const FOOTER_SECTIONS: { heading: string; links: { label: string; to: string }[] }[] = [
   {
