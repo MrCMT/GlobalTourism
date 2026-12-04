@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 
-type Row = Record<string, unknown>;
+type Row = {\n  id: string;\n  title?: string | null;\n  description?: string | null;\n  activity_category?: string | null;\n  venue_name?: string | null;\n  starts_at?: string | null;\n  ends_at?: string | null;\n  exhibitor_name?: string | null;\n  cultural_category?: string | null;\n  county_id?: number | null;\n  legal_name?: string | null;\n  trading_name?: string | null;\n  organisation_type?: string | null;\n  town?: string | null;\n  website?: string | null;\n  name?: string | null;\n  code?: string | null;\n  fee_amount?: number | null;\n  currency?: string | null;\n  capacity?: number | null;\n  property_name?: string | null;\n  accommodation_type?: string | null;\n  indicative_price?: number | null;\n  transport_type?: string | null;\n  service_area?: string | null;\n  passenger_capacity?: number | null;\n  audience?: string | null;\n  publish_at?: string | null;\n  asset_type?: string | null;\n  storage_path?: string | null;\n};
 
 function PageIntro({ eyebrow, title, lede, image }: { eyebrow: string; title: string; lede: string; image?: string }) {
   return (
