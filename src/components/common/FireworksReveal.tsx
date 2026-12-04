@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const REVEAL_KEY = 'as-reveal-2027-v1';
+const REVEAL_KEY = 'as-reveal-2027-v2';
 
 interface Particle {
   x: number;
@@ -22,25 +22,35 @@ interface Burst {
 }
 
 const BURSTS: Burst[] = [
-  { x: 0.3, y: 0.3, start: 400, hue: 45, count: 70 },
-  { x: 0.7, y: 0.25, start: 900, hue: 40, count: 80 },
-  { x: 0.5, y: 0.45, start: 1500, hue: 50, count: 110 },
-  { x: 0.2, y: 0.55, start: 2100, hue: 35, count: 60 },
-  { x: 0.8, y: 0.5, start: 2500, hue: 48, count: 70 },
-  { x: 0.5, y: 0.3, start: 3100, hue: 45, count: 90 },
+  { x: 0.22, y: 0.34, start: 550, hue: 43, count: 90 },
+  { x: 0.76, y: 0.28, start: 1450, hue: 48, count: 100 },
+  { x: 0.5, y: 0.42, start: 2500, hue: 38, count: 125 },
+  { x: 0.12, y: 0.5, start: 3550, hue: 52, count: 75 },
+  { x: 0.88, y: 0.48, start: 4300, hue: 42, count: 85 },
+  { x: 0.34, y: 0.23, start: 5350, hue: 34, count: 100 },
+  { x: 0.68, y: 0.2, start: 6350, hue: 50, count: 110 },
+  { x: 0.5, y: 0.3, start: 7450, hue: 44, count: 150 },
+  { x: 0.2, y: 0.38, start: 8500, hue: 38, count: 95 },
 ];
 
+const INTRO_DURATION = 10000;
+
 export const TITLE_TIMELINE = [
-  { text: 'AFRICA SPECTACLE', show: 2200, cls: 'text-gold-300 text-lg sm:text-xl tracking-[0.3em] font-sans' },
-  { text: 'THE GREAT KENYA EXPERIENCE', show: 2900, cls: 'font-serif text-4xl sm:text-6xl font-semibold text-sand-50' },
-  { text: 'INAUGURAL 2027', show: 3600, cls: 'text-gold-200 text-base sm:text-lg tracking-[0.4em] font-sans' },
+  { text: 'AFRICA SPECTACLE', show: 3000, cls: 'text-gold-300 text-lg sm:text-2xl tracking-[0.3em] font-sans' },
+  { text: 'THE GREAT KENYA EXPERIENCE', show: 4550, cls: 'font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-sand-50' },
+  { text: 'INAUGURAL 2027', show: 6100, cls: 'text-gold-200 text-sm sm:text-lg tracking-[0.4em] font-sans' },
 ];
 
 export { REVEAL_KEY };
 
 export function FireworksReveal({ onComplete }: { onComplete: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const onCompleteRef = useRef(onComplete);
   const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -48,104 +58,130 @@ export function FireworksReveal({ onComplete }: { onComplete: () => void }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
       setStep(3);
-      const t = setTimeout(onComplete, 2500);
-      return () => clearTimeout(t);
+      const timeout = window.setTimeout(() => onCompleteRef.current(), 1400);
+      return () => window.clearTimeout(timeout);
     }
 
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
     let raf = 0;
+    let currentStep = 0;
+    let completed = false;
     const start = performance.now();
     const particles: Particle[] = [];
     const fired = new Set<number>();
 
-    const spawnBurst = (b: Burst, idx: number) => {
-      fired.add(idx);
-      const cx = b.x * canvas.width;
-      const cy = b.y * canvas.height;
-      for (let i = 0; i < b.count; i++) {
-        const angle = (Math.PI * 2 * i) / b.count + Math.random() * 0.3;
-        const speed = 2 + Math.random() * 4;
+    const spawnBurst = (burst: Burst, index: number) => {
+      fired.add(index);
+      const cx = burst.x * width;
+      const cy = burst.y * height;
+      for (let i = 0; i < burst.count; i++) {
+        const angle = (Math.PI * 2 * i) / burst.count + Math.random() * 0.22;
+        const speed = 1.8 + Math.random() * 4.8;
         particles.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          hue: b.hue + Math.random() * 20 - 10,
+          hue: burst.hue + Math.random() * 18 - 9,
           life: 1,
-          decay: 0.012 + Math.random() * 0.015,
-          size: 1.5 + Math.random() * 2,
+          decay: 0.009 + Math.random() * 0.012,
+          size: 1 + Math.random() * 2.4,
         });
       }
     };
 
     const animate = (now: number) => {
       const elapsed = now - start;
-      ctx.fillStyle = 'rgba(18, 18, 16, 0.25)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(12, 13, 11, 0.22)';
+      ctx.fillRect(0, 0, width, height);
 
-      BURSTS.forEach((b, idx) => {
-        if (elapsed >= b.start && !fired.has(idx)) spawnBurst(b, idx);
+      BURSTS.forEach((burst, index) => {
+        if (elapsed >= burst.start && !fired.has(index)) spawnBurst(burst, index);
       });
 
       for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.05;
-        p.vx *= 0.985;
-        p.vy *= 0.99;
-        p.life -= p.decay;
-        if (p.life <= 0) {
+        const particle = particles[i];
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += 0.035;
+        particle.vx *= 0.987;
+        particle.vy *= 0.992;
+        particle.life -= particle.decay;
+        if (particle.life <= 0) {
           particles.splice(i, 1);
           continue;
         }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 90%, ${55 + p.life * 25}%, ${p.life})`;
+        ctx.arc(particle.x, particle.y, particle.size * particle.life, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${particle.hue}, 92%, ${58 + particle.life * 22}%, ${particle.life})`;
         ctx.fill();
       }
 
-      TITLE_TIMELINE.forEach((_, i) => {
-        if (elapsed >= TITLE_TIMELINE[i].show) setStep((s) => Math.max(s, i + 1));
+      TITLE_TIMELINE.forEach((item, index) => {
+        if (elapsed >= item.show && currentStep < index + 1) {
+          currentStep = index + 1;
+          setStep(currentStep);
+        }
       });
 
-      if (elapsed < 5600) {
+      if (elapsed < INTRO_DURATION) {
         raf = requestAnimationFrame(animate);
-      } else {
-        onComplete();
+      } else if (!completed) {
+        completed = true;
+        onCompleteRef.current();
       }
     };
+
     raf = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(raf);
-  }, [onComplete]);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#121210] flex items-center justify-center overflow-hidden">
-      <canvas ref={canvasRef} className="absolute inset-0" aria-hidden="true" />
-      <div className="relative text-center px-6">
-        {TITLE_TIMELINE.map((t, i) => (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#0c0d0b]" role="dialog" aria-label="Africa Spectacle opening sequence">
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(115,78,25,0.16),transparent_62%)]" />
+      <div className="relative mx-auto max-w-5xl px-6 text-center">
+        <img
+          src="/africa-spectacle-mark.svg"
+          alt=""
+          className={`mx-auto mb-7 h-20 w-20 sm:h-24 sm:w-24 transition-all duration-1000 ${step > 0 ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}
+        />
+        {TITLE_TIMELINE.map((item, index) => (
           <p
-            key={t.text}
-            className={`${t.cls} transition-all duration-1000 ${
-              step > i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            } ${i === 1 ? 'my-4' : ''}`}
+            key={item.text}
+            className={`${item.cls} transition-all duration-1000 ${step > index ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'} ${index === 1 ? 'my-5' : ''}`}
           >
-            {t.text}
-            {i === 1 && (
-              <span className="block font-sans text-sm tracking-[0.5em] text-sand-100/70 mt-3">
+            {item.text}
+            {index === 1 && (
+              <span className="mt-3 block font-sans text-xs tracking-[0.55em] text-sand-100/65 sm:text-sm">
                 KENYA
               </span>
             )}
           </p>
         ))}
         <button
-          onClick={onComplete}
-          className="mt-10 text-xs uppercase tracking-[0.25em] text-sand-100/50 hover:text-sand-100 transition-colors"
+          onClick={() => onCompleteRef.current()}
+          className="pointer-events-auto mt-12 rounded-full border border-white/20 px-5 py-2.5 text-[10px] uppercase tracking-[0.28em] text-sand-100/65 transition-colors hover:border-gold-300/60 hover:text-gold-200 focus:outline-none focus:ring-2 focus:ring-gold-300"
         >
-          Skip intro
+          Skip introduction
         </button>
       </div>
     </div>
