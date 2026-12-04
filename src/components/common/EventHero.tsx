@@ -29,7 +29,7 @@ export function EventHero() {
         </video>
       )}
       {!showVideo && (
-        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true" style={posterUrl ? { backgroundImage: `url("${posterUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,13,9,0.08)_0%,rgba(8,13,9,0.12)_38%,#0b120d_100%)]" />
           <svg className="absolute bottom-0 h-[54%] w-full opacity-75" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">
             <defs>
