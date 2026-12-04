@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './hooks/useAuth';
 import { Layout } from './components/layout/Layout';
@@ -30,7 +30,6 @@ const queryClient = new QueryClient({
 
 const PLACEHOLDER_PAGES = [
   { path: '/experience', title: 'The Great Experience', eyebrow: 'The Experience', description: 'The full three-day programme — what happens across Friday, Saturday and Sunday, and how to be part of it.' },
-  { path: '/migration', title: 'The Great Migration', eyebrow: 'The Migration', description: 'The wildebeest migration through the Serengeti–Mara ecosystem: the cycle, the species, the river crossings and the science behind the spectacle.' },
   { path: '/discover', title: 'Discover Kenya', eyebrow: 'Destinations', description: 'From Amboseli to the coast, Mount Kenya to the Rift Valley — the destinations and adventure that extend the experience beyond the Mara.' },
   { path: '/culture', title: 'Culture & Food', eyebrow: 'Culture & Food', description: "Kenya's communities, music, art, fashion, culinary traditions and contemporary creativity — the people at the heart of the experience." },
   { path: '/business', title: 'Business & Opportunities', eyebrow: 'Business & Investment', description: "Agriculture, enterprise, investment and Kenya's modern development — the economic dimension of the experience." },
@@ -49,7 +48,8 @@ export function AppRoutes() {
             <Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/explore" element={<ExplorePage />} />
+                <Route path="/migration" element={<ExplorePage />} />
+                <Route path="/explore" element={<Navigate to="/migration" replace />} />
 
                 <Route path="/intelligence" element={<IntelligenceHubPage />} />
                 <Route path="/intelligence/species" element={<SpeciesPage />} />
@@ -65,14 +65,8 @@ export function AppRoutes() {
                 <Route path="/auth/sign-in" element={<AuthPage initialMode="signin" />} />
                 <Route path="/auth/sign-up" element={<AuthPage initialMode="signup" />} />
 
-                {PLACEHOLDER_PAGES.map((p) => (
-                  <Route
-                    key={p.path}
-                    path={p.path}
-                    element={
-                      <PlaceholderPage title={p.title} eyebrow={p.eyebrow} description={p.description} />
-                    }
-                  />
+                {PLACEHOLDER_PAGES.map((page) => (
+                  <Route key={page.path} path={page.path} element={<PlaceholderPage title={page.title} eyebrow={page.eyebrow} description={page.description} />} />
                 ))}
 
                 <Route path="*" element={<NotFoundPage />} />
