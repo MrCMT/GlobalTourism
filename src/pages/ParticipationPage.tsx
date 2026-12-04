@@ -237,7 +237,7 @@ export function ParticipationPage() {
 
                 <label className="flex items-start gap-3 text-sm leading-relaxed text-charcoal-700">
                   <input type="checkbox" required checked={form.privacy_consent} onChange={(event) => update('privacy_consent', event.target.checked)} className="mt-1 h-4 w-4 rounded border-savannah-300 text-savannah-800 focus:ring-gold-400" />
-                  <span>I consent to AFRICA SPECTACLE using the information I provide to assess and manage this expression of interest, in accordance with its privacy notice. I understand that this is not a ticket, booking, accreditation or confirmed partnership. *</span>
+                  <span>I consent to AFRICA SPECTACLE using the information I provide to assess and manage this expression of interest, as explained in the <Link to="/privacy" className="font-semibold text-savannah-800 underline">Privacy Notice</Link>. I understand that this is not a ticket, booking, accreditation or confirmed partnership. *</span>
                 </label>
 
                 {errorMessage && <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{errorMessage}</p>}
