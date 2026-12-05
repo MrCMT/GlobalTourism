@@ -85,6 +85,7 @@ body { top: 0 !important; }
    dark treatment so the page title remains legible on desktop and mobile. */
 .spectacle-site-shell main[data-route]:not([data-route="/"]) > div > section:first-child,
 .spectacle-site-shell main[data-route]:not([data-route="/"]) > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.82),rgba(5,9,6,.44)),url('https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=2200&q=85') !important;
   background-size: cover !important;
   background-position: center 42% !important;
   background-repeat: no-repeat !important;
@@ -114,4 +115,9 @@ body { top: 0 !important; }
 @media (max-width: 1535px) {
   .spectacle-site-shell header.sticky > div > div { min-height: 92px; }
   .spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 138px; max-height: 90px; }
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 96px; }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 142px; max-height: 92px; }
 }
