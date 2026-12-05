@@ -38,6 +38,24 @@ const VISUAL_STORIES = [
     credit: 'Photo: Catherine Merlin / Unsplash · Maasai Mara, Kenya',
     href: '/experience',
   },
+  {
+    eyebrow: 'The women of our world',
+    title: 'Heritage carried forward',
+    text: 'Celebrate the women whose artistry, knowledge, leadership and care help shape communities and generations.',
+    image: 'https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1800&q=80',
+    alt: 'Portrait of a Maasai woman wearing traditional colourful beadwork',
+    credit: 'Photo: Leonid Antsiferov / Unsplash · Maasai cultural portrait',
+    href: '/motherland',
+  },
+  {
+    eyebrow: 'The Indian Ocean coast',
+    title: 'Where the land meets the sea',
+    text: 'Discover Kenya beyond the savannah: coastal light, palm-lined shores and the Indian Ocean.',
+    image: 'https://images.unsplash.com/photo-1691161510065-298039a5b51b?auto=format&fit=crop&w=1800&q=80',
+    alt: 'Sunset over a palm-lined beach at Diani on the Kenyan coast',
+    credit: 'Photo: Flo P / Unsplash · Diani Beach, Kenya',
+    href: '/discover',
+  },
 ];
 
 export function HomePage() {
@@ -62,7 +80,7 @@ export function HomePage() {
             <h2 id="visual-stories-heading" className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Some journeys are<br/><span className="spectacle-gold-text">felt, not just seen.</span></h2>
             <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">A first glimpse of the extraordinary world that AFRICA SPECTACLE exists to celebrate, protect and share.</p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {VISUAL_STORIES.map((story, index) => (
               <Link key={story.eyebrow} to={story.href} className="group relative isolate min-h-[420px] overflow-hidden bg-[#20271d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c777]">
                 <img src={story.image} alt={story.alt} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
@@ -77,7 +95,7 @@ export function HomePage() {
               </Link>
             ))}
           </div>
-          <p className="mt-5 text-[10px] leading-relaxed text-white/45">Interim editorial photography sourced from Unsplash under its free-to-use licence. These are illustrative images, not official event coverage; commissioned and rights-cleared AFRICA SPECTACLE photography will replace them.</p>
+          <p className="mt-5 text-[10px] leading-relaxed text-white/45">Interim editorial photography sourced from Unsplash under its free-to-use licence. Credits identify the photographers and locations where supplied. Images are illustrative, not official event coverage; commissioned and rights-cleared AFRICA SPECTACLE photography will replace them.</p>
         </div>
       </section>
 
