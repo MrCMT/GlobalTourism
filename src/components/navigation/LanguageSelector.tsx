@@ -31,7 +31,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     let cancelled = false;
     const manualChoice = (() => {
-      try { return localStorage.getItem('africa-spectacle-language-mode') === 'manual' || !!localStorage.getItem('africa-spectacle-language'); }
+      try { const mode = localStorage.getItem('africa-spectacle-language-mode'); return mode === 'manual' || (!mode && !!localStorage.getItem('africa-spectacle-language')); }
       catch { return false; }
     })();
 
@@ -42,7 +42,7 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
           if (cancelled) return;
           const suggested = COUNTRY_LANGUAGE[String(data.country_code || '').toUpperCase()] || 'en';
           setLanguage(suggested);
-          try { localStorage.setItem('africa-spectacle-language', suggested); } catch { /* optional preference */ }
+          try { localStorage.setItem('africa-spectacle-language', suggested); localStorage.setItem('africa-spectacle-language-mode', 'auto'); } catch { /* optional preference */ }
           if (suggested !== 'en') applyGoogleLanguage(suggested);
         })
         .catch(() => { /* Keep English when country lookup is unavailable or blocked. */ });
