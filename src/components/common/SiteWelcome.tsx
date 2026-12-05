@@ -17,21 +17,23 @@ export function SiteWelcome({ onComplete }: { onComplete: () => void }) {
       return () => { alive = false; };
     }
 
-    supabase
-      .from('media_items')
-      .select('url')
-      .eq('title', WELCOME_TITLE)
-      .eq('media_type', 'video')
-      .eq('is_published', true)
-      .maybeSingle()
-      .then(({ data, error }) => {
+    void (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('media_items')
+          .select('url')
+          .eq('title', WELCOME_TITLE)
+          .eq('media_type', 'video')
+          .eq('is_published', true)
+          .maybeSingle();
         if (!alive) return;
         if (!error && data?.url) setVideoUrl(data.url);
-        setResolved(true);
-      })
-      .catch(() => {
+      } catch {
+        // Fall back to the built-in cinematic fireworks reveal.
+      } finally {
         if (alive) setResolved(true);
-      });
+      }
+    })();
 
     return () => { alive = false; };
   }, []);
