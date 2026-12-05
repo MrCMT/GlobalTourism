@@ -56,6 +56,24 @@ const VISUAL_STORIES = [
     credit: 'Photo: Flo P / Unsplash · Diani Beach, Kenya',
     href: '/discover',
   },
+  {
+    eyebrow: 'The river crossing',
+    title: 'The moment the world holds its breath',
+    text: 'A documented Mara River crossing within the connected Serengeti–Mara ecosystem.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg',
+    alt: 'Wildebeest crossing the Mara River in a dense moving herd',
+    credit: 'Photo: Kidoleeee / Wikimedia Commons · CC BY-SA 4.0',
+    href: '/migration',
+  },
+  {
+    eyebrow: 'Africa’s natural wonders',
+    title: 'The thunder of Victoria Falls',
+    text: 'A vast curtain of water and rising mist at one of Africa’s defining natural landmarks.',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Victoria_Falls_Image.jpg',
+    alt: 'Wide view of Victoria Falls with water cascading over the cliff into mist',
+    credit: 'Photo: Ludovico Mazzocchi / Wikimedia Commons · CC BY-SA 4.0',
+    href: '/discover',
+  },
 ];
 
 export function HomePage() {
@@ -85,7 +103,7 @@ export function HomePage() {
               <Link key={story.eyebrow} to={story.href} className="group relative isolate min-h-[420px] overflow-hidden bg-[#20271d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c777]">
                 <img src={story.image} alt={story.alt} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080c08] via-[#080c08]/35 to-transparent" />
-                <div className="absolute left-5 top-5 border border-white/35 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[.18em] text-[#f5e8c5] backdrop-blur-sm">0{index + 1} / 03</div>
+                <div className="absolute left-5 top-5 border border-white/35 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[.18em] text-[#f5e8c5] backdrop-blur-sm">0{index + 1} / 07</div>
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
                   <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#e8c777]">{story.eyebrow}</p>
                   <h3 className="mt-3 font-serif text-3xl leading-tight text-white">{story.title}</h3>
