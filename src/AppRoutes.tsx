@@ -4,6 +4,8 @@ import { AuthProvider } from './hooks/useAuth';
 import { Layout } from './components/layout/Layout';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
+import { MotherlandPage } from './pages/MotherlandPage';
+import { ContactPage } from './pages/ContactPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ParticipationPage } from './pages/ParticipationPage';
@@ -49,6 +51,8 @@ export function AppRoutes() {
             <Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/motherland" element={<MotherlandPage />} />
+                <Route path="/contact" element={<ContactPage />} />
                 <Route path="/migration" element={<ExplorePage />} />
                 <Route path="/explore" element={<Navigate to="/migration" replace />} />
                 <Route path="/experience" element={<GreatExperiencePage />} />
