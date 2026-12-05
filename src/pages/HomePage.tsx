@@ -82,7 +82,7 @@ export function HomePage() {
       </section>
 
       <section className="relative overflow-hidden bg-[#f7f2e8] px-5 py-20 sm:px-10 lg:py-28">
-        <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-logo.svg" alt="" aria-hidden="true" /></div>
+        <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
         <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
             <p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p>
@@ -92,6 +92,18 @@ export function HomePage() {
             <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE brings the world's attention to extraordinary natural, cultural and human experiences. It connects people, places, wildlife, creativity and enterprise through unforgettable experiences and international storytelling.</p>
             <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the permanent founding home. The inaugural 2027 story is the Great Migration, a shared Serengeti–Mara ecosystem across Kenya and Tanzania. The brand's identity remains constant while its stories and participants reflect Africa's diversity.</p>
             <Link to="/experience" className="mt-8 inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link>
+          </div>
+        </div>
+      </section>
+      <section className="relative overflow-hidden border-y border-[#d6c9a9] bg-[#eee5d2] px-5 py-16 sm:px-10 lg:py-20" aria-labelledby="motherland-dedication-heading">
+        <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-[.9fr_1.1fr] md:items-center">
+          <div>
+            <p className="spectacle-eyebrow">A dedication to the women of our world</p>
+            <h2 id="motherland-dedication-heading" className="mt-4 max-w-xl font-serif text-4xl leading-tight text-[#182016] sm:text-5xl">To the women who have helped make the world a home for humanity.</h2>
+          </div>
+          <div className="max-w-2xl">
+            <p className="text-base leading-relaxed text-[#4c4b3f]">We honour women across every nation and generation: mothers and daughters, caregivers and teachers, farmers and builders, scientists and artists, entrepreneurs and leaders. We celebrate their dignity, contribution, creativity and right to shape the future.</p>
+            <Link to="/motherland" className="mt-7 inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[.17em] text-[#6f501d] transition hover:gap-5">Read our Motherland dedication <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
         </div>
       </section>
