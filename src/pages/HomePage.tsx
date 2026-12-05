@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, HeartHandshake, Leaf, PawPrint, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, Globe2, HeartHandshake, PawPrint, Sparkles, Users } from 'lucide-react';
 import { EventHero } from '../components/common/EventHero';
 
 const PILLARS = [
@@ -8,6 +8,36 @@ const PILLARS = [
   { icon: Globe2, title: 'Tourism & Discovery', text: 'Destinations, hospitality, adventure and meaningful visitor journeys.' },
   { icon: HeartHandshake, title: 'Enterprise & Opportunity', text: 'Innovation, agriculture, investment, trade and African enterprise.' },
   { icon: Sparkles, title: 'Global Celebration', text: 'Signature experiences that connect communities and audiences worldwide.' },
+];
+
+const VISUAL_STORIES = [
+  {
+    eyebrow: 'The living migration',
+    title: 'A journey written by nature',
+    text: 'Witness the movement of immense herds across the connected Serengeti–Mara ecosystem.',
+    image: 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    alt: 'A vast herd of wildebeest moving across the African savannah',
+    credit: 'Photo: Doina Gavrilov / Unsplash · Serengeti, Tanzania',
+    href: '/migration',
+  },
+  {
+    eyebrow: 'Guardians of the wild',
+    title: 'A world worth protecting',
+    text: 'The beauty of the Mara is not only what we see, but the living future we share responsibility for.',
+    image: 'https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    alt: 'An elephant standing in the Maasai Mara landscape',
+    credit: 'Photo: Craig Stevenson / Unsplash · Maasai Mara, Kenya',
+    href: '/discover',
+  },
+  {
+    eyebrow: 'First light over Africa',
+    title: 'Moments that stay with you',
+    text: 'From the first golden light to the last glow on the horizon, Africa invites us to feel the world differently.',
+    image: 'https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',
+    alt: 'An acacia tree silhouetted against a dramatic orange African sunrise',
+    credit: 'Photo: Catherine Merlin / Unsplash · Maasai Mara, Kenya',
+    href: '/experience',
+  },
 ];
 
 export function HomePage() {
@@ -24,6 +54,33 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className="bg-[#111810] px-5 pb-20 pt-16 text-[#f8f0dc] sm:px-10 lg:pb-28 lg:pt-24" aria-labelledby="visual-stories-heading">
+        <div className="mx-auto max-w-[1320px]">
+          <p className="spectacle-eyebrow text-gold-300">A continent alive with wonder</p>
+          <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <h2 id="visual-stories-heading" className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Some journeys are<br/><span className="spectacle-gold-text">felt, not just seen.</span></h2>
+            <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">A first glimpse of the extraordinary world that AFRICA SPECTACLE exists to celebrate, protect and share.</p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {VISUAL_STORIES.map((story, index) => (
+              <Link key={story.eyebrow} to={story.href} className="group relative isolate min-h-[420px] overflow-hidden bg-[#20271d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c777]">
+                <img src={story.image} alt={story.alt} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080c08] via-[#080c08]/35 to-transparent" />
+                <div className="absolute left-5 top-5 border border-white/35 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[.18em] text-[#f5e8c5] backdrop-blur-sm">0{index + 1} / 03</div>
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+                  <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#e8c777]">{story.eyebrow}</p>
+                  <h3 className="mt-3 font-serif text-3xl leading-tight text-white">{story.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/75">{story.text}</p>
+                  <p className="mt-5 text-[9px] tracking-wide text-white/50">{story.credit}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-5 text-[10px] leading-relaxed text-white/45">Interim editorial photography sourced from Unsplash under its free-to-use licence. These are illustrative images, not official event coverage; commissioned and rights-cleared AFRICA SPECTACLE photography will replace them.</p>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden bg-[#f7f2e8] px-5 py-20 sm:px-10 lg:py-28">
         <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-logo.svg" alt="" aria-hidden="true" /></div>
         <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">

@@ -8,7 +8,7 @@ export function EventHero() {
   return (
     <section className="relative isolate min-h-[min(840px,calc(100svh-82px))] overflow-hidden bg-[#090d0a] text-white" aria-label="Africa Spectacle — The Great Migration">
       <div className="absolute inset-0 -z-20 bg-[#10150f]" />
-      <img src="/mara-migration-scene.svg" alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <img src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
       {videoUrl && <video className="absolute inset-0 -z-[5] h-full w-full object-cover" autoPlay muted={muted} loop playsInline preload="metadata" poster="/mara-migration-scene.svg" aria-label="Great Wildebeest Migration film"><source src={videoUrl} type="video/mp4" /></video>}
       <div className="absolute inset-0 -z-[4] bg-[linear-gradient(90deg,rgba(5,8,6,.91)_0%,rgba(8,12,8,.62)_48%,rgba(8,12,8,.16)_100%),linear-gradient(0deg,rgba(7,10,7,.88)_0%,transparent_58%)]" />
       <div className="absolute right-[7%] top-[12%] hidden w-[min(34vw,440px)] opacity-[.13] lg:block"><img src="/africa-spectacle-logo.svg" alt="" aria-hidden="true" className="spectacle-logo-glow w-full" /></div>
@@ -23,24 +23,16 @@ export function EventHero() {
           <h1 className="max-w-5xl font-serif text-5xl font-medium uppercase leading-[.98] tracking-[.015em] text-[#fff8e8] sm:text-7xl lg:text-[104px]">
             Africa<br/><span className="spectacle-gold-text">Spectacle.</span>
           </h1>
-          <p className="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-white/95 sm:text-3xl">
-            One continent. Infinite wonders. A world invited to witness.
-          </p>
+          <p className="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-white/95 sm:text-3xl">One continent. Infinite wonders. A world invited to witness.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-[9px] font-bold uppercase tracking-[.22em] text-gold-100/90 sm:text-[10px]">
             <span className="border border-gold-200/35 bg-black/20 px-3 py-2">Permanent home · Kenya</span>
             <span className="border border-gold-200/35 bg-black/20 px-3 py-2">Inaugural story · The Great Migration</span>
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link to="/experience" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-7 py-4 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#11150e] shadow-[0_0_30px_rgba(215,173,70,.18)] transition hover:brightness-110">
-              Explore Africa Spectacle <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/participate" className="inline-flex items-center border border-white/60 bg-black/20 px-7 py-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition hover:border-gold-200 hover:text-gold-100">
-              Join the Experience
-            </Link>
+            <Link to="/experience" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-7 py-4 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#11150e] shadow-[0_0_30px_rgba(215,173,70,.18)] transition hover:brightness-110">Explore Africa Spectacle <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/participate" className="inline-flex items-center border border-white/60 bg-black/20 px-7 py-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition hover:border-gold-200 hover:text-gold-100">Join the Experience</Link>
           </div>
-          <p className="mt-7 max-w-xl text-[11px] leading-relaxed text-white/65">
-            In 2027, Kenya introduces the world to the Great Migration within the shared Serengeti–Mara ecosystem. Wildlife movements and river crossings cannot be guaranteed to a fixed date.
-          </p>
+          <p className="mt-7 max-w-xl text-[11px] leading-relaxed text-white/65">In 2027, Kenya introduces the world to the Great Migration within the shared Serengeti–Mara ecosystem. Wildlife movements and river crossings cannot be guaranteed to a fixed date.</p>
         </div>
       </div>
       {videoUrl && <button type="button" onClick={() => setMuted(v => !v)} className="absolute bottom-6 right-6 inline-flex items-center gap-2 border border-white/25 bg-black/35 px-4 py-2.5 text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-md" aria-label={muted ? 'Unmute migration film' : 'Mute migration film'}>{muted ? <VolumeX className="h-4 w-4"/> : <Volume2 className="h-4 w-4"/>}{muted ? 'Sound off' : 'Sound on'}</button>}

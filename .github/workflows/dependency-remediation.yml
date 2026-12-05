@@ -2,7 +2,7 @@ name: Dependency remediation
 
 on:
   push:
-    branches: ["feat/africa-spectacle-end-to-end"]
+    branches: ["feat/release-readiness-visuals"]
     paths:
       - ".github/workflows/dependency-remediation.yml"
 
@@ -18,10 +18,10 @@ jobs:
     name: Apply compatible npm security fixes
     runs-on: ubuntu-latest
     steps:
-      - name: Check out implementation branch
+      - name: Check out release-readiness branch
         uses: actions/checkout@v5
         with:
-          ref: feat/africa-spectacle-end-to-end
+          ref: feat/release-readiness-visuals
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -34,7 +34,7 @@ jobs:
         run: npm ci
 
       - name: Apply compatible audit fixes
-        run: npm audit fix || true
+        run: npm audit fix
 
       - name: TypeScript typecheck
         run: npm run typecheck
@@ -45,10 +45,8 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Require no critical advisories and report remaining findings
-        run: |
-          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
-          node -e 'const report = require(process.env.RUNNER_TEMP + "/npm-audit.json"); const counts = report.metadata?.vulnerabilities || {}; console.log("Remaining dependency advisories:", JSON.stringify(counts)); if ((counts.critical || 0) > 0) process.exit(1);'
+      - name: Require a clean dependency audit
+        run: npm audit --audit-level=low
 
       - name: Commit updated lockfile when changes are verified
         run: |
@@ -60,6 +58,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
           git commit -m "chore(deps): apply compatible npm security fixes [skip ci]"
-          git fetch origin feat/africa-spectacle-end-to-end
-          git rebase origin/feat/africa-spectacle-end-to-end
-          git push origin HEAD:feat/africa-spectacle-end-to-end
+          git fetch origin feat/release-readiness-visuals
+          git rebase origin/feat/release-readiness-visuals
+          git push origin HEAD:feat/release-readiness-visuals

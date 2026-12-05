@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
-import type { Map as MapLibreMap, StyleSpecification, MapLayerMouseEvent } from 'maplibre-gl';
+import type { Map as MapLibreMap, MapLayerMouseEvent } from 'maplibre-gl';
 import { Layers, Info } from 'lucide-react';
 import { PROTECTED_AREAS, PHASE_ZONES, RIVERS } from '../../data/ecosystem';
 
@@ -32,26 +32,7 @@ const PHASE_COLORS: Record<string, string> = {
 
 const hostedMapStyle = import.meta.env.VITE_MAP_STYLE_URL as string | undefined;
 
-const STYLE: StyleSpecification = {
-  version: 8,
-  sources: {
-    'openstreetmap-raster': {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '© OpenStreetMap contributors',
-    },
-  },
-  layers: [
-    {
-      id: 'openstreetmap-basemap',
-      type: 'raster',
-      source: 'openstreetmap-raster',
-      minzoom: 0,
-      maxzoom: 19,
-    },
-  ],
-};
+const DEFAULT_MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 
 export function MigrationMap() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -69,7 +50,7 @@ export function MigrationMap() {
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: hostedMapStyle || STYLE,
+      style: hostedMapStyle || DEFAULT_MAP_STYLE,
       center: [34.8, -2.2],
       zoom: 7.2,
       minZoom: 4,
