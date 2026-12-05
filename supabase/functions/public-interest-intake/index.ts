@@ -13,7 +13,7 @@ const respond = (status: number, body: Record<string, unknown>) =>
 const clean = (value: unknown, max: number): string | null => {
   if (typeof value !== "string") return null;
   const valueClean = value.trim();
-  return valueClean ? valueClean.slice(0, max) : null;
+  return valueClean && valueClean.length <= max ? valueClean : null;
 };
 
 const allowedTypes = new Set(["visitor", "partner", "sponsor", "media", "institution"]);
@@ -53,6 +53,13 @@ Deno.serve(async (req: Request) => {
   const category = clean(body.category, 100);
   const website = clean(body.website, 300);
   const message = clean(body.message, 4000);
+  const fieldLimits: Record<string, number> = { full_name: 120, email: 254, phone: 16, organisation_name: 180, county: 100, role_title: 120, category: 100, website: 300, message: 4000 };
+  for (const [field, max] of Object.entries(fieldLimits)) {
+    const value = body[field];
+    if (value !== undefined && value !== null && (typeof value !== "string" || value.trim().length > max)) {
+      return respond(400, { error: `The ${field.replaceAll("_", " ")} field must be text no longer than ${max} characters.` });
+    }
+  }
   const participantCount = Number.isInteger(body.participant_count) ? Number(body.participant_count) : 1;
   const consent = body.privacy_consent === true;
 
@@ -71,8 +78,10 @@ Deno.serve(async (req: Request) => {
   if (phone && countryRule.lengths.length > 0 && !countryRule.lengths.includes(phone.slice(countryRule.dialCode.length).length)) {
     return respond(400, { error: "The phone number length is not valid for the selected country." });
   }
-  if (participantCount < 1 || participantCount > 1000) return respond(400, { error: "Group size must be between 1 and 1,000 participants." });
+  if (!Number.isInteger(body.participant_count) || participantCount < 1 || participantCount > 1000) return respond(400, { error: "Group size must be a whole number between 1 and 1,000 participants." });
   if (!consent) return respond(400, { error: "Privacy consent is required to submit this application." });
+
+  if (website) { try { const parsedWebsite = new URL(website); if (!["http:", "https:"].includes(parsedWebsite.protocol)) throw new Error("Invalid protocol"); } catch { return respond(400, { error: "Enter a valid organisation website beginning with https:// or http://." }); } }
 
   if (applicationType !== "visitor" && !organisationName) {
     return respond(400, { error: "Enter the organisation or institution name." });
