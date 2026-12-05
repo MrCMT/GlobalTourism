@@ -56,7 +56,7 @@
   right: -10rem;
   width: min(48vw, 42rem);
   aspect-ratio: 1;
-  background: url('/africa-spectacle-logo.svg') center/contain no-repeat;
+  background: url('/africa-spectacle-golden-emblem.svg') center/contain no-repeat;
   opacity: .035;
   pointer-events: none;
   filter: saturate(.8);
