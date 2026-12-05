@@ -46,7 +46,6 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Shared master-brand watermark and ambient gold light across every route. */
 .spectacle-site-shell { position: relative; isolation: isolate; overflow: clip; }
 .spectacle-site-shell::before {
   content: "";
@@ -71,16 +70,48 @@
   pointer-events: none;
 }
 
-/* Global gold accents for shared controls, content links and form focus. */
 .spectacle-site-shell main a:not([class*="bg-"]):hover { text-decoration-color: rgba(215,173,70,.8); }
 .spectacle-site-shell input:focus, .spectacle-site-shell select:focus, .spectacle-site-shell textarea:focus { border-color: #d7ad46; box-shadow: 0 0 0 3px rgba(215,173,70,.12); }
 
-/* MapLibre popup override to match the design system */
 .maplibregl-popup-content { @apply rounded-lg shadow-xl !important; font-family: 'Inter',system-ui,sans-serif; }
 .maplibregl-popup-tip { @apply border-t-charcoal-900 !important; }
 
-/* Keep third-party page translation from shifting the campaign header. */
 .goog-te-banner-frame.skiptranslate { display: none !important; }
 body { top: 0 !important; }
 .goog-tooltip, .goog-tooltip:hover { display: none !important; }
 .goog-text-highlight { background: transparent !important; box-shadow: none !important; }
+
+/* Editorial hero photography across route landing pages. Each image sits beneath a
+   dark treatment so the page title remains legible on desktop and mobile. */
+.spectacle-site-shell main[data-route]:not([data-route="/"]) > div > section:first-child,
+.spectacle-site-shell main[data-route]:not([data-route="/"]) > section:first-child {
+  background-size: cover !important;
+  background-position: center 42% !important;
+  background-repeat: no-repeat !important;
+}
+.spectacle-site-shell main[data-route="/migration"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=2400&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/contact"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=2200&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/motherland"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=2200&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/experience"] > div > section:first-child,
+.spectacle-site-shell main[data-route="/discover"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.42)),url('https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=2200&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/participate"] > div > section:first-child,
+.spectacle-site-shell main[data-route="/book"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=2200&q=85') !important;
+}
+
+/* Give the complete emblem enough vertical room; the source artwork is a 3:2 mark. */
+.spectacle-site-shell header.sticky { overflow: visible; }
+.spectacle-site-shell header.sticky > div > div { min-height: 116px; }
+.spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 174px; max-height: 112px; object-fit: contain; }
+@media (max-width: 1535px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 92px; }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 138px; max-height: 90px; }
+}
