@@ -45,7 +45,7 @@ export function Navigation() {
             <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow h-auto w-[148px] sm:w-[164px] 2xl:w-[178px]" />
           </Link>
 
-          <nav className="hidden items-center gap-5 2xl:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative py-3">
                 <NavLink to={item.to} className={linkClass}>{item.label}</NavLink>
@@ -58,19 +58,19 @@ export function Navigation() {
             ) : <NavLink key={item.to} to={item.to} className={linkClass}>{item.label}</NavLink>)}
           </nav>
 
-          <div className="hidden items-center gap-3 2xl:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <Link to="/participate" className="inline-flex shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">
               Join the Experience
             </Link>
           </div>
-          <div className="flex items-center gap-3 2xl:hidden">
+          <div className="flex items-center gap-3 xl:hidden">
             <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
               {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
       </div>
-      {mobileOpen && <nav id="mobile-primary-navigation" className="max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-gold-300/15 bg-[#080b08] px-5 pb-7 pt-4 2xl:hidden" aria-label="Mobile navigation">
+      {mobileOpen && <nav id="mobile-primary-navigation" className="max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-gold-300/15 bg-[#080b08] px-5 pb-7 pt-4 xl:hidden" aria-label="Mobile navigation">
         <div className="grid gap-1 sm:grid-cols-2">
           {NAV_ITEMS.map(item => <div key={item.to} className="rounded-lg border border-white/5 px-4 py-2">
             <NavLink to={item.to} className={({isActive}) => `block py-3 text-xs font-semibold uppercase tracking-[0.15em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}</NavLink>
