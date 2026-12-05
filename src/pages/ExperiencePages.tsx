@@ -92,9 +92,9 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
 }
 
 const DAYS = [
-  { day: 'Friday', title: 'The Great Migration Spectacle', body: 'The natural-world opening: authorised Mara-region visitor experiences, conservation storytelling, guided wildlife viewing and the first global broadcast moments.', items: ['Authorised, guided Mara-region experiences', 'Migration science, conservation and community stories', 'Opening broadcast and international welcome'] },
-  { day: 'Saturday', title: 'Africa Takes the World Stage', body: 'The Nairobi flagship festival brings together culture, music, food, fashion, technology, agriculture, tourism, enterprise and international participation.', items: ['Nairobi flagship festival and main stage', 'Culture, music, food, fashion and family experiences', 'Agriculture, innovation, tourism and investment showcases'] },
-  { day: 'Sunday', title: 'The Great Kenya Celebration', body: 'A national celebration connecting counties, communities, schools, youth, creatives, conservationists, entrepreneurs and visitors.', items: ['County and community showcases across Kenya', 'Schools, youth, entrepreneurs and cultural creators', 'Conservation commitments and closing celebration'] },
+  { day: 'Friday', title: 'Official Inaugural Opening', body: 'The formal opening of the inaugural Kenya Spectacle, welcoming Kenyan communities and international guests into three days of celebration.', items: ['Official opening ceremony and national welcome', 'Migration storytelling and conservation experiences', 'International media and global broadcast moments'] },
+  { day: 'Saturday', title: 'The Great Kenya Spectacle', body: 'The flagship mass-gathering day, designed around an ambition to welcome 50,000 people into a major celebration of Kenya, the Great Migration, culture and enterprise.', items: ['A 50,000-person attendance ambition, subject to venue and safety approvals', 'Headline national festival, culture, music, food and family experiences', 'Agriculture, innovation, tourism and investment showcases'] },
+  { day: 'Sunday', title: 'Official Closing Celebration', body: 'The formal closing of the inaugural event, celebrating communities, visitors, conservation partners and the shared experience.', items: ['Official closing ceremony and celebration', 'County and community showcases', 'A final invitation to explore and stay longer in Kenya'] },
 ];
 
 export function GreatExperiencePage() {
