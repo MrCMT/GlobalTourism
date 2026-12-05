@@ -47,7 +47,7 @@ The review queue is protected by Supabase authentication and row-level policies.
 
 ### 1. Authentication security — owner action required
 
-Supabase reports **Leaked Password Protection Disabled**. Enable compromised-password protection in the Supabase Auth password/security settings and rerun the Supabase security issue scan. This project-level Auth setting was not changeable through the available database/GitHub actions in this run.
+Supabase reports **Leaked Password Protection Disabled**. Supabase's current documentation says this feature is available on the Pro plan and above; this project is on the Free plan, so the warning cannot be cleared without upgrading. Keep strong password-length/complexity requirements and MFA where available, and rerun the security issue scan if the project plan changes.
 
 Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
 
