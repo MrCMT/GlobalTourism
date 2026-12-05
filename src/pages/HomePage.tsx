@@ -8,7 +8,8 @@ import {
   Tent,
 } from 'lucide-react';
 import { EventHero } from '../components/common/EventHero';
-import { FireworksReveal, REVEAL_KEY } from '../components/common/FireworksReveal';
+import { REVEAL_KEY } from '../components/common/FireworksReveal';
+import { SiteWelcome } from '../components/common/SiteWelcome';
 import { useState } from 'react';
 
 interface Pillar {
@@ -69,7 +70,7 @@ export function HomePage() {
   return (
     <div>
       {showReveal && (
-        <FireworksReveal
+        <SiteWelcome
           onComplete={() => {
             try {
               window.sessionStorage.setItem(REVEAL_KEY, 'per-session');
