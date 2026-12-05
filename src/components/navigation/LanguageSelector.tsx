@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 declare global {
   interface Window {
@@ -16,6 +17,7 @@ const LANGUAGES = [
 ];
 
 export function LanguageSelector({ compact = false }: { compact?: boolean }) {
+  const location = useLocation();
   const [language, setLanguage] = useState(() => {
     try { return localStorage.getItem('africa-spectacle-language') || 'en'; } catch { return 'en'; }
   });
@@ -36,6 +38,19 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
     } else initialise();
     return () => { window.googleTranslateElementInit = undefined; };
   }, []);
+
+  useEffect(() => {
+    if (language === 'en') return;
+    const translatedCookie = document.cookie.split(';').some(item => item.trim().startsWith('googtrans=') && item.includes(`/${language}`));
+    if (!translatedCookie) return;
+    const routeKey = 'africa-spectacle-translated-route';
+    try {
+      if (sessionStorage.getItem(routeKey) !== location.pathname) {
+        sessionStorage.setItem(routeKey, location.pathname);
+        window.location.reload();
+      }
+    } catch { /* if storage is blocked, keep SPA navigation usable */ }
+  }, [language, location.pathname]);
 
   const changeLanguage = (next: string) => {
     setLanguage(next);
