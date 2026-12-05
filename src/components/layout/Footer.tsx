@@ -10,7 +10,7 @@ const FOOTER_SECTIONS = [
 
 export function Footer() {
   return <footer className="relative overflow-hidden border-t border-gold-300/20 bg-[#080b08] text-sand-100">
-    <div className="pointer-events-none absolute -right-20 -top-20 w-96 opacity-[.07]"><img src="/africa-spectacle-logo.svg" alt="" aria-hidden="true" /></div>
+    <div className="pointer-events-none absolute -right-20 -top-20 w-96 opacity-[.07]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
     <div className="relative mx-auto max-w-[1600px] px-5 py-16 sm:px-10 lg:px-16">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
         <div className="max-w-sm lg:col-span-2">
