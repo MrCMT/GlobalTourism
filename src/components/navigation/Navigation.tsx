@@ -32,7 +32,7 @@ export function Navigation() {
   useEffect(() => setMobileOpen(false), [location.pathname]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:text-[9px] 2xl:text-[10px] 2xl:tracking-[0.13em] ${
+    `whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.07em] transition-colors 2xl:text-[10px] 2xl:tracking-[0.1em] ${
       isActive ? 'text-gold-200' : 'text-sand-100/90 hover:text-gold-200'
     }`;
 
@@ -41,12 +41,12 @@ export function Navigation() {
       scrolled ? 'bg-[#080b08]/96 shadow-xl shadow-black/35 backdrop-blur-2xl' : 'bg-[#080b08]/98 backdrop-blur-xl'
     }`}>
       <div className="mx-auto max-w-[1600px] px-3 sm:px-5 2xl:px-10">
-        <div className="flex min-h-[82px] items-center justify-between gap-3">
-          <Link to="/" className="group flex min-w-0 shrink-0 items-center" aria-label="Africa Spectacle home">
-            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow h-auto w-[112px] sm:w-[126px] 2xl:w-[142px]" />
+        <div className="flex min-h-[104px] items-center justify-between gap-4 py-2">
+          <Link to="/" className="group flex w-[150px] shrink-0 items-center sm:w-[174px] 2xl:w-[190px]" aria-label="Africa Spectacle home">
+            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow block h-auto max-h-[88px] w-full object-contain object-left" />
           </Link>
 
-          <nav className="hidden items-center gap-3 xl:flex 2xl:gap-4" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-2 xl:flex 2xl:gap-4" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative">
                 <NavLink to={item.to} className={linkClass}>{item.label}</NavLink>
