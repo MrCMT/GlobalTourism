@@ -1,6 +1,6 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ShieldCheck, CalendarDays, MapPin, BedDouble } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, CalendarDays, BedDouble } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import { COUNTRY_CALLING_CODES } from '../data/country-calling-codes';
 
@@ -22,7 +22,6 @@ export function EventBookingPage() {
  const phoneCountryData=COUNTRY_CALLING_CODES.find(item=>item.iso2===phoneCountry)??COUNTRY_CALLING_CODES.find(item=>item.iso2==='KE')!;
  const nationalDigits=form.local_phone.replace(/\\D/g,'').replace(/^0+/,'');
  const phone=phoneCountryData.dialCode+nationalDigits;
- const citizenshipData=COUNTRY_CALLING_CODES.find(item=>item.iso2===citizenship);
  const adultPrice=citizenship==='KE'?10000:15000, childPrice=5000;
  const attendeeCount=form.adult_count+form.child_count;
  const total=useMemo(()=> (form.adult_count*adultPrice+form.child_count*childPrice)*days.length,[form.adult_count,form.child_count,adultPrice,days.length]);
