@@ -18,6 +18,19 @@ export function MotherlandPage() {
           </div>
         </div>
       </section>
+      <section className="bg-[#141a13] px-5 py-12 text-[#f8f0dc] sm:px-10 lg:py-16" aria-label="A portrait celebrating cultural heritage">
+        <div className="mx-auto grid max-w-[1180px] gap-8 md:grid-cols-[.9fr_1.1fr] md:items-center">
+          <figure className="overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1600&q=85" alt="A Maasai woman wearing colourful traditional beadwork" loading="lazy" decoding="async" className="aspect-[4/5] max-h-[560px] w-full object-cover object-center"/>
+            <figcaption className="mt-3 text-[10px] tracking-wide text-white/50">Portrait: Leonid Antsiferov / Unsplash · Maasai cultural portrait</figcaption>
+          </figure>
+          <div>
+            <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#e8c777]">Many stories · One humanity</p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">Every woman carries a story worth seeing.</h2>
+            <p className="mt-6 text-base leading-relaxed text-white/75">This portrait reflects one cultural expression from East Africa. It is not intended to represent all women or all African communities. Our dedication reaches beyond borders, celebrating the many identities, voices, talents and experiences of women around the world.</p>
+          </div>
+        </div>
+      </section>
       <section className="px-5 py-16 sm:px-10 lg:py-24">
         <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[.75fr_1.25fr]">
           <div><p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#a77c2e]">The Motherland dedication</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">The world is shaped by women.</h2></div>
