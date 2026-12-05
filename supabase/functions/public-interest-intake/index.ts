@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
   }
   if (!/^[A-Z]{2}$/.test(countryCode)) return respond(400, { error: "Choose a valid country code." });
   const countryRule = countryPhoneRules[countryCode];
-  if (phone && (!/^\\+[1-9][0-9]{7,14}$/.test(phone) || !countryRule || callingCode !== countryRule.dialCode || !phone.startsWith(countryRule.dialCode))) {
+  if (phone && (!/^\+[1-9][0-9]{7,14}$/.test(phone) || !countryRule || callingCode !== countryRule.dialCode || !phone.startsWith(countryRule.dialCode))) {
     return respond(400, { error: "Enter a valid international phone number beginning with + and matching the selected country calling code." });
   }
   if (phone && countryRule.lengths.length > 0 && !countryRule.lengths.includes(phone.slice(countryRule.dialCode.length).length)) {
