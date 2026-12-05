@@ -2,14 +2,16 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 
+const MIGRATION_STILL = 'https://images.pexels.com/photos/33734692/pexels-photo-33734692.jpeg?auto=compress&cs=tinysrgb&w=2400';
+
 export function EventHero() {
   const videoUrl = import.meta.env.VITE_MIGRATION_HERO_VIDEO_URL as string | undefined;
   const [muted, setMuted] = useState(true);
   return (
     <section className="relative isolate min-h-[min(840px,calc(100svh-82px))] overflow-hidden bg-[#090d0a] text-white" aria-label="Africa Spectacle — The Great Migration">
       <div className="absolute inset-0 -z-20 bg-[#10150f]" />
-      <img src="/mara-migration-scene.svg" alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-      {videoUrl && <video className="absolute inset-0 -z-[5] h-full w-full object-cover" autoPlay muted={muted} loop playsInline preload="metadata" poster="/mara-migration-scene.svg" aria-label="Great Wildebeest Migration film"><source src={videoUrl} type="video/mp4" /></video>}
+      <img src={MIGRATION_STILL} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
+      {videoUrl && <video className="absolute inset-0 -z-[5] h-full w-full object-cover" autoPlay muted={muted} loop playsInline preload="metadata" poster={MIGRATION_STILL} aria-label="Great Wildebeest Migration film"><source src={videoUrl} type="video/mp4" /></video>}
       <div className="absolute inset-0 -z-[4] bg-[linear-gradient(90deg,rgba(5,8,6,.91)_0%,rgba(8,12,8,.62)_48%,rgba(8,12,8,.16)_100%),linear-gradient(0deg,rgba(7,10,7,.88)_0%,transparent_58%)]" />
       <div className="absolute right-[7%] top-[12%] hidden w-[min(34vw,440px)] opacity-[.13] lg:block"><img src="/africa-spectacle-logo.svg" alt="" aria-hidden="true" className="spectacle-logo-glow w-full" /></div>
       <div className="relative mx-auto flex min-h-[min(840px,calc(100svh-82px))] max-w-[1600px] items-center px-5 py-24 sm:px-10 lg:px-16">
@@ -41,6 +43,7 @@ export function EventHero() {
           <p className="mt-7 max-w-xl text-[11px] leading-relaxed text-white/65">
             In 2027, Kenya introduces the world to the Great Migration within the shared Serengeti–Mara ecosystem. Wildlife movements and river crossings cannot be guaranteed to a fixed date.
           </p>
+          <p className="mt-3 text-[10px] text-white/45">Illustrative editorial photograph · See image credits</p>
         </div>
       </div>
       {videoUrl && <button type="button" onClick={() => setMuted(v => !v)} className="absolute bottom-6 right-6 inline-flex items-center gap-2 border border-white/25 bg-black/35 px-4 py-2.5 text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-md" aria-label={muted ? 'Unmute migration film' : 'Mute migration film'}>{muted ? <VolumeX className="h-4 w-4"/> : <Volume2 className="h-4 w-4"/>}{muted ? 'Sound off' : 'Sound on'}</button>}
