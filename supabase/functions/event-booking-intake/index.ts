@@ -15,23 +15,36 @@ Deno.serve(async (req: Request) => {
   const fullName = clean(body.full_name, 120);
   const email = clean(body.email, 254)?.toLowerCase() ?? null;
   const phone = clean(body.phone_e164, 16);
-  const country = clean(body.country_iso2, 2)?.toUpperCase() ?? null;
+  const phoneCountry = clean(body.country_iso2, 2)?.toUpperCase() ?? null;
+  const citizenshipCountry = clean(body.citizenship_country_iso2, 2)?.toUpperCase() ?? null;
   const callingCode = clean(body.calling_code, 5);
   const category = clean(body.booking_category, 40);
-  const attendeeCount = Number(body.attendee_count);
+  const adultCount = Number(body.adult_count);
+  const childCount = Number(body.child_count);
+  const attendeeCount = adultCount + childCount;
+  const eventDays = Array.isArray(body.event_days) ? body.event_days : [];
+  const validDays = new Set(["friday", "saturday", "sunday"]);
   const accessibility = clean(body.accessibility_requirements, 1500);
   const travel = clean(body.travel_support_interest, 1500);
+  const plansToExtend = body.plans_to_extend_kenya_stay === true;
   if (!fullName || fullName.length < 2) return respond(400, { error: "Enter your full name (2–120 characters)." });
-  if (!email || email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return respond(400, { error: "Enter a valid email address." });
-  if (!phone || !/^\+[1-9][0-9]{7,14}$/.test(phone)) return respond(400, { error: "Enter a valid international phone number in E.164 format, beginning with + and the country calling code." });
-  if (!country || !/^[A-Z]{2}$/.test(country)) return respond(400, { error: "Select a valid country." });
-  const countryRule = country ? countryPhoneRules[country] : null;
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respond(400, { error: "Enter a valid email address." });
+  if (!phone || !/^\+[1-9][0-9]{7,14}$/.test(phone)) return respond(400, { error: "Enter a valid international phone number in E.164 format." });
+  if (!phoneCountry || !/^[A-Z]{2}$/.test(phoneCountry)) return respond(400, { error: "Select a valid phone country." });
+  if (!citizenshipCountry || !/^[A-Z]{2}$/.test(citizenshipCountry) || !countryPhoneRules[citizenshipCountry]) return respond(400, { error: "Select a valid country of citizenship." });
+  const phoneRule = countryPhoneRules[phoneCountry];
   const nationalDigits = phone && callingCode ? phone.slice(callingCode.length).replace(/\D/g, "") : "";
-  if (!countryRule || !callingCode || callingCode !== countryRule.dialCode || !phone.startsWith(countryRule.dialCode)) return respond(400, { error: "The selected country and calling code do not match." });
-  if (countryRule.lengths.length > 0 && !countryRule.lengths.includes(nationalDigits.length)) return respond(400, { error: "The phone number length is not valid for the selected country." });
+  if (!phoneRule || !callingCode || callingCode !== phoneRule.dialCode || !phone.startsWith(phoneRule.dialCode)) return respond(400, { error: "The selected phone country and calling code do not match." });
+  if (phoneRule.lengths.length > 0 && !phoneRule.lengths.includes(nationalDigits.length)) return respond(400, { error: "The phone number length is not valid for the selected country." });
   if (!category || !categories.has(category)) return respond(400, { error: "Select a valid booking category." });
-  if (!Number.isInteger(attendeeCount) || attendeeCount < 1 || attendeeCount > 1000) return respond(400, { error: "Attendee count must be a whole number between 1 and 1,000." });
+  if (!Number.isInteger(adultCount) || !Number.isInteger(childCount) || adultCount < 0 || childCount < 0 || attendeeCount < 1 || attendeeCount > 1000) return respond(400, { error: "Adult and child ticket counts must be whole numbers. Total attendees must be between 1 and 1,000." });
+  if (!eventDays.length || eventDays.length > 3 || new Set(eventDays).size !== eventDays.length || eventDays.some(day => typeof day !== "string" || !validDays.has(day))) return respond(400, { error: "Select one or more valid event days." });
   if (body.privacy_consent !== true) return respond(400, { error: "Privacy consent is required." });
+  const adultPrice = citizenshipCountry === "KE" ? 10000 : 15000;
+  const childPrice = 5000;
+  const totalAmount = (adultCount * adultPrice + childCount * childPrice) * eventDays.length;
+  if (!Number.isSafeInteger(totalAmount) || totalAmount < 1 || totalAmount > 45000000) return respond(400, { error: "The calculated ticket total is outside the permitted range." });
+
   const url = Deno.env.get("SUPABASE_URL");
   const secretKeys = Deno.env.get("SUPABASE_SECRET_KEYS");
   const key = secretKeys ? JSON.parse(secretKeys)["default"] as string | undefined : Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -47,7 +60,34 @@ Deno.serve(async (req: Request) => {
   const { error: rateInsertError } = await supabase.from("public_intake_rate_limits").insert({ ip_hash: ipHash });
   if (rateInsertError) return respond(503, { error: "The booking service is temporarily unavailable." });
   const reference = `AS-KS27-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
-  const { error } = await supabase.from("event_booking_requests").insert({ reference_code: reference, booking_category: category, full_name: fullName, email, phone_e164: phone, country_iso2: country, calling_code: callingCode, attendee_count: attendeeCount, accessibility_requirements: accessibility, travel_support_interest: travel, privacy_consent: true, status: "awaiting_payment_setup" });
+  const { error } = await supabase.from("event_booking_requests").insert({
+    reference_code: reference,
+    booking_category: category,
+    full_name: fullName,
+    email,
+    phone_e164: phone,
+    country_iso2: phoneCountry,
+    citizenship_country_iso2: citizenshipCountry,
+    calling_code: callingCode,
+    event_days: eventDays,
+    adult_count: adultCount,
+    child_count: childCount,
+    adult_price_per_day_kes: adultPrice,
+    child_price_per_day_kes: childPrice,
+    total_amount_kes: totalAmount,
+    accessibility_requirements: accessibility,
+    travel_support_interest: travel,
+    plans_to_extend_kenya_stay: plansToExtend,
+    privacy_consent: true,
+    status: "awaiting_payment_setup"
+  });
   if (error) { console.error("Event booking insert failed:", error.code); return respond(500, { error: "We could not save your booking request. Please try again." }); }
-  return respond(201, { accepted: true, reference, status: "awaiting_payment_setup", event: { start_date: "2027-07-23", end_date: "2027-07-25" }, payment: { enabled: false, message: "Payment options will open when official package prices and payment-provider credentials are configured." } });
+  return respond(201, {
+    accepted: true,
+    reference,
+    status: "awaiting_payment_setup",
+    event: { start_date: "2027-07-23", end_date: "2027-07-25", selected_days: eventDays },
+    tickets: { adult_count: adultCount, child_count: childCount, adult_price_per_day_kes: adultPrice, child_price_per_day_kes: childPrice, total_amount_kes: totalAmount, currency: "KES" },
+    payment: { enabled: false, message: "This is a booking request with an indicative KES amount. No payment has been collected." }
+  });
 });
