@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { LanguageSelector } from './LanguageSelector';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -32,7 +31,7 @@ export function Navigation() {
   useEffect(() => setMobileOpen(false), [location.pathname]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:text-[9px] 2xl:text-[10px] 2xl:tracking-[0.13em] ${
+    `whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.11em] transition-colors 2xl:text-[10px] 2xl:tracking-[0.14em] ${
       isActive ? 'text-gold-200' : 'text-sand-100/90 hover:text-gold-200'
     }`;
 
@@ -41,17 +40,17 @@ export function Navigation() {
       scrolled ? 'bg-[#080b08]/96 shadow-xl shadow-black/35 backdrop-blur-2xl' : 'bg-[#080b08]/98 backdrop-blur-xl'
     }`}>
       <div className="mx-auto max-w-[1600px] px-3 sm:px-5 2xl:px-10">
-        <div className="flex min-h-[82px] items-center justify-between gap-3">
-          <Link to="/" className="group flex min-w-0 shrink-0 items-center" aria-label="Africa Spectacle home">
-            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow h-auto w-[112px] sm:w-[126px] 2xl:w-[142px]" />
+        <div className="flex min-h-[88px] items-center justify-between gap-4">
+          <Link to="/" className="group flex shrink-0 items-center" aria-label="Africa Spectacle home">
+            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow h-auto w-[148px] sm:w-[164px] 2xl:w-[178px]" />
           </Link>
 
-          <nav className="hidden items-center gap-3 xl:flex 2xl:gap-4" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-5 2xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
-              <div key={item.to} className="group relative">
+              <div key={item.to} className="group relative py-3">
                 <NavLink to={item.to} className={linkClass}>{item.label}</NavLink>
-                <div className="invisible absolute left-0 top-full z-20 min-w-56 pt-4 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="rounded-xl border border-gold-300/25 bg-[#10170f] p-2 shadow-2xl shadow-black/50">
+                <div className="invisible absolute left-0 top-full z-20 min-w-60 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="rounded-xl border border-gold-300/25 bg-[#10170f] p-3 shadow-2xl shadow-black/50">
                     {item.children.map(child => <NavLink key={child.to} to={child.to} className="block rounded-lg px-4 py-3 text-sm text-sand-100/85 transition hover:bg-white/5 hover:text-gold-200">{child.label}</NavLink>)}
                   </div>
                 </div>
@@ -59,25 +58,25 @@ export function Navigation() {
             ) : <NavLink key={item.to} to={item.to} className={linkClass}>{item.label}</NavLink>)}
           </nav>
 
-          <div className="hidden items-center gap-3 xl:flex 2xl:gap-4">
-            <LanguageSelector />
-            <Link to="/participate" className="inline-flex shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110 2xl:px-5 2xl:text-[10px]">
+          <div className="hidden items-center gap-3 2xl:flex">
+            <Link to="/participate" className="inline-flex shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">
               Join the Experience
             </Link>
           </div>
-          <div className="flex items-center gap-3 xl:hidden">
-            <LanguageSelector compact />
+          <div className="flex items-center gap-3 2xl:hidden">
             <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
               {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
       </div>
-      {mobileOpen && <nav id="mobile-primary-navigation" className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-gold-300/15 bg-[#080b08] px-5 pb-6 pt-3 xl:hidden" aria-label="Mobile navigation">
-        {NAV_ITEMS.map(item => <div key={item.to}>
-          <NavLink to={item.to} className={({isActive}) => `block border-b border-white/5 py-4 text-xs font-semibold uppercase tracking-[0.15em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}</NavLink>
-          {item.children?.map(child => <NavLink key={child.to} to={child.to} className="block py-2 pl-4 text-sm text-sand-200/70 transition hover:text-gold-200">{child.label}</NavLink>)}
-        </div>)}
+      {mobileOpen && <nav id="mobile-primary-navigation" className="max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-gold-300/15 bg-[#080b08] px-5 pb-7 pt-4 2xl:hidden" aria-label="Mobile navigation">
+        <div className="grid gap-1 sm:grid-cols-2">
+          {NAV_ITEMS.map(item => <div key={item.to} className="rounded-lg border border-white/5 px-4 py-2">
+            <NavLink to={item.to} className={({isActive}) => `block py-3 text-xs font-semibold uppercase tracking-[0.15em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}</NavLink>
+            {item.children?.map(child => <NavLink key={child.to} to={child.to} className="block py-2 pl-3 text-sm text-sand-200/70 transition hover:text-gold-200">{child.label}</NavLink>)}
+          </div>)}
+        </div>
         <Link to="/participate" className="mt-5 inline-flex w-full justify-center bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-[#11150e]">Join the Experience</Link>
       </nav>}
     </header>
