@@ -6,6 +6,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { MotherlandPage } from './pages/MotherlandPage';
 import { ContactPage } from './pages/ContactPage';
+import { VisualStoriesPage } from './pages/VisualStoriesPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ParticipationPage } from './pages/ParticipationPage';
@@ -53,6 +54,7 @@ export function AppRoutes() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/motherland" element={<MotherlandPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/visual-stories" element={<VisualStoriesPage />} />
                 <Route path="/migration" element={<ExplorePage />} />
                 <Route path="/explore" element={<Navigate to="/migration" replace />} />
                 <Route path="/experience" element={<GreatExperiencePage />} />
