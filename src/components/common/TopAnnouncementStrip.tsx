@@ -12,9 +12,10 @@ export function TopAnnouncementStrip() {
           <Link to="/migration" className="group flex min-w-0 items-center gap-2 text-left">
             <span className="hidden text-[9px] font-extrabold uppercase tracking-[.18em] text-[#e8c777] md:inline">Kenya 2027</span>
             <span className="hidden h-3 w-px bg-[#e4c36c]/45 md:block" aria-hidden="true" />
-            <span className="text-[9px] font-semibold leading-snug text-[#f8edca] sm:text-[10px]">
+            <span className="hidden text-[9px] font-semibold leading-snug text-[#f8edca] md:inline sm:text-[10px]">
               Across the Serengeti–Mara, one of Earth’s great wildlife journeys connects ecosystems, communities and nations. In July 2027, Kenya invites the world to witness, celebrate and help protect this living wonder.
             </span>
+            <span className="text-[9px] font-semibold leading-snug text-[#f8edca] md:hidden">Kenya 2027 · Witness the Great Migration and discover the people, places and purpose behind Africa’s living wonder.</span>
             <ArrowUpRight className="hidden h-3.5 w-3.5 shrink-0 text-[#f7e7ad] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block" />
           </Link>
         </div>
