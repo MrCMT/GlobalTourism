@@ -14,7 +14,7 @@ export function Footer() {
     <div className="relative mx-auto max-w-[1600px] px-5 py-16 sm:px-10 lg:px-16">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
         <div className="max-w-sm lg:col-span-2">
-          <Link to="/" className="mb-5 inline-flex items-center" aria-label="Africa Spectacle home"><img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow h-auto w-[190px]" /></Link>
+          <Link to="/" className="mb-5 inline-flex items-center" aria-label="Africa Spectacle home"><img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow block h-auto max-h-[190px] w-[260px] object-contain object-left" /></Link>
           <p className="text-sm leading-relaxed text-sand-200/70">The World Comes to Witness Africa. A permanent global brand connecting extraordinary natural wonders, living cultures, tourism, creativity and enterprise.</p>
           <p className="mt-5 text-[10px] font-semibold uppercase tracking-[.18em] text-gold-200/75">Founding headquarters · Kenya</p>
         </div>
