@@ -8,12 +8,20 @@ const FOOTER_SECTIONS = [
 ];
 
 const SOCIALS = [
-  { name: 'Facebook', mark: 'f', style: 'bg-[#1877F2] text-white rounded-full font-black text-lg' },
-  { name: 'Instagram', mark: '◎', style: 'bg-gradient-to-tr from-[#FEDA75] via-[#D62976] to-[#4F5BD5] text-white rounded-xl font-bold text-xl' },
-  { name: 'LinkedIn', mark: 'in', style: 'bg-[#0A66C2] text-white rounded-md font-extrabold text-xs' },
-  { name: 'X', mark: '𝕏', style: 'bg-black text-white rounded-full font-bold text-base border border-white/25' },
-  { name: 'YouTube', mark: '▶', style: 'bg-[#FF0033] text-white rounded-lg font-black text-xs' },
+  { name: 'Facebook', color: '#1877F2' },
+  { name: 'Instagram', color: 'linear-gradient(45deg,#FEDA75,#D62976 55%,#4F5BD5)' },
+  { name: 'LinkedIn', color: '#0A66C2' },
+  { name: 'X', color: '#000000' },
+  { name: 'YouTube', color: 'transparent' },
 ];
+
+function SocialMark({ name }: { name: string }) {
+  if (name === 'Facebook') return <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.002 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.02 1.792-4.687 4.533-4.687 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.491 0-1.956.93-1.956 1.885v2.257h3.328l-.532 3.469h-2.796v8.385C19.612 23.075 24 18.092 24 12.073Z"/></svg>;
+  if (name === 'Instagram') return <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="18" cy="6.5" r="1.25" fill="currentColor"/></svg>;
+  if (name === 'LinkedIn') return <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM3.56 20.452h3.554V9H3.56v11.452Z"/></svg>;
+  if (name === 'X') return <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68L14.54 10.06 24 22.847h-7.406l-5.8-7.584-6.637 7.584H.475l8.6-9.832L0 1.153h7.594l5.243 6.932zM17.61 20.595h2.039L6.486 3.287H4.298z"/></svg>;
+  return <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="4" fill="#FF0033"/><path d="m10 8 6 4-6 4z" fill="#FFFFFF"/></svg>;
+}
 
 export function Footer() {
   return <footer className="relative overflow-hidden border-t border-gold-300/20 bg-[#080b08] text-sand-100">
@@ -25,7 +33,7 @@ export function Footer() {
           <div className="mt-7">
             <h2 className="text-[10px] font-extrabold uppercase tracking-[.2em] text-gold-300">Follow the journey</h2>
             <div className="mt-3 flex flex-wrap gap-2.5">
-              {SOCIALS.map(social => <a key={social.name} href="#" onClick={event => event.preventDefault()} aria-label={`${social.name} profile coming soon`} title={`${social.name} — profile coming soon`} className={`flex h-9 w-9 items-center justify-center transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-200 ${social.style}`}><span aria-hidden="true">{social.mark}</span></a>)}
+              {SOCIALS.map(social => <a key={social.name} href="#" onClick={event => event.preventDefault()} aria-label={`${social.name} profile coming soon`} title={`${social.name} — profile coming soon`} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white shadow-sm transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-200" style={{ background: social.color }}><SocialMark name={social.name}/></a>)}
             </div>
           </div>
         </div>
