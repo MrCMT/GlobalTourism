@@ -10,6 +10,7 @@ import { VisualStoriesPage } from './pages/VisualStoriesPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ParticipationPage } from './pages/ParticipationPage';
+import { EventBookingPage } from './pages/EventBookingPage';
 import { AdminIntakePage } from './pages/AdminIntakePage';
 import { PrivacyPage, TermsPage, ResponsibleTourismPage } from './pages/PolicyPages';
 import { AuthPage } from './pages/auth/AuthPage';
@@ -62,6 +63,7 @@ export function AppRoutes() {
                 <Route path="/culture" element={<CultureFoodPage />} />
                 <Route path="/business" element={<BusinessOpportunitiesPage />} />
                 <Route path="/attend" element={<AttendPage />} />
+                <Route path="/book" element={<EventBookingPage />} />
                 <Route path="/participate" element={<ParticipationPage />} />
                 <Route path="/admin/intake" element={<AdminIntakePage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />

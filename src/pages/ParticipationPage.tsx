@@ -2,6 +2,7 @@ import { FormEvent, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
+import { COUNTRY_CALLING_CODES } from '../data/country-calling-codes';
 
 type ApplicationType = 'visitor' | 'partner' | 'sponsor' | 'media' | 'institution';
 
@@ -55,13 +56,6 @@ const CATEGORIES: Record<ApplicationType, string[]> = {
   institution: ['National government', 'County government', 'School', 'University / college', 'Association', 'Conservation organisation', 'Community organisation', 'Other'],
 };
 
-const COUNTRIES = [
-  ['KE', 'Kenya'], ['TZ', 'Tanzania'], ['UG', 'Uganda'], ['RW', 'Rwanda'], ['ET', 'Ethiopia'],
-  ['ZA', 'South Africa'], ['NG', 'Nigeria'], ['GH', 'Ghana'], ['GB', 'United Kingdom'],
-  ['US', 'United States'], ['FR', 'France'], ['DE', 'Germany'], ['NL', 'Netherlands'],
-  ['CN', 'China'], ['IN', 'India'], ['AU', 'Australia'], ['CA', 'Canada'], ['OTHER', 'Other'],
-];
-
 const COUNTIES = [
   'Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado',
   'Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia',
@@ -75,6 +69,10 @@ export function ParticipationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+
+  const selectedCountry = COUNTRY_CALLING_CODES.find((item) => item.iso2 === form.country_code) ?? COUNTRY_CALLING_CODES.find((item) => item.iso2 === 'KE')!;
+  const localPhoneDigits = form.phone.replace(/\D/g, '').replace(/^0+/, '');
+  const phoneE164 = localPhoneDigits ? selectedCountry.dialCode + localPhoneDigits : '';
 
   const pathway = useMemo(
     () => PATHWAYS.find((item) => item.value === form.application_type)!,
@@ -114,7 +112,7 @@ export function ParticipationPage() {
     setSubmitting(true);
     try {
       const { data, error } = await supabase.functions.invoke('public-interest-intake', {
-        body: form,
+        body: { ...form, phone: phoneE164 || null, calling_code: selectedCountry.dialCode },
       });
       if (error) throw error;
       if (!data?.accepted || !data?.reference) {
@@ -211,11 +209,11 @@ export function ParticipationPage() {
                     <input id="email" type="email" required maxLength={254} autoComplete="email" value={form.email} onChange={(event) => update('email', event.target.value)} className={inputClass} />
                   </Field>
                   <Field label="Telephone" htmlFor="phone">
-                    <input id="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="+254..." value={form.phone} onChange={(event) => update('phone', event.target.value)} className={inputClass} />
+                    <div className="mt-1 flex gap-2"><span className="inline-flex items-center rounded-lg border border-savannah-300 bg-sand-50 px-3 text-sm font-semibold">{selectedCountry.dialCode}</span><input id="phone" type="tel" inputMode="numeric" maxLength={24} autoComplete="tel-national" placeholder="7XX XXX XXX" value={form.phone} onChange={(event) => update('phone', event.target.value)} className={inputClass + " mt-0"} /></div><span className="mt-1 block text-xs text-charcoal-500">Saved as {phoneE164 || "Add a number if you wish to be contacted by phone."}</span>
                   </Field>
                   <Field label="Country *" htmlFor="country_code">
                     <select id="country_code" required value={form.country_code} onChange={(event) => update('country_code', event.target.value === 'OTHER' ? 'OT' : event.target.value)} className={inputClass}>
-                      {COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+                      {COUNTRY_CALLING_CODES.map((item) => <option key={item.iso2} value={item.iso2}>{item.name} ({item.dialCode})</option>)}
                     </select>
                   </Field>
                   {organisationRequired && <Field label="Organisation / institution *" htmlFor="organisation_name">
