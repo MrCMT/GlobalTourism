@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+<title id="title">AFRICA SPECTACLE — Radiant Golden Africa Emblem</title>
+<desc id="desc">A radiant polished-gold African continent, surrounded by a refined celestial ring and golden horizon lines.</desc>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe5"/><stop offset=".16" stop-color="#f8dc83"/><stop offset=".34" stop-color="#b77b19"/><stop offset=".52" stop-color="#fff2b5"/><stop offset=".72" stop-color="#d19b2c"/><stop offset="1" stop-color="#80500e"/></linearGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c5"/><stop offset=".5" stop-color="#d7ad46"/><stop offset="1" stop-color="#946116"/></linearGradient>
+  <radialGradient id="aura"><stop offset="0" stop-color="#f4cf65" stop-opacity=".38"/><stop offset="1" stop-color="#d6a52c" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="4.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="160" cy="160" r="151" fill="url(#aura)"/>
+<circle cx="160" cy="160" r="143" fill="none" stroke="url(#ring)" stroke-width="2.4" opacity=".95"/>
+<circle cx="160" cy="160" r="132" fill="none" stroke="#f7df9a" stroke-width=".8" stroke-dasharray="1.5 7" opacity=".7"/>
+<path d="M160 17a143 143 0 0 1 124 72" fill="none" stroke="#fff6d2" stroke-width="2.4" opacity=".85" filter="url(#glow)"/>
+<path d="M160 28 174 35 184 51 202 58 211 75 229 86 224 105 235 120 226 139 223 162 207 175 201 200 183 215 172 239 155 230 146 209 130 195 126 174 112 161 109 140 95 127 101 109 91 92 103 76 103 57 120 46 133 28 148 31Z" fill="url(#gold)" stroke="#fff4c6" stroke-width="2.4" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="m174 226 12 9 7 19-6 18-11-5-8-16z" fill="url(#gold)" stroke="#f9e4a0" stroke-width="1.5"/>
+<path d="M53 188c31-26 61-38 91-34 25 3 40 18 67 14 18-3 33-13 47-27" fill="none" stroke="#fff0ad" stroke-width="1.8" opacity=".9"/>
+<path d="M63 204c38-16 67-19 92-10 23 8 41 13 66 3" fill="none" stroke="#f5d77d" stroke-width="1" opacity=".7"/>
+<path d="M71 265h178" stroke="url(#ring)" stroke-width="1.5" opacity=".9"/>
+<circle cx="160" cy="160" r="154" fill="none" stroke="#f7df9a" stroke-width=".65" opacity=".38"/>
+<circle cx="160" cy="160" r="4" fill="#fff6d2" filter="url(#glow)"/>
+</svg>

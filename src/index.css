@@ -2,34 +2,85 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --spectacle-gold: #d7ad46;
+  --spectacle-gold-bright: #f7e7ad;
+  --spectacle-gold-deep: #946116;
+  --spectacle-ink: #090d0a;
+  --spectacle-forest: #10170f;
+  --spectacle-ivory: #f8f0dc;
+  --spectacle-border: rgba(215,173,70,.24);
+}
+
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  body {
-    @apply bg-sand-50 text-charcoal-900 font-sans leading-relaxed;
-  }
-
-  h1, h2, h3, h4 {
-    @apply font-serif tracking-tight;
-    line-height: 1.2;
-  }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-sand-50 text-charcoal-900 font-sans leading-relaxed; }
+  h1, h2, h3, h4 { @apply font-serif tracking-tight; line-height: 1.2; }
+  ::selection { background: rgba(215,173,70,.32); color: #17150f; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #e8c66f; outline-offset: 3px; }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-balance { text-wrap: balance; }
+  .spectacle-gold-text {
+    background: linear-gradient(110deg,#fff4c5 0%,#d7ad46 28%,#fff8d8 46%,#a8751d 68%,#f4d982 86%,#fff1b5 100%);
+    background-size: 240% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: spectacle-metal 9s ease-in-out infinite;
   }
+  .spectacle-logo-glow { filter: drop-shadow(0 0 7px rgba(226,184,75,.5)) drop-shadow(0 0 18px rgba(226,184,75,.2)); }
+  .spectacle-panel {
+    border: 1px solid var(--spectacle-border);
+    background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 18px 60px rgba(0,0,0,.12);
+  }
+  .spectacle-gold-rule { height: 1px; background: linear-gradient(90deg,transparent,rgba(247,231,173,.85),rgba(215,173,70,.25),transparent); }
+  .spectacle-eyebrow { color: #b68b37; font-size: .68rem; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; }
 }
+
+@keyframes spectacle-metal { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Shared master-brand watermark and ambient gold light across every route. */
+.spectacle-site-shell { position: relative; isolation: isolate; overflow: clip; }
+.spectacle-site-shell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 28rem;
+  right: -10rem;
+  width: min(48vw, 42rem);
+  aspect-ratio: 1;
+  background: url('/africa-spectacle-logo.svg') center/contain no-repeat;
+  opacity: .035;
+  pointer-events: none;
+  filter: saturate(.8);
+}
+.spectacle-site-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  height: 42rem;
+  background: radial-gradient(ellipse at 82% 8%,rgba(202,157,52,.07),transparent 54%);
+  pointer-events: none;
+}
+
+/* Global gold accents for shared controls, content links and form focus. */
+.spectacle-site-shell main a:not([class*="bg-"]):hover { text-decoration-color: rgba(215,173,70,.8); }
+.spectacle-site-shell input:focus, .spectacle-site-shell select:focus, .spectacle-site-shell textarea:focus { border-color: #d7ad46; box-shadow: 0 0 0 3px rgba(215,173,70,.12); }
 
 /* MapLibre popup override to match the design system */
-.maplibregl-popup-content {
-  @apply rounded-lg shadow-xl !important;
-  font-family: 'Inter', system-ui, sans-serif;
-}
+.maplibregl-popup-content { @apply rounded-lg shadow-xl !important; font-family: 'Inter',system-ui,sans-serif; }
+.maplibregl-popup-tip { @apply border-t-charcoal-900 !important; }
 
-.maplibregl-popup-tip {
-  @apply border-t-charcoal-900 !important;
-}
+/* Keep third-party page translation from shifting the campaign header. */
+.goog-te-banner-frame.skiptranslate { display: none !important; }
+body { top: 0 !important; }
+.goog-tooltip, .goog-tooltip:hover { display: none !important; }
+.goog-text-highlight { background: transparent !important; box-shadow: none !important; }
