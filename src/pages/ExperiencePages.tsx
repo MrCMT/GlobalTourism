@@ -111,7 +111,7 @@ export function GreatExperiencePage() {
     <div>
       <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="Three days. One country. A world of experiences." lede="The Great Kenya Experience is conceived as a national and global gathering around the Great Migration — and a wider invitation to discover Kenya's people, culture, landscapes, productive economy and possibilities." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <StatusNote><strong>Programme status: in development.</strong> The founding model connects a Nairobi flagship festival, authorised Mara-region experiences, county participation and a global digital stage. Dates, the specific Nairobi venue, performers, partners, access arrangements and individual activities will be published only after formal confirmation.</StatusNote>
+        <StatusNote><strong>Programme status: in development.</strong> The founding model connects a Nairobi flagship festival, authorised Mara-region experiences, county participation and a global digital stage. The 23–25 July 2027 dates are fixed. The specific Nairobi venue, performers, partners, access arrangements and individual activities will be published after formal confirmation.</StatusNote>
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {DAYS.map((day) => (
             <article key={day.day} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
