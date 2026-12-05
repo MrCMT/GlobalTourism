@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, HeartHandshake, Leaf, PawPrint, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, Globe2, HeartHandshake, PawPrint, Sparkles, Users } from 'lucide-react';
 import { EventHero } from '../components/common/EventHero';
 
 const PILLARS = [
