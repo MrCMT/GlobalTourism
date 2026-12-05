@@ -18,8 +18,7 @@ const LAYER_META: Record<LayerId, { label: string; description: string }> = {
   },
   'phase-zones': {
     label: 'Indicative migration phases',
-    description:
-      'Broad seasonal zones drawn from historical science. The real movement is dynamic and never follows a guaranteed timetable.',
+    description: 'Broad seasonal zones drawn from historical science. The real movement is dynamic and never follows a guaranteed timetable.',
   },
 };
 
@@ -31,14 +30,25 @@ const PHASE_COLORS: Record<string, string> = {
   'return-south': '#785242',
 };
 
+const hostedMapStyle = import.meta.env.VITE_MAP_STYLE_URL as string | undefined;
+
 const STYLE: StyleSpecification = {
   version: 8,
-  sources: {},
+  sources: {
+    'openstreetmap-raster': {
+      type: 'raster',
+      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '© OpenStreetMap contributors',
+    },
+  },
   layers: [
     {
-      id: 'background',
-      type: 'background',
-      paint: { 'background-color': '#f0eae1' },
+      id: 'openstreetmap-basemap',
+      type: 'raster',
+      source: 'openstreetmap-raster',
+      minzoom: 0,
+      maxzoom: 19,
     },
   ],
 };
@@ -59,15 +69,17 @@ export function MigrationMap() {
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: STYLE,
+      style: hostedMapStyle || STYLE,
       center: [34.8, -2.2],
       zoom: 7.2,
+      minZoom: 4,
+      maxZoom: 14,
       attributionControl: false,
     });
 
     mapRef.current = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-    map.addControl(new maplibregl.AttributionControl({ compact: true }));
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
 
     map.on('load', () => {
       map.addSource('protected-areas', { type: 'geojson', data: PROTECTED_AREAS });
@@ -109,35 +121,35 @@ export function MigrationMap() {
         id: 'rivers-line',
         type: 'line',
         source: 'rivers',
-        paint: { 'line-color': '#4a7a8c', 'line-width': 2.5 },
+        paint: { 'line-color': '#28677f', 'line-width': 2.8 },
       });
 
-      const showPopup = (e: MapLayerMouseEvent) => {
-        const props = e.features?.[0]?.properties;
-        if (!props) return;
-        new maplibregl.Popup({ closeButton: true })
-          .setLngLat(e.lngLat)
-          .setHTML(
-            `<strong>${props.name ?? ''}</strong>${
-              props.months ? `<br/><small>${props.months}</small>` : ''
-            }${props.note ? `<br/><small><em>${props.note}</em></small>` : ''}`
-          )
+      const showPopup = (event: MapLayerMouseEvent) => {
+        const properties = event.features?.[0]?.properties;
+        if (!properties) return;
+        const content = document.createElement('div');
+        const heading = document.createElement('strong');
+        heading.textContent = String(properties.name ?? 'Migration geography');
+        content.appendChild(heading);
+        if (properties.months || properties.note) {
+          const detail = document.createElement('p');
+          detail.className = 'mt-1 text-xs';
+          detail.textContent = String(properties.months ?? properties.note);
+          content.appendChild(detail);
+        }
+        new maplibregl.Popup({ closeButton: true, maxWidth: '260px' })
+          .setLngLat(event.lngLat)
+          .setDOMContent(content)
           .addTo(map);
       };
+
       map.on('click', 'phase-zones-fill', showPopup);
       map.on('click', 'protected-areas-fill', showPopup);
-      map.on('click', 'rivers-line', (e) => {
-        const props = e.features?.[0]?.properties;
-        if (!props) return;
-        new maplibregl.Popup({ closeButton: true })
-          .setLngLat(e.lngLat)
-          .setHTML(`<strong>${props.name}</strong><br/><small><em>${props.note}</em></small>`)
-          .addTo(map);
-      });
-      map.on('mouseenter', ['phase-zones-fill', 'protected-areas-fill'], () => {
+      map.on('click', 'rivers-line', showPopup);
+      map.on('mouseenter', ['phase-zones-fill', 'protected-areas-fill', 'rivers-line'], () => {
         map.getCanvas().style.cursor = 'pointer';
       });
-      map.on('mouseleave', ['phase-zones-fill', 'protected-areas-fill'], () => {
+      map.on('mouseleave', ['phase-zones-fill', 'protected-areas-fill', 'rivers-line'], () => {
         map.getCanvas().style.cursor = '';
       });
     });
@@ -154,9 +166,9 @@ export function MigrationMap() {
     LAYER_IDS.forEach((id) => {
       const fill = map.getLayer(`${id}-fill`);
       const line = map.getLayer(`${id}-line`) ?? map.getLayer(`${id}-outline`);
+      const outline = map.getLayer(`${id}-outline`);
       if (fill) map.setLayoutProperty(fill.id, 'visibility', visible[id] ? 'visible' : 'none');
       if (line) map.setLayoutProperty(line.id, 'visibility', visible[id] ? 'visible' : 'none');
-      const outline = map.getLayer(`${id}-outline`);
       if (outline) map.setLayoutProperty(outline.id, 'visibility', visible[id] ? 'visible' : 'none');
     });
   }, [visible]);
@@ -173,69 +185,40 @@ export function MigrationMap() {
   };
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-savannah-200 shadow-lg">
-      <div ref={containerRef} className="h-[480px] sm:h-[560px] w-full" role="application" aria-label="Interactive migration map" />
+    <div className="relative overflow-hidden rounded-2xl border border-savannah-200 shadow-lg">
+      <div ref={containerRef} className="h-[480px] w-full sm:h-[560px]" role="application" aria-label="Interactive map of the Serengeti–Mara ecosystem" />
 
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-2 max-w-[240px]">
-        <div className="rounded-lg bg-white/95 backdrop-blur shadow-md p-3">
-          <div className="flex items-center gap-2 mb-2">
+      <div className="absolute left-3 top-3 z-10 flex max-w-[240px] flex-col gap-2">
+        <div className="rounded-lg bg-white/95 p-3 shadow-md backdrop-blur">
+          <div className="mb-2 flex items-center gap-2">
             <Layers className="h-4 w-4 text-savannah-700" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-savannah-900">
-              Map layers
-            </span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-savannah-900">Map layers</span>
           </div>
           <div className="space-y-1.5">
             {LAYER_IDS.map((id) => (
-              <label key={id} className="flex items-center gap-2 text-xs text-charcoal-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={visible[id]}
-                  onChange={(e) => setVisible((v) => ({ ...v, [id]: e.target.checked }))}
-                  className="accent-savannah-700"
-                />
+              <label key={id} className="flex cursor-pointer items-center gap-2 text-xs text-charcoal-700">
+                <input type="checkbox" checked={visible[id]} onChange={(event) => setVisible((current) => ({ ...current, [id]: event.target.checked }))} className="accent-savannah-700" />
                 {LAYER_META[id].label}
               </label>
             ))}
           </div>
-          <button
-            onClick={() => setShowLegend((s) => !s)}
-            className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-savannah-700 hover:text-gold-700"
-          >
-            <Info className="h-3.5 w-3.5" />
-            {showLegend ? 'Hide legend' : 'What am I seeing?'}
+          <button onClick={() => setShowLegend((current) => !current)} className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-savannah-700 hover:text-gold-700">
+            <Info className="h-3.5 w-3.5" />{showLegend ? 'Hide legend' : 'What am I seeing?'}
           </button>
         </div>
-
         {showLegend && (
-          <div className="rounded-lg bg-white/95 backdrop-blur shadow-md p-3 space-y-1.5">
-            {LAYER_IDS.map((id) => (
-              <p key={id} className="text-[11px] text-charcoal-600 leading-snug">
-                <strong className="text-savannah-900">{LAYER_META[id].label}:</strong>{' '}
-                {LAYER_META[id].description}
-              </p>
-            ))}
+          <div className="space-y-1.5 rounded-lg bg-white/95 p-3 shadow-md backdrop-blur">
+            {LAYER_IDS.map((id) => <p key={id} className="text-[11px] leading-snug text-charcoal-600"><strong className="text-savannah-900">{LAYER_META[id].label}:</strong> {LAYER_META[id].description}</p>)}
           </div>
         )}
       </div>
 
-      <div className="absolute bottom-3 left-3 right-3 sm:right-auto z-10 rounded-lg bg-white/95 backdrop-blur shadow-md p-3">
-        <p className="text-[10px] uppercase tracking-wider text-earth-600 mb-1.5">Migration phases</p>
+      <div className="absolute bottom-3 left-3 right-3 z-10 rounded-lg bg-white/95 p-3 shadow-md backdrop-blur sm:right-auto">
+        <p className="mb-1.5 text-[10px] uppercase tracking-wider text-earth-600">Indicative migration phases</p>
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(PHASE_COLORS).map(([id, color]) => (
-            <button
-              key={id}
-              onClick={() => togglePhase(id)}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                activePhase === id
-                  ? 'border-savannah-700 bg-savannah-800 text-sand-50'
-                  : 'border-savannah-200 bg-white text-charcoal-700 hover:border-savannah-400'
-              }`}
-            >
-              <span
-                className="inline-block h-2 w-2 rounded-full mr-1.5"
-                style={{ backgroundColor: color }}
-              />
-              {id.replace('-', ' ')}
+            <button key={id} onClick={() => togglePhase(id)} aria-pressed={activePhase === id} className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${activePhase === id ? 'border-savannah-700 bg-savannah-800 text-sand-50' : 'border-savannah-200 bg-white text-charcoal-700 hover:border-savannah-400'}`}>
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: color }} />{id.replace('-', ' ')}
             </button>
           ))}
         </div>

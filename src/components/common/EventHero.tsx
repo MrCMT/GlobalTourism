@@ -1,75 +1,125 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowDown, Volume2, VolumeX } from 'lucide-react';
 
 export function EventHero() {
-  return (
-    <section className="relative overflow-hidden bg-savannah-950" aria-label="Event introduction">
-      <div className="absolute inset-0" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_110%,#d4a92e_0%,#a67c62_30%,#5c4a2e_55%,#24331e_80%,#121d0f_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(55%_35%_at_50%_85%,rgba(236,220,156,0.5),transparent_70%)]" />
-        <svg
-          className="absolute bottom-0 left-0 w-full"
-          viewBox="0 0 1440 320"
-          preserveAspectRatio="xMidYMax slice"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,220 C180,180 320,240 480,215 C640,190 760,235 920,210 C1080,185 1260,225 1440,200 L1440,320 L0,320 Z"
-            fill="#131d0f"
-            opacity="0.85"
-          />
-          <path
-            d="M0,260 C220,225 420,270 640,250 C860,230 1060,268 1280,248 C1360,242 1400,248 1440,245 L1440,320 L0,320 Z"
-            fill="#0c1409"
-          />
-          <g fill="#0c1409">
-            <path d="M180 232 l26 -2 4 -20 4 20 26 2 -30 6 -2 30 -2 -30 Z" />
-            <circle cx="210" cy="205" r="26" opacity="0.9" />
-            <path d="M1180 238 l22 -2 3 -16 3 16 22 2 -25 5 -2 24 -2 -24 Z" />
-            <circle cx="1205" cy="216" r="20" opacity="0.9" />
-          </g>
-        </svg>
-      </div>
+  const videoUrl = import.meta.env.VITE_MIGRATION_HERO_VIDEO_URL as string | undefined;
+  const posterUrl = import.meta.env.VITE_MIGRATION_HERO_POSTER_URL as string | undefined;
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const showVideo = Boolean(videoUrl) && !videoFailed;
 
-      <div className="relative max-w-content mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl py-28 sm:py-36 lg:py-44">
-          <p className="text-xs uppercase tracking-[0.3em] text-gold-300 mb-5">
-            Africa Spectacle · Inaugural 2027
+  return (
+    <section className="relative isolate min-h-[min(850px,calc(100svh-4rem))] overflow-hidden bg-[#10160f] text-white" aria-label="The Great Kenya Experience">
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_80%,#776039_0%,#26331e_38%,#10160f_78%)]" />
+      {showVideo && (
+        <video
+          key={videoUrl}
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          autoPlay
+          muted={muted}
+          loop
+          playsInline
+          preload="metadata"
+          poster={posterUrl}
+          onError={() => setVideoFailed(true)}
+          aria-label="Cinematic film of the Great Wildebeest Migration"
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
+      )}
+      {!showVideo && (
+        <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true" style={posterUrl ? { backgroundImage: `url("${posterUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,13,9,0.08)_0%,rgba(8,13,9,0.12)_38%,#0b120d_100%)]" />
+          <svg className="absolute bottom-0 h-[54%] w-full opacity-75" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="savannah-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#c9a45d" stopOpacity=".08" />
+                <stop offset="1" stopColor="#111a10" stopOpacity=".9" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#savannah-sky)" d="M0 180 Q260 80 520 190 T1060 170 T1600 150 V620 H0Z" />
+            <path fill="#172318" d="M0 320 Q250 245 480 315 T960 290 T1600 300 V620 H0Z" />
+            <path fill="#0c140e" d="M0 430 Q350 360 700 420 T1300 395 T1600 420 V620 H0Z" />
+            {Array.from({ length: 30 }, (_, i) => {
+              const x = 55 + i * 52;
+              const y = 390 + Math.sin(i * 1.7) * 35;
+              const scale = 0.48 + (i % 5) * 0.13;
+              return (
+                <g key={i} transform={`translate(${x} ${y}) scale(${scale})`} fill="#080e09" opacity=".9">
+                  <path d="M0 0 C-10 -18 -8 -37 0 -49 C8 -37 10 -18 0 0Z" />
+                  <path d="M-3 -5 L-7 -44 M3 -5 L7 -44 M0 -4 L0 -58" stroke="#080e09" strokeWidth="3" />
+                  <ellipse cx="0" cy="0" rx="24" ry="9" />
+                </g>
+              );
+            })}
+            {Array.from({ length: 20 }, (_, i) => {
+              const x = 35 + i * 82;
+              const y = 500 + Math.sin(i * 2.1) * 22;
+              return (
+                <g key={i} transform={`translate(${x} ${y}) scale(.65)`} fill="#080d08">
+                  <ellipse cx="0" cy="0" rx="23" ry="10" />
+                  <path d="M12 -4 L25 -13 L31 -12 L25 -2 L16 1 M-12 5 L-15 23 M0 6 L-1 23 M12 4 L15 22 M-19 -3 L-29 -13 L-34 -12" stroke="#080d08" strokeWidth="4" strokeLinecap="round" fill="none" />
+                  <path d="M25 -13 L29 -20 L32 -18 L31 -12" stroke="#080d08" strokeWidth="2" fill="none" />
+                </g>
+              );
+            })}
+          </svg>
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,12,8,.74),rgba(7,12,8,.25)_62%,rgba(7,12,8,.35)),linear-gradient(0deg,rgba(7,12,8,.86),transparent_70%)]" />
+        </div>
+      )}
+      <div className="absolute inset-0 -z-[5] bg-gradient-to-r from-[#081009]/75 via-[#081009]/25 to-transparent" />
+      <div className="relative mx-auto flex min-h-[min(850px,calc(100svh-4rem))] max-w-content items-end px-4 pb-20 pt-24 sm:px-6 sm:pb-24 lg:px-8 lg:pb-28">
+        <div className="max-w-4xl">
+          <div className="mb-6 flex items-center gap-3">
+            <img src="/africa-spectacle-mark.svg" alt="" className="h-11 w-11" />
+            <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-gold-200 sm:text-xs">
+              Africa Spectacle <span className="mx-2 text-white/35">/</span> Inaugural 2027
+            </p>
+          </div>
+          <p className="mb-4 text-xs uppercase tracking-[0.32em] text-gold-200 sm:text-sm">
+            Kenya · The world is invited
           </p>
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-sand-50 text-balance">
+          <h1 className="max-w-4xl font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-8xl">
             The Great Kenya Experience
           </h1>
-          <p className="mt-5 font-serif text-xl sm:text-2xl text-gold-200/90 font-medium">
-            A three-day celebration. A country of extraordinary experiences.
+          <p className="mt-6 max-w-2xl font-serif text-xl leading-relaxed text-white/85 sm:text-2xl">
+            Come for the spectacle. Discover a country of extraordinary possibilities.
           </p>
-          <p className="mt-4 text-sm uppercase tracking-[0.35em] text-sand-100/80">
-            Friday · Saturday · Sunday
-          </p>
-          <p className="mt-3 text-xs text-sand-100/60">
-            Precise 2027 dates to be announced after formal calendar approval.
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-3">
-            {[
-              { to: '/attend', label: 'Join the Experience' },
-              { to: '/discover', label: 'Discover Kenya' },
-              { to: '/migration', label: 'Explore the Great Migration' },
-              { to: '/partners', label: 'Become a Partner' },
-            ].map((cta, i) => (
-              <Link
-                key={cta.to}
-                to={cta.to}
-                className={
-                  i === 0
-                    ? 'inline-flex items-center rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 transition-colors'
-                    : 'inline-flex items-center rounded-full border border-sand-100/40 px-6 py-3 text-sm font-semibold text-sand-50 hover:bg-sand-50/10 transition-colors'
-                }
-              >
-                {cta.label}
-              </Link>
-            ))}
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-100 sm:text-xs">
+            <span>Friday</span><span className="text-white/35">/</span><span>Saturday</span><span className="text-white/35">/</span><span>Sunday</span>
+            <span className="ml-1 text-[10px] font-normal tracking-[0.12em] text-white/60">2027 dates to be announced</span>
           </div>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link to="/attend" className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-7 py-3.5 text-sm font-semibold text-savannah-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-gold-300">
+              Join the Experience <ArrowDown className="h-4 w-4" />
+            </Link>
+            <Link to="/migration" className="inline-flex items-center rounded-full border border-white/45 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-gold-200 hover:bg-white/10">
+              Explore the Great Migration
+            </Link>
+            <Link to="/partners" className="inline-flex items-center rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white/85 transition hover:border-white/60 hover:text-white">
+              Become a Partner
+            </Link>
+          </div>
+          <p className="mt-6 max-w-xl text-xs leading-relaxed text-white/55">
+            The migration is a shared Serengeti–Mara ecosystem. Wildlife movements and river crossings are natural events and cannot be guaranteed to a fixed date.
+          </p>
         </div>
       </div>
+      {showVideo && (
+        <button
+          type="button"
+          onClick={() => setMuted((value) => !value)}
+          className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-4 py-2 text-xs text-white backdrop-blur-md transition hover:bg-black/55"
+          aria-label={muted ? 'Unmute migration film' : 'Mute migration film'}
+        >
+          {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          {muted ? 'Sound off' : 'Sound on'}
+        </button>
+      )}
+      {videoFailed && (
+        <span className="sr-only" role="status">The migration film could not be loaded. Showing the illustrated fallback.</span>
+      )}
     </section>
   );
 }
