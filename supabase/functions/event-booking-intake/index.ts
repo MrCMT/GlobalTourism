@@ -23,10 +23,10 @@ Deno.serve(async (req: Request) => {
   const travel = clean(body.travel_support_interest, 1500);
   if (!fullName || fullName.length < 2) return respond(400, { error: "Enter your full name (2–120 characters)." });
   if (!email || email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return respond(400, { error: "Enter a valid email address." });
-  if (!phone || !/^\\+[1-9][0-9]{7,14}$/.test(phone)) return respond(400, { error: "Enter a valid international phone number in E.164 format, beginning with + and the country calling code." });
+  if (!phone || !/^\+[1-9][0-9]{7,14}$/.test(phone)) return respond(400, { error: "Enter a valid international phone number in E.164 format, beginning with + and the country calling code." });
   if (!country || !/^[A-Z]{2}$/.test(country)) return respond(400, { error: "Select a valid country." });
   const countryRule = country ? countryPhoneRules[country] : null;
-  const nationalDigits = phone && callingCode ? phone.slice(callingCode.length).replace(/\\D/g, "") : "";
+  const nationalDigits = phone && callingCode ? phone.slice(callingCode.length).replace(/\D/g, "") : "";
   if (!countryRule || !callingCode || callingCode !== countryRule.dialCode || !phone.startsWith(countryRule.dialCode)) return respond(400, { error: "The selected country and calling code do not match." });
   if (countryRule.lengths.length > 0 && !countryRule.lengths.includes(nationalDigits.length)) return respond(400, { error: "The phone number length is not valid for the selected country." });
   if (!category || !categories.has(category)) return respond(400, { error: "Select a valid booking category." });
