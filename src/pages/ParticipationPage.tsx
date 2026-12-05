@@ -71,7 +71,7 @@ export function ParticipationPage() {
   const [errorMessage, setErrorMessage] = useState('');
 
   const selectedCountry = COUNTRY_CALLING_CODES.find((item) => item.iso2 === form.country_code) ?? COUNTRY_CALLING_CODES.find((item) => item.iso2 === 'KE')!;
-  const localPhoneDigits = form.phone.replace(/\\D/g, '').replace(/^0+/, '');
+  const localPhoneDigits = form.phone.replace(/\D/g, '').replace(/^0+/, '');
   const phoneE164 = localPhoneDigits ? selectedCountry.dialCode + localPhoneDigits : '';
 
   const pathway = useMemo(
