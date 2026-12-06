@@ -60,7 +60,7 @@ const STORIES = [
   {
     category: 'People · Africa',
     title: 'Heritage carried forward',
-    description: 'A African women's portrait representing one community and one story—not the whole of Africa or all women.',
+    description: 'A portrait of an African woman representing one individual story—not the whole of Africa or all women.',
     image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85',
     alt: 'African woman in a portrait',
     credit: 'Unsplash · replacement portrait',
