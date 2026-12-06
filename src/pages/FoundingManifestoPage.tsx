@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, Heart, Leaf, Sparkles, Users, Building2, Compass, PartyPopper, MapPin } from 'lucide-react';
+import { ArrowUpRight, Heart, Leaf, Sparkles, Building2, Compass, PartyPopper } from 'lucide-react';
 
 const migrationImage = 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000';
 const womenImage = 'https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1800&q=80';
@@ -129,7 +129,6 @@ export function FoundingManifestoPage() {
         <div className="space-y-5 text-base leading-[1.9] text-[#55564c]"><p>We honour women across nations, generations and walks of life: mothers, daughters, teachers, farmers, artists, scientists, entrepreneurs, conservationists, workers, innovators and leaders.</p><p>We do not define women by a single role. We celebrate their dignity, freedom, knowledge, courage, creativity, leadership and contribution — and the right of every woman to shape her own future.</p><p>This is a dedication to women as a force in the story of humanity: not a footnote, not a symbol, but makers of the present and architects of what comes next.</p><Link to="/motherland" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#75551f]">Read the Motherland dedication <ArrowUpRight className="h-4 w-4"/></Link></div>
       </div>
       <ManifestoImage src={womenImage} alt="Portrait of an African woman in traditional beadwork" caption="Women, identity and the many voices shaping our shared future" className="mt-12 h-[360px] sm:h-[540px]"/>
-      <p className="mt-4 text-xs leading-relaxed text-[#777366]">A new original, globally inclusive group portrait has been created for this campaign. It will replace this temporary editorial image once the generated asset is added to the repository's public media folder.</p>
     </section>
 
     <section className="bg-[#0b120c] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-28">
