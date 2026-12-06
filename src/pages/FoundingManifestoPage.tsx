@@ -1,75 +1,135 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, Heart, Leaf, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, Globe2, Heart, Leaf, Sparkles, Users, Building2, Compass, PartyPopper, MapPin } from 'lucide-react';
 
 const migrationImage = 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000';
 const womenImage = 'https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1800&q=80';
-const peopleImage = 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85';
-const fallsImage = 'https://upload.wikimedia.org/wikipedia/commons/2/21/Victoria_Falls_Image.jpg';
+
+const PILLARS = [
+  { icon: Leaf, title: 'Nature & the Living Planet', text: 'Wildlife, oceans, forests, rivers, mountains and natural systems — the living wonders that connect every generation and every nation.' },
+  { icon: Heart, title: 'People & Culture', text: 'The people, languages, heritage, food, music, knowledge, creativity and contemporary voices that make Africa a continent of many worlds.' },
+  { icon: Compass, title: 'Tourism & Discovery', text: 'Journeys that move beyond the familiar: destinations, landscapes, communities and experiences waiting to be discovered.' },
+  { icon: Building2, title: 'Enterprise & Opportunity', text: 'Local enterprise, innovation, investment, skills and partnerships that turn attention into opportunity and enduring value.' },
+  { icon: PartyPopper, title: 'Global Celebration', text: 'A shared stage for festivals, gatherings, creativity, sport, storytelling and moments that bring people together across borders.' },
+];
+
+const REGIONS = [
+  { id: 'north', name: 'North Africa', countries: 'From the Mediterranean coast to the Sahara', text: 'Ancient civilisations, desert landscapes, historic cities, living traditions and contemporary creativity.' },
+  { id: 'west', name: 'West Africa', countries: 'Atlantic coast and the western Sahel', text: 'Music, design, fashion, foodways, historic trading cities, coastlines and powerful cultural movements.' },
+  { id: 'central', name: 'Central Africa', countries: 'The Congo Basin and surrounding landscapes', text: 'Rainforests, rivers, biodiversity, extraordinary cultural knowledge and communities shaping the future.' },
+  { id: 'east', name: 'East Africa', countries: 'The Great Lakes, Horn and Indian Ocean region', text: 'The Great Migration ecosystem, highlands, savannahs, coastlines, heritage and fast-growing creative enterprise.' },
+  { id: 'south', name: 'Southern Africa', countries: 'From the Zambezi to the Cape and beyond', text: 'Deserts, wetlands, mountains, wildlife, cities, culture and remarkable journeys across diverse landscapes.' },
+];
 
 function ManifestoImage({ src, alt, caption, className = '' }: { src: string; alt: string; caption: string; className?: string }) {
   return <figure className={`relative overflow-hidden bg-[#172018] ${className}`}><img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover"/><figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-4 pt-12 text-[10px] tracking-wide text-white/75">{caption}</figcaption></figure>;
 }
 
-const PRINCIPLES = [
-  { icon: Leaf, title: 'Nature & the living planet', text: 'The wildlife, oceans, forests, rivers, mountains and natural systems that remind us how extraordinary—and interconnected—life is.' },
-  { icon: Heart, title: 'Women & the power to shape tomorrow', text: 'Women in every role and generation: mothers, daughters, scientists, farmers, artists, entrepreneurs, conservationists, builders and leaders.' },
-  { icon: Users, title: 'People, culture & creativity', text: 'The voices, knowledge, languages, heritage, food, music, ideas and contemporary creativity of a diverse continent.' },
-  { icon: Globe2, title: 'Enterprise & shared possibility', text: 'Tourism, innovation, investment, local enterprise and opportunities that can turn attention into lasting value.' },
-];
-
 export function FoundingManifestoPage() {
+  const [activeRegion, setActiveRegion] = useState('east');
+  const region = REGIONS.find(item => item.id === activeRegion) || REGIONS[3];
+
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
-    <section className="relative isolate flex min-h-[76svh] items-end overflow-hidden bg-[#080d09] text-white">
+    <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[#080d09] text-white">
       <img src={migrationImage} alt="Wildebeest moving across the vast Serengeti–Mara landscape" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,8,5,.88),rgba(4,8,5,.34)),linear-gradient(0deg,rgba(4,8,5,.88),transparent_78%)]"/>
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,8,5,.9),rgba(4,8,5,.32)),linear-gradient(0deg,rgba(4,8,5,.9),transparent_78%)]"/>
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-28 sm:px-10 lg:px-16 lg:pb-24">
         <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#f0d38b] sm:text-xs">A founding declaration · AFRICA SPECTACLE</p>
-        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-[100px]">What if the world<br/>came together for<br/><span className="spectacle-gold-text">something greater?</span></h1>
-        <p className="mt-7 max-w-2xl font-serif text-xl leading-relaxed text-white/90 sm:text-2xl">One continent. A thousand worlds. Infinite wonders. A shared invitation to witness the living planet.</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Link to="/calendar" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">Explore the 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link><Link to="/participate" className="inline-flex items-center border border-white/55 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white hover:border-[#f4dc91] hover:text-[#f4dc91]">Be part of the movement</Link></div>
+        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-[100px]">The world has<br/>gathered for its<br/><span className="spectacle-gold-text">greatest moments.</span></h1>
+        <p className="mt-7 max-w-2xl font-serif text-xl leading-relaxed text-white/90 sm:text-2xl">Now imagine a global gathering inspired by the wonder, possibility and living spirit of an entire continent.</p>
+        <div className="mt-9 flex flex-wrap gap-3"><Link to="/calendar" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">Discover Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link><Link to="/participate" className="inline-flex items-center border border-white/55 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white hover:border-[#f4dc91] hover:text-[#f4dc91]">Be part of the movement</Link></div>
       </div>
     </section>
 
-    <section className="mx-auto max-w-5xl px-5 py-20 sm:px-10 lg:py-28">
-      <p className="spectacle-eyebrow">A question for the world</p>
-      <h2 className="mt-5 max-w-4xl font-serif text-4xl leading-tight sm:text-6xl">The world knows how to gather for a great spectacle. <span className="text-[#98702c]">What could bring us together for our shared home?</span></h2>
-      <div className="mt-10 grid gap-8 text-base leading-[1.9] text-[#4c5046] md:grid-cols-2">
-        <p>Every four years, the Olympic Games invite nations to meet through human excellence. The FIFA World Cup turns football into a language shared across borders. The World Rally Championship carries the drama of speed and skill across landscapes. Marathons bring ordinary people and elite athletes together, one stride at a time.</p>
-        <p>These gatherings show what happens when a compelling idea captures the imagination of the world. They create rituals, memories, belonging and moments that cross language. They remind us that people everywhere want something meaningful to be part of.</p>
+    <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
+      <p className="spectacle-eyebrow">The world knows how to gather</p>
+      <h2 className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">Every part of the world has given humanity something extraordinary.</h2>
+      <p className="mt-6 max-w-4xl text-base leading-[1.9] text-[#55564c]">Across continents, human imagination has shaped remarkable achievements. Civilisations have built, invented, created, explored and celebrated. The world has learned to gather around the things that move us.</p>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['ASIA', 'Innovation, ancient knowledge, ingenuity, living heritage and extraordinary creative energy.', 'from-[#9d5a27] to-[#39251b]'],
+          ['EUROPE', 'Architecture, history, art, music, science, design and centuries of cultural exchange.', 'from-[#50617a] to-[#1c2938]'],
+          ['THE AMERICAS', 'Creative influence, scale, discovery, sport, music, technology and cultural diversity.', 'from-[#3f755f] to-[#1d302b]'],
+          ['OCEANIA', 'Island cultures, Indigenous knowledge, ocean stewardship, landscapes and contemporary creativity.', 'from-[#387b83] to-[#18333b]'],
+        ].map(([name, text, tone]) => <article key={name} className={`relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-sm bg-gradient-to-br ${tone} p-6 text-white`}><span className="absolute right-4 top-2 font-serif text-7xl text-white/10">{name.slice(0,1)}</span><p className="text-[10px] font-extrabold tracking-[.28em] text-[#f2d58a]">{name}</p><p className="mt-3 text-sm leading-relaxed text-white/85">{text}</p></article>)}
       </div>
-      <p className="mt-10 border-l-2 border-[#b68b37] pl-6 font-serif text-3xl leading-snug text-[#182016] sm:text-4xl">Africa, too, can invite the world to gather—not around a competition, but around wonder, life, culture and our common future.</p>
+      <p className="mt-6 text-xs leading-relaxed text-[#777366]">Antarctica is also part of our shared planet — a place of extraordinary science, ice and ecological significance, rather than a human cultural region.</p>
+    </section>
+
+    <section className="bg-[#0b100c] px-5 py-24 text-center text-[#f8f0dc] sm:px-10 lg:py-36">
+      <p className="text-[10px] font-extrabold uppercase tracking-[.38em] text-[#d7ad46]">And then comes the question</p>
+      <h2 className="mx-auto mt-7 max-w-6xl font-serif text-6xl leading-[1.02] sm:text-8xl lg:text-[132px]"><span className="spectacle-gold-text">AND WHAT</span><br/><span className="spectacle-gold-text">ABOUT AFRICA?</span></h2>
+      <p className="mx-auto mt-8 max-w-3xl font-serif text-xl leading-relaxed text-white/75 sm:text-2xl">Not as a footnote. Not as a single destination. As a continent of living worlds — ready to be experienced on its own terms.</p>
+    </section>
+
+    <section className="bg-[#111810] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-28">
+      <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+        <div>
+          <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e5c579]">A continent-wide canvas</p>
+          <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">One continent. Many regions. A thousand worlds.</h2>
+          <p className="mt-6 text-sm leading-[1.9] text-white/70">AFRICA SPECTACLE is conceived as a distributed continental experience: a connected map of destinations, stories, cultural gatherings, natural wonders and opportunities. It is a long-term vision, not a claim that every country or region has already joined or scheduled an event.</p>
+          <p className="mt-5 text-xs leading-relaxed text-[#e7cd91]/70">Select a region on the map to explore the kind of stories and experiences it can bring to the collective.</p>
+          <div className="mt-8 space-y-2">
+            {REGIONS.map(item => <button key={item.id} type="button" onClick={() => setActiveRegion(item.id)} aria-pressed={activeRegion === item.id} className={`flex w-full items-center justify-between border px-4 py-3 text-left transition ${activeRegion === item.id ? 'border-[#d7ad46] bg-[#d7ad46]/10 text-[#f5dfa2]' : 'border-white/10 text-white/65 hover:border-white/30'}`}><span className="text-xs font-bold uppercase tracking-[.12em]">{item.name}</span><ArrowUpRight className="h-4 w-4"/></button>)}
+          </div>
+        </div>
+        <div className="relative rounded-sm border border-[#d7ad46]/25 bg-[radial-gradient(ellipse_at_50%_45%,rgba(191,145,51,.16),transparent_68%)] p-4 sm:p-8">
+          <svg viewBox="0 0 520 560" role="img" aria-label="Stylised map of Africa with five selectable regional lights" className="mx-auto h-auto w-full max-w-[500px]">
+            <defs><linearGradient id="africaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f6e4ac"/><stop offset=".5" stopColor="#b9852e"/><stop offset="1" stopColor="#f4d987"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <path d="M236 28 L287 42 318 70 354 84 382 118 414 143 426 180 411 211 430 240 405 272 397 313 375 350 359 398 332 435 307 493 278 530 254 500 238 462 213 426 194 388 173 361 155 325 126 297 104 262 83 232 92 198 76 174 91 145 114 122 128 93 159 74 183 45 210 31 Z" fill="url(#africaGold)" fillOpacity=".16" stroke="#d7ad46" strokeWidth="2.2"/>
+            <path d="M236 28 L287 42 318 70 354 84 382 118 414 143 426 180 411 211 430 240 405 272 397 313 375 350 359 398 332 435 307 493 278 530 254 500 238 462 213 426 194 388 173 361 155 325 126 297 104 262 83 232 92 198 76 174 91 145 114 122 128 93 159 74 183 45 210 31 Z" fill="none" stroke="#f1d58c" strokeOpacity=".22" strokeWidth="1"/>
+            <path d="M120 190 Q250 165 410 195 M110 270 Q250 245 400 280 M150 345 Q250 325 370 350" fill="none" stroke="#d7ad46" strokeOpacity=".25" strokeDasharray="4 7"/>
+            {[
+              {id:'north',x:246,y:116,label:'N'},
+              {id:'west',x:157,y:242,label:'W'},
+              {id:'central',x:253,y:287,label:'C'},
+              {id:'east',x:333,y:262,label:'E'},
+              {id:'south',x:277,y:423,label:'S'},
+            ].map(pin => <g key={pin.id} onClick={() => setActiveRegion(pin.id)} role="button" tabIndex={0} aria-label={REGIONS.find(item => item.id === pin.id)?.name} onKeyDown={event => {if(event.key === 'Enter' || event.key === ' '){event.preventDefault();setActiveRegion(pin.id);}}} className="cursor-pointer">
+              <circle cx={pin.x} cy={pin.y} r={activeRegion === pin.id ? 19 : 13} fill="#d7ad46" fillOpacity={activeRegion === pin.id ? .28 : .12} filter={activeRegion === pin.id ? 'url(#glow)' : undefined}/>
+              <circle cx={pin.x} cy={pin.y} r={activeRegion === pin.id ? 7 : 5} fill={activeRegion === pin.id ? '#fff0bd' : '#d7ad46'} stroke="#fff0bd" strokeWidth="1.5"/>
+              <text x={pin.x+13} y={pin.y+4} fontSize="10" fill="#f6e4ac" fontWeight="700">{pin.label}</text>
+            </g>)}
+            <circle cx="365" cy="278" r="7" fill="#f7e7ad" stroke="#fff" strokeWidth="1.5"/><circle cx="365" cy="278" r="18" fill="none" stroke="#f7e7ad" strokeOpacity=".8" strokeWidth="1.2"/><text x="384" y="282" fontSize="10" fill="#fff0bd" fontWeight="700">KENYA</text>
+          </svg>
+          <div className="mt-5 border-t border-[#d7ad46]/25 pt-5">
+            <p className="text-[9px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">Selected region</p>
+            <h3 className="mt-2 font-serif text-2xl text-[#f7e7ad]">{region.name}</h3>
+            <p className="mt-1 text-xs text-white/50">{region.countries}</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/75">{region.text}</p>
+          </div>
+          <p className="mt-5 text-[9px] leading-relaxed text-white/35">Illustrative regional concept map — not a political boundary map or a representation of confirmed country participation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
+      <p className="spectacle-eyebrow">The five spectacle pillars</p>
+      <h2 className="mt-5 max-w-4xl font-serif text-4xl leading-tight sm:text-6xl">A collective experience built around what makes a place extraordinary.</h2>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {PILLARS.map(({icon:Icon,title,text},index)=><article key={title} className="border border-[#d9c9a7] bg-[#fbf7ee] p-5"><span className="text-[10px] font-extrabold tracking-[.2em] text-[#b68b37]">0{index+1}</span><Icon className="mt-5 h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl">{title}</h3><p className="mt-3 text-xs leading-relaxed text-[#5b5a50]">{text}</p></article>)}
+      </div>
     </section>
 
     <section className="grid min-h-[520px] bg-[#101810] text-[#f7f0df] lg:grid-cols-2">
       <ManifestoImage src={migrationImage} alt="A vast moving herd across the African plains" caption="The Great Migration · A shared Serengeti–Mara ecosystem" className="min-h-[360px] lg:min-h-[620px]"/>
       <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e5c579]">A planet alive with wonder</p>
-        <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">Not a stage built by us. A wonder already in motion.</h2>
-        <p className="mt-7 text-sm leading-[1.9] text-white/75">Across the plains of Tanzania and Kenya, immense herds move through the connected Serengeti–Mara ecosystem in an ancient rhythm shaped by rain, grass, water and survival. The Great Migration is not a performance scheduled for an audience. It is life unfolding on its own terms.</p>
-        <p className="mt-5 text-sm leading-[1.9] text-white/75">It asks us to look beyond borders, to respect the living systems that sustain us, and to understand that nature's greatest stories cannot be owned, staged or guaranteed. We can only approach them with humility, care and wonder.</p>
-        <Link to="/migration" className="mt-8 inline-flex items-center gap-3 self-start border-b border-[#d9b65e] pb-2 text-xs font-bold uppercase tracking-[.16em] text-[#f0d38b]">Discover the migration <ArrowUpRight className="h-4 w-4"/></Link>
+        <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e5c579]">The inaugural natural centrepiece</p>
+        <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">KENYA LIGHTS UP.</h2>
+        <p className="mt-3 font-serif text-2xl text-[#f1d58b]">The founding home. The beginning of the journey.</p>
+        <p className="mt-7 text-sm leading-[1.9] text-white/75">Kenya is the permanent founding home of AFRICA SPECTACLE. The inaugural 2027 edition places the Great Migration at the heart of the story — within the shared Serengeti–Mara ecosystem that connects Tanzania and Kenya.</p>
+        <p className="mt-5 text-sm leading-[1.9] text-white/75">The migration is not a performance scheduled for an audience. Wildlife movement and river crossings cannot be guaranteed on fixed dates. Our role is to invite the world to witness responsibly, respect wildlife and discover Kenya's wider natural and cultural wonders.</p>
+        <div className="mt-8 flex flex-wrap gap-3"><Link to="/calendar" className="inline-flex items-center gap-3 border border-[#d9b65e] px-5 py-3 text-xs font-bold uppercase tracking-[.16em] text-[#f0d38b]">Kenya 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link><Link to="/migration" className="inline-flex items-center gap-3 border border-white/25 px-5 py-3 text-xs font-bold uppercase tracking-[.16em] text-white/80">Follow the migration <ArrowUpRight className="h-4 w-4"/></Link></div>
       </div>
     </section>
 
     <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
         <div><p className="spectacle-eyebrow">The women of our world</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">To the women who help make the world a home for humanity.</h2></div>
-        <div className="space-y-5 text-base leading-[1.9] text-[#55564c]"><p>We honour women across nations, generations and walks of life. We honour mothers whose love, labour and care sustain families and communities. We honour daughters, teachers, farmers, artists, scientists, entrepreneurs, conservationists, workers, innovators and leaders whose ideas and actions shape the world.</p><p>We do not define women by a single role. We celebrate their dignity, freedom, knowledge, courage, creativity, leadership and contribution—and the right of every woman to shape her own future.</p><p>This is a dedication to women as a force in the story of humanity: not a footnote, not a symbol, but makers of the present and architects of what comes next.</p><Link to="/motherland" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#75551f]">Read the Motherland dedication <ArrowUpRight className="h-4 w-4"/></Link></div>
+        <div className="space-y-5 text-base leading-[1.9] text-[#55564c]"><p>We honour women across nations, generations and walks of life: mothers, daughters, teachers, farmers, artists, scientists, entrepreneurs, conservationists, workers, innovators and leaders.</p><p>We do not define women by a single role. We celebrate their dignity, freedom, knowledge, courage, creativity, leadership and contribution — and the right of every woman to shape her own future.</p><p>This is a dedication to women as a force in the story of humanity: not a footnote, not a symbol, but makers of the present and architects of what comes next.</p><Link to="/motherland" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#75551f]">Read the Motherland dedication <ArrowUpRight className="h-4 w-4"/></Link></div>
       </div>
-      <ManifestoImage src={womenImage} alt="A Maasai woman wearing traditional beadwork" caption="A portrait from the AFRICA SPECTACLE visual story collection" className="mt-12 h-[360px] sm:h-[540px]"/>
-    </section>
-
-    <section className="bg-[#e9dfca] px-5 py-20 sm:px-10 lg:py-28">
-      <div className="mx-auto max-w-[1320px]">
-        <p className="spectacle-eyebrow">A continent of many worlds</p><h2 className="mt-5 max-w-4xl font-serif text-4xl leading-tight sm:text-6xl">Africa is not one story. It is a thousand worlds, living side by side.</h2>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{PRINCIPLES.map(({icon:Icon,title,text})=><article key={title} className="border border-[#c9b98f] bg-[#f8f3e9] p-6"><Icon className="h-6 w-6 text-[#98702c]"/><h3 className="mt-5 font-serif text-xl">{title}</h3><p className="mt-3 text-sm leading-relaxed text-[#5b5a50]">{text}</p></article>)}</div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2"><ManifestoImage src={peopleImage} alt="Portrait celebrating African people and creativity" caption="People, identity and contemporary African stories" className="h-[340px]"/><ManifestoImage src={fallsImage} alt="The immense waters of Victoria Falls" caption="Victoria Falls · One of the continent's extraordinary natural landmarks" className="h-[340px]"/></div>
-      </div>
-    </section>
-
-    <section className="mx-auto max-w-5xl px-5 py-20 sm:px-10 lg:py-28">
-      <p className="spectacle-eyebrow">A change in who tells the story</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Africa must be seen, heard and experienced through the confidence of its own people.</h2>
-      <div className="mt-9 space-y-6 text-base leading-[1.95] text-[#505248]"><p>Across the world, storytellers are helping audiences see Africa with fresh eyes. The work of creators such as Wode Maya has shown the power of curiosity, movement and direct human connection: visiting places, meeting people, asking questions and sharing stories that challenge narrow assumptions about the continent.</p><p>That spirit matters. The story of Africa is not a story that others alone should tell. It belongs to the people who live it, build it, protect it, question it and imagine its future. The world is welcome—not as the owner of the story, but as a guest invited to listen, learn, experience and build relationships.</p><p>AFRICA SPECTACLE takes inspiration from this widening movement of African storytelling and seeks to turn attention into a shared, living experience: a platform where the world can meet the continent beyond headlines and stereotypes.</p></div>
+      <ManifestoImage src={womenImage} alt="Portrait of an African woman in traditional beadwork" caption="Women, identity and the many voices shaping our shared future" className="mt-12 h-[360px] sm:h-[540px]"/>
+      <p className="mt-4 text-xs leading-relaxed text-[#777366]">A new original, globally inclusive group portrait has been created for this campaign. It will replace this temporary editorial image once the generated asset is added to the repository's public media folder.</p>
     </section>
 
     <section className="bg-[#0b120c] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-28">
