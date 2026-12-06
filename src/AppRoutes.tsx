@@ -23,6 +23,8 @@ import { BulletinsPage } from './pages/intelligence/BulletinsPage';
 import { ObservationsPage } from './pages/observations/ObservationsPage';
 import { SubmitObservationPage } from './pages/observations/SubmitObservationPage';
 import { MyObservationsPage } from './pages/observations/MyObservationsPage';
+import { FoundingManifestoPage } from './pages/FoundingManifestoPage';
+import { EventCalendarPage } from './pages/EventCalendarPage';
 import {
   GreatExperiencePage,
   DiscoverKenyaPage,
@@ -53,6 +55,8 @@ export function AppRoutes() {
             <Routes>
               <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/founding-story" element={<FoundingManifestoPage />} />
+                <Route path="/calendar" element={<EventCalendarPage />} />
                 <Route path="/motherland" element={<MotherlandPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/visual-stories" element={<VisualStoriesPage />} />
