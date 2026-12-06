@@ -64,7 +64,7 @@ export function HomePage() {
           <div className="max-w-2xl">
             <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE brings the world’s attention to extraordinary natural, cultural and human experiences. It connects people, places, wildlife, creativity and enterprise through unforgettable experiences and international storytelling.</p>
             <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the permanent founding home. The inaugural 2027 story is the Great Migration, a shared Serengeti–Mara ecosystem across Kenya and Tanzania.</p>
-            <Link to="/experience" className="mt-8 inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link>
+            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4"><Link to="/founding-story" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover our founding story <ArrowUpRight className="h-4 w-4"/></Link><Link to="/experience" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link><Link to="/calendar" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">View the 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link></div>
           </div>
         </div>
       </section>
