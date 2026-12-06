@@ -60,8 +60,8 @@ const STORIES = [
   {
     category: 'People · East Africa',
     title: 'Heritage carried forward',
-    description: 'A Maasai cultural portrait representing one community and one story—not the whole of Africa or all women.',
-    image: 'https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1600&q=85',
+    description: 'A African women's portrait representing one community and one story—not the whole of Africa or all women.',
+    image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85',
     alt: 'Maasai woman wearing colourful traditional beadwork',
     credit: 'Leonid Antsiferov · Unsplash',
     source: 'https://unsplash.com/license',
