@@ -109,16 +109,24 @@ body { top: 0 !important; }
   background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=2200&q=85') !important;
 }
 
-/* Give the complete emblem enough vertical room; the source artwork is a 3:2 mark. */
+/* Keep the complete 3:2 emblem visible at every breakpoint; never crop the wordmark. */
 .spectacle-site-shell header.sticky { overflow: visible; }
-.spectacle-site-shell header.sticky > div > div { min-height: 116px; }
-.spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 174px; max-height: 112px; object-fit: contain; }
-@media (max-width: 1535px) {
-  .spectacle-site-shell header.sticky > div > div { min-height: 92px; }
-  .spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 138px; max-height: 90px; }
+.spectacle-site-shell header.sticky > div > div { min-height: 100px; }
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex: 0 0 178px; width: 178px; min-width: 0; }
+.spectacle-site-shell header.sticky img.spectacle-logo-glow { display: block; width: 100%; height: auto; max-height: 104px; object-fit: contain; object-position: left center; }
+.spectacle-site-shell footer img.spectacle-logo-glow { display: block; height: auto; max-height: 130px; object-fit: contain; }
+@media (min-width: 640px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 190px; width: 190px; }
 }
-
-@media (min-width: 1280px) and (max-width: 1535px) {
-  .spectacle-site-shell header.sticky > div > div { min-height: 96px; }
-  .spectacle-site-shell header.sticky img.spectacle-logo-glow { width: 142px; max-height: 92px; }
+@media (min-width: 1536px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 205px; width: 205px; }
+}
+@media (max-width: 1279px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 88px; }
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 172px; width: 172px; }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { max-height: 84px; }
+}
+@media (max-width: 639px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 150px; width: 150px; }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { max-height: 76px; }
 }
