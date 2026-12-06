@@ -21,8 +21,8 @@ export function MotherlandPage() {
       <section className="bg-[#141a13] px-5 py-12 text-[#f8f0dc] sm:px-10 lg:py-16" aria-label="A portrait celebrating cultural heritage">
         <div className="mx-auto grid max-w-[1180px] gap-8 md:grid-cols-[.9fr_1.1fr] md:items-center">
           <figure className="overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1600&q=85" alt="A Maasai woman wearing colourful traditional beadwork" loading="lazy" decoding="async" className="aspect-[4/5] max-h-[560px] w-full object-cover object-center"/>
-            <figcaption className="mt-3 text-[10px] tracking-wide text-white/50">Portrait: Leonid Antsiferov / Unsplash · Maasai cultural portrait</figcaption>
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85" alt="Portrait of an African woman" loading="lazy" decoding="async" className="aspect-[4/5] max-h-[560px] w-full object-cover object-center"/>
+            <figcaption className="mt-3 text-[10px] tracking-wide text-white/50">Portrait: Unsplash · replacement portrait · African women's portrait</figcaption>
           </figure>
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#e8c777]">Many stories · One humanity</p>
