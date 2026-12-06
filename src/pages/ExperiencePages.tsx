@@ -356,7 +356,7 @@ export function PartnersPage() {
         <div className="mt-14">
           <SectionHeading eyebrow="Prospective ecosystem organisations" title="Organisations we would welcome in the AFRICA SPECTACLE ecosystem" text="These ten organisations are research candidates selected to test the partner showcase across tourism, aviation, conservation, hospitality, payments and industry. They are not confirmed partners, sponsors, endorsers or affiliates." />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {prospects.map((org, index) => <article key={org.name} className="group rounded-xl border border-savannah-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            {prospects.map((org) => <article key={org.name} className="group rounded-xl border border-savannah-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
               <div className="flex items-center justify-between gap-3"><span className="text-[9px] font-extrabold uppercase tracking-[.15em] text-earth-700">{org.category}</span><span className="rounded-full border border-[#c7a35a] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#826021]">Prospective</span></div>
               <p className="mt-4 text-2xl font-serif text-savannah-950">{org.name}</p>
               <p className="mt-3 min-h-[58px] text-sm leading-relaxed text-charcoal-600">{org.description}</p>
