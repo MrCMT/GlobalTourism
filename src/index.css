@@ -95,7 +95,7 @@ body { top: 0 !important; }
   background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=2400&q=85') !important;
 }
 .spectacle-site-shell main[data-route="/contact"] > div > section:first-child {
-  background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=2200&q=85') !important;
+  background-image: radial-gradient(ellipse at 78% 30%,rgba(215,173,70,.16),transparent 48%),linear-gradient(115deg,#080d09,#111a11 58%,#080d09) !important;
 }
 .spectacle-site-shell main[data-route="/motherland"] > div > section:first-child {
   background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=2200&q=85') !important;
@@ -140,4 +140,44 @@ body { top: 0 !important; }
 .kenya-inaugural-flare { animation: kenya-inaugural-flare 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .kenya-inaugural-flare { animation: none !important; }
+}
+
+
+/* Cross-device comfort pass: readable content widths, touch targets and responsive social controls. */
+.spectacle-site-shell { width: 100%; min-width: 320px; }
+.spectacle-site-shell main { min-width: 0; }
+.spectacle-site-shell img, .spectacle-site-shell video, .spectacle-site-shell svg { max-width: 100%; }
+.spectacle-site-shell main :where(p,li) { overflow-wrap: anywhere; }
+.spectacle-site-shell main :where(button,a) { touch-action: manipulation; }
+.spectacle-site-shell main :where(input,select,textarea) { max-width: 100%; min-width: 0; font-size: max(16px, 1em); }
+.spectacle-site-shell main :where(.overflow-x-auto) { -webkit-overflow-scrolling: touch; }
+.spectacle-site-shell header.sticky > div > div { gap: clamp(.5rem,1.3vw,1.25rem); }
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] { min-width: 0; }
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] a { white-space: nowrap; }
+.spectacle-site-shell footer a { overflow-wrap: anywhere; }
+@media (max-width: 1279px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 82px; }
+}
+@media (max-width: 767px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 72px; }
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: clamp(126px, 36vw, 154px); width: clamp(126px, 36vw, 154px); }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { max-height: 66px; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] { top: auto; right: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(50%); }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] > div { flex-direction: row; gap: 4px; padding: 5px 7px; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] [writing-mode="vertical-rl"] { writing-mode: horizontal-tb; margin: 0 2px 0 0; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 30px; height: 30px; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a > span:last-child,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button > span { display: none; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] > div > span.my-0\.5 { width: 1px; height: 16px; margin: 0 2px; }
+  .spectacle-site-shell footer { padding-bottom: 5.5rem; }
+}
+@media (max-width: 420px) {
+  .spectacle-site-shell main h1 { overflow-wrap: anywhere; }
+  .spectacle-site-shell main :where(.px-5) { padding-left: 1rem; padding-right: 1rem; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 27px; height: 27px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] { right: 5px; }
 }
