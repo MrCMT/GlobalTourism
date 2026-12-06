@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Mail, MapPin, Phone, Building2, Globe2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Mail, Phone, Building2, Globe2 } from 'lucide-react';
 
 const CONTACT_ITEMS = [
   { icon: Mail, label: 'Email', value: 'info@africaspectacle.com', href: 'mailto:info@africaspectacle.com', note: 'General enquiries and correspondence' },
