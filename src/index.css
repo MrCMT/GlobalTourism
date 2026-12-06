@@ -98,7 +98,7 @@ body { top: 0 !important; }
   background-image: radial-gradient(ellipse at 78% 30%,rgba(215,173,70,.16),transparent 48%),linear-gradient(115deg,#080d09,#111a11 58%,#080d09) !important;
 }
 .spectacle-site-shell main[data-route="/motherland"] > div > section:first-child {
-  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=2200&q=85') !important;
+  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=2200&q=85') !important;
 }
 .spectacle-site-shell main[data-route="/experience"] > div > section:first-child,
 .spectacle-site-shell main[data-route="/discover"] > div > section:first-child {
