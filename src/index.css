@@ -181,3 +181,28 @@ body { top: 0 !important; }
 @media (min-width: 768px) and (max-width: 1279px) {
   .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] { right: 5px; }
 }
+
+
+/* Readability baseline: retain hierarchy while removing micro-sized copy. */
+.spectacle-site-shell main { font-size: 16px; }
+.spectacle-site-shell main p,
+.spectacle-site-shell main li,
+.spectacle-site-shell main label,
+.spectacle-site-shell main small { line-height: 1.65; }
+.spectacle-site-shell main p[class*="text-xs"],
+.spectacle-site-shell main li[class*="text-xs"],
+.spectacle-site-shell main label[class*="text-xs"] { font-size: .875rem; }
+.spectacle-site-shell main p[class*="text-sm"],
+.spectacle-site-shell main li[class*="text-sm"] { font-size: 1rem; }
+.spectacle-site-shell main [class*="text-[8px]"],
+.spectacle-site-shell main [class*="text-[9px]"],
+.spectacle-site-shell main [class*="text-[10px]"] { font-size: .75rem; line-height: 1.45; }
+.spectacle-site-shell header nav a { font-size: .78rem; }
+.spectacle-site-shell footer :where(p,li,a) { font-size: .9rem; line-height: 1.6; }
+.spectacle-site-shell :where(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px) {
+  .spectacle-site-shell main { font-size: 16px; }
+  .spectacle-site-shell main h1 { line-height: 1.08; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 32px; height: 32px; }
+}
