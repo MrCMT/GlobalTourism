@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { label: 'The Migration', to: '/migration' },
   { label: 'Discover Kenya', to: '/discover' },
   { label: 'Motherland', to: '/motherland' },
+  { label: 'Calendar', to: '/calendar' },
   { label: 'Media & Partners', to: '/media', children: [
     { label: 'Media Centre', to: '/media' },
     { label: 'Partners & Sponsors', to: '/partners' },
@@ -40,12 +41,12 @@ export function Navigation() {
       scrolled ? 'bg-[#080b08]/96 shadow-xl shadow-black/35 backdrop-blur-2xl' : 'bg-[#080b08]/98 backdrop-blur-xl'
     }`}>
       <div className="mx-auto max-w-[1600px] px-3 sm:px-5 2xl:px-10">
-        <div className="flex min-h-[88px] items-center justify-between gap-4">
-          <Link to="/" className="group flex shrink-0 items-center" aria-label="Africa Spectacle home">
-            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow h-auto w-[148px] sm:w-[164px] 2xl:w-[178px]" />
+        <div className="flex min-h-[100px] items-center justify-between gap-4">
+          <Link to="/" className="group flex w-[178px] shrink-0 items-center sm:w-[190px] 2xl:w-[205px]" aria-label="Africa Spectacle home">
+            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow block h-auto max-h-[104px] w-full object-contain" />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-3 2xl:gap-4 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative py-3">
                 <NavLink to={item.to} className={linkClass}>{item.label}</NavLink>
