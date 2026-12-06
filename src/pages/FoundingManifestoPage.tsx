@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Heart, Leaf, Sparkles, Building2, Compass, PartyPopper } from 'lucide-react';
 
 const migrationImage = 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000';
-const womenImage = 'https://images.unsplash.com/photo-1587751544229-1a13176e5d63?auto=format&fit=crop&w=1800&q=80';
+const womenImage = 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85';
 
 const PILLARS = [
   { icon: Leaf, title: 'Nature & the Living Planet', text: 'Wildlife, oceans, forests, rivers, mountains and natural systems — the living wonders that connect every generation and every nation.' },
