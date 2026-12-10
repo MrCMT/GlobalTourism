@@ -206,3 +206,33 @@ body { top: 0 !important; }
   .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
   .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 32px; height: 32px; }
 }
+
+
+/* Global editorial typography: one dependable reading system across every route. */
+:root {
+  --spectacle-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --spectacle-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --spectacle-text-body: 1rem;
+  --spectacle-text-support: .9375rem;
+  --spectacle-text-meta: .75rem;
+}
+html, body, button, input, select, textarea { font-family: var(--spectacle-font-body); }
+.spectacle-site-shell main { font-family: var(--spectacle-font-body); font-size: var(--spectacle-text-body); }
+.spectacle-site-shell main :where(p, li, label, input, select, textarea) { font-size: var(--spectacle-text-body); line-height: 1.7; }
+.spectacle-site-shell main :where(p, li)[class*="text-sm"] { font-size: var(--spectacle-text-body); }
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-xs"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[8px]"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[9px]"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[10px]"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[11px]"] { font-size: var(--spectacle-text-meta); line-height: 1.5; }
+.spectacle-site-shell main :where(h1, h2, h3, h4) { font-family: var(--spectacle-font-display); text-wrap: balance; }
+.spectacle-site-shell main :where(p, li) { max-width: 75ch; }
+.spectacle-site-shell main :where(.spectacle-eyebrow) { font-family: var(--spectacle-font-body); font-size: .75rem; line-height: 1.45; letter-spacing: .16em; }
+@media (max-width: 640px) {
+  .spectacle-site-shell main :where(p, li) { line-height: 1.7; }
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-xs"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[8px]"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[9px]"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[10px]"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[11px]"] { font-size: .75rem; }
+}
