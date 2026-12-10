@@ -41,7 +41,7 @@ const EMPTY_FORM: FormState = {
 };
 
 const PATHWAYS: { value: ApplicationType; label: string; description: string }[] = [
-  { value: 'visitor', label: 'Visitor', description: 'Individuals, families, schools, groups and international visitors.' },
+  { value: 'visitor', label: 'Visitor enquiry', description: 'General questions and group participation enquiries. For a Saturday attendance request, use the Attend page.' },
   { value: 'partner', label: 'Partner', description: 'Tourism operators, accommodation, transport, conservation and service providers.' },
   { value: 'sponsor', label: 'Sponsor', description: 'Companies, brands, foundations and prospective commercial supporters.' },
   { value: 'media', label: 'Media', description: 'Broadcasters, journalists, production teams, photographers and creators.' },
@@ -146,7 +146,7 @@ export function ParticipationPage() {
           <Link to="/attend" className="inline-flex items-center gap-2 text-sm text-sand-200 hover:text-gold-200"><ArrowLeft className="h-4 w-4" /> Participation information</Link>
           <p className="mt-8 text-xs font-semibold uppercase tracking-[.3em] text-gold-300">AFRICA SPECTACLE · INAUGURAL 2027</p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Make a contribution to AFRICA SPECTACLE.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Use this form to express interest as a partner, sponsor, media organisation or institution. Visitor attendance requests are handled separately through the Attend page.</p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Use this form for general visitor enquiries and proposals from partners, sponsors, media organisations and institutions. For a Saturday attendance request, use the dedicated Attend page.</p>
           <p className="mt-5 text-sm text-gold-100">An independent platform founded in Africa, with its inaugural public experience in Kenya in July 2027.</p>
         </div>
       </section>
