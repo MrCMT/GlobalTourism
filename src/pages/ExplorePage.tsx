@@ -12,12 +12,12 @@ export function ExplorePage() {
             Explore the Migration
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-sand-50 text-balance max-w-3xl">
-            Follow the greatest overland journey on Earth
+            The seasonal journey of the Serengeti–Mara migration
           </h1>
           <p className="mt-5 max-w-2xl text-sand-100/85 leading-relaxed">
-            The map below shows the Serengeti–Mara ecosystem and the broad seasonal rhythm of the
-            migration. Explore the layers, select a phase, and read what makes each stage of the
-            cycle extraordinary.
+            Explore the shared Serengeti–Mara ecosystem and the broad seasonal patterns of the Great
+            Wildebeest Migration. Select a phase to understand how rainfall, pasture and water
+            shape this annual movement.
           </p>
         </div>
       </section>
