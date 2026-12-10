@@ -6,6 +6,7 @@ import type { Species } from '../../services/intelligence/intelligence';
 
 const CATEGORY_META: Record<Species['category'], { label: string; icon: typeof Bird; cls: string }> = {
   'migratory-herd': { label: 'Migratory herd', icon: Compass, cls: 'bg-gold-50 border-gold-300 text-gold-700' },
+  'seasonal-grazer': { label: 'Seasonal grazer', icon: Bird, cls: 'bg-earth-50 border-earth-300 text-earth-700' },
   predator: { label: 'Predator', icon: Bird, cls: 'bg-earth-50 border-earth-300 text-earth-700' },
   resident: { label: 'Resident', icon: Users, cls: 'bg-savannah-50 border-savannah-200 text-savannah-700' },
 };
@@ -65,15 +66,15 @@ export function SpeciesPage() {
                     </div>
                   )}
 
-                  {sp.population_note && (
+                  {sp.evidence_note && (
                     <div className="mt-4 border-t border-savannah-100 pt-4">
                       <p className="text-xs font-semibold uppercase tracking-wider text-earth-700 mb-1">
-                        Population context
+                        Evidence & context
                       </p>
-                      <p className="text-sm text-charcoal-700 leading-relaxed">{sp.population_note}</p>
-                      {sp.population_source && (
+                      <p className="text-sm text-charcoal-700 leading-relaxed">{sp.evidence_note}</p>
+                      {sp.source_name && (
                         <p className="mt-2 text-xs text-charcoal-500 italic leading-relaxed">
-                          Source: {sp.population_source}
+                          Source: {sp.source_name}
                         </p>
                       )}
                     </div>
