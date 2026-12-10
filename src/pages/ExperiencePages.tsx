@@ -127,6 +127,68 @@ export function GreatExperiencePage() {
             </article>
           ))}
         </div>
+
+        <section id="kenya-moment" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-[#101810] text-[#f8f0dc] shadow-xl">
+          <div className="relative isolate overflow-hidden px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+            <div className="absolute right-0 top-0 -z-10 h-72 w-72 translate-x-1/4 -translate-y-1/4 rounded-full bg-gold-400/10 blur-3xl" />
+            <p className="text-xs font-extrabold uppercase tracking-[.24em] text-gold-300">Saturday · 24 July 2027 · THE GRAND SPECTACLE</p>
+            <p className="mt-5 text-sm font-bold uppercase tracking-[.2em] text-sand-100/65">The signature presentation</p>
+            <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">THE KENYA <span className="spectacle-gold-text">MOMENT.</span></h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sand-100/85 sm:text-xl">Fifteen minutes to experience Kenya. One minute for the world to witness it together.</p>
+            <div className="mt-9 grid gap-4 sm:grid-cols-2">
+              <div className="border border-gold-300/35 bg-white/[.045] p-6">
+                <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The Kenya experience</p>
+                <p className="mt-2 font-serif text-5xl tabular-nums">15<span className="ml-2 text-lg">MIN</span></p>
+                <p className="mt-3 text-sm leading-relaxed text-sand-100/75">A continuous cinematic and live presentation of Kenya’s natural wonders, places, people, creativity and future.</p>
+              </div>
+              <div className="border border-white/20 bg-white/[.045] p-6">
+                <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The global live moment</p>
+                <p className="mt-2 font-serif text-5xl tabular-nums">01<span className="ml-2 text-lg">MIN</span></p>
+                <p className="mt-3 text-sm leading-relaxed text-sand-100/75">One synchronised live window designed to carry the moment beyond Kenya and invite the world to witness it together.</p>
+              </div>
+            </div>
+            <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6">
+              <div><p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">One continuous presentation</p><p className="mt-1 font-serif text-3xl sm:text-4xl">16 minutes. One Kenya.</p></div>
+              <p className="max-w-sm text-sm leading-relaxed text-sand-100/65">The global minute is conceived as a shared live broadcast moment, not simply a recording of the stage programme.</p>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 px-6 py-9 sm:px-10 lg:px-14">
+            <div className="mb-7 max-w-3xl">
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">15 minutes · Five movements</p>
+              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">A journey through Kenya.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-sand-100/70">Five connected movements, each three minutes long, build one story. The Great Migration is the natural heartbeat; Kenya’s people and possibilities reveal the wider country.</p>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+              {[
+                { number: '01', duration: '03 MIN', title: 'The Land of Wonders', text: 'The Great Migration, the Mara, wildlife and the extraordinary natural heritage of Kenya.' },
+                { number: '02', duration: '03 MIN', title: 'A Country of Many Worlds', text: 'Mountains, lakes, forests, deserts, coastlines, cities and places beyond the familiar.' },
+                { number: '03', duration: '03 MIN', title: 'The People Who Make Kenya', text: 'Communities, generations, heritage, music, dance, fashion, hospitality and everyday life.' },
+                { number: '04', duration: '03 MIN', title: 'The Hands That Build Tomorrow', text: 'Agriculture, food, craftsmanship, enterprise, technology, design and innovation.' },
+                { number: '05', duration: '03 MIN', title: 'The Spirit of Kenya', text: 'A unifying expression of Kenyan creativity, pride, movement and invitation to the world.' },
+              ].map((chapter) => (
+                <article key={chapter.number} className="flex flex-col border border-white/15 bg-white/[.035] p-5">
+                  <div className="flex items-center justify-between gap-2"><span className="font-serif text-3xl text-gold-300">{chapter.number}</span><span className="text-[10px] font-extrabold tracking-[.16em] text-sand-100/55">{chapter.duration}</span></div>
+                  <h4 className="mt-5 font-serif text-xl leading-snug text-sand-50">{chapter.title}</h4>
+                  <p className="mt-3 text-sm leading-relaxed text-sand-100/70">{chapter.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-6 border-t border-white/10 bg-[#0a100b] px-6 py-9 sm:px-10 md:grid-cols-[.8fr_1.2fr] md:items-center lg:px-14">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The final minute · 01:00</p>
+              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya meets the world.</h3>
+            </div>
+            <p className="text-base leading-relaxed text-sand-100/75">The presentation moves from Kenya’s story to a synchronised global invitation: one shared minute, carried live beyond the venue, bringing the physical audience and international viewers into the same moment. It closes with the AFRICA SPECTACLE identity and its invitation to witness Africa.</p>
+          </div>
+          <div className="border-t border-gold-300/25 bg-[#d6b45f] px-6 py-5 text-center text-[#172116] sm:px-10">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em]">AFRICA SPECTACLE</p>
+            <p className="mt-1 font-serif text-2xl sm:text-3xl">THE WORLD COMES TO WITNESS AFRICA.</p>
+          </div>
+        </section>
+
         <div className="mt-14">
           <SectionHeading eyebrow="Published programme" title="Confirmed activities" text="Only activities formally published by the event team appear in this section." />
           {programme.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : programme.error ? <EmptyPublicState title="Programme information unavailable" text="Programme information is temporarily unavailable. Please try again later." /> : programme.data?.length ? (
