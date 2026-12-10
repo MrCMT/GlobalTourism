@@ -28,13 +28,13 @@ export function HomePage() {
       <EventHero />
       <section className="relative z-10 border-y border-[#c7a45d]/35 bg-[#0b100c] text-[#f8f0dc]">
         <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-5 gap-y-8 px-5 py-9 sm:px-10 lg:grid-cols-5 lg:gap-7 lg:px-16 lg:py-11">
-          {PILLARS.map(({ icon: Icon, title, text }) => <div key={title} className="flex items-start gap-3"><span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-gold-300/50 text-gold-300"><Icon className="h-4 w-4" strokeWidth={1.5}/></span><div><h2 className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-gold-200 sm:text-[10px]">{title}</h2><p className="mt-2 text-[11px] leading-relaxed text-sand-100/65">{text}</p></div></div>)}
+          {PILLARS.map(({ icon: Icon, title, text }) => <div key={title} className="flex items-start gap-3"><span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-gold-300/50 text-gold-300"><Icon className="h-4 w-4" strokeWidth={1.5}/></span><div><h2 className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-gold-200 sm:text-[10px]">{title}</h2><p className="mt-2 text-sm leading-relaxed text-sand-100/75">{text}</p></div></div>)}
         </div>
       </section>
 
       <section className="bg-[#111810] px-5 pb-20 pt-16 text-[#f8f0dc] sm:px-10 lg:pb-28 lg:pt-24" aria-labelledby="visual-stories-heading">
         <div className="mx-auto max-w-[1320px]">
-          <p className="spectacle-eyebrow text-gold-300">A continent alive with wonder</p>
+          <p className="spectacle-eyebrow text-gold-300">AFRICA SPECTACLE</p>
           <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <h2 id="visual-stories-heading" className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Some journeys are<br/><span className="spectacle-gold-text">felt, not just seen.</span></h2>
             <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">A first glimpse of the natural wonders, cultures and people AFRICA SPECTACLE brings to the world.</p>
@@ -60,7 +60,7 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-[#f7f2e8] px-5 py-20 sm:px-10 lg:py-28">
         <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
         <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-          <div><p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p><h2 className="mt-5 font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">The world comes<br/><span className="spectacle-gold-text">to witness Africa.</span></h2></div>
+          <div><p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p><h2 className="mt-5 font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">THE WORLD COMES<br/><span className="spectacle-gold-text">TO WITNESS AFRICA.</span></h2></div>
           <div className="max-w-2xl">
             <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE is a global celebration of Africa’s extraordinary nature, people, cultures, destinations, creativity and possibilities. It brings the world together to discover, experience and celebrate the richness of an entire continent.</p>
             <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the permanent founding home. The 2027 inaugural edition opens the stage for this continental celebration, with the Great Migration among its signature natural experiences.</p>
@@ -84,7 +84,7 @@ export function HomePage() {
             <h2 className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Kenya opens the stage.<br/><span className="spectacle-gold-text">Africa tells its story.</span></h2>
 
           </div>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience is planned across 23–25 July 2027, with one defining public day: Saturday, 24 July — THE GRAND SPECTACLE. Friday is THE INAUGURAL — THE WORLD IS INVITED. Sunday is THE LEGACY — THE STORY CONTINUES.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The venue, safe capacity, permissions, partners and detailed programme remain subject to assessment and formal confirmation. Registration is not permission to enter a protected area. Protected-area access remains subject to the relevant authorities and applicable permits.</p><Link to="/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience takes place across 23–25 July 2027: THE INAUGURAL on Friday, THE GRAND SPECTACLE on Saturday and THE LEGACY on Sunday.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The Great Wildebeest Migration is a defining natural centrepiece within a wider experience of Kenya’s landscapes, people, cultures and possibilities.</p><Link to="/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
         </div>
       </section>
     </div>
