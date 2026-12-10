@@ -30,21 +30,21 @@ export function SocialDock() {
   };
 
   return (
-    <aside aria-label="AFRICA SPECTACLE social media" className="fixed right-1.5 top-1/2 z-[60] -translate-y-1/2 sm:right-2">
-      <div className="flex flex-col items-center gap-1 rounded-full border border-[#d7ad46]/45 bg-[#09100c]/95 p-1 shadow-[0_12px_40px_rgba(0,0,0,.42)] backdrop-blur-xl sm:gap-1.5 sm:p-1.5">
-        <span className="mb-0.5 px-1 text-[8px] font-extrabold uppercase tracking-[.16em] text-[#e9c66f] [writing-mode:vertical-rl]">Follow</span>
+    <aside aria-label="AFRICA SPECTACLE social media" className="fixed right-1 top-1/2 z-[60] -translate-y-1/2 sm:right-1.5">
+      <div className="flex flex-col items-center gap-0.5 rounded-full border border-[#d7ad46]/40 bg-[#09100c]/95 p-0.5 shadow-[0_8px_24px_rgba(0,0,0,.36)] backdrop-blur-xl sm:gap-1 sm:p-1">
+        <span className="mb-0.5 px-0.5 text-[7px] font-extrabold uppercase tracking-[.12em] text-[#e9c66f] [writing-mode:vertical-rl]">Follow</span>
         {SOCIALS.map(({ name, key, color, icon: Icon, mark }) => { const href = socialUrls[key] ?? ''; return (
           <a key={name} href={href || undefined} aria-label={href ? `Follow AFRICA SPECTACLE on ${name}` : `${name} profile coming soon`} title={href ? `Follow on ${name}` : `${name} · profile coming soon`} aria-disabled={!href} onClick={event => { if (!href) event.preventDefault(); }} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined}
-            className={`group/social relative flex h-8 w-8 items-center justify-center rounded-full text-white shadow-sm transition duration-200 sm:h-9 sm:w-9 ${href ? 'hover:-translate-y-0.5 hover:brightness-110' : 'cursor-default opacity-90'}`}
+            className={`group/social relative flex h-6 w-6 items-center justify-center rounded-full text-white shadow-sm transition duration-200 sm:h-7 sm:w-7 ${href ? 'hover:-translate-y-0.5 hover:brightness-110' : 'cursor-default opacity-90'}`}
             style={{ background: color }}>
-            {Icon ? <Icon className="h-4 w-4" strokeWidth={2.2} aria-hidden="true"/> : <span className="text-base font-bold" aria-hidden="true">{mark}</span>}
+            {Icon ? <Icon className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true"/> : <span className="text-sm font-bold" aria-hidden="true">{mark}</span>}
             <span className="pointer-events-none absolute right-full mr-2 translate-x-1 whitespace-nowrap rounded-md border border-[#d7ad46]/30 bg-[#0b100c] px-3 py-2 text-xs font-semibold text-[#f7e7ad] opacity-0 shadow-lg transition group-hover/social:translate-x-0 group-hover/social:opacity-100">{href ? `Follow ${name}` : `${name} · coming soon`}</span>
           </a>
         ); })}
-        <span className="my-0.5 h-px w-4 bg-[#d7ad46]/40" />
+        <span className="my-0.5 h-px w-3 bg-[#d7ad46]/40" />
         <button type="button" onClick={sharePage} aria-label="Share AFRICA SPECTACLE" title="Share this page"
           className="group/share relative flex h-8 w-8 items-center justify-center rounded-full bg-[#c99d42] text-[#11170f] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#f0d58c] sm:h-9 sm:w-9">
-          <Share2 className="h-4 w-4" aria-hidden="true"/>
+          <Share2 className="h-3.5 w-3.5" aria-hidden="true"/>
           <span className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md border border-[#d7ad46]/30 bg-[#0b100c] px-3 py-2 text-xs font-semibold text-[#f7e7ad] opacity-0 shadow-lg transition group-hover/share:opacity-100">Share this page</span>
         </button>
         {shareStatus && <span role="status" aria-live="polite" className="absolute right-full mr-2 whitespace-nowrap rounded-md bg-[#0b100c] px-3 py-2 text-xs text-[#f7e7ad]">{shareStatus}</span>}
