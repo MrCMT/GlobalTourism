@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { ArrowRight, MessageCircle, Minus, Send, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Send, Sparkles, X } from 'lucide-react';
 import { supabase } from '../../services/supabase/client';
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string; id: string };
