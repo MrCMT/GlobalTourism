@@ -7,8 +7,6 @@ import type { Species } from '../../services/intelligence/intelligence';
 const CATEGORY_META: Record<Species['category'], { label: string; icon: typeof Bird; cls: string }> = {
   'migratory-herd': { label: 'Migratory herd', icon: Compass, cls: 'bg-gold-50 border-gold-300 text-gold-700' },
   'seasonal-grazer': { label: 'Seasonal grazer', icon: Bird, cls: 'bg-earth-50 border-earth-300 text-earth-700' },
-  predator: { label: 'Predator', icon: Bird, cls: 'bg-earth-50 border-earth-300 text-earth-700' },
-  resident: { label: 'Resident', icon: Users, cls: 'bg-savannah-50 border-savannah-200 text-savannah-700' },
 };
 
 export function SpeciesPage() {
