@@ -41,6 +41,47 @@ export function FoundingManifestoPage() {
       </div>
     </section>
 
+    <section className="bg-[#0b100c] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-28" aria-labelledby="why-the-world-gathers">
+      <div className="mx-auto max-w-[1320px]">
+        <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#d7ad46]">The question behind the founding</p>
+        <h2 id="why-the-world-gathers" className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">The world knows how to gather around a great shared experience. <span className="spectacle-gold-text">What will bring the world together for Africa?</span></h2>
+        <p className="mt-7 max-w-4xl text-base leading-[1.9] text-white/75 sm:text-lg">Look at the occasions that have become part of the global calendar. They are different in character, but each gives millions of people a recognisable reason to pay attention, participate, travel, connect and return. They turn a shared human passion into a global occasion.</p>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { name: 'THE FIFA WORLD CUP', idea: 'Football becomes a meeting point for nations.', meaning: 'A shared competition, national identity and a global audience.' },
+            { name: 'THE OLYMPIC GAMES', idea: 'Sport becomes a celebration of human possibility.', meaning: 'Athletes, countries and audiences meet around excellence and participation.' },
+            { name: 'GLOBAL MARATHONS', idea: 'A city and a distance become an invitation to the world.', meaning: 'Runners and supporters travel to take part in a recognisable annual occasion.' },
+            { name: 'WORLD RALLY & CULTURAL FESTIVALS', idea: 'Place, performance and spectacle become international experiences.', meaning: 'Distinctive landscapes, creativity and live experiences attract audiences across borders.' },
+          ].map((example, index) => <article key={example.name} className="flex min-h-[260px] flex-col border border-white/15 bg-white/[.035] p-6">
+            <p className="text-[10px] font-extrabold tracking-[.2em] text-[#d7ad46]">0{index + 1} / GLOBAL REFERENCE</p>
+            <h3 className="mt-6 font-serif text-2xl leading-tight text-white">{example.name}</h3>
+            <p className="mt-4 text-base font-semibold leading-relaxed text-[#f0d38b]">{example.idea}</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/60">{example.meaning}</p>
+          </article>)}
+        </div>
+
+        <div className="mt-14 grid gap-8 border-y border-[#d7ad46]/35 py-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+          <div><p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#d7ad46]">The founding question</p><h3 className="mt-4 font-serif text-5xl leading-[1.05] sm:text-7xl">WHY NOT<br/><span className="spectacle-gold-text">AFRICA?</span></h3></div>
+          <div className="space-y-5 text-base leading-[1.9] text-white/75">
+            <p>Africa has the ingredients for an extraordinary global occasion: the Great Migration and other natural wonders; extraordinary wildlife and landscapes; ancient and living cultures; music, food, creativity and sport; communities, enterprise, innovation and human achievement.</p>
+            <p>Yet these stories are often encountered separately — through individual destinations, national campaigns, wildlife documentaries, cultural events and tourism experiences. The opportunity is to connect them through one enduring African identity and a recognisable recurring occasion.</p>
+            <p className="font-serif text-2xl leading-relaxed text-[#f1d58b]">Not another event borrowing someone else’s model. An African-founded global property, built around the things only Africa can bring together.</p>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-5 border-l-2 border-[#d7ad46] pl-6 sm:pl-8">
+          <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#d7ad46]">The answer · AFRICA SPECTACLE</p>
+          <p className="max-w-5xl font-serif text-3xl leading-tight sm:text-5xl">A recurring global occasion through which the world can witness, experience and celebrate Africa — its living planet, its people, its cultures and its possibilities.</p>
+          <p className="max-w-3xl text-sm leading-relaxed text-white/60">The global properties above are reference points for recognition, participation and continuity — not templates to copy. AFRICA SPECTACLE must earn its own identity, partnerships, audience and place in the world.</p>
+        </div>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link to="/experience" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">See the first chapter · Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link>
+          <Link to="/migration" className="inline-flex items-center gap-3 border border-white/35 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white hover:border-[#f4dc91] hover:text-[#f4dc91]">Discover the Great Migration <ArrowUpRight className="h-4 w-4"/></Link>
+        </div>
+      </div>
+    </section>
+
     <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
       <p className="spectacle-eyebrow">The founding proposition</p>
       <h2 className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">A continent of extraordinary natural and human achievement.</h2>
