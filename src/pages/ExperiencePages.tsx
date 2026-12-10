@@ -93,8 +93,8 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
 
 const DAYS = [
   { day: 'FRIDAY · 23 JULY', title: 'THE INAUGURAL', body: 'THE WORLD IS INVITED', items: ['Official opening', 'Inaugural address', 'International and institutional welcome'] },
-  { day: 'SATURDAY · 24 JULY', title: 'THE GRAND SPECTACLE', body: 'THE WORLD COMES ALIVE', items: ['Kenya’s natural and cultural heritage', 'Special programme: innovation, enterprise and creative expression', 'Food, live county stories and the global Kenya Moment'] },
-  { day: 'SUNDAY · 25 JULY', title: 'THE LEGACY', body: 'THE STORY CONTINUES', items: ['Legacy and partner engagements', 'Selected cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'] },
+  { day: 'SATURDAY · 24 JULY', title: 'THE GRAND SPECTACLE', body: 'THE WORLD COMES ALIVE', items: ['Kenya’s natural and cultural heritage', 'Food, creativity and contemporary expression', 'Enterprise, innovation and the people shaping Kenya'] },
+  { day: 'SUNDAY · 25 JULY', title: 'THE LEGACY', body: 'THE STORY CONTINUES', items: ['Relationships and selected engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'] },
 ];
 
 export function GreatExperiencePage() {
