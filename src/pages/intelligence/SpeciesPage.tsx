@@ -1,4 +1,4 @@
-import { Bird, Compass, Users } from 'lucide-react';
+import { Bird, Compass } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { LoadingState, ErrorState, EmptyState } from '../../components/common/States';
 import { useSpecies } from '../../hooks/useIntelligence';
