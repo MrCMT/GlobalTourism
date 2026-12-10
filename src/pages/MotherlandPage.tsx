@@ -3,14 +3,18 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
+const storageImage = (path: string) =>
+  `https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/${path}`;
+
 const images = {
-  hero: 'https://images.unsplash.com/photo-1761124739046-fa01930fd5fb?auto=format&fit=crop&w=2400&q=88',
-  generations: 'https://images.unsplash.com/photo-1708592190055-b9a311e4fcd0?auto=format&fit=crop&w=1800&q=88',
-  culture: 'https://images.unsplash.com/photo-1528466829416-7c2576152a09?auto=format&fit=crop&w=1800&q=88',
-  builders: 'https://images.unsplash.com/photo-1707811179851-c1f93698ad46?auto=format&fit=crop&w=1800&q=88',
-  future: 'https://images.unsplash.com/photo-1766297246958-b6ca17b56fb7?auto=format&fit=crop&w=1800&q=88',
-  science: 'https://images.unsplash.com/photo-1655814563963-0fe0a7d6c279?auto=format&fit=crop&w=1800&q=88',
-  nature: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88',
+  hero: storageImage('motherland-hero.webp'),
+  mothers: storageImage('mothers.jpeg'),
+  generations: storageImage('generations.webp'),
+  culture: storageImage('culture.webp'),
+  builders: storageImage('builders.webp'),
+  future: storageImage('tomorrow.webp'),
+  science: storageImage('humanity.webp'),
+  nature: storageImage('nature.jpeg'),
 };
 
 const chapters = [
@@ -78,7 +82,7 @@ export function MotherlandPage() {
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] border-l border-[#d4b16c]/25 lg:block">
           <div className="grid h-full grid-cols-2 grid-rows-2 gap-px opacity-80">
             <EditorialImage src={images.generations} alt="Women working together outdoors" className="row-span-2 min-h-0" />
-            <EditorialImage src={images.science} alt="A woman working in a scientific setting" className="min-h-0" />
+            <EditorialImage src={images.mothers} alt="A mother and child sharing a close moment" className="min-h-0" />
             <EditorialImage src={images.culture} alt="A woman artisan at work" className="min-h-0" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#10140f]/75" />
@@ -145,7 +149,7 @@ export function MotherlandPage() {
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <EditorialImage src={images.builders} alt="Women contributing to food production and agriculture" className="aspect-[5/4]" />
-            <EditorialImage src={images.science} alt="A woman working with scientific equipment" className="aspect-[5/4]" />
+            <EditorialImage src={images.science} alt="Women from different backgrounds sharing a moment of solidarity" className="aspect-[5/4]" />
             <EditorialImage src={images.culture} alt="A woman artisan shaping a creative work" className="aspect-[5/4]" />
           </div>
           <p className="mt-10 font-serif text-2xl leading-relaxed text-[#f0d58e] sm:text-3xl">The strength of a nation is also found in the women who build it.</p>
@@ -180,7 +184,7 @@ export function MotherlandPage() {
           <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <EditorialImage src={images.hero} alt="A group of women sharing a moment together" className="aspect-[4/5]" />
             <EditorialImage src={images.culture} alt="A woman expressing creativity through craft" className="aspect-[4/5]" />
-            <EditorialImage src={images.science} alt="A woman working in a scientific environment" className="aspect-[4/5]" />
+            <EditorialImage src={images.science} alt="Women from different backgrounds sharing a moment of solidarity" className="aspect-[4/5]" />
             <EditorialImage src={images.future} alt="A woman looking toward new possibilities" className="aspect-[4/5]" />
           </div>
           <p className="mt-12 text-center font-serif text-3xl leading-tight text-[#705528] sm:text-4xl">Every woman has a story. Every story deserves dignity.</p>
