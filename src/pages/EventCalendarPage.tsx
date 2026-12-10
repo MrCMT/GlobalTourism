@@ -17,14 +17,14 @@ const EVENT_DAYS = [
     label: 'THE GRAND SPECTACLE',
     title: 'THE WORLD COMES ALIVE',
     description: 'The defining public experience: Kenya’s natural wonders, cultures, food, creativity, enterprise and innovation brought together on one shared stage.',
-    points: ['Kenya’s natural and cultural worlds', 'Food, creativity, enterprise and innovation', 'Special performances and a shared Kenya Moment'],
+    points: ['Kenya’s natural and cultural worlds', 'Food, creativity, enterprise and innovation', 'A shared public experience'],
   },
   {
     date: 'Sunday · 25 July 2027',
     label: 'THE LEGACY',
     title: 'THE STORY CONTINUES',
     description: 'A considered continuation focused on relationships, selected engagements and the enduring work of connecting Africa with the world.',
-    points: ['Selected partner and institutional engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'],
+    points: ['Relationships and selected engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'],
   },
 ];
 
@@ -90,7 +90,7 @@ export function EventCalendarPage() {
 
       <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-10">
         <div className="grid gap-6 md:grid-cols-3">
-          <article className="border border-[#ded3bb] bg-white p-6"><Globe2 className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">The Kenya Moment</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A shared moment of connection, bringing people at the Kenya experience together with participants joining from across the country and around the world.</p></article>
+          <article className="border border-[#ded3bb] bg-white p-6"><Globe2 className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">A shared national stage</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A platform for Kenya’s regions, communities and contributors to present the country’s many landscapes, traditions and contemporary achievements.</p></article>
           <article className="border border-[#ded3bb] bg-white p-6"><Utensils className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">Kenya, Beyond What You Know</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A window into the places, people, food, culture, agriculture, creativity and enterprise that make Kenya a country of many worlds.</p></article>
           <article className="border border-[#ded3bb] bg-white p-6"><Sparkles className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">The Grand Spectacle</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">An original creative culmination bringing together Kenya’s stories, artistic expression and the spirit of a shared national moment.</p></article>
         </div>
