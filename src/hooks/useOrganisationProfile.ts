@@ -11,6 +11,7 @@ export interface OrganisationProfile {
   website: string | null;
   official_email: string | null;
   official_phone: string | null;
+  phone_numbers: string[];
   description: string | null;
   profile_tagline: string | null;
   logo_url: string | null;
@@ -24,7 +25,7 @@ export function useOrganisationProfile() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('organisations')
-        .select('id, legal_name, trading_name, town, physical_address, postal_address, website, official_email, official_phone, description, profile_tagline, logo_url, profile_slug, social_links')
+        .select('id, legal_name, trading_name, town, physical_address, postal_address, website, official_email, official_phone, phone_numbers, description, profile_tagline, logo_url, profile_slug, social_links')
         .eq('is_platform_profile', true)
         .maybeSingle();
       if (error) throw error;
