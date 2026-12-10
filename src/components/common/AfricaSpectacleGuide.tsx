@@ -72,8 +72,8 @@ export function AfricaSpectacleGuide() {
             <p className="truncate text-xs font-extrabold uppercase tracking-[.12em]">AFRICA SPECTACLE AI GUIDE</p>
             <p className="mt-1 text-xs text-white/60">Discover the continent. Explore the experience.</p>
           </div>
+          {!minimized && <button type="button" onClick={() => { setOpen(false); setMinimized(false); }} className="rounded-md p-2 text-white/75 hover:bg-white/10 hover:text-white" aria-label="Close guide" title="Close"><X className="h-4 w-4" /></button>}
           <button type="button" onClick={() => setMinimized((value) => !value)} className="rounded-md p-2 text-white/75 hover:bg-white/10 hover:text-white" aria-label={minimized ? 'Expand guide' : 'Minimise guide'} title="Minimise to the right edge"><ArrowRight className="h-4 w-4" /></button>
-          <button type="button" onClick={() => { setOpen(false); setMinimized(false); }} className="rounded-md p-2 text-white/75 hover:bg-white/10 hover:text-white" aria-label="Close guide" title="Close"><X className="h-4 w-4" /></button>
         </header>
 
         <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
