@@ -92,9 +92,9 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
 }
 
 const DAYS = [
-  { day: 'Friday', title: 'Official Inaugural Opening', body: 'The formal opening of the inaugural Kenya Spectacle, welcoming Kenyan communities and international guests into three days of celebration.', items: ['Official opening ceremony and national welcome', 'Migration storytelling and conservation experiences', 'International media and global broadcast moments'] },
-  { day: 'Saturday', title: 'The Great Kenya Spectacle', body: 'The flagship mass-gathering day, designed around an ambition to welcome 50,000 people into a major celebration of Kenya, the Great Migration, culture and enterprise.', items: ['A 50,000-person attendance ambition, subject to venue and safety approvals', 'Headline national festival, culture, music, food and family experiences', 'Agriculture, innovation, tourism and investment showcases'] },
-  { day: 'Sunday', title: 'Official Closing Celebration', body: 'The formal closing of the inaugural event, celebrating communities, visitors, conservation partners and the shared experience.', items: ['Official closing ceremony and celebration', 'County and community showcases', 'A final invitation to explore and stay longer in Kenya'] },
+  { day: 'FRIDAY · 23 JULY', title: 'THE INAUGURAL', body: 'THE WORLD IS INVITED', items: ['Official opening', 'Inaugural address', 'International and institutional welcome'] },
+  { day: 'SATURDAY · 24 JULY', title: 'THE GRAND SPECTACLE', body: 'THE WORLD COMES ALIVE', items: ['Kenya’s natural and cultural heritage', 'Special programme: innovation, enterprise and creative expression', 'Food, live county stories and the global Kenya Moment'] },
+  { day: 'SUNDAY · 25 JULY', title: 'THE LEGACY', body: 'THE STORY CONTINUES', items: ['Legacy and partner engagements', 'Selected cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'] },
 ];
 
 export function GreatExperiencePage() {
@@ -109,9 +109,9 @@ export function GreatExperiencePage() {
 
   return (
     <div>
-      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="Three days. One country. A world of experiences." lede="The Great Kenya Experience is conceived as a national and global gathering around the Great Migration — and a wider invitation to discover Kenya's people, culture, landscapes, productive economy and possibilities." />
+      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="THE KENYA EXPERIENCE presents Kenya’s natural heritage, people, cultures, innovation and enterprise to national and international audiences." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <StatusNote><strong>Programme status: in development.</strong> The founding model connects a Nairobi flagship festival, authorised Mara-region experiences, county participation and a global digital stage. The 23–25 July 2027 dates are fixed. The specific Nairobi venue, performers, partners, access arrangements and individual activities will be published after formal confirmation.</StatusNote>
+        <StatusNote><strong>Programme in development.</strong> The three-day framework has one flagship public day: Saturday, 24 July 2027. Venue, capacity, partners and programme details remain subject to confirmation.</StatusNote>
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {DAYS.map((day) => (
             <article key={day.day} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
@@ -122,7 +122,7 @@ export function GreatExperiencePage() {
               <div className="p-6">
                 <p className="text-sm leading-relaxed text-charcoal-600">{day.body}</p>
                 <ul className="mt-5 space-y-3">{day.items.map((item) => <li key={item} className="flex gap-2 text-sm text-charcoal-700"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />{item}</li>)}</ul>
-                <span className="mt-6 inline-flex rounded-full border border-gold-300 bg-gold-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-earth-700">Proposed framework</span>
+                <span className="mt-6 inline-flex rounded-full border border-gold-300 bg-gold-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-earth-700">Proposed</span>
               </div>
             </article>
           ))}
