@@ -40,7 +40,7 @@ export function BulletinsPage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No bulletins published yet"
-            description="Bulletins will appear here as the Intelligence Centre publishes them."
+            description="No official intelligence bulletins are currently published."
           />
         ) : (
           <div className="max-w-3xl space-y-6">
