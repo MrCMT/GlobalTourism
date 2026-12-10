@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -49,7 +49,7 @@ export function Navigation() {
           <nav className="hidden items-center gap-3 2xl:gap-4 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative py-3">
-                <NavLink to={item.to} className={linkClass}>{item.label}</NavLink>
+                <NavLink to={item.to} className={linkClass}><span className="inline-flex items-center gap-1.5">{item.label}<ChevronDown className="h-3 w-3 text-gold-300/90 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"/></span></NavLink>
                 <div className="invisible absolute left-0 top-full z-20 min-w-60 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className="rounded-xl border border-gold-300/25 bg-[#10170f] p-3 shadow-2xl shadow-black/50">
                     {item.children.map(child => <NavLink key={child.to} to={child.to} className="block rounded-lg px-4 py-3 text-sm text-sand-100/85 transition hover:bg-white/5 hover:text-gold-200">{child.label}</NavLink>)}
@@ -74,7 +74,7 @@ export function Navigation() {
       {mobileOpen && <nav id="mobile-primary-navigation" className="max-h-[calc(100svh-6rem)] overflow-y-auto border-t border-gold-300/15 bg-[#080b08] px-5 pb-7 pt-4 xl:hidden" aria-label="Mobile navigation">
         <div className="grid gap-1 sm:grid-cols-2">
           {NAV_ITEMS.map(item => <div key={item.to} className="rounded-lg border border-white/5 px-4 py-2">
-            <NavLink to={item.to} className={({isActive}) => `block py-3 text-xs font-semibold uppercase tracking-[0.15em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}</NavLink>
+            <NavLink to={item.to} className={({isActive}) => `flex items-center justify-between py-3 text-xs font-semibold uppercase tracking-[0.15em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}{item.children && <ChevronDown className="h-4 w-4 text-gold-300/90" aria-hidden="true"/>}</NavLink>
             {item.children?.map(child => <NavLink key={child.to} to={child.to} className="block py-2 pl-3 text-sm text-sand-200/70 transition hover:text-gold-200">{child.label}</NavLink>)}
           </div>)}
         </div>
