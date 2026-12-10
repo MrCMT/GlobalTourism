@@ -46,7 +46,8 @@ export function AfricaSpectacleGuide() {
       if (error) throw error;
       const answer = typeof data?.answer === 'string' ? data.answer : '';
       if (!answer) throw new Error('The guide did not return an answer.');
-      setMessages((current) => [...current, { role: 'assistant', content: answer, id: crypto.randomUUID() }].slice(-30));
+      const assistantMessage: ChatMessage = { role: 'assistant', content: answer, id: crypto.randomUUID() };
+      setMessages((current) => [...current, assistantMessage].slice(-30));
     } catch {
       setNotice('The guide is not connected yet. Please try again shortly.');
     } finally { setSending(false); }
