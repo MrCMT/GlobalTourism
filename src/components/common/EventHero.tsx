@@ -16,7 +16,7 @@ export function EventHero() {
         <div className="max-w-5xl">
           <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[.3em] text-gold-200 sm:text-xs">AFRICA SPECTACLE · THE WORLD COMES TO WITNESS AFRICA</p>
           <h1 className="max-w-5xl font-serif text-5xl font-medium uppercase leading-[.98] tracking-[.015em] text-[#fff8e8] sm:text-7xl lg:text-[110px]">
-            The Great<br/><span className="spectacle-gold-text">Wildebeest Migration.</span>
+            The Great<br/><span className="spectacle-gold-text">Wildebeest<br/>Migration.</span>
           </h1>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-relaxed text-white/95 sm:text-3xl">The Kenyan chapter of the great Serengeti–Mara movement.</p>
           <div className="mt-8 flex flex-wrap gap-3">
