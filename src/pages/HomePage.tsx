@@ -28,7 +28,7 @@ export function HomePage() {
       <EventHero />
       <section className="relative z-10 border-y border-[#c7a45d]/35 bg-[#0b100c] text-[#f8f0dc]">
         <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-5 gap-y-8 px-5 py-9 sm:px-10 lg:grid-cols-5 lg:gap-7 lg:px-16 lg:py-11">
-          {PILLARS.map(({ icon: Icon, title, text }) => <div key={title} className="flex items-start gap-3"><span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-gold-300/50 text-gold-300"><Icon className="h-4 w-4" strokeWidth={1.5}/></span><div><h2 className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-gold-200 sm:text-[10px]">{title}</h2><p className="mt-2 text-[11px] leading-relaxed text-sand-100/65">{text}</p></div></div>)}
+          {PILLARS.map(({ icon: Icon, title, text }) => <div key={title} className="flex items-start gap-3"><span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-gold-300/50 text-gold-300"><Icon className="h-4 w-4" strokeWidth={1.5}/></span><div><h2 className="text-xs font-extrabold uppercase tracking-[0.1em] text-gold-200 sm:text-sm">{title}</h2><p className="mt-2 text-sm leading-relaxed text-sand-100/80">{text}</p></div></div>)}
         </div>
       </section>
 
@@ -37,7 +37,7 @@ export function HomePage() {
           <p className="spectacle-eyebrow text-gold-300">A continent alive with wonder</p>
           <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <h2 id="visual-stories-heading" className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Some journeys are<br/><span className="spectacle-gold-text">felt, not just seen.</span></h2>
-            <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">A first glimpse of the natural wonders, cultures and people AFRICA SPECTACLE brings to the world.</p>
+            <p className="max-w-md text-base leading-relaxed text-[#e8dfc9]/85">A first glimpse of the natural wonders, cultures and people AFRICA SPECTACLE brings to the world.</p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {VISUAL_STORIES.map((story, index) => (
@@ -46,10 +46,10 @@ export function HomePage() {
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080c08] via-[#080c08]/35 to-transparent" />
                 <div className="absolute left-5 top-5 border border-white/35 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[.18em] text-[#f5e8c5] backdrop-blur-sm">0{index + 1} / 09</div>
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#e8c777]">{story.eyebrow}</p>
+                  <p className="text-xs font-extrabold uppercase tracking-[.16em] text-[#e8c777]">{story.eyebrow}</p>
                   <h3 className="mt-3 font-serif text-3xl leading-tight text-white">{story.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/75">{story.text}</p>
-                  <p className="mt-5 text-[9px] tracking-wide text-white/50">{story.credit}</p>
+                  <p className="mt-5 text-xs tracking-wide text-white/70">{story.credit}</p>
                 </div>
               </Link>
             ))}
@@ -84,7 +84,7 @@ export function HomePage() {
             <h2 className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Kenya opens the stage.<br/><span className="spectacle-gold-text">Africa tells its story.</span></h2>
             <Link to="/participate" className="inline-flex shrink-0 items-center gap-3 border border-gold-200/70 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-7 py-4 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#11150e] hover:brightness-110">Join the Experience <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-sand-100/55">The Great Kenya Experience is an independent initiative under development. Dates, venues, programme elements and partners remain subject to confirmation and formal approvals. Registration is not permission to enter a protected area. Protected-area access remains subject to the relevant authorities and applicable permits.</p>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-sand-100/75">The Great Kenya Experience is an independent initiative under development. Dates, venues, programme elements and partners remain subject to confirmation and formal approvals. Registration is not permission to enter a protected area. Protected-area access remains subject to the relevant authorities and applicable permits.</p>
         </div>
       </section>
     </div>
