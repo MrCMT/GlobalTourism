@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Globe2, Heart, Leaf, Lightbulb, Sprout, Users, BookOpen, HandHeart } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 const images = {
   hero: 'https://images.unsplash.com/photo-1761124739046-fa01930fd5fb?auto=format&fit=crop&w=2400&q=85',
@@ -52,17 +52,17 @@ export function MotherlandPage() {
             <p className="mt-6 max-w-2xl text-sm leading-[1.9] text-white/80 sm:text-base">A tribute to the women who give life, carry knowledge, nurture possibility, shape cultures, build institutions and open doors for generations they may never meet.</p>
             <a href="#the-inheritance" className="mt-9 inline-flex items-center gap-3 border border-[#f1d58b]/70 px-5 py-4 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#f8e9bc] transition hover:bg-[#f1d58b] hover:text-[#17170f]">Enter the story <ArrowDown className="h-4 w-4" /></a>
           </div>
-          <p className="mt-12 text-[9px] uppercase tracking-[.16em] text-white/55">Three generations · One continuing story</p>
+          <p className="mt-12 text-[9px] uppercase tracking-[.16em] text-white/55">Photography: Sunil Chandra Sharma · Unsplash</p>
         </div>
       </section>
 
-      <nav aria-label="MOTHERLAND chapters" className="sticky top-[72px] z-30 border-b border-[#d7c9aa] bg-[#f5f0e5]/95 backdrop-blur-xl sm:top-[82px]">
+      <nav aria-label="MOTHERLAND chapters" className="sticky top-[72px] 2xl:top-[100px] z-30 border-b border-[#d7c9aa] bg-[#f5f0e5]/95 backdrop-blur-xl sm:top-[82px]">
         <div className="mx-auto flex max-w-[1440px] gap-5 overflow-x-auto px-5 py-4 sm:px-10 lg:justify-center">
           {chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`} className="shrink-0 text-[9px] font-extrabold uppercase tracking-[.14em] text-[#5f5b4e] transition hover:text-[#9a7029]">{chapter.number} <span className="ml-1 hidden sm:inline">{chapter.title}</span></a>)}
         </div>
       </nav>
 
-      <section id="the-inheritance" className="scroll-mt-28 bg-[#f3eedf] px-5 py-20 sm:px-10 lg:py-28">
+      <section id="inheritance" className="scroll-mt-28 bg-[#f3eedf] px-5 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div><Eyebrow>Mother Nature · Motherland · Humanity</Eyebrow><h2 className="mt-5 max-w-xl font-serif text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">Three dimensions of one extraordinary inheritance.</h2></div>
           <div className="space-y-7 text-base leading-[1.9] text-[#555247] sm:text-lg">
@@ -73,14 +73,14 @@ export function MotherlandPage() {
           </div>
         </div>
         <div className="mx-auto mt-14 grid max-w-[1280px] gap-3 sm:grid-cols-3">
-          <EditorialImage src={images.nature} alt="A woman standing in a cultivated field holding a plant" credit="Nature · A living inheritance" className="aspect-[5/4]" />
-          <EditorialImage src={images.generations} alt="Three generations of women together outdoors" credit="Legacy · The generations before us" className="aspect-[5/4]" />
-          <EditorialImage src={images.builders} alt="Women working together in an agricultural field" credit="Humanity · Work that sustains communities" className="aspect-[5/4]" />
+          <EditorialImage src={images.nature} alt="A woman standing in a cultivated field holding a plant" credit="Photo: EqualStock · Unsplash" className="aspect-[5/4]" />
+          <EditorialImage src={images.generations} alt="Three generations of women together outdoors" credit="Photo: Sunil Chandra Sharma · Unsplash" className="aspect-[5/4]" />
+          <EditorialImage src={images.builders} alt="Women working together in an agricultural field" credit="Photo: EqualStock · Unsplash" className="aspect-[5/4]" />
         </div>
       </section>
 
       <section id="generations" className="scroll-mt-28 grid bg-[#111710] text-[#f5efdf] lg:grid-cols-2">
-        <EditorialImage src={images.craft} alt="A woman shaping a clay vessel in her workshop" credit="Craft · Skill carried through practice" className="min-h-[360px] sm:min-h-[540px] lg:min-h-[720px]" />
+        <EditorialImage src={images.craft} alt="A woman shaping a clay vessel in her workshop" credit="Photo: Cassidy Phillips · Unsplash" className="min-h-[360px] sm:min-h-[540px] lg:min-h-[720px]" />
         <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
           <ChapterLabel number="03" title="The Keepers of Generations" />
           <h2 className="font-serif text-5xl leading-[1.04] sm:text-6xl">Some legacies are carried in the heart.</h2>
@@ -101,9 +101,9 @@ export function MotherlandPage() {
             <p className="max-w-xl text-base leading-[1.9] text-[#5a554a] sm:text-lg">Look closely at the foundations of every society. Women are growing food, educating children, caring for the sick, advancing science, creating art, building companies, developing industries and leading institutions. Their work is not peripheral to progress. It is part of its foundation.</p>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <EditorialImage src={images.builders} alt="Women farmers working together in a field" credit="Agriculture · Growing food and livelihoods" className="aspect-[5/4]" />
-            <EditorialImage src={images.science} alt="A woman scientist working with laboratory equipment" credit="Science · Expanding what humanity knows" className="aspect-[5/4]" />
-            <EditorialImage src={images.craft} alt="A woman artisan shaping a ceramic work" credit="Enterprise and culture · Creating with skill" className="aspect-[5/4]" />
+            <EditorialImage src={images.builders} alt="Women farmers working together in a field" credit="Photo: EqualStock · Unsplash" className="aspect-[5/4]" />
+            <EditorialImage src={images.science} alt="A woman scientist working with laboratory equipment" credit="Photo: Julia Koblitz · Unsplash" className="aspect-[5/4]" />
+            <EditorialImage src={images.craft} alt="A woman artisan shaping a ceramic work" credit="Photo: Cassidy Phillips · Unsplash" className="aspect-[5/4]" />
           </div>
           <p className="mt-10 max-w-3xl font-serif text-2xl leading-relaxed text-[#765b2c] sm:text-3xl">The strength of a nation is also found in the women who build it.</p>
         </div>
@@ -120,7 +120,7 @@ export function MotherlandPage() {
           </div>
           <p className="mt-9 border-t border-white/15 pt-6 font-serif text-2xl text-[#f0d58e]">The next generation is not waiting for permission to imagine a better world.</p>
         </div>
-        <EditorialImage src={images.future} alt="A young woman scientist working with laboratory equipment" credit="Discovery · Curiosity becoming possibility" className="min-h-[360px] sm:min-h-[540px] lg:min-h-[720px]" />
+        <EditorialImage src={images.future} alt="A young woman scientist working with laboratory equipment" credit="Photo: Chidera Faustina Okeke · Unsplash" className="min-h-[360px] sm:min-h-[540px] lg:min-h-[720px]" />
       </section>
 
       <section id="humanity" className="scroll-mt-28 bg-[#f3eedf] px-5 py-20 sm:px-10 lg:py-28">
@@ -135,10 +135,10 @@ export function MotherlandPage() {
             </div>
           </div>
           <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <EditorialImage src={images.hero} alt="Three generations of women standing together outdoors" credit="Generations · Africa and the wider world" className="aspect-[4/5]" />
-            <EditorialImage src={images.craft} alt="Woman artisan working carefully with clay" credit="Creativity · Knowledge expressed through craft" className="aspect-[4/5]" />
-            <EditorialImage src={images.science} alt="Woman scientist at work in a laboratory" credit="Discovery · Women advancing knowledge" className="aspect-[4/5]" />
-            <EditorialImage src={images.nature} alt="Woman working with plants in a field" credit="Stewardship · Care for the living world" className="aspect-[4/5]" />
+            <EditorialImage src={images.hero} alt="Three generations of women standing together outdoors" credit="Photo: Sunil Chandra Sharma · Unsplash" className="aspect-[4/5]" />
+            <EditorialImage src={images.craft} alt="Woman artisan working carefully with clay" credit="Photo: Cassidy Phillips · Unsplash" className="aspect-[4/5]" />
+            <EditorialImage src={images.science} alt="Woman scientist at work in a laboratory" credit="Photo: Julia Koblitz · Unsplash" className="aspect-[4/5]" />
+            <EditorialImage src={images.nature} alt="Woman working with plants in a field" credit="Photo: EqualStock · Unsplash" className="aspect-[4/5]" />
           </div>
           <p className="mt-12 text-center font-serif text-3xl leading-tight text-[#705528] sm:text-4xl">One humanity. Countless stories. A shared future.</p>
         </div>
