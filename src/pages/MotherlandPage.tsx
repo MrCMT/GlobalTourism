@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 const images = {
@@ -20,7 +21,7 @@ const chapters = [
   { id: 'humanity', number: '06', title: 'One Humanity. Countless Stories.', short: 'Every woman has a story. Every story deserves dignity.' },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#b68b37] sm:text-xs">{children}</p>;
 }
 
@@ -46,10 +47,10 @@ export function MotherlandPage() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,12,8,.82)_0%,rgba(8,12,8,.38)_58%,rgba(8,12,8,.12)_100%),linear-gradient(0deg,rgba(8,12,8,.84)_0%,transparent_70%)]" />
         <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-28 sm:px-10 lg:px-16 lg:pb-24">
           <div className="max-w-5xl">
-            <Eyebrow>A cinematic dedication · AFRICA SPECTACLE</Eyebrow>
+            <Eyebrow>01 · The Beginning of Life · AFRICA SPECTACLE</Eyebrow>
             <h1 className="mt-6 font-serif text-[clamp(3.8rem,10vw,9.5rem)] leading-[.88] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
             <p className="mt-7 max-w-3xl font-serif text-2xl leading-snug text-white/95 sm:text-3xl lg:text-4xl">The Women Who Birth, Nurture and Build Nations.</p>
-            <p className="mt-6 max-w-2xl text-sm leading-[1.9] text-white/80 sm:text-base">A tribute to the women who give life, carry knowledge, nurture possibility, shape cultures, build institutions and open doors for generations they may never meet.</p>
+            <p className="mt-6 max-w-2xl text-sm leading-[1.9] text-white/80 sm:text-base">To the woman who gave us life. To the woman who raised us. To the woman who taught us. To the woman who stood when others could not. To every woman who imagined what did not yet exist, built what others thought impossible, and opened doors for generations she might never meet.</p>\n            <p className="mt-5 font-serif text-xl text-[#f2d58d] sm:text-2xl">The story begins with her.</p>\n            <p className="mt-3 text-xs italic text-white/65">Before we became who we are, someone helped us become.</p>
             <a href="#the-inheritance" className="mt-9 inline-flex items-center gap-3 border border-[#f1d58b]/70 px-5 py-4 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#f8e9bc] transition hover:bg-[#f1d58b] hover:text-[#17170f]">Enter the story <ArrowDown className="h-4 w-4" /></a>
           </div>
           <p className="mt-12 text-[9px] uppercase tracking-[.16em] text-white/55">Photography: Sunil Chandra Sharma · Unsplash</p>
@@ -63,7 +64,7 @@ export function MotherlandPage() {
       </nav>
 
       <section id="inheritance" className="scroll-mt-28 bg-[#f3eedf] px-5 py-20 sm:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div className="mx-auto max-w-[1280px]"><ChapterLabel number="02" title="Mother Nature. Motherland. Humanity." /></div>\n        <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div><Eyebrow>Mother Nature · Motherland · Humanity</Eyebrow><h2 className="mt-5 max-w-xl font-serif text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">Three dimensions of one extraordinary inheritance.</h2></div>
           <div className="space-y-7 text-base leading-[1.9] text-[#555247] sm:text-lg">
             <p><strong className="font-semibold text-[#26251e]">Mother Nature</strong> gives us the planet: the soil beneath our feet, the water that sustains life, the forests, oceans, mountains, wildlife and living systems that make our existence possible.</p>
@@ -150,7 +151,7 @@ export function MotherlandPage() {
           <Eyebrow>A dedication to the women who shaped our world</Eyebrow>
           <h2 className="mt-7 font-serif text-5xl leading-[1.04] sm:text-7xl">To those who gave us life.<br/>To those who nurtured us.<br/><span className="spectacle-gold-text">To those who built, imagined and led.</span></h2>
           <p className="mx-auto mt-9 max-w-3xl text-base leading-[1.9] text-white/75 sm:text-lg">We honour those who came before us. We celebrate those who walk beside us. And we commit to building a world worthy of those who come after us.</p>
-          <p className="mt-12 font-serif text-2xl uppercase tracking-[.08em] text-[#f2d58d] sm:text-3xl">We are all sons and daughters of this planet.</p>
+          <p className="mt-10 font-serif text-2xl uppercase tracking-[.08em] text-[#f2d58d] sm:text-3xl">We honour you.</p>\n          <p className="mt-5 font-serif text-xl leading-relaxed text-white/80">We honour those who came before us. We celebrate those who walk beside us. And we commit to building a world worthy of those who come after us.</p>\n          <p className="mt-8 text-sm font-extrabold uppercase tracking-[.18em] text-white/65">We are all sons and daughters of this planet.</p>
           <div className="mx-auto mt-12 h-px max-w-xs bg-gradient-to-r from-transparent via-[#d7ad46] to-transparent" />
           <p className="mt-8 text-[10px] font-extrabold uppercase tracking-[.3em] text-[#f2d58d]">MOTHERLAND · AFRICA SPECTACLE</p>
           <p className="mt-3 font-serif text-xl text-white/70">The World Comes to Witness Africa.</p>
