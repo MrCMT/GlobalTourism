@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { Facebook, Instagram, Linkedin, Youtube, Share2 } from 'lucide-react';
+import { useOrganisationProfile } from '../../hooks/useOrganisationProfile';
 
 const SOCIALS = [
-  { name: 'Facebook', href: '', color: '#1877F2', icon: Facebook },
-  { name: 'Instagram', href: '', color: 'linear-gradient(45deg,#FEDA75,#D62976 55%,#4F5BD5)', icon: Instagram },
-  { name: 'TikTok', href: '', color: '#111111', mark: '♪' },
-  { name: 'LinkedIn', href: '', color: '#0A66C2', icon: Linkedin },
-  { name: 'X', href: '', color: '#111111', mark: '𝕏' },
-  { name: 'YouTube', href: '', color: '#FF0033', icon: Youtube },
+  { name: 'Facebook', key: 'facebook', href: socialUrls.facebook ?? '', color: '#1877F2', icon: Facebook },
+  { name: 'Instagram', key: 'instagram', href: socialUrls.instagram ?? '', color: 'linear-gradient(45deg,#FEDA75,#D62976 55%,#4F5BD5)', icon: Instagram },
+  { name: 'TikTok', key: 'tiktok', href: socialUrls.tiktok ?? '', color: '#111111', mark: '♪' },
+  { name: 'LinkedIn', key: 'linkedin', href: socialUrls.linkedin ?? '', color: '#0A66C2', icon: Linkedin },
+  { name: 'X', key: 'x', href: socialUrls.x ?? '', color: '#111111', mark: '𝕏' },
+  { name: 'YouTube', key: 'youtube', href: socialUrls.youtube ?? '', color: '#FF0033', icon: Youtube },
 ];
 
 export function SocialDock() {
   const [shareStatus, setShareStatus] = useState('');
+  const { data: organisation } = useOrganisationProfile();
+  const socialUrls = organisation?.social_links ?? {};
   const sharePage = async () => {
     const shareData = { title: 'AFRICA SPECTACLE — The World Comes to Witness Africa', text: 'One continent. A thousand worlds. Infinite wonders. Discover AFRICA SPECTACLE.', url: window.location.href };
     try {
