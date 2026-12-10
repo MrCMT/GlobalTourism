@@ -9,7 +9,7 @@ export function ContactPage() {
   const phoneNumbers = organisation?.phone_numbers ?? [];
   const contactItems = [
     ...(organisation?.contact_emails ?? []).map(email => ({ icon: Mail, label: email.label, value: email.address, href: `mailto:${email.address}`, note: email.purpose })),
-    ...phoneNumbers.map((phone, index) => ({ icon: Phone, label: phoneNumbers.length > 1 ? `Telephone ${index + 1}` : 'Telephone', value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}`, note: 'Organisation contact line' })),
+    ...phoneNumbers.map((phone, index) => ({ icon: Phone, label: phone.label || (phoneNumbers.length > 1 ? `Telephone ${index + 1}` : 'Telephone'), value: phone.number, href: `tel:${phone.number.replace(/[^\d+]/g, '')}`, note: phone.purpose || 'Organisation contact line' })),
   ];
   const socialLinks = Object.entries(organisation?.social_links ?? {}).filter(([, url]) => typeof url === 'string' && (url.trim().startsWith('https://') || url.trim().startsWith('http://')));
   return (
