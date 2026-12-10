@@ -18,13 +18,12 @@ function readHistory(): ChatMessage[] {
 export function AfricaSpectacleGuide() {
   const [open, setOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => readHistory());
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setMessages(readHistory()); }, []);
   useEffect(() => {
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(messages.slice(-30))); } catch { /* storage may be unavailable */ }
   }, [messages]);
