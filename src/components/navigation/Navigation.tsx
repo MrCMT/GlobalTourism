@@ -10,7 +10,12 @@ const NAV_ITEMS = [
     { label: 'Culture & Food', to: '/culture' },
     { label: 'Business & Enterprise', to: '/business' },
   ] },
-  { label: 'Attend', to: '/attend' },
+  { label: 'Attend', to: '/attend', children: [
+    { label: 'Visitor Information', to: '/attend' },
+    { label: 'Three-day Calendar', to: '/calendar' },
+    { label: 'Registration Request', to: '/book' },
+    { label: 'Travel Information', to: '/travel' },
+  ] },
   { label: 'Participate', to: '/participate', children: [
     { label: 'Participation', to: '/participate' },
     { label: 'Partners & Sponsors', to: '/partners' },
