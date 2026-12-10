@@ -35,16 +35,16 @@ export function FoundingManifestoPage() {
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,8,5,.9),rgba(4,8,5,.32)),linear-gradient(0deg,rgba(4,8,5,.9),transparent_78%)]"/>
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-28 sm:px-10 lg:px-16 lg:pb-24">
         <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#f0d38b] sm:text-xs">A founding declaration · AFRICA SPECTACLE</p>
-        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-[100px]">The world has<br/>gathered for its<br/><span className="spectacle-gold-text">greatest moments.</span></h1>
-        <p className="mt-7 max-w-2xl font-serif text-xl leading-relaxed text-white/90 sm:text-2xl">Now imagine a global gathering inspired by the wonder, possibility and living spirit of an entire continent.</p>
+        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-[100px]">Africa is not<br/>a footnote.<br/><span className="spectacle-gold-text">It is the story.</span></h1>
+        <p className="mt-7 max-w-2xl font-serif text-xl leading-relaxed text-white/90 sm:text-2xl">AFRICA SPECTACLE is founded on a simple proposition: Africa should be experienced, understood and represented in the full breadth of its own natural and human worlds.</p>
         <div className="mt-9 flex flex-wrap gap-3"><Link to="/calendar" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">Discover Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link><Link to="/participate" className="inline-flex items-center border border-white/55 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white hover:border-[#f4dc91] hover:text-[#f4dc91]">Be part of the movement</Link></div>
       </div>
     </section>
 
     <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
-      <p className="spectacle-eyebrow">The world knows how to gather</p>
-      <h2 className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">Every part of the world has given humanity something extraordinary.</h2>
-      <p className="mt-6 max-w-4xl text-base leading-[1.9] text-[#55564c]">Across continents, human imagination has shaped remarkable achievements. Civilisations have built, invented, created, explored and celebrated. The world has learned to gather around the things that move us.</p>
+      <p className="spectacle-eyebrow">The founding proposition</p>
+      <h2 className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">A continent of extraordinary natural and human achievement.</h2>
+      <p className="mt-6 max-w-4xl text-base leading-[1.9] text-[#55564c]">Across Africa, ecosystems, civilisations, knowledge systems, cultures and contemporary enterprise continue to shape the world. Yet the continent is too often presented through fragments. AFRICA SPECTACLE is an invitation to encounter its breadth, complexity and possibility.</p>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ['ASIA', 'Innovation, ancient knowledge, ingenuity, living heritage and extraordinary creative energy.', 'from-[#9d5a27] to-[#39251b]'],
@@ -116,10 +116,10 @@ export function FoundingManifestoPage() {
       <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
         <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e5c579]">The inaugural natural centrepiece</p>
         <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">KENYA LIGHTS UP.</h2>
-        <p className="mt-3 font-serif text-2xl text-[#f1d58b]">The founding home. The beginning of the journey.</p>
+        <p className="mt-3 font-serif text-2xl text-[#f1d58b]">The founding home. The first chapter.</p>
         <p className="mt-7 text-sm leading-[1.9] text-white/75">Kenya is the permanent founding home of AFRICA SPECTACLE. The inaugural 2027 edition places the Great Migration at the heart of the story — within the shared Serengeti–Mara ecosystem that connects Tanzania and Kenya.</p>
         <p className="mt-5 text-sm leading-[1.9] text-white/75">The migration is not a performance scheduled for an audience. Wildlife movement and river crossings cannot be guaranteed on fixed dates. Our role is to invite the world to witness responsibly, respect wildlife and discover Kenya's wider natural and cultural wonders.</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Link to="/calendar" className="inline-flex items-center gap-3 border border-[#d9b65e] px-5 py-3 text-xs font-bold uppercase tracking-[.16em] text-[#f0d38b]">Kenya 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link><Link to="/migration" className="inline-flex items-center gap-3 border border-white/25 px-5 py-3 text-xs font-bold uppercase tracking-[.16em] text-white/80">Follow the migration <ArrowUpRight className="h-4 w-4"/></Link></div>
+        <div className="mt-8 flex flex-wrap gap-3"><Link to="/migration" className="inline-flex items-center gap-3 border border-[#d9b65e] px-5 py-3 text-xs font-bold uppercase tracking-[.16em] text-[#f0d38b]">Explore the Great Migration <ArrowUpRight className="h-4 w-4"/></Link><Link to="/experience" className="inline-flex items-center gap-3 border border-white/25 px-5 py-3 text-xs font-bold uppercase tracking-[.16em] text-white/80">THE KENYA EXPERIENCE <ArrowUpRight className="h-4 w-4"/></Link></div>
       </div>
     </section>
 
