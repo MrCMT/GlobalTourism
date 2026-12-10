@@ -236,3 +236,66 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
   .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[10px]"],
   .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[11px]"] { font-size: .75rem; }
 }
+
+
+/* AFRICA SPECTACLE refinement pass: brand lockup, navigation breathing room,
+   cinematic Motherland motion and a consistent readable editorial scale. */
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  gap: .65rem;
+}
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] img.spectacle-logo-glow {
+  width: 68px !important;
+  height: 68px !important;
+  max-height: 68px !important;
+  object-fit: contain;
+}
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] span {
+  flex: 0 0 auto;
+  font-size: 1rem;
+  letter-spacing: .13em;
+}
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] {
+  gap: clamp(.55rem, .9vw, 1rem);
+}
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] > a,
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] > div > a {
+  font-size: .72rem;
+  letter-spacing: .065em;
+}
+.spectacle-site-shell header.sticky > div > div { gap: clamp(.5rem, .9vw, 1rem); }
+.spectacle-site-shell main[data-route="/"] .grid > div h2.text-xs,
+.spectacle-site-shell main[data-route="/"] .grid > div h2.text-sm {
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.spectacle-site-shell main[data-route="/"] .grid > div p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.spectacle-site-shell main[data-route="/"] a.group p {
+  font-size: .95rem;
+  line-height: 1.65;
+}
+.motherland-hero-motion {
+  transform: scale(1.035);
+  animation: motherland-slow-pan 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes motherland-slow-pan {
+  from { transform: scale(1.035) translate3d(0,0,0); }
+  to { transform: scale(1.12) translate3d(-1.2%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motherland-hero-motion { animation: none !important; transform: none; }
+}
+@media (max-width: 1535px) {
+  .spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] { display: none !important; }
+}
+@media (max-width: 767px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] img.spectacle-logo-glow {
+    width: 56px !important; height: 56px !important; max-height: 56px !important;
+  }
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] span { font-size: .86rem; }
+}
