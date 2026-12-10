@@ -145,9 +145,9 @@ export function ParticipationPage() {
         <div className="mx-auto max-w-4xl">
           <Link to="/attend" className="inline-flex items-center gap-2 text-sm text-sand-200 hover:text-gold-200"><ArrowLeft className="h-4 w-4" /> Participation information</Link>
           <p className="mt-8 text-xs font-semibold uppercase tracking-[.3em] text-gold-300">AFRICA SPECTACLE · INAUGURAL 2027</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Join the experience.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Register your interest as a visitor, partner, sponsor, media organisation or institution. Our team will review your submission and follow up through the contact details you provide.</p>
-          <p className="mt-5 text-sm text-gold-100">A continental platform founded in Kenya, bringing together nature, people, culture, creativity and enterprise.</p>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Make a contribution to AFRICA SPECTACLE.</h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Use this form to express interest as a partner, sponsor, media organisation or institution. Visitor attendance requests are handled separately through the Attend page.</p>
+          <p className="mt-5 text-sm text-gold-100">An independent platform founded in Africa, with its inaugural public experience in Kenya in July 2027.</p>
         </div>
       </section>
 
