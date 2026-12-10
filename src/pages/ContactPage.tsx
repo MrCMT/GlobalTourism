@@ -22,7 +22,7 @@ export function ContactPage() {
           <div className="mt-10 grid gap-9 lg:grid-cols-[1fr_.8fr] lg:items-center lg:gap-14">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e8c777]">{organisation?.trading_name ?? 'Connect with AFRICA SPECTACLE'}</p>
-              <h1 className="mt-4 font-serif text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">Let’s create<br/><span className="spectacle-gold-text">something extraordinary.</span></h1>
+              <h1 className="mt-4 font-serif text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">Connect with<br/><span className="spectacle-gold-text">AFRICA SPECTACLE.</span></h1>
               <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">{organisation?.profile_tagline ?? 'For general enquiries, partnerships, media correspondence and live event assistance, contact the appropriate team below.'}</p>
             </div>
             <div className="relative rounded-2xl border border-[#e8c777]/45 bg-[#111a12]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,.48)] backdrop-blur-xl sm:p-7 lg:-mb-20 lg:mt-8">
@@ -36,7 +36,7 @@ export function ContactPage() {
                   <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[#e8c777] transition group-hover:-translate-y-1 group-hover:translate-x-1"/>
                 </a>)}
                 {isLoading && <p className="text-sm text-white/65">Loading organisation contact details…</p>}
-                {isError && <p role="status" className="text-sm text-white/65">Contact details are temporarily unavailable. Please try again shortly.</p>}
+                {isError && <p role="status" className="text-sm text-white/65">Our contact channels could not be loaded. Please try again shortly.</p>}
                 {!isLoading && !isError && contactItems.length === 0 && <p className="text-sm text-white/65">Contact details will be published here when available.</p>}
               </div>
               {socialLinks.length > 0 && <div className="mt-5 border-t border-white/10 pt-4"><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#e8c777]">Official social channels</p><div className="mt-3 flex flex-wrap gap-3">{socialLinks.map(([platform, url]) => <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#e8c777]/35 px-3 py-2 text-xs font-semibold capitalize text-white/85 transition hover:border-[#e8c777] hover:text-[#f4d982]">{platform}</a>)}</div></div>}
