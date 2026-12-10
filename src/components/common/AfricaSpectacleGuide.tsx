@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { ArrowRight, Send, Sparkles, X } from 'lucide-react';
 import { supabase } from '../../services/supabase/client';
 
