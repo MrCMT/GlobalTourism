@@ -135,10 +135,7 @@ export async function fetchMyObservations(userId: string): Promise<Observation[]
 }
 
 export async function fetchPublicObservations(): Promise<Observation[]> {
-  const { data, error } = await supabase
-    .from('migration_public_observation_feed')
-    .select('id, species, observed_on, broad_area, observation_notes')
-    .order('observed_on', { ascending: false });
+  const { data, error } = await supabase.rpc('get_migration_public_observation_feed');
   if (error) throw error;
 
   return (data ?? []).map((row) => ({
