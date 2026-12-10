@@ -46,6 +46,11 @@ export function Navigation() {
             <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow block h-auto max-h-[104px] w-full object-contain" />
           </Link>
 
+          <div className="hidden shrink-0 flex-col justify-center leading-none md:flex" aria-label="AFRICA SPECTACLE">
+            <span className="spectacle-gold-text text-[15px] font-black uppercase tracking-[0.16em] sm:text-[17px]">Africa</span>
+            <span className="mt-1 text-[15px] font-black uppercase tracking-[0.16em] text-sand-50 sm:text-[17px]">Spectacle</span>
+          </div>
+
           <nav className="hidden items-center gap-3 2xl:gap-4 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative py-3">
