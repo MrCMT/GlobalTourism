@@ -6,10 +6,11 @@ import { useOrganisationProfile } from '../hooks/useOrganisationProfile';
 
 export function ContactPage() {
   const { data: organisation, isLoading, isError } = useOrganisationProfile();
+  const phoneNumbers = organisation?.phone_numbers?.length ? organisation.phone_numbers : (organisation?.official_phone ? [organisation.official_phone] : []);
   const contactItems = [
-    organisation?.official_email && { icon: Mail, label: 'Email', value: organisation.official_email, href: `mailto:${organisation.official_email}`, note: 'General enquiries and correspondence' },
-    organisation?.official_phone && { icon: Phone, label: 'Telephone', value: organisation.official_phone, href: `tel:${organisation.official_phone.replace(/[^+\d]/g, '')}`, note: 'Organisation contact line' },
-  ].filter(Boolean) as { icon: typeof Mail | typeof Phone; label: string; value: string; href: string; note: string }[];
+    ...(organisation?.official_email ? [{ icon: Mail, label: 'Email', value: organisation.official_email, href: `mailto:${organisation.official_email}`, note: 'General enquiries and correspondence' }] : []),
+    ...phoneNumbers.map((phone, index) => ({ icon: Phone, label: phoneNumbers.length > 1 ? `Telephone ${index + 1}` : 'Telephone', value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}`, note: 'Organisation contact line' })),
+  ];
   const socialLinks = Object.entries(organisation?.social_links ?? {}).filter(([, url]) => typeof url === 'string' && (url.trim().startsWith('https://') || url.trim().startsWith('http://')));
   return (
     <div className="min-h-[70vh] overflow-hidden bg-[#f7f2e8] text-[#182016]">
