@@ -4,7 +4,7 @@ import { useOrganisationProfile } from '../../hooks/useOrganisationProfile';
 
 const FOOTER_SECTIONS = [
   { heading: 'Discover', links: [{ label: 'Founding Story', to: '/founding-story' }, { label: 'The Experience', to: '/experience' }, { label: 'The Migration', to: '/migration' }, { label: 'Discover Kenya', to: '/discover' }, { label: 'Africa in Pictures', to: '/visual-stories' }] },
-  { heading: 'Take Part', links: [{ label: 'Calendar · July 2027', to: '/calendar' }, { label: 'Join the Experience', to: '/participate' }, { label: 'Book Kenya Spectacle 2027', to: '/book' }, { label: 'Travel & Accommodation', to: '/travel' }, { label: 'Partners & Sponsors', to: '/partners' }] },
+  { heading: 'Take Part', links: [{ label: 'Calendar · July 2027', to: '/calendar' }, { label: 'Join the Experience', to: '/participate' }, { label: 'Register for THE GRAND SPECTACLE', to: '/book' }, { label: 'Travel & Accommodation', to: '/travel' }, { label: 'Partners & Sponsors', to: '/partners' }] },
   { heading: 'Stories & Information', links: [{ label: 'Motherland Dedication', to: '/motherland' }, { label: 'Media Centre', to: '/media' }, { label: 'Migration Intelligence', to: '/intelligence' }, { label: 'Responsible Tourism', to: '/responsible-tourism' }] },
 ];
 
