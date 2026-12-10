@@ -46,7 +46,7 @@ export function Navigation() {
             </span>
           </Link>
 
-          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 2xl:flex" aria-label="Primary navigation">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative py-3">
                 <NavLink to={item.to} className={linkClass}>
@@ -61,10 +61,10 @@ export function Navigation() {
             ) : <NavLink key={item.to} to={item.to} className={linkClass}>{item.label}</NavLink>)}
           </nav>
 
-          <Link to="/participate" className="hidden shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-3 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110 2xl:inline-flex">
+          <Link to="/participate" className="hidden shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-3 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110 xl:inline-flex">
             Join the Experience
           </Link>
-          <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 2xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
+          <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
             {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
