@@ -28,7 +28,7 @@ export function SpeciesPage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No species published yet"
-            description="Species profiles are being prepared and will appear here with full sourcing."
+            description="No reviewed species profiles are currently available in the public intelligence library. Published profiles will include their sources and evidence notes."
           />
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
