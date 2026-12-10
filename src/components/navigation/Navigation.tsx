@@ -42,7 +42,7 @@ export function Navigation() {
             <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem" className="spectacle-logo-glow h-[64px] w-[64px] shrink-0 object-contain" />
             <span className="flex flex-col justify-center leading-[.98]" aria-label="AFRICA SPECTACLE">
               <span className="spectacle-gold-text text-[15px] font-black uppercase tracking-[0.13em] sm:text-base">Africa</span>
-              <span className="mt-1 text-[15px] font-black uppercase tracking-[0.13em] text-sand-50 sm:text-base">Spectacle</span>
+              <span className="text-[15px] font-black uppercase tracking-[0.13em] text-sand-50 sm:text-base">Spectacle</span>
             </span>
           </Link>
 
