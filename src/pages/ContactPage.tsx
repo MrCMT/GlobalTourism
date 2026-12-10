@@ -30,7 +30,7 @@ export function ContactPage() {
               <p className="text-[9px] font-extrabold uppercase tracking-[.28em] text-[#e8c777]">Contact our team</p>
               <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">We’d be glad to hear from you.</h2>
               <div className="mt-6 space-y-3">
-                {contactItems.map(({icon:Icon,label,value,href,note}) => <a key={label} href={href} className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[.035] p-4 transition hover:border-[#e8c777]/60 hover:bg-white/[.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c777]">
+                {contactItems.map(({icon:Icon,label,value,href,note}) => <a key={href} href={href} className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[.035] p-4 transition hover:border-[#e8c777]/60 hover:bg-white/[.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c777]">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e8c777]/40 bg-[#d7ad46]/10 text-[#f0d58c]"><Icon className="h-4 w-4"/></span>
                   <span className="min-w-0"><span className="block text-[9px] font-extrabold uppercase tracking-[.18em] text-[#e8c777]">{label}</span><span className="mt-1 block break-all text-sm font-semibold text-white sm:text-base">{value}</span><span className="mt-1 block text-[10px] text-white/50">{note}</span></span>
                   <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[#e8c777] transition group-hover:-translate-y-1 group-hover:translate-x-1"/>
