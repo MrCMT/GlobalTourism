@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Mail, Phone, Building2, Globe2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { useOrganisationProfile } from '../hooks/useOrganisationProfile';
 
 
@@ -37,7 +37,7 @@ export function ContactPage() {
                 </a>)}
                 {isLoading && <p className="text-sm text-white/65">Loading organisation contact details…</p>}
                 {isError && <p role="status" className="text-sm text-white/65">Our contact channels could not be loaded. Please try again shortly.</p>}
-                {!isLoading && !isError && contactItems.length === 0 && <p className="text-sm text-white/65">Contact details will be published here when available.</p>}
+                {!isLoading && !isError && contactItems.length === 0 && <p className="text-sm text-white/65">Please use the relevant participation pathway to reach the AFRICA SPECTACLE team.</p>}
               </div>
               {socialLinks.length > 0 && <div className="mt-5 border-t border-white/10 pt-4"><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#e8c777]">Official social channels</p><div className="mt-3 flex flex-wrap gap-3">{socialLinks.map(([platform, url]) => <a key={platform} href={url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#e8c777]/35 px-3 py-2 text-xs font-semibold capitalize text-white/85 transition hover:border-[#e8c777] hover:text-[#f4d982]">{platform}</a>)}</div></div>}
             </div>
@@ -45,25 +45,13 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="relative px-4 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pb-24 lg:pt-24">
-        <div className="mx-auto grid max-w-[1180px] gap-5 md:grid-cols-2 lg:gap-7">
-          <article className="rounded-2xl border border-[#d6c9a9] bg-white/80 p-6 shadow-[0_12px_36px_rgba(48,37,16,.06)] sm:p-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c49a42]/40 bg-[#f4ead1] text-[#8d6828]"><Building2 className="h-5 w-5"/></span>
-            <p className="mt-5 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#a77c2e]">Organisation location</p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl">{organisation?.physical_address ?? 'Location details to be confirmed'}</h2>
-            {organisation?.town && <p className="mt-3 text-sm leading-relaxed text-[#6c6859]">{organisation.town}, Kenya</p>}
-            {organisation?.postal_address && <div className="mt-5 border-t border-[#d6c9a9] pt-4">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.18em] text-[#a77c2e]">Postal address</p>
-              <p className="mt-2 text-sm font-semibold text-[#292d23]">{organisation.postal_address}</p>
-            </div>}
-            <p className="mt-4 text-[10px] leading-relaxed text-[#8b8575]">{organisation?.description ?? 'Final office and postal details will be confirmed before publication.'}</p>
-          </article>
-          <article className="flex flex-col justify-between rounded-2xl border border-[#d6c9a9] bg-[#eee5d2] p-6 sm:p-8">
-            <div><span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c49a42]/40 bg-white/70 text-[#8d6828]"><Globe2 className="h-5 w-5"/></span><p className="mt-5 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#a77c2e]">{organisation?.trading_name ?? 'A global platform founded in Africa'}</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">One continent. A world of connections.</h2><p className="mt-4 text-sm leading-relaxed text-[#6c6859]">Kenya is the permanent founding home of AFRICA SPECTACLE. Our relationships and experiences are intended to connect communities, destinations and partners across Africa and internationally.</p></div>
-            <Link to="/participate" className="mt-8 inline-flex min-h-11 items-center gap-2 self-start border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#6f501d]">Explore participation pathways <ArrowUpRight className="h-4 w-4"/></Link>
-          </article>
+      <section className="relative px-4 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <div className="mx-auto max-w-[1180px] rounded-2xl border border-[#d6c9a9] bg-white/85 p-7 shadow-sm sm:p-10">
+          <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#a77c2e]">Founded in Africa · Kenya</p>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl text-[#182016] sm:text-4xl">One continent. A world of connections.</h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6c6859]">AFRICA SPECTACLE connects people, places, institutions and ideas through the natural and human richness of Africa.</p>
+          <Link to="/participate" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-extrabold uppercase tracking-[.14em] text-[#6f501d]">Explore participation pathways <ArrowUpRight className="h-4 w-4"/></Link>
         </div>
-        <div className="mx-auto mt-9 max-w-[1180px] rounded-xl border border-[#d6c9a9] bg-white/55 p-5 text-xs leading-relaxed text-[#6c6859] sm:p-6">For visitor participation, partner and sponsor interest, media accreditation or institutional collaboration, please use the relevant pathway on our website. We will publish final office and postal details once formally confirmed.</div>
       </section>
     </div>
   );
