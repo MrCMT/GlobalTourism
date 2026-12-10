@@ -10,7 +10,7 @@ export function ContactPage() {
     organisation?.official_email && { icon: Mail, label: 'Email', value: organisation.official_email, href: `mailto:${organisation.official_email}`, note: 'General enquiries and correspondence' },
     organisation?.official_phone && { icon: Phone, label: 'Telephone', value: organisation.official_phone, href: `tel:${organisation.official_phone.replace(/[^+\d]/g, '')}`, note: 'Organisation contact line' },
   ].filter(Boolean) as { icon: typeof Mail | typeof Phone; label: string; value: string; href: string; note: string }[];
-  const socialLinks = Object.entries(organisation?.social_links ?? {}).filter(([, url]) => typeof url === 'string' && /^https?:\\/\\//i.test(url.trim()));
+  const socialLinks = Object.entries(organisation?.social_links ?? {}).filter(([, url]) => typeof url === 'string' && (url.trim().startsWith('https://') || url.trim().startsWith('http://')));
   return (
     <div className="min-h-[70vh] overflow-hidden bg-[#f7f2e8] text-[#182016]">
       <section className="relative isolate overflow-hidden bg-[#080d09] px-4 pb-16 pt-12 text-[#f8f0dc] sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pb-24 lg:pt-20">
