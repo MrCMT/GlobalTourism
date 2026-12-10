@@ -13,11 +13,11 @@ export function usePublicObservations() {
   });
 }
 
-export function useMyObservations(enabled: boolean) {
+export function useMyObservations(enabled: boolean, userId?: string) {
   return useQuery({
-    queryKey: ['observations', 'mine'],
-    queryFn: fetchMyObservations,
-    enabled,
+    queryKey: ['observations', 'mine', userId],
+    queryFn: () => fetchMyObservations(userId!),
+    enabled: enabled && Boolean(userId),
   });
 }
 
