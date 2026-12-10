@@ -287,3 +287,52 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
   }
   .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] span { font-size: .86rem; }
 }
+
+
+/* AFRICA SPECTACLE shared design tokens — public experience refinement */
+:root {
+  --as-forest: #101810;
+  --as-ink: #171b16;
+  --as-gold: #c49a45;
+  --as-ivory: #f6f0e4;
+  --as-white: #ffffff;
+  --as-content-width: 82rem;
+  --as-reading-width: 46rem;
+  --as-section-space: clamp(3.5rem, 7vw, 6.5rem);
+  --as-card-radius: 1rem;
+}
+.spectacle-site-shell main :where(h1) {
+  text-wrap: balance;
+  line-height: 1.08;
+}
+.spectacle-site-shell main :where(h2) {
+  text-wrap: balance;
+  line-height: 1.14;
+}
+.spectacle-site-shell main :where(p) {
+  text-wrap: pretty;
+}
+.spectacle-site-shell main :where(.max-w-7xl) {
+  max-width: var(--as-content-width);
+}
+.spectacle-site-shell main :where(.prose, .reading-width) {
+  max-width: var(--as-reading-width);
+}
+.spectacle-site-shell :where(button, a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+.spectacle-site-shell :where(button, a) {
+  scroll-margin-top: 7rem;
+}
+@media (max-width: 767px) {
+  .spectacle-site-shell main :where(h1) { line-height: 1.1; }
+  .spectacle-site-shell main :where(h2) { line-height: 1.16; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectacle-site-shell *, .spectacle-site-shell *::before, .spectacle-site-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
