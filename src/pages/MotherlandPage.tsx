@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 const images = {
   hero: 'https://images.unsplash.com/photo-1761124739046-fa01930fd5fb?auto=format&fit=crop&w=2400&q=88',
@@ -21,7 +22,7 @@ const chapters = [
   { id: 'humanity', number: '06', title: 'The Women of One Humanity', line: 'Different roots. Different journeys. One human family.' },
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#d6b36c] sm:text-xs">{children}</p>;
 }
 
@@ -35,7 +36,7 @@ function ChapterHeading({ number, title, light = false }: { number: string; titl
 
 function EditorialImage({ src, alt, credit, className = '' }: { src: string; alt: string; credit?: string; className?: string }) {
   return (
-    <figure className={\`group relative isolate overflow-hidden bg-[#191a15] \${className}\`}>
+    <figure className={`group relative isolate overflow-hidden bg-[#191a15] ${className}`}>
       <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
       {credit && <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-8 text-[9px] tracking-wide text-white/70">{credit}</figcaption>}
@@ -60,7 +61,7 @@ function ChapterProgress() {
   return (
     <nav aria-label="Story progress" className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 rounded-full border border-white/15 bg-[#10130f]/70 px-2.5 py-4 backdrop-blur-md md:flex">
       {chapters.map((chapter) => (
-        <a key={chapter.id} href={\`#\${chapter.id}\`} aria-label={chapter.title} aria-current={active === chapter.id ? 'step' : undefined} title={chapter.title} className={\`block h-2 w-2 rounded-full transition-all duration-300 \${active === chapter.id ? 'scale-125 bg-[#e4c27b] ring-4 ring-[#e4c27b]/20' : 'bg-white/35 hover:bg-white/80'}\`} />
+        <a key={chapter.id} href={`#${chapter.id}`} aria-label={chapter.title} aria-current={active === chapter.id ? 'step' : undefined} title={chapter.title} className={`block h-2 w-2 rounded-full transition-all duration-300 ${active === chapter.id ? 'scale-125 bg-[#e4c27b] ring-4 ring-[#e4c27b]/20' : 'bg-white/35 hover:bg-white/80'}`} />
       ))}
     </nav>
   );
