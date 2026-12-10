@@ -32,7 +32,7 @@ export function Navigation() {
   useEffect(() => setMobileOpen(false), [location.pathname]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.11em] transition-colors 2xl:text-[10px] 2xl:tracking-[0.14em] ${
+    `whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors 2xl:text-xs 2xl:tracking-[0.1em] ${
       isActive ? 'text-gold-200' : 'text-sand-100/90 hover:text-gold-200'
     }`;
 
@@ -41,7 +41,7 @@ export function Navigation() {
       scrolled ? 'bg-[#080b08]/96 shadow-xl shadow-black/35 backdrop-blur-2xl' : 'bg-[#080b08]/98 backdrop-blur-xl'
     }`}>
       <div className="mx-auto max-w-[1600px] px-3 sm:px-5 2xl:px-10">
-        <div className="flex min-h-[100px] items-center justify-between gap-4">
+        <div className="flex min-h-[88px] items-center justify-between gap-3">
           <Link to="/" className="group flex w-[178px] shrink-0 items-center sm:w-[190px] 2xl:w-[205px]" aria-label="Africa Spectacle home">
             <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem and wordmark" className="spectacle-logo-glow block h-auto max-h-[104px] w-full object-contain" />
           </Link>
@@ -64,12 +64,12 @@ export function Navigation() {
             ) : <NavLink key={item.to} to={item.to} className={linkClass}>{item.label}</NavLink>)}
           </nav>
 
-          <div className="hidden items-center gap-3 xl:flex">
+          <div className="hidden shrink-0 items-center gap-2 2xl:flex">
             <Link to="/participate" className="inline-flex shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">
               Join the Experience
             </Link>
           </div>
-          <div className="flex items-center gap-3 xl:hidden">
+          <div className="flex shrink-0 items-center gap-3 2xl:hidden">
             <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
               {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
