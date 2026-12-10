@@ -76,7 +76,7 @@ export function HabitatsThreatsPage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No entries published yet"
-            description="Habitat and threat intelligence is being prepared and will appear here with full sourcing."
+            description="No reviewed habitat or threat entries are currently available in the public intelligence library. Published entries will include their evidence and source attribution."
           />
         ) : (
           <>
