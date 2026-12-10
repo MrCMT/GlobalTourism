@@ -83,6 +83,7 @@ export function EventCalendarPage() {
               <h3 className="mt-3 font-serif text-2xl sm:text-3xl">{day.title}</h3>
               <p className="mt-4 text-base leading-relaxed text-white/80">{day.description}</p>
               <ul className="mt-6 space-y-3">{day.points.map(point => <li key={point} className="flex gap-3 text-sm leading-relaxed text-white/80"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d7ad46]" />{point}</li>)}</ul>
+              {index === 1 && <Link to="/experience#kenya-moment" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#e5c579] pb-2 text-sm font-extrabold uppercase tracking-[.12em] text-[#f0d58f] transition hover:text-white">Discover THE KENYA MOMENT <ArrowUpRight className="h-4 w-4" /></Link>}
             </article>)}
           </div>
         </div>
