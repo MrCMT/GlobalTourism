@@ -32,7 +32,7 @@ export function EvidencePage() {
         ) : (
           <div className="space-y-5">
             {data.map((ev) => {
-              const meta = STATUS_META[ev.status] ?? STATUS_META.published;
+              const meta = STATUS_META[ev.status] ?? STATUS_META['source-supported'];
               const Icon = meta.icon;
               return (
                 <article
