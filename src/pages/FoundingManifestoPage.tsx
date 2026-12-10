@@ -47,17 +47,22 @@ export function FoundingManifestoPage() {
         <h2 id="why-the-world-gathers" className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">The world knows how to gather around a great shared experience. <span className="spectacle-gold-text">What will bring the world together for Africa?</span></h2>
         <p className="mt-7 max-w-4xl text-base leading-[1.9] text-white/75 sm:text-lg">Look at the occasions that have become part of the global calendar. They are different in character, but each gives millions of people a recognisable reason to pay attention, participate, travel, connect and return. They turn a shared human passion into a global occasion.</p>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { name: 'THE FIFA WORLD CUP', idea: 'Football becomes a meeting point for nations.', meaning: 'A shared competition, national identity and a global audience.' },
-            { name: 'THE OLYMPIC GAMES', idea: 'Sport becomes a celebration of human possibility.', meaning: 'Athletes, countries and audiences meet around excellence and participation.' },
-            { name: 'GLOBAL MARATHONS', idea: 'A city and a distance become an invitation to the world.', meaning: 'Runners and supporters travel to take part in a recognisable annual occasion.' },
-            { name: 'WORLD RALLY & CULTURAL FESTIVALS', idea: 'Place, performance and spectacle become international experiences.', meaning: 'Distinctive landscapes, creativity and live experiences attract audiences across borders.' },
-          ].map((example, index) => <article key={example.name} className="flex min-h-[260px] flex-col border border-white/15 bg-white/[.035] p-6">
-            <p className="text-[10px] font-extrabold tracking-[.2em] text-[#d7ad46]">0{index + 1} / GLOBAL REFERENCE</p>
-            <h3 className="mt-6 font-serif text-2xl leading-tight text-white">{example.name}</h3>
-            <p className="mt-4 text-base font-semibold leading-relaxed text-[#f0d38b]">{example.idea}</p>
-            <p className="mt-3 text-sm leading-relaxed text-white/60">{example.meaning}</p>
+            { name: 'THE FIFA WORLD CUP', line: 'Nations unite through football.', image: 'https://magnificence-agency.com/uploads/medias/fifa-world-cup-1600.webp', alt: 'World Cup trophy in a packed football stadium' },
+            { name: 'THE OLYMPIC GAMES', line: 'The world celebrates human potential.', image: 'https://img.buzzfeed.com/buzzfeed-static/static/2026-02/11/17/subbuzz/YRBFgfMMr.jpg', alt: 'Athletes gathered in a spectacular Olympic stadium ceremony' },
+            { name: 'GLOBAL MARATHONS', line: 'Cities welcome the world, one stride at a time.', image: 'https://etimg.etb2bimg.com/photo/121611285.cms', alt: 'Thousands of runners filling a city marathon route' },
+            { name: 'WORLD RALLY & CULTURAL FESTIVALS', line: 'A destination becomes a global stage.', image: 'https://dirtfish-editorial.s3-accelerate.amazonaws.com/2023/07/UmJTaCex-SI202307210544-780x520.jpg', alt: 'World rally car racing past spectators on a gravel stage' },
+          ].map((example, index) => <article key={example.name} className="group overflow-hidden border border-white/15 bg-white/[.035]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#182019]">
+              <img src={example.image} alt={example.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10"/>
+              <p className="absolute left-4 top-4 text-[10px] font-extrabold tracking-[.2em] text-white drop-shadow">0{index + 1} / GLOBAL REFERENCE</p>
+            </div>
+            <div className="min-h-[142px] p-5 sm:p-6">
+              <h3 className="font-serif text-xl leading-tight text-white sm:text-2xl">{example.name}</h3>
+              <p className="mt-3 text-sm font-semibold leading-relaxed text-[#f0d38b] sm:text-base">{example.line}</p>
+            </div>
           </article>)}
         </div>
 
