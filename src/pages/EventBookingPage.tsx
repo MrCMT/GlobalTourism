@@ -29,9 +29,7 @@ export function EventBookingPage() {
  const phoneCountryData=COUNTRY_CALLING_CODES.find(item=>item.iso2===phoneCountry)??COUNTRY_CALLING_CODES.find(item=>item.iso2==='KE')!;
  const nationalDigits=form.local_phone.replace(/\D/g,'').replace(/^0+/,'');
  const phone=phoneCountryData.dialCode+nationalDigits;
- const adultPrice=citizenship==='KE'?10000:15000, childPrice=5000;
  const attendeeCount=form.adult_count+form.child_count;
- const total=useMemo(()=> (form.adult_count*adultPrice+form.child_count*childPrice)*days.length,[form.adult_count,form.child_count,adultPrice,days.length]);
  function update<K extends keyof typeof form>(key:K,value:(typeof form)[K]){setForm(current=>({...current,[key]:value}));}
  function toggleDay(day:string){setDays(current=>current.includes(day)?current.filter(item=>item!==day):[...current,day]);}
  async function submit(event:FormEvent<HTMLFormElement>){
@@ -39,7 +37,6 @@ export function EventBookingPage() {
   if(!days.length){setError('Select at least one event day.');return;}
   if(attendeeCount<1||attendeeCount>1000||!Number.isInteger(form.adult_count)||!Number.isInteger(form.child_count)){setError('Enter whole-number adult and child counts. Total attendees must be between 1 and 1,000.');return;}
   if(!/^\+[1-9][0-9]{7,14}$/.test(phone)||(phoneCountryData.nationalNumberLengths.length>0&&!phoneCountryData.nationalNumberLengths.includes(nationalDigits.length))){setError('Enter a valid phone number for the selected calling code.');return;}
-  if(total<=0||total>45000000){setError('The booking total is outside the permitted range.');return;}
   setBusy(true);
   try{
    const {data,error:invokeError}=await supabase.functions.invoke('event-booking-intake',{body:{...form,phone_e164:phone,country_iso2:phoneCountryData.iso2,calling_code:phoneCountryData.dialCode,citizenship_country_iso2:citizenship,event_days:days,adult_count:form.adult_count,child_count:form.child_count,attendee_count:attendeeCount}});
