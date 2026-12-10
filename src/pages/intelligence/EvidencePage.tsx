@@ -1,4 +1,4 @@
-import { BookOpen, ExternalLink, FlaskConical, History, CircleHelp } from 'lucide-react';
+import { BookOpen, ExternalLink, CircleHelp } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { LoadingState, ErrorState, EmptyState } from '../../components/common/States';
 import { useEvidence } from '../../hooks/useIntelligence';
