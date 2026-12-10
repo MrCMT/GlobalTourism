@@ -37,7 +37,7 @@ export function HomePage() {
           <p className="spectacle-eyebrow text-gold-300">AFRICA SPECTACLE</p>
           <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <h2 id="visual-stories-heading" className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Some journeys are<br/><span className="spectacle-gold-text">felt, not just seen.</span></h2>
-            <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">A first glimpse of the natural wonders, cultures and people AFRICA SPECTACLE brings to the world.</p>
+            <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">Begin with the Great Migration, then explore the wider natural, cultural and human story of Africa.</p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {VISUAL_STORIES.map((story, index) => (
@@ -63,7 +63,7 @@ export function HomePage() {
           <div><p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p><h2 className="mt-5 font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">THE WORLD COMES<br/><span className="spectacle-gold-text">TO WITNESS AFRICA.</span></h2></div>
           <div className="max-w-2xl">
             <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE is a global celebration of Africa’s extraordinary nature, people, cultures, destinations, creativity and possibilities. It brings the world together to discover, experience and celebrate the richness of an entire continent.</p>
-            <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the permanent founding home. The 2027 inaugural edition opens the stage for this continental celebration, with the Great Migration among its signature natural experiences.</p>
+            <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the founding home of AFRICA SPECTACLE. In July 2027, THE KENYA EXPERIENCE places the Great Wildebeest Migration at the heart of a wider presentation of Kenya’s natural and human worlds.</p>
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4"><Link to="/founding-story" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover our founding story <ArrowUpRight className="h-4 w-4"/></Link><Link to="/experience" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link><Link to="/calendar" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">View the 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link></div>
           </div>
         </div>
@@ -84,7 +84,7 @@ export function HomePage() {
             <h2 className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Kenya opens the stage.<br/><span className="spectacle-gold-text">Africa tells its story.</span></h2>
 
           </div>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience takes place across 23–25 July 2027: THE INAUGURAL on Friday, THE GRAND SPECTACLE on Saturday and THE LEGACY on Sunday.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The Great Wildebeest Migration is a defining natural centrepiece within a wider experience of Kenya’s landscapes, people, cultures and possibilities.</p><Link to="/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience takes place across 23–25 July 2027: THE INAUGURAL on Friday, THE GRAND SPECTACLE on Saturday and THE LEGACY on Sunday.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The Great Wildebeest Migration is the central natural attraction of the inaugural Kenya experience. Kenya’s wider landscapes, cultures, creativity and enterprise complete the story.</p><Link to="/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
         </div>
       </section>
     </div>
