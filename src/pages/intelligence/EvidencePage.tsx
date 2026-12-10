@@ -27,7 +27,7 @@ export function EvidencePage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No evidence records published yet"
-            description="Evidence records are being catalogued and will appear here with full attribution."
+            description="No evidence records are currently available for public viewing. Published records will include source details and attribution."
           />
         ) : (
           <div className="space-y-5">
