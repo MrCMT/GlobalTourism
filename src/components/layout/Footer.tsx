@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { useOrganisationProfile } from '../../hooks/useOrganisationProfile';
 
 const FOOTER_SECTIONS = [
   { heading: 'Discover', links: [{ label: 'Founding Story', to: '/founding-story' }, { label: 'The Experience', to: '/experience' }, { label: 'The Migration', to: '/migration' }, { label: 'Discover Kenya', to: '/discover' }, { label: 'Africa in Pictures', to: '/visual-stories' }] },
@@ -8,6 +9,7 @@ const FOOTER_SECTIONS = [
 ];
 
 export function Footer() {
+  const { data: organisation } = useOrganisationProfile();
   return <footer className="relative overflow-hidden border-t border-gold-300/20 bg-[#080b08] text-sand-100">
     <div className="pointer-events-none absolute -right-20 -top-20 w-96 opacity-[.06]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
     <div className="relative mx-auto max-w-[1600px] px-5 py-14 sm:px-10 lg:px-16">
@@ -20,9 +22,9 @@ export function Footer() {
         <div className="lg:col-span-2">
           <h3 className="mb-4 text-[10px] font-extrabold uppercase tracking-[.2em] text-gold-300">Contact</h3>
           <div className="space-y-4 text-sm text-sand-200/75">
-            <a href="mailto:info@africaspectacle.com" className="flex items-center gap-3 transition hover:text-gold-200"><Mail className="h-4 w-4 shrink-0 text-gold-300"/>info@africaspectacle.com</a>
-            <a href="tel:+254728538676" className="flex items-center gap-3 transition hover:text-gold-200"><Phone className="h-4 w-4 shrink-0 text-gold-300"/>+254 728 538 676</a>
-            <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300"/><span>Proposed office · Westend, Westlands, Nairobi<br/><span className="text-[10px] text-sand-200/45">P.O. Box XXX-00100, Nairobi (placeholder)</span></span></p>
+            {organisation?.official_email && <a href={`mailto:${organisation.official_email}`} className="flex items-center gap-3 transition hover:text-gold-200"><Mail className="h-4 w-4 shrink-0 text-gold-300"/>{organisation.official_email}</a>}
+            {organisation?.official_phone && <a href={`tel:${organisation.official_phone.replace(/[^+\\d]/g, '')}`} className="flex items-center gap-3 transition hover:text-gold-200"><Phone className="h-4 w-4 shrink-0 text-gold-300"/>{organisation.official_phone}</a>}
+            {(organisation?.physical_address || organisation?.postal_address) && <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300"/><span>{organisation.physical_address}{organisation.postal_address && <><br/><span className="text-[10px] text-sand-200/45">{organisation.postal_address}</span></>}</span></p>}
             <Link to="/contact" className="inline-flex border-b border-gold-300/60 pb-1 text-xs font-bold uppercase tracking-[.14em] text-gold-200 hover:text-white">Contact our team</Link>
           </div>
         </div>
