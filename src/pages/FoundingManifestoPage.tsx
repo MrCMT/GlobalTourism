@@ -31,7 +31,7 @@ export function FoundingManifestoPage() {
 
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[#080d09] text-white">
-      <img src={migrationImage} alt="Wildebeest moving across the vast Serengeti–Mara landscape" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
+      <img src={migrationImage} alt="Wildebeest moving across the vast Serengeti–Mara landscape" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,8,5,.9),rgba(4,8,5,.32)),linear-gradient(0deg,rgba(4,8,5,.9),transparent_78%)]"/>
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-28 sm:px-10 lg:px-16 lg:pb-24">
         <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#f0d38b] sm:text-xs">A founding declaration · AFRICA SPECTACLE</p>
