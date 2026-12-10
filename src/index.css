@@ -290,7 +290,7 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
 @media (prefers-reduced-motion: reduce) {
   .motherland-hero-motion { animation: none !important; transform: none; }
 }
-@media (max-width: 1535px) {
+@media (max-width: 1279px) {
   .spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] { display: none !important; }
 }
 @media (max-width: 767px) {
