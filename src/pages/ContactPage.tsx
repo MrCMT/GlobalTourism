@@ -28,7 +28,7 @@ export function ContactPage() {
             <div className="relative rounded-2xl border border-[#e8c777]/45 bg-[#111a12]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,.48)] backdrop-blur-xl sm:p-7 lg:-mb-20 lg:mt-8">
               <div className="absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#f7e7ad] to-transparent"/>
               <p className="text-[9px] font-extrabold uppercase tracking-[.28em] text-[#e8c777]">Contact our team</p>
-              <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">We’d be glad to hear from you.</h2>
+              <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">Contact the right team.</h2>
               <div className="mt-6 space-y-3">
                 {contactItems.map(({icon:Icon,label,value,href,note}) => <a key={href} href={href} className="group flex min-w-0 items-center gap-4 rounded-xl border border-white/10 bg-white/[.035] p-4 transition hover:border-[#e8c777]/60 hover:bg-white/[.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c777]">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e8c777]/40 bg-[#d7ad46]/10 text-[#f0d58c]"><Icon className="h-4 w-4"/></span>
@@ -47,9 +47,9 @@ export function ContactPage() {
 
       <section className="relative px-4 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-[1180px] rounded-2xl border border-[#d6c9a9] bg-white/85 p-7 shadow-sm sm:p-10">
-          <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#a77c2e]">Founded in Africa · Kenya</p>
+          <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#a77c2e]">Enquiries · AFRICA SPECTACLE</p>
           <h2 className="mt-3 max-w-2xl font-serif text-3xl text-[#182016] sm:text-4xl">One continent. A world of connections.</h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6c6859]">AFRICA SPECTACLE connects people, places, institutions and ideas through the natural and human richness of Africa.</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6c6859]">For visitor, partnership, sponsorship, media and institutional enquiries, select the relevant pathway so your message reaches the appropriate team.</p>
           <Link to="/participate" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-extrabold uppercase tracking-[.14em] text-[#6f501d]">Explore participation pathways <ArrowUpRight className="h-4 w-4"/></Link>
         </div>
       </section>
