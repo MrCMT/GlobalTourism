@@ -109,7 +109,7 @@ export function GreatExperiencePage() {
 
   return (
     <div>
-      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="THE KENYA EXPERIENCE presents Kenya’s natural heritage, people, cultures, innovation and enterprise to national and international audiences." />
+      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="The inaugural AFRICA SPECTACLE experience places the Great Wildebeest Migration at the centre of Kenya’s story, alongside the country’s landscapes, people, cultures and contemporary enterprise." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -153,10 +153,10 @@ const DESTINATIONS = [
 export function DiscoverKenyaPage() {
   return (
     <div>
-      <PageIntro eyebrow="Discover Kenya" title="Beyond the migration. A country waiting to be explored." lede="The Great Migration is the invitation. Kenya's extraordinary range of landscapes, wildlife, cities, heritage and coastal experiences makes the journey much bigger." />
+      <PageIntro eyebrow="Discover Kenya" title="The migration is the beginning. Explore Kenya beyond it." lede="From savannah and mountain to lake, city and coast, Kenya’s natural and cultural diversity gives the inaugural experience a wider national context." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8 max-w-3xl rounded-xl border-l-4 border-[#a8751d] bg-[#f7f2e8] px-6 py-5 shadow-sm">
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-[.18em] text-[#81550f]">A country of many worlds</p>
+          <p className="mb-2 text-xs font-extrabold uppercase tracking-[.18em] text-[#81550f]">Kenya · Destination highlights</p>
           <h2 className="font-serif text-3xl font-semibold leading-tight text-[#182016] sm:text-4xl">Explore the breadth of <span className="text-[#81550f]">Kenya</span></h2>
           <p className="mt-3 text-base leading-relaxed text-[#45483e]">These are editorial destination highlights, not a directory of approved tour operators or a confirmation of event-organised excursions. Check current access, conservation rules and travel conditions before visiting.</p>
         </div>
@@ -188,7 +188,7 @@ export function CultureFoodPage() {
     <div>
       <PageIntro eyebrow="Culture & Food" title="The people are the heart of the experience." lede="Kenya is not one story or one tradition. This platform celebrates the country’s many communities, cultural expressions, regional cuisines and contemporary creativity with respect and context." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeading title="A living celebration of culture" text="The event will create space for communities and creators to present their own work, tell their own stories and participate on fair, transparent terms." />
+        <SectionHeading title="A living celebration of culture" text="AFRICA SPECTACLE intends to create space for communities and creators to present their work and tell their own stories. Participation will depend on confirmed arrangements and transparent terms." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{categories.map((category) => <PillarCard key={category.title} {...category} />)}</div>
         <div className="mt-14"><SectionHeading eyebrow="Verified participants" title="Cultural exhibitors" text="Only exhibitors whose details have been reviewed and verified are listed here." />{exhibitors.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : exhibitors.error ? <EmptyPublicState title="Exhibitor directory unavailable" text="The public directory could not be loaded. Please try again later." /> : exhibitors.data?.length ? <div className="grid gap-4 md:grid-cols-2">{exhibitors.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{item.cultural_category}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.exhibitor_name}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p></article>)}</div> : <EmptyPublicState title="Exhibitor applications are being prepared" text="No cultural exhibitors have completed public verification yet. We will publish participants only after they have confirmed their details and participation." />}</div>
       </section>
@@ -213,7 +213,7 @@ export function BusinessOpportunitiesPage() {
   ];
   return (
     <div>
-      <PageIntro eyebrow="Business & Opportunities" title="Show the world what Kenya can build." lede="THE KENYA EXPERIENCE connects the migration story to the people and enterprises building Kenya’s economy — from farms and food systems to manufacturing, technology, logistics, tourism and investment." />
+      <PageIntro eyebrow="Business & Opportunities" title="The people and enterprises shaping Kenya’s future." lede="The Kenya chapter connects the Great Migration story with the people and enterprises working across agriculture, food systems, manufacturing, technology, logistics and tourism." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeading title="Opportunity across the economy" text="This is an invitation to discover, connect and build. It is not a promise of investment returns, a government investment offer or an endorsement of any listed business." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{areas.map((area) => <PillarCard key={area.title} {...area} />)}</div>
@@ -234,11 +234,11 @@ export function AttendPage() {
   });
   return (
     <div>
-      <PageIntro eyebrow="Attend · Inaugural 2027" title="Be part of the experience." lede="Whether you are joining from Kenya or travelling from another part of the world, this is where you will find participation information for AFRICA SPECTACLE — THE KENYA EXPERIENCE." />
+      <PageIntro eyebrow="Attend · July 2027" title="Attend THE GRAND SPECTACLE." lede="Plan your visit to the principal public day of THE KENYA EXPERIENCE: Saturday, 24 July 2027." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <div className="rounded-xl border border-savannah-200 bg-white px-5 py-4 text-base leading-relaxed text-charcoal-700">The Kenya Experience unfolds across three days: THE INAUGURAL on Friday, THE GRAND SPECTACLE on Saturday and THE LEGACY on Sunday.</div>
-        <div className="mt-6 rounded-2xl border border-gold-300 bg-gold-50 p-7"><p className="text-xs font-semibold uppercase tracking-[.2em] text-earth-700">Saturday · 24 July 2027</p><h2 className="mt-2 font-serif text-2xl text-savannah-950">Join THE GRAND SPECTACLE</h2><p className="mt-2 text-sm text-charcoal-700">A public experience of Kenya’s nature, people, cultures, food, creativity, enterprise and innovation.</p><Link to="/book" className="mt-5 inline-flex rounded-full bg-savannah-950 px-6 py-3 text-sm font-semibold text-white hover:bg-savannah-800">Register your interest <ArrowRight className="ml-2 h-4 w-4"/></Link></div>
-        <div className="mt-6 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><h2 className="font-serif text-2xl">Choose how you want to participate.</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-100/75">One gateway connects visitors, tourism partners, sponsors, media and institutions with the AFRICA SPECTACLE team.</p></div><Link to="/participate" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 sm:mt-0">Register interest <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="rounded-xl border border-savannah-200 bg-white px-5 py-4 text-base leading-relaxed text-charcoal-700">The three-day occasion opens on Friday, 23 July, centres on the public experience on Saturday, 24 July, and continues with selected legacy engagements on Sunday, 25 July 2027.</div>
+        <div className="mt-6 rounded-2xl border border-gold-300 bg-gold-50 p-7"><p className="text-xs font-semibold uppercase tracking-[.2em] text-earth-700">Saturday · 24 July 2027</p><h2 className="mt-2 font-serif text-2xl text-savannah-950">Join THE GRAND SPECTACLE</h2><p className="mt-2 text-sm text-charcoal-700">A public experience centred on the Great Migration and extending to Kenya’s landscapes, people, cultures, food, creativity and enterprise.</p><Link to="/book" className="mt-5 inline-flex rounded-full bg-savannah-950 px-6 py-3 text-sm font-semibold text-white hover:bg-savannah-800">Register your interest <ArrowRight className="ml-2 h-4 w-4"/></Link></div>
+        <div className="mt-6 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><h2 className="font-serif text-2xl">Represent an organisation?</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-100/75">Partnership, sponsorship, media and institutional enquiries have a separate submission pathway.</p></div><Link to="/participate" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 sm:mt-0">Organisation enquiries <ArrowRight className="h-4 w-4" /></Link></div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <article className="rounded-2xl border border-savannah-200 bg-white p-7"><Users className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Who can participate?</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">THE GRAND SPECTACLE welcomes Kenyan families, schools, young people, communities, cultural creators, businesses, tourism partners, the diaspora and international visitors.</p>{categories.isLoading ? <p className="mt-4 text-xs text-charcoal-500">Loading participation categories…</p> : categories.data?.length ? <ul className="mt-5 space-y-3">{categories.data.map((item) => <li key={item.id}><h3 className="font-semibold text-savannah-900">{item.name}</h3>{item.description && <p className="text-sm text-charcoal-600">{item.description}</p>}</li>)}</ul> : <p className="mt-4 text-sm text-charcoal-500">Participation categories will appear here when available.</p>}</article>
           <article className="rounded-2xl border border-savannah-200 bg-white p-7"><ShieldCheck className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Safe and responsible access</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">An event registration or digital attendance pass does not grant permission to enter a national park, reserve or conservancy. Wildlife-area entry remains subject to the relevant authorities, separate permits, fees, rules and capacity controls.</p><p className="mt-4 text-sm leading-relaxed text-charcoal-600">The platform will distinguish event participation from protected-area access and any separately booked travel services.</p></article>
@@ -268,7 +268,7 @@ export function TravelStayPage() {
   });
   return (
     <div>
-      <PageIntro eyebrow="Travel & Stay" title="Make the journey part of the experience." lede="Travel information will connect visitors with accommodation, transport and tour services whose details have been checked before publication." />
+      <PageIntro eyebrow="Travel & Stay" title="Plan your journey to Kenya." lede="Use this page for event-related travel information and, as verified providers are approved, accommodation and transport listings. Event attendance and protected-area access are separate arrangements." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <StatusNote>Only approved listings are shown. The absence of a listing does not mean that a service does not exist; it means that no provider is currently approved for public display through this platform.</StatusNote>
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
@@ -300,13 +300,13 @@ export function MediaUpdatesPage() {
   });
   return (
     <div>
-      <PageIntro eyebrow="Media & Updates" title="The story of Kenya, told with evidence and imagination." lede="The media centre will bring together official announcements, campaign stories, press resources, photography and film — with clear publication status and usage rights." />
+      <PageIntro eyebrow="Media Centre" title="Official information and approved media." lede="Announcements, press information, photography and film will be published here when cleared for release, with source credits and usage terms." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2"><PillarCard icon={Newspaper} title="News & announcements" body="Official event information, programme releases, public notices and campaign updates." /><PillarCard icon={Camera} title="Photography & film" body="Approved media assets with captions, creator attribution, rights status and permitted usage." /></div>
         <section className="mt-12 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:p-9">
           <p className="text-sm font-semibold uppercase tracking-[.2em] text-gold-300">For journalists and storytellers</p>
           <h2 className="mt-3 max-w-3xl font-serif text-3xl">Reliable information. Authentic African stories.</h2>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-sand-100/85">The media centre is the source for official announcements, approved campaign imagery, event information and editorial stories. Published assets include relevant creator credits and usage information.</p>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-sand-100/85">This section is reserved for official announcements, approved campaign imagery, event information and editorial stories. Each published asset will include relevant creator credits and usage information.</p>
           <Link to="/contact" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-gold-300 pb-2 text-sm font-bold uppercase tracking-wider text-gold-200">Contact the media team <ArrowRight className="h-4 w-4" /></Link>
         </section>
         <div className="mt-14"><SectionHeading eyebrow="Official updates" title="Latest announcements" />{announcements.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : announcements.error ? <EmptyPublicState title="Announcements unavailable" text="The newsroom feed could not be loaded." /> : announcements.data?.length ? <div className="space-y-4">{announcements.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-6"><p className="text-xs uppercase tracking-wider text-earth-600">{item.audience}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-charcoal-600">{item.body}</p>{item.publish_at && <p className="mt-4 text-xs text-charcoal-400">{new Date(item.publish_at).toLocaleDateString()}</p>}</article>)}</div> : <EmptyPublicState title="Official announcements will appear here" text="There are no public announcements at this time. Draft notices are not visible to visitors." />}</div>
@@ -334,7 +334,7 @@ export function PartnersPage() {
 
   return (
     <div>
-      <PageIntro eyebrow="Partners & Sponsors" title="Build a remarkable experience together." lede="AFRICA SPECTACLE is designed as an independent platform for collaboration across conservation, tourism, culture, enterprise, communities, media and investment." />
+      <PageIntro eyebrow="Partners & Sponsors" title="Partnership begins with a clear purpose." lede="AFRICA SPECTACLE is an independent platform seeking purposeful collaboration across conservation, tourism, culture, enterprise, communities and media." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeading title="Partnership pathways" text="Partnership conversations will be governed by clear scopes, written agreements, due diligence and transparent recognition. No organisation is presented as a sponsor or official partner until an agreement is confirmed and approved for publication." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{opportunities.map((item) => <PillarCard key={item.title} {...item} />)}</div>
