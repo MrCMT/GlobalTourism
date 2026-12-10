@@ -76,9 +76,9 @@ export function MotherlandPage() {
     <article className="motherland-page overflow-hidden bg-[#f1eadb] text-[#211f19]">
       <ChapterProgress />
 
-      <section id="beginning" className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-[#10140f] text-white sm:min-h-[94svh]">
-        <img src={images.hero} alt="Women gathered together in an outdoor setting" decoding="async" className="absolute inset-0 -z-30 h-full w-full object-cover object-[center_38%]" />
-        <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(8,11,8,.88)_0%,rgba(8,11,8,.56)_42%,rgba(8,11,8,.08)_100%),linear-gradient(0deg,rgba(8,11,8,.88)_0%,rgba(8,11,8,.12)_68%)]" />
+      <section id="beginning" className="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-[#10140f] text-white sm:min-h-[86svh]">
+        <img src={images.hero} alt="Women gathered together in an outdoor setting" decoding="async" className="motherland-hero-motion absolute inset-0 -z-30 h-full w-full object-cover object-[center_38%]" />
+        <div className="motherland-hero-shade absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(8,11,8,.82)_0%,rgba(8,11,8,.42)_48%,rgba(8,11,8,.08)_100%),linear-gradient(0deg,rgba(8,11,8,.88)_0%,rgba(8,11,8,.08)_68%)]" />
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] border-l border-[#d4b16c]/25 lg:block">
           <div className="grid h-full grid-cols-2 grid-rows-2 gap-px opacity-80">
             <EditorialImage src={images.generations} alt="Women working together outdoors" className="row-span-2 min-h-0" />
@@ -90,9 +90,9 @@ export function MotherlandPage() {
         <div className="mx-auto w-full max-w-[1480px] px-5 pb-16 pt-32 sm:px-10 lg:px-16 lg:pb-24">
           <div className="max-w-4xl">
             <Eyebrow>AFRICA SPECTACLE PRESENTS · A GLOBAL TRIBUTE</Eyebrow>
-            <h1 className="mt-6 font-serif text-[clamp(4.5rem,12vw,10.5rem)] leading-[.78] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
+            <h1 className="mt-6 font-serif text-[clamp(3.8rem,10vw,8.5rem)] leading-[.78] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
             <p className="mt-8 max-w-3xl font-serif text-2xl leading-snug text-white/95 sm:text-3xl lg:text-4xl">The Women Who Birth, Nurture and Build Nations.</p>
-            <p className="mt-6 max-w-2xl text-sm leading-[1.85] text-white/78 sm:text-base">To the woman who gave us life. To the woman who raised us. To the woman who taught us. To the woman who stood when others could not. To every woman who imagined what did not yet exist, built what others thought impossible, and opened doors for generations she might never meet.</p>
+            <p className="mt-6 max-w-2xl text-base leading-[1.8] text-white/90 sm:text-lg">To the woman who gave us life. To the woman who raised us. To the woman who taught us. To the woman who stood when others could not. To every woman who imagined what did not yet exist, built what others thought impossible, and opened doors for generations she might never meet.</p>
             <p className="mt-6 font-serif text-xl text-[#f2d58d] sm:text-2xl">Before the world knew us, someone believed in us.</p>
             <a href="#generations" className="mt-9 inline-flex items-center gap-3 border border-[#e5c47e]/75 bg-[#d0a34d] px-6 py-4 text-[10px] font-bold uppercase tracking-[.2em] text-[#17170f] transition hover:bg-[#f0d99f]">Enter the story <ArrowDown className="h-4 w-4" /></a>
           </div>
