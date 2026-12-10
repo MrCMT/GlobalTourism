@@ -232,9 +232,6 @@ export function AttendPage() {
       return (data ?? []) as Row[];
     },
   });
-  return (data ?? []) as Row[];
-    },
-  });
   return (
     <div>
       <PageIntro eyebrow="Attend · Inaugural 2027" title="Be part of the experience." lede="Whether you are joining from Kenya or travelling from another part of the world, this is where you will find participation information for AFRICA SPECTACLE — THE KENYA EXPERIENCE." />
