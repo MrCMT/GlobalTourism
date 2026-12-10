@@ -6,9 +6,9 @@ import { useOrganisationProfile } from '../hooks/useOrganisationProfile';
 
 export function ContactPage() {
   const { data: organisation, isLoading, isError } = useOrganisationProfile();
-  const phoneNumbers = organisation?.phone_numbers?.length ? organisation.phone_numbers : (organisation?.official_phone ? [organisation.official_phone] : []);
+  const phoneNumbers = organisation?.phone_numbers ?? [];
   const contactItems = [
-    ...(organisation?.official_email ? [{ icon: Mail, label: 'Email', value: organisation.official_email, href: `mailto:${organisation.official_email}`, note: 'General enquiries and correspondence' }] : []),
+    ...(organisation?.contact_emails ?? []).map(email => ({ icon: Mail, label: email.label, value: email.address, href: `mailto:${email.address}`, note: email.purpose })),
     ...phoneNumbers.map((phone, index) => ({ icon: Phone, label: phoneNumbers.length > 1 ? `Telephone ${index + 1}` : 'Telephone', value: phone, href: `tel:${phone.replace(/[^\d+]/g, '')}`, note: 'Organisation contact line' })),
   ];
   const socialLinks = Object.entries(organisation?.social_links ?? {}).filter(([, url]) => typeof url === 'string' && (url.trim().startsWith('https://') || url.trim().startsWith('http://')));
@@ -23,7 +23,7 @@ export function ContactPage() {
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e8c777]">{organisation?.trading_name ?? 'Connect with AFRICA SPECTACLE'}</p>
               <h1 className="mt-4 font-serif text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">Let’s create<br/><span className="spectacle-gold-text">something extraordinary.</span></h1>
-              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">{organisation?.profile_tagline ?? 'For general enquiries, collaboration proposals, media correspondence and questions about the inaugural 2027 experience, connect with our team.'}</p>
+              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base lg:text-lg">{organisation?.profile_tagline ?? 'For general enquiries, partnerships, media correspondence and live event assistance, contact the appropriate team below.'}</p>
             </div>
             <div className="relative rounded-2xl border border-[#e8c777]/45 bg-[#111a12]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,.48)] backdrop-blur-xl sm:p-7 lg:-mb-20 lg:mt-8">
               <div className="absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#f7e7ad] to-transparent"/>
