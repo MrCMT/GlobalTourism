@@ -8,7 +8,7 @@ export function EventHero() {
   return (
     <section className="relative isolate min-h-[min(800px,calc(100svh-136px))] overflow-hidden bg-[#090d0a] text-white" aria-label="Africa Spectacle — The Great Migration">
       <div className="absolute inset-0 -z-20 bg-[#10150f]" />
-      <img src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
+      <img src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="" aria-hidden="true" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
       {videoUrl && <video className="absolute inset-0 -z-[5] h-full w-full object-cover" autoPlay muted={muted} loop playsInline preload="metadata" poster="/mara-migration-scene.svg" aria-label="Great Wildebeest Migration film"><source src={videoUrl} type="video/mp4" /></video>}
       <div className="absolute inset-0 -z-[4] bg-[linear-gradient(90deg,rgba(5,8,6,.91)_0%,rgba(8,12,8,.62)_48%,rgba(8,12,8,.16)_100%),linear-gradient(0deg,rgba(7,10,7,.88)_0%,transparent_58%)]" />
       <div className="absolute right-[7%] top-[12%] hidden w-[min(34vw,440px)] opacity-[.13] lg:block"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" className="spectacle-logo-glow w-full" /></div>
