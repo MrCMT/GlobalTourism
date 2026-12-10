@@ -77,7 +77,7 @@ export function MotherlandPage() {
       <ChapterProgress />
 
       <section id="beginning" className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-[#10140f] text-white sm:min-h-[94svh]">
-        <img src={images.hero} alt="Women gathered together in an outdoor setting" fetchPriority="high" decoding="async" className="absolute inset-0 -z-30 h-full w-full object-cover object-[center_38%]" />
+        <img src={images.hero} alt="Women gathered together in an outdoor setting" decoding="async" className="absolute inset-0 -z-30 h-full w-full object-cover object-[center_38%]" />
         <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(8,11,8,.88)_0%,rgba(8,11,8,.56)_42%,rgba(8,11,8,.08)_100%),linear-gradient(0deg,rgba(8,11,8,.88)_0%,rgba(8,11,8,.12)_68%)]" />
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] border-l border-[#d4b16c]/25 lg:block">
           <div className="grid h-full grid-cols-2 grid-rows-2 gap-px opacity-80">
