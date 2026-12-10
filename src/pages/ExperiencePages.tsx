@@ -213,7 +213,7 @@ export function BusinessOpportunitiesPage() {
   ];
   return (
     <div>
-      <PageIntro eyebrow="Business & Opportunities" title="Show the world what Kenya can build." lede="The Great Kenya Experience connects the migration story to the people and enterprises building Kenya’s economy — from farms and food systems to manufacturing, technology, logistics, tourism and investment." />
+      <PageIntro eyebrow="Business & Opportunities" title="Show the world what Kenya can build." lede="THE KENYA EXPERIENCE connects the migration story to the people and enterprises building Kenya’s economy — from farms and food systems to manufacturing, technology, logistics, tourism and investment." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeading title="Opportunity across the economy" text="This is an invitation to discover, connect and build. It is not a promise of investment returns, a government investment offer or an endorsement of any listed business." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{areas.map((area) => <PillarCard key={area.title} {...area} />)}</div>
