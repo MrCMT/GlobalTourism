@@ -16,7 +16,7 @@ export function Footer() {
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
         <div className="lg:col-span-1">
           <Link to="/" className="inline-flex items-center" aria-label="Africa Spectacle home"><img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE" className="spectacle-logo-glow h-auto w-[190px] max-w-full object-contain" /></Link>
-          <p className="mt-5 max-w-xs text-xs leading-relaxed text-sand-200/55">The World Comes to Witness Africa.</p>
+          {organisation?.profile_tagline && <p className="mt-5 max-w-xs text-xs leading-relaxed text-sand-200/55">{organisation.profile_tagline}</p>}
         </div>
         {FOOTER_SECTIONS.map(section => <div key={section.heading}><h3 className="mb-4 text-[10px] font-extrabold uppercase tracking-[.2em] text-gold-300">{section.heading}</h3><ul className="space-y-3">{section.links.map(link => <li key={link.to}><Link to={link.to} className="text-sm text-sand-200/70 transition hover:text-gold-200">{link.label}</Link></li>)}</ul></div>)}
         <div className="lg:col-span-2">
