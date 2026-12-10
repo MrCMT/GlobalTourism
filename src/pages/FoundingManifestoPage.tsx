@@ -59,9 +59,9 @@ export function FoundingManifestoPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10"/>
               <p className="absolute left-4 top-4 text-[10px] font-extrabold tracking-[.2em] text-white drop-shadow">0{index + 1} / GLOBAL REFERENCE</p>
             </div>
-            <div className="min-h-[142px] p-5 sm:p-6">
-              <h3 className="font-serif text-xl leading-tight text-white sm:text-2xl">{example.name}</h3>
-              <p className="mt-3 text-sm font-semibold leading-relaxed text-[#f0d38b] sm:text-base">{example.line}</p>
+            <div className="min-h-[112px] p-4 sm:p-5">
+              <h3 className="font-serif text-base leading-snug text-white sm:text-lg">{example.name}</h3>
+              <p className="mt-2 text-xs font-semibold leading-snug text-[#f0d38b] sm:text-sm">{example.line}</p>
             </div>
           </article>)}
         </div>
@@ -75,10 +75,16 @@ export function FoundingManifestoPage() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 border-l-2 border-[#d7ad46] pl-6 sm:pl-8">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#d7ad46]">The answer · AFRICA SPECTACLE</p>
-          <p className="max-w-5xl font-serif text-3xl leading-tight sm:text-5xl">A recurring global occasion through which the world can witness, experience and celebrate Africa — its living planet, its people, its cultures and its possibilities.</p>
-          <p className="max-w-3xl text-sm leading-relaxed text-white/60">The global properties above are reference points for recognition, participation and continuity — not templates to copy. AFRICA SPECTACLE must earn its own identity, partnerships, audience and place in the world.</p>
+        <div className="mt-10 grid overflow-hidden border border-[#d7ad46]/30 bg-[#111810] lg:grid-cols-[1.05fr_.95fr] lg:items-stretch">
+          <div className="relative min-h-[250px] sm:min-h-[340px]">
+            <img src="https://images.pexels.com/photos/33687040/pexels-photo-33687040/free-photo-of-vibrant-cultural-festival-crowd-gathering-outdoors.jpeg?auto=compress&dpr=1&h=750&w=1260" alt="A diverse crowd celebrating together at an outdoor cultural gathering" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"/>
+            <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-[#111810]/35"/>
+          </div>
+          <div className="flex flex-col justify-center gap-5 px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
+            <p className="text-xs font-black uppercase tracking-[.3em] text-[#e2bd66]">AFRICA SPECTACLE</p>
+            <p className="max-w-2xl font-serif text-2xl leading-tight text-white sm:text-3xl">A recurring global occasion through which the world can witness, experience and celebrate Africa — its living planet, its people, its cultures and its possibilities.</p>
+            <p className="max-w-2xl text-xs leading-relaxed text-white/60">An African-founded global property, with its own identity, partnerships, audience and place in the world.</p>
+          </div>
         </div>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link to="/experience" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">See the first chapter · Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link>
