@@ -147,7 +147,7 @@ export function ParticipationPage() {
           <p className="mt-8 text-xs font-semibold uppercase tracking-[.3em] text-gold-300">AFRICA SPECTACLE · INAUGURAL 2027</p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Join the experience.</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Register your interest as a visitor, partner, sponsor, media organisation or institution. Our team will review your submission and follow up through the contact details you provide.</p>
-          <p className="mt-5 text-sm text-gold-100">Nairobi flagship festival · Authorised Mara experiences · County participation · Global broadcast</p>
+          <p className="mt-5 text-sm text-gold-100">A continental platform founded in Kenya, bringing together nature, people, culture, creativity and enterprise.</p>
         </div>
       </section>
 
@@ -186,7 +186,7 @@ export function ParticipationPage() {
               <h2 className="mt-2 font-serif text-3xl text-savannah-950">Thank you for joining us.</h2>
               <p className="mt-3 text-sm text-charcoal-600">Your expression of interest has been received and is awaiting review.</p>
               <p className="mt-5 inline-flex rounded-lg bg-sand-100 px-4 py-3 font-mono text-sm font-semibold text-savannah-900">Reference: {reference}</p>
-              <p className="mt-5 text-xs text-charcoal-500">Please keep this reference. No email has been sent.</p>
+              <p className="mt-5 text-xs text-charcoal-500">Please save this reference for your records.</p>
               <button type="button" onClick={() => { setReference(''); setForm(EMPTY_FORM); }} className="mt-7 inline-flex items-center gap-2 rounded-full bg-savannah-900 px-6 py-3 text-sm font-semibold text-white hover:bg-savannah-800">Submit another expression of interest <ArrowRight className="h-4 w-4" /></button>
             </div>
           ) : (
@@ -257,7 +257,7 @@ export function ParticipationPage() {
                 <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-400 px-7 py-3.5 text-sm font-semibold text-savannah-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
                   {submitting ? 'Submitting securely…' : 'Submit expression of interest'} <ArrowRight className="h-4 w-4" />
                 </button>
-                <p className="text-xs leading-relaxed text-charcoal-500">No external email is sent. No payment is collected. Protected-area entry requires separate authorisation and arrangements.</p>
+                <p className="text-xs leading-relaxed text-charcoal-500">This form records an expression of interest. It does not issue a ticket or confirm accreditation, sponsorship or partnership.</p>
               </form>
             </>
           )}
