@@ -3,21 +3,21 @@
 **Project:** `sxjtwgwcxusxebweapod`  
 **Checked:** 10 December 2026  
 **Development branch:** `feat/kenya-spectacle-bookings-payments`  
-**Branch head at audit:** `57a22e96adcbc8ab009b2cfbeb1a9cabb8a8d261`
+**Branch head at audit:** `b7fb80e15370517f0167a6ac28c8a412d3931939`
 
 ## Current state
 
-- Live database migration history: **50** versions.
-- Active migration files in this branch: **18**.
+- Live database migration history: **53** versions.
+- Active migration files in this branch: **21**.
 - Active repository migrations not recorded in the live database: **0**.
 - Live migration versions with no matching source file in this branch: **32**.
 - Legacy, unapplied migrations moved out of the active queue: **10**.
 
-The active migration files now match the live database history for all files present in this branch. However, the repository is **not yet a complete, reproducible source of the live schema** because 32 live migration source files are absent.
+The active migration files now match the live database history for every file present in this branch. The repository is still **not a complete, reproducible source of the live schema** because 32 original live migration source files are absent.
 
 ## Important operating rule
 
-**Do not run `supabase db push` or attempt a fresh-project migration replay from this branch yet.** The missing historical SQL must be recovered from the original change history or replaced by a carefully reviewed schema baseline. Do not recreate missing migrations from their names alone.
+**Do not run `supabase db push` or attempt a fresh-project migration replay from this branch yet.** The missing historical SQL must be recovered from the original change history or a trusted database backup. Do not recreate missing migrations from their names alone.
 
 ## Live migrations missing from the repository
 
@@ -56,7 +56,7 @@ The active migration files now match the live database history for all files pre
 
 ## Archived legacy migrations
 
-These files were moved to `supabase/archive/legacy-migrations/` because they are not applied to the live project and target obsolete or superseded structures (including the former `intelligence_*` and `observations` tables). They must not be replayed against the current live database.
+These files were moved to `supabase/archive/legacy-migrations/` because they are not applied to the live project and target obsolete or superseded structures, including the former `intelligence_*` and `observations` tables. They must not be replayed against the current live database.
 
 - `20261202065951_create_intelligence_tables.sql`
 - `20261202070024_alter_evidence_published_on_to_text.sql`
@@ -69,9 +69,7 @@ These files were moved to `supabase/archive/legacy-migrations/` because they are
 - `20261205074522_20261205080000_create_media_assets_and_campaign_media_bucket.sql.sql`
 - `20261205074533_20261205081000_campaign_media_storage_policies.sql.sql`
 
-## New live migrations represented in this branch
-
-The following corrective migrations are recorded in the live project and committed to this branch:
+## Corrective migrations represented in this branch
 
 - `20261210112025_grant_anon_role_check_for_public_rls.sql`
 - `20261210112239_event_booking_requests.sql`
@@ -80,10 +78,13 @@ The following corrective migrations are recorded in the live project and committ
 - `20261210113651_secure_public_observation_feed_view.sql`
 - `20261210113843_least_privilege_public_select_columns.sql`
 - `20261210114053_clear_unconfirmed_public_office_address.sql`
+- `20261210115026_restore_public_migration_feed_permissions_and_overview.sql`
+- `20261210115424_replace_public_definer_views_with_scoped_rpcs.sql`
+- `20261210115605_move_public_rpcs_to_private_helpers.sql`
 
 ## Next reconciliation work
 
 1. Recover the original SQL for the 32 missing live migration versions from the project history or a trusted database backup.
-2. Review the recovered SQL against the live schema before adding it to version control.
+2. Review recovered SQL against the live schema before adding it to version control.
 3. Create a verified baseline for new environments only after the complete dependency order is understood.
 4. Re-run schema, RLS, grants, and Edge Function checks before any deployment or migration replay.
