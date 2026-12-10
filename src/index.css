@@ -196,7 +196,8 @@ body { top: 0 !important; }
 .spectacle-site-shell main li[class*="text-sm"] { font-size: 1rem; }
 .spectacle-site-shell main [class*="text-[8px]"],
 .spectacle-site-shell main [class*="text-[9px]"],
-.spectacle-site-shell main [class*="text-[10px]"] { font-size: .75rem; line-height: 1.45; }
+.spectacle-site-shell main [class*="text-[10px]"],
+.spectacle-site-shell main [class*="text-[11px]"] { font-size: .8125rem; line-height: 1.5; }
 .spectacle-site-shell header nav a { font-size: .78rem; }
 .spectacle-site-shell footer :where(p,li,a) { font-size: .9rem; line-height: 1.6; }
 .spectacle-site-shell :where(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
