@@ -13,7 +13,7 @@
 - Live migration versions with no matching source file in this branch: **32**.
 - Legacy, unapplied migrations moved out of the active queue: **10**.
 
-The active migration files now match the live database history for every file present in this branch. The repository is still **not a complete, reproducible source of the live schema** because 32 original live migration source files are absent.
+The active migration files now match the live database history for every file present in this branch. The repository is still **not a complete, reproducible source of the live schema** because 32 original live migration source files are absent. A search across all available GitHub branches did not locate those original SQL files. The live migration-history table records applied versions and names, not the original SQL bodies, so the missing files cannot be reconstructed from that history table alone.
 
 ## Important operating rule
 
