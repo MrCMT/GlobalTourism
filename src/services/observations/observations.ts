@@ -134,11 +134,19 @@ export async function fetchMyObservations(userId: string): Promise<Observation[]
   return ((data ?? []) as MigrationObservationRow[]).map(mapObservation);
 }
 
+type PublicObservationRow = {
+  id: string;
+  species: string | null;
+  observed_on: string | null;
+  broad_area: string | null;
+  observation_notes: string | null;
+};
+
 export async function fetchPublicObservations(): Promise<Observation[]> {
   const { data, error } = await supabase.rpc('get_migration_public_observation_feed');
   if (error) throw error;
 
-  return (data ?? []).map((row) => ({
+  return ((data ?? []) as PublicObservationRow[]).map((row) => ({
     id: row.id,
     user_id: null,
     species_text: row.species ?? 'Wildlife observation',
