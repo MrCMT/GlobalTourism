@@ -45,7 +45,7 @@ npx supabase login
 npx supabase link --project-ref sxjtwgwcxusxebweapod
 ```
 
-The CLI will ask for the database password locally. Enter it in the terminal prompt only; do not send it to ChatGPT or commit it.
+The CLI will ask for the database password locally. Enter it in the terminal prompt only; do not send it to ChatGPT or commit it. Docker Desktop must be installed and running because the CLI runs the database dump through a container.
 
 Supabase CLI v3 defaults many database commands to the local stack. Always include `--remote` for this hosted project.
 
