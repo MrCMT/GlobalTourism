@@ -30,7 +30,7 @@ export function EventBookingPage() {
   return 'https://www.booking.com/searchresults.html?'+params.toString();
  },[stayDestination,stayCheckin,stayCheckout,stayAdults,stayChildren,stayRooms]);
  const phoneCountryData=COUNTRY_CALLING_CODES.find(item=>item.iso2===phoneCountry)??COUNTRY_CALLING_CODES.find(item=>item.iso2==='KE')!;
- const nationalDigits=form.local_phone.replace(/\\D/g,'').replace(/^0+/,'');
+ const nationalDigits=form.local_phone.replace(/\D/g,'').replace(/^0+/,'');
  const phone=phoneCountryData.dialCode+nationalDigits;
  const adultPrice=citizenship==='KE'?10000:15000, childPrice=5000;
  const attendeeCount=form.adult_count+form.child_count;
@@ -41,7 +41,7 @@ export function EventBookingPage() {
   event.preventDefault();setError('');setReference('');
   if(!days.length){setError('Select at least one event day.');return;}
   if(attendeeCount<1||attendeeCount>1000||!Number.isInteger(form.adult_count)||!Number.isInteger(form.child_count)){setError('Enter whole-number adult and child counts. Total attendees must be between 1 and 1,000.');return;}
-  if(!/^\\+[1-9][0-9]{7,14}$/.test(phone)||(phoneCountryData.nationalNumberLengths.length>0&&!phoneCountryData.nationalNumberLengths.includes(nationalDigits.length))){setError('Enter a valid phone number for the selected calling code.');return;}
+  if(! /^\+[1-9][0-9]{7,14}$/.test(phone)||(phoneCountryData.nationalNumberLengths.length>0&&!phoneCountryData.nationalNumberLengths.includes(nationalDigits.length))){setError('Enter a valid phone number for the selected calling code.');return;}
   if(total<=0||total>45000000){setError('The booking total is outside the permitted range.');return;}
   setBusy(true);
   try{
