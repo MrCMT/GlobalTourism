@@ -4,6 +4,7 @@ import { Navigation } from '../navigation/Navigation';
 import { Footer } from './Footer';
 import { SocialDock } from '../navigation/SocialDock';
 import { TopAnnouncementStrip } from '../common/TopAnnouncementStrip';
+import { AfricaSpectacleGuide } from '../common/AfricaSpectacleGuide';
 
 export function Layout() {
   const location = useLocation();
@@ -23,6 +24,7 @@ export function Layout() {
       </main>
       <Footer />
       <SocialDock />
+      <AfricaSpectacleGuide />
     </div>
   );
 }
