@@ -1,57 +1,113 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, Clock3, MapPin, ShieldCheck, Globe2, Utensils, Sparkles } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Globe2, Utensils, Sparkles, ShieldCheck } from 'lucide-react';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const JULY_DAYS = Array.from({ length: 35 }, (_, index) => index < 3 ? null : index - 2).filter(day => day === null || day <= 31);
 
 const EVENT_DAYS = [
-  { date: 'Friday · 23 July 2027', label: 'THE INAUGURAL', title: 'THE WORLD IS INVITED', description: 'A formal opening for invited leaders, international guests, institutional partners and media.', status: 'Invitation-led opening', points: ['Official welcome and inaugural address', 'Institutional and international engagement', 'Preview of the Kenya Experience'] },
-  { date: 'Saturday · 24 July 2027', label: 'THE GRAND SPECTACLE', title: 'THE WORLD COMES ALIVE', description: 'The flagship public experience: Kenya’s natural wonders, cultures, food, creativity and enterprise, brought together through a special programme of innovation, original performances and global participation.', status: 'Flagship public day · venue and safe capacity subject to confirmation', points: ['Kenya, Beyond What You Know: live county stories', 'The Table of Kenya: food, agriculture and regional discovery', 'Innovation, special performances and the global Kenya Moment'] },
-  { date: 'Sunday · 25 July 2027', label: 'THE LEGACY', title: 'THE STORY CONTINUES', description: 'A considered close focused on lasting relationships, selected engagements and the future of AFRICA SPECTACLE.', status: 'Legacy programme · selected engagements', points: ['Partner and institutional follow-up', 'Selected cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'] },
+  {
+    date: 'Friday · 23 July 2027',
+    label: 'THE INAUGURAL',
+    title: 'THE WORLD IS INVITED',
+    description: 'A formal opening introducing AFRICA SPECTACLE and its founding vision to leaders, international guests, institutional partners and media.',
+    points: ['Official welcome and inaugural address', 'International and institutional exchange', 'The beginning of the AFRICA SPECTACLE story'],
+  },
+  {
+    date: 'Saturday · 24 July 2027',
+    label: 'THE GRAND SPECTACLE',
+    title: 'THE WORLD COMES ALIVE',
+    description: 'The defining public experience: Kenya’s natural wonders, cultures, food, creativity, enterprise and innovation brought together on one shared stage.',
+    points: ['Kenya’s natural and cultural worlds', 'Food, creativity, enterprise and innovation', 'Special performances and a shared Kenya Moment'],
+  },
+  {
+    date: 'Sunday · 25 July 2027',
+    label: 'THE LEGACY',
+    title: 'THE STORY CONTINUES',
+    description: 'A considered continuation focused on relationships, selected engagements and the enduring work of connecting Africa with the world.',
+    points: ['Selected partner and institutional engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'],
+  },
 ];
 
 export function EventCalendarPage() {
-  return <div className="min-h-screen bg-[#f6f0e4]">
-    <section className="relative isolate overflow-hidden bg-[#0b120c] text-white">
-      <img src="https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&w=2200&q=85" alt="African savannah at first light" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45"/>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080d09]/95 via-[#080d09]/70 to-[#080d09]/35"/>
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.3em] text-[#e5c579]">Kenya 2027 · The inaugural experience</p>
-        <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-tight sm:text-7xl">Three days of purpose.<br/><span className="spectacle-gold-text">One Grand Spectacle.</span></h1>
-        <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/80">AFRICA SPECTACLE brings its inaugural Kenya experience to a three-day framework, with one defining public day on Saturday, 24 July 2027. The public invitation is simple: come for the Grand Spectacle.</p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link to="/book" className="inline-flex items-center gap-2 bg-[#e5c579] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#172116]">Register for the public day <ArrowUpRight className="h-4 w-4"/></Link>
-          <Link to="/founding-story" className="inline-flex items-center gap-2 border border-white/45 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white">Discover the story</Link>
+  return (
+    <div className="min-h-screen bg-[#f6f0e4]">
+      <section className="relative isolate overflow-hidden bg-[#0b120c] text-white">
+        <img src="https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&w=2200&q=85" alt="African savannah at first light" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080d09]/95 via-[#080d09]/70 to-[#080d09]/35" />
+        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
+          <p className="text-xs font-extrabold uppercase tracking-[.25em] text-[#e5c579]">THE KENYA EXPERIENCE · JULY 2027</p>
+          <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-tight sm:text-7xl">Three days.<br /><span className="spectacle-gold-text">A defining African experience.</span></h1>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85">The inaugural AFRICA SPECTACLE experience brings Kenya’s natural wonders, people, cultures and possibilities into focus across three distinct days.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link to="/book" className="inline-flex min-h-12 items-center gap-2 bg-[#e5c579] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#172116]">Register your interest <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/founding-story" className="inline-flex min-h-12 items-center gap-2 border border-white/50 px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-white">Discover the founding story</Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:px-10 lg:grid-cols-[.9fr_1.1fr] lg:py-20">
-      <div className="rounded-2xl border border-[#d6c49b] bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">Save the dates</p><h2 className="mt-1 font-serif text-3xl text-[#182016]">July 2027</h2></div><CalendarDays className="h-8 w-8 text-[#a47a2e]"/></div>
-        <div className="mt-7 grid grid-cols-7 gap-1 text-center">{WEEKDAYS.map(day=><div key={day} className="py-2 text-[10px] font-bold uppercase tracking-wider text-[#777366]">{day}</div>)}{JULY_DAYS.map((day,index)=><div key={index} className={`relative flex min-h-11 items-center justify-center rounded-lg text-sm ${day===23?'border border-[#c7a45d] text-[#172116]':day===24?'bg-[#172116] font-extrabold text-[#f5dfaa]':day===25?'bg-[#e9dfca] font-semibold text-[#45483e]':'text-[#45483e]'}`}>{day}</div>)}</div>
-        <div className="mt-6 flex flex-wrap gap-3 text-xs"><span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm border border-[#c7a45d]"/> Friday · Inaugural</span><span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#172116]"/> Saturday · Public day</span><span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#e9dfca]"/> Sunday · The Legacy</span></div>
-        <p className="mt-6 border-t border-[#e8e0d0] pt-5 text-xs leading-relaxed text-[#6a685d]">Venue, capacity, permissions and programme remain subject to formal assessment and confirmation.</p>
-      </div>
-      <div className="flex flex-col justify-center"><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">THE PUBLIC EXPERIENCE</p><h2 className="mt-3 font-serif text-3xl leading-tight text-[#182016] sm:text-4xl">A three-day occasion built around one unforgettable day.</h2><p className="mt-5 text-sm leading-relaxed text-[#5c5b50]">The three-day structure serves different purposes. Friday opens the occasion for invited guests. Saturday is the flagship public experience. Sunday carries the story forward through selected engagements.</p><p className="mt-4 text-sm leading-relaxed text-[#5c5b50]">The inaugural edition will concentrate resources on a small number of signature experiences, delivered to a high standard.</p><div className="mt-7 flex flex-wrap gap-3"><Link to="/experience" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-xs font-bold uppercase tracking-[.13em] text-[#76571f]">Explore the experience <ArrowUpRight className="h-4 w-4"/></Link><Link to="/book" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-xs font-bold uppercase tracking-[.13em] text-[#76571f]">Public-day registration <ArrowUpRight className="h-4 w-4"/></Link></div></div>
-    </section>
+      <section className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:px-10 lg:grid-cols-[.9fr_1.1fr] lg:py-20">
+        <div className="rounded-2xl border border-[#d6c49b] bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex items-center justify-between gap-3">
+            <div><p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#98702c]">Save the dates</p><h2 className="mt-1 font-serif text-3xl text-[#182016]">July 2027</h2></div>
+            <CalendarDays className="h-8 w-8 text-[#a47a2e]" />
+          </div>
+          <div className="mt-7 grid grid-cols-7 gap-1 text-center">
+            {WEEKDAYS.map(day => <div key={day} className="py-2 text-xs font-bold uppercase tracking-wider text-[#777366]">{day}</div>)}
+            {JULY_DAYS.map((day, index) => <div key={index} className={`relative flex min-h-11 items-center justify-center rounded-lg text-sm ${day === 23 ? 'border border-[#c7a45d] font-semibold text-[#172116]' : day === 24 ? 'bg-[#172116] font-extrabold text-[#f5dfaa]' : day === 25 ? 'bg-[#e9dfca] font-semibold text-[#45483e]' : 'text-[#45483e]'}`}>{day}</div>)}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-4 text-sm">
+            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm border border-[#c7a45d]" /> Friday · THE INAUGURAL</span>
+            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#172116]" /> Saturday · THE GRAND SPECTACLE</span>
+            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#e9dfca]" /> Sunday · THE LEGACY</span>
+          </div>
+        </div>
+        <div className="flex flex-col justify-center">
+          <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#98702c]">The three-day experience</p>
+          <h2 className="mt-3 font-serif text-3xl leading-tight text-[#182016] sm:text-4xl">A journey from inaugural vision to lasting legacy.</h2>
+          <p className="mt-5 text-base leading-relaxed text-[#5c5b50]">Each day has its own identity and purpose. Together, they introduce the platform, bring the public experience to life and carry its relationships and ambition forward.</p>
+          <div className="mt-7 flex flex-wrap gap-5">
+            <Link to="/experience" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Explore the experience <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/book" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Attend Saturday <ArrowUpRight className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
 
-    <section className="bg-[#101810] px-5 py-16 text-[#f8f0dc] sm:px-10 lg:py-20"><div className="mx-auto max-w-[1320px]"><p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#e5c579]">23–25 July 2027</p><h2 className="mt-3 font-serif text-4xl">Three days. One defining experience.</h2><div className="mt-9 grid gap-5 lg:grid-cols-3">{EVENT_DAYS.map((day,index)=><article key={day.date} className={`border p-6 ${index===1?'border-[#d7ad46] bg-[#d7ad46]/10':'border-white/15 bg-white/[.035]'}`}><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#e5c579]">{day.date}</p><p className="mt-3 text-[10px] font-extrabold uppercase tracking-[.18em] text-white/55">{day.label}</p><h3 className="mt-3 font-serif text-2xl">{day.title}</h3><p className="mt-4 text-sm leading-relaxed text-white/70">{day.description}</p><ul className="mt-6 space-y-3">{day.points.map(point=><li key={point} className="flex gap-3 text-xs leading-relaxed text-white/75"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d7ad46]"/>{point}</li>)}</ul><p className="mt-7 border-t border-white/10 pt-4 text-[9px] font-bold uppercase tracking-[.13em] text-[#e5c579]">{day.status}</p></article>)}</div></div></section>
+      <section className="bg-[#101810] px-5 py-16 text-[#f8f0dc] sm:px-10 lg:py-20">
+        <div className="mx-auto max-w-[1320px]">
+          <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#e5c579]">23–25 July 2027</p>
+          <h2 className="mt-3 font-serif text-4xl">Three days. Three defining chapters.</h2>
+          <div className="mt-9 grid gap-5 lg:grid-cols-3">
+            {EVENT_DAYS.map((day, index) => <article key={day.date} className={`border p-6 sm:p-7 ${index === 1 ? 'border-[#d7ad46] bg-[#d7ad46]/10' : 'border-white/15 bg-white/[.035]'}`}>
+              <p className="text-sm font-bold uppercase tracking-[.16em] text-[#e5c579]">{day.date}</p>
+              <p className="mt-4 text-sm font-extrabold uppercase tracking-[.16em] text-white/65">{day.label}</p>
+              <h3 className="mt-3 font-serif text-2xl sm:text-3xl">{day.title}</h3>
+              <p className="mt-4 text-base leading-relaxed text-white/80">{day.description}</p>
+              <ul className="mt-6 space-y-3">{day.points.map(point => <li key={point} className="flex gap-3 text-sm leading-relaxed text-white/80"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d7ad46]" />{point}</li>)}</ul>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
-    <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-10">
-      <div className="grid gap-6 md:grid-cols-3">
-        <article className="border border-[#ded3bb] bg-white p-6"><Globe2 className="h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl">The Kenya Moment</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">A proposed coordinated one-minute moment connecting people at the event with participants joining from Kenya and around the world. The format and broadcast partners are still to be developed.</p></article>
-        <article className="border border-[#ded3bb] bg-white p-6"><Utensils className="h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl">Kenya, Beyond What You Know</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">Curated county stories and live or near-live windows revealing remarkable places, people, food, culture, agriculture, creativity and enterprise across Kenya.</p></article>
-        <article className="border border-[#ded3bb] bg-white p-6"><Sparkles className="h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl">The Grand Spectacle</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">An original signature production is envisaged as the day’s creative culmination. Its format, scale and technical design will follow venue and production feasibility.</p></article>
-      </div>
-    </section>
+      <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-10">
+        <div className="grid gap-6 md:grid-cols-3">
+          <article className="border border-[#ded3bb] bg-white p-6"><Globe2 className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">The Kenya Moment</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A shared moment of connection, bringing people at the Kenya experience together with participants joining from across the country and around the world.</p></article>
+          <article className="border border-[#ded3bb] bg-white p-6"><Utensils className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">Kenya, Beyond What You Know</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A window into the places, people, food, culture, agriculture, creativity and enterprise that make Kenya a country of many worlds.</p></article>
+          <article className="border border-[#ded3bb] bg-white p-6"><Sparkles className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">The Grand Spectacle</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">An original creative culmination bringing together Kenya’s stories, artistic expression and the spirit of a shared national moment.</p></article>
+        </div>
+      </section>
 
-    <section className="bg-[#e9dfca] px-5 py-14"><div className="mx-auto grid max-w-[1320px] gap-6 md:grid-cols-2">
-      <article className="bg-white/70 p-6"><Clock3 className="h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl text-[#182016]">A one-day public experience</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">The working programme window is approximately 8:00 a.m. to 5:00 p.m. on Saturday. This is an initial planning framework, not a published schedule.</p></article>
-      <article className="bg-white/70 p-6"><MapPin className="h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl text-[#182016]">Venue to be determined</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">Venue discovery and feasibility assessment are the next planning priorities. No site, safe capacity or event permission is being announced at this stage.</p></article>
-    </div></section>
+      <section className="bg-[#e9dfca] px-5 py-14">
+        <div className="mx-auto grid max-w-[1320px] gap-6 md:grid-cols-2">
+          <article className="bg-white/75 p-6"><h3 className="font-serif text-xl text-[#182016]">Explore Kenya before and after the event</h3><p className="mt-3 text-base leading-relaxed text-[#626054]">Discover Kenya’s landscapes, wildlife, culture and coastal heritage, and plan a journey that extends beyond the event.</p><Link to="/discover" className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#76571f]">Discover Kenya <ArrowUpRight className="h-4 w-4" /></Link></article>
+          <article className="bg-white/75 p-6"><ShieldCheck className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl text-[#182016]">Responsible wildlife experiences</h3><p className="mt-3 text-base leading-relaxed text-[#626054]">Event registration is separate from access to national parks, reserves and conservancies. Protected-area entry follows the relevant authorities’ rules, permits and arrangements.</p><Link to="/responsible-tourism" className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#76571f]">Visitor guidance <ArrowUpRight className="h-4 w-4" /></Link></article>
+        </div>
+      </section>
 
-    <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-10"><div className="grid gap-6 md:grid-cols-2"><article className="border border-[#ded3bb] bg-white p-6"><h3 className="font-serif text-xl text-[#182016]">Plan your journey</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">Explore travel information, accommodation guidance and ways to extend your stay in Kenya.</p><Link to="/travel" className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f]">Travel information <ArrowUpRight className="h-4 w-4"/></Link></article><article className="border border-[#ded3bb] bg-white p-6"><ShieldCheck className="h-6 w-6 text-[#98702c]"/><h3 className="mt-4 font-serif text-xl text-[#182016]">Responsible access</h3><p className="mt-2 text-sm leading-relaxed text-[#626054]">Event registration is not permission to enter a park, reserve or conservancy. Protected-area access follows separate authority and permit requirements.</p><Link to="/responsible-tourism" className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f]">Read visitor guidance <ArrowUpRight className="h-4 w-4"/></Link></article></div></section>
-    <section className="bg-[#101810] px-5 py-14 text-center text-white"><p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#e5c579]">The world comes to witness Africa</p><h2 className="mx-auto mt-4 max-w-3xl font-serif text-3xl sm:text-4xl">THE WORLD COMES ALIVE.</h2><div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/book" className="bg-[#e5c579] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#172116]">Register interest for Saturday</Link><Link to="/founding-story" className="border border-white/40 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white">Discover the founding story</Link></div></section>
-  </div>;
+      <section className="bg-[#101810] px-5 py-14 text-center text-white">
+        <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#e5c579]">AFRICA SPECTACLE · THE KENYA EXPERIENCE</p>
+        <h2 className="mx-auto mt-4 max-w-3xl font-serif text-3xl sm:text-4xl">THE WORLD COMES ALIVE.</h2>
+        <Link to="/book" className="mt-7 inline-flex min-h-12 items-center justify-center bg-[#e5c579] px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-[#172116]">Register your interest</Link>
+      </section>
+    </div>
+  );
 }
