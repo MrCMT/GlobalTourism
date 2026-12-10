@@ -26,8 +26,8 @@ Deno.serve(async (req: Request) => {
       db.from("migration_intelligence_bulletins").select("slug,title,bulletin_type,summary,body,geography,species,published_at,valid_from,valid_until").eq("publication_status","published").in("evidence_status",["source_supported","verified"]).order("published_at",{ascending:false}).limit(20),
       db.from("migration_learning_modules").select("slug,title,description,learning_level,language_code,topic,estimated_minutes,content_markdown,source_urls").eq("publication_status","published").in("evidence_status",["source_supported","verified"]).order("topic").limit(50),
       db.from("migration_experience_guides").select("slug,title,experience_type,country_code,region_name,related_phase_code,description,responsible_practice,safety_guidance,access_guidance,no_sighting_guarantee,source_urls").eq("publication_status","published").eq("verification_status","verified").order("country_code").limit(50),
-      db.from("migration_public_observation_feed").select("id,species,observed_on,broad_area,observation_notes,source_name,source_url,verification_status").order("observed_on",{ascending:false}).limit(50),
-      db.from("migration_platform_public_overview").select("supported_species_count,supported_cycle_phases_count,supported_habitat_nodes_count,supported_threat_records_count,published_population_estimates_count,verified_public_observations_count,published_bulletins_count,published_learning_modules_count,verified_experience_guides_count,approved_global_activations_count").single()
+      db.rpc("get_migration_public_observation_feed"),
+      db.rpc("get_migration_platform_public_overview")
     ];
     const results = await Promise.all(requests);
     for (const r of results) if (r.error) throw r.error;
