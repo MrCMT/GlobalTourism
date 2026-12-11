@@ -108,7 +108,7 @@ export function AdminAfricaSpectaclePage() {
   if(roles.isLoading)return <div className="mx-auto max-w-6xl px-5 py-20 text-sm">Checking editorial permissions…</div>;
   if(roles.error||!authorised)return <div className="mx-auto max-w-3xl px-5 py-20"><div className="border border-red-200 bg-red-50 p-7"><AlertCircle className="h-7 w-7 text-red-700"/><h1 className="mt-3 font-serif text-2xl text-savannah-950">Access not authorised</h1><p className="mt-2 text-sm text-charcoal-700">Only platform stewards and super administrators can manage the AFRICA SPECTACLE editorial programme.</p><Link to="/" className="mt-5 inline-flex text-sm font-semibold underline">Return to the website</Link></div></div>;
 
-  return <main className="min-h-[70vh] bg-[#f6f0e4] text-[#1c241b]">
+  return <article className="min-h-[70vh] bg-[#f6f0e4] text-[#1c241b]">
     <header className="bg-[#101810] px-5 py-12 text-white sm:px-10"><div className="mx-auto max-w-[1320px]"><p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#e5c579]">AFRICA SPECTACLE · Secure editorial administration</p><h1 className="mt-3 font-serif text-4xl sm:text-5xl">Country stories & editions</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65">Manage host-nation records, country collections and editorial episodes. Public release is controlled by publication status and database permissions.</p><div className="mt-7 flex flex-wrap gap-3"><Link to="/africa-spectacle" className="border border-white/30 px-4 py-3 text-xs font-bold uppercase tracking-wider">View public programme</Link><button type="button" onClick={()=>void refresh()} className="inline-flex items-center gap-2 border border-[#d7ad46]/60 px-4 py-3 text-xs font-bold uppercase tracking-wider"><RefreshCw className="h-4 w-4"/> Refresh records</button></div></div></header>
     <section className="mx-auto max-w-[1320px] px-5 py-9 sm:px-10">
       <div className="grid gap-3 sm:grid-cols-4">{[{label:'Host nations',value:stats.hosts,Icon:Flag},{label:'Country collections',value:stats.collections,Icon:Layers3},{label:'Editorial episodes',value:stats.episodes,Icon:Clapperboard},{label:'Published episodes',value:stats.published,Icon:CheckCircle2}].map(({label,value,Icon})=><div key={label} className="border border-[#d9cfb9] bg-white p-5"><Icon className="h-5 w-5 text-[#98702c]"/><p className="mt-3 text-xs uppercase tracking-wider text-[#6a695e]">{label}</p><p className="mt-1 font-serif text-3xl">{value}</p></div>)}</div>
@@ -154,7 +154,7 @@ export function AdminAfricaSpectaclePage() {
       </section>
       <div className="mt-10 flex items-center gap-2 border-t border-[#d9cfb9] pt-6 text-xs text-[#6a695e]"><ShieldCheck className="h-4 w-4"/> Database row-level security remains the final authority; this interface does not replace it.</div>
     </section>
-  </main>;
+  </article>;
 }
 
 function Field({label,children}:{label:string;children:ReactNode}) {
