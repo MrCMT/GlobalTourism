@@ -5,8 +5,8 @@
 
 ## 1. Executive inventory
 
-- Repository: **168 tracked files**, **57 TypeScript/TSX source files**, **30 page files**, **14 component files**, **53 active SQL migration files**, **10 archived legacy migrations**.
-- Live database: **151 tables** (**149 public, 2 private**), **151/151 RLS enabled**, **0 RLS disabled**, **7 public views**, **85 applied migration records**.
+- Repository: **169 tracked files**, **55 TypeScript/TSX source files**, **29 page files**, **11 component files**, **54 active SQL migration files**, **10 archived legacy migrations**.
+- Live database: **151 tables** (**149 public, 2 private**), **151/151 RLS enabled**, **0 RLS disabled**, **7 public views**, **86 applied migration records**.
 - Migration comparison: **40 active files match live history**, **45 live versions have no matching SQL file**, **13 active files are not recorded as applied**.
 - No byte-identical duplicate TS/TSX blobs found.
 - The project has no `test` script or test-runner dependency. Existing CI covers typecheck, lint and build, not unit/integration/browser regression.
@@ -29,6 +29,9 @@
 | Auth guard | `src/components/common/RequireAuth.tsx` |
 | Supabase client | `src/services/supabase/client.ts` |
 | Organisation profile reader | `src/hooks/useOrganisationProfile.ts` |
+| Shared homepage/story metadata | `src/data/visual-stories.ts` | One canonical source for repeated story records |
+| Kenya edition day themes | `src/data/kenya-experience.ts` | One proposed date/chapter framework for experience and calendar |
+| Route contract regression tests | `tests/route-contracts.test.mjs` | Node built-in regression checks wired into CI |
 
 ### Route-to-page authority
 | Route | Canonical implementation |
@@ -85,7 +88,7 @@ The following domain ownership is the intended canonical model. Similar columns 
 - **Tourism and mobility:** `tourism_businesses`, `tourism_licence_verifications`, `tourism_accreditation_evidence`, `accommodation_listings`, `transport_listings`, `tour_operators`, `tourism_experiences`, `business_services`, `transport_routes`, `transport_stops`, `transport_schedules`. Keep as separate linked provider/service domains.
 - **Registration, commerce and access:** `visitor_categories`, `registration_types`, `registrations`, `registration_participants`, `registration_status_history`, `registration_documents`, `event_booking_requests`, `passes`, `pass_status_history`, `checkins`, `access_points`, `products`, `product_variants`, `orders`, `order_items`, `discounts`, `discount_redemptions`, `payment_transactions`, `payment_webhook_events`, `refunds`, `financial_ledger_entries`, `financial_reconciliations`. Keep lifecycle boundaries: event_booking_requests is enquiry/intake; registrations is formal attendee registration and is referenced by passes and payments. Do not merge.
 - **Event delivery and operations:** `event_venues`, `venue_zones`, `venue_capacity_allocations`, `programme_activities`, `performers`, `performer_bookings`, `cultural_exhibitors`, `exhibitor_participation`, `sponsor_opportunities`, `sponsorships`, `sponsorship_deliverables`, `partner_activities`, `supplier_applications`, `supplier_contracts`, `volunteer_applications`, `volunteer_shifts`, `volunteer_assignments`, `volunteer_attendance`, `operational_teams`, `team_members`, `operational_tasks`, `safety_risk_register`, `risk_mitigation_actions`, `emergency_response_plans`, `evacuation_routes`, `incidents`, `incident_updates`, `support_tickets`, `support_messages`, `notification_preferences`, `notification_logs`, `communication_logs`. Keep; zero rows do not establish redundancy.
-- **Media and editorial:** `media_organisations`, `media_assets`, `press_releases`, `announcements`, `country_story_collections`, `country_story_episodes`, `founding_story_regions`, `founding_story_pillars`. Keep distinct editorial semantics. `media_assets` is the rights/publication-managed media workflow. `media_items` is a legacy simpler media list (2 rows) and a candidate for migration after URL/rights metadata mapping. Announcements and formal press releases remain separate. Founding regions and pillars are distinct content classes.
+- **Media and editorial:** `media_organisations`, `media_assets`, `press_releases`, `announcements`, `country_story_collections`, `country_story_episodes`, `founding_story_regions`, `founding_story_pillars`. Keep distinct editorial semantics. `media_assets` is the rights/publication-managed media workflow. `media_items` contains 2 unpublished records (the official emblem and inaugural welcome film), has no foreign keys/triggers/routine/view dependencies, and is a candidate for migration after URL/rights metadata mapping. Announcements and formal press releases remain separate. Founding regions and pillars are distinct content classes.
 - **Migration intelligence:** `migration_seasons`, `migration_corridors`, `migration_cycle_phases`, `migration_species`, `migration_habitat_nodes`, `migration_threat_evidence`, `migration_population_estimates`, `migration_observation_records`, `migration_evidence_items`, `migration_intelligence_bulletins`, `migration_learning_modules`, `migration_experience_guides`, `wildlife_updates`, `conservation_information`, `conservation_topics`. Keep.
 - **Data governance and impact:** `external_data_sources`, `data_import_jobs`, `data_quality_checks`, `data_quality_results`, `data_gap_register`, `economic_impact_records`, `employment_records`, `surveys`, `survey_questions`, `survey_answers`, `survey_responses`, `survey_feedback`, `public_intake_applications`, `public_intake_rate_limits`. Keep.
 - **Private-only:** `private.destination_vote_tallies`, `private.payment_webhook_events`. Keep private; never move to public.
@@ -93,7 +96,7 @@ The following domain ownership is the intended canonical model. Similar columns 
 ### Special database overlap decisions
 | Candidate pair | Evidence | Canonical decision |
 |---|---|---|
-| `wildlife_observations` / `migration_observation_records` | Both model wildlife sightings; former 0 rows and no inspected frontend/service or routine consumer; latter is used by submit/review Edge Functions, frontend observation service and private public-feed RPC. Both have separate RLS policies; former has county/profile FKs. | Active workflow canonical = `migration_observation_records`. Mark `wildlife_observations` legacy candidate only after full trigger/grant/history check; no drop now. |
+| `wildlife_observations` / `migration_observation_records` | Both model wildlife sightings; former 0 rows and no inspected frontend/service or routine consumer; latter is used by submit/review Edge Functions, frontend observation service and private public-feed RPC. Both have separate RLS policies; former has no foreign keys, triggers, routine or view dependencies in the live dependency scan. | Active workflow canonical = `migration_observation_records`. Mark `wildlife_observations` legacy candidate only after full trigger/grant/history check; no drop now. |
 | `media_items` / `media_assets` | 2 vs 0 rows; different column models; SiteWelcome reads media_items but is not mounted; ExperiencePages uses media_assets. | `media_assets` canonical rights/publication asset workflow. Migrate/reconcile media_items records only after rights/URL/storage review. |
 | `founding_story_pillars` / `founding_story_regions` | Both have similar editorial columns and 5 records each, but separate taxonomies and publication policies; FoundingManifestoPage reads both separately. | Keep separate; no demonstrated duplicate records or workflow. |
 | `announcements` / `press_releases` | Different fields and publication workflows; both RLS-managed; press releases include approval identity and release date. | Keep separate. |
@@ -127,7 +130,7 @@ Frontend ownership:
 
 ## 5. Migration history — current exact comparison
 
-Live migration history contains **85** unique versions; the branch contains **53** unique active SQL files. **40** versions match. **45** live versions have no matching SQL source file. **13** active repository migrations are not recorded as applied.
+Live migration history contains **85** unique versions; the branch contains **53** unique active SQL files. **41** versions match. **45** live versions have no matching SQL source file. **13** active repository migrations are not recorded as applied.
 
 ### Live versions missing source SQL
 - `20261201164358` — gkme_001_institutional_foundation
@@ -241,3 +244,55 @@ Live migration history contains **85** unique versions; the branch contains **53
 - No migrations applied, repaired or replayed.
 - No merge or deployment.
 - Phase 1 and browser visitor-journey acceptance remain open.
+
+
+## 10. Implemented consolidation and security batches (updated 11 December 2026)
+
+### Batch 1 — source cleanup
+- Removed four unreferenced source modules: `PlaceholderPage.tsx`, `SiteWelcome.tsx`, `FireworksReveal.tsx`, and `RequireAuth.tsx`.
+- Made `CyclePage.tsx` the single detailed owner of the annual migration phase timeline; `ExplorePage.tsx` now links to it.
+- Removed duplicate primary-navigation entries while preserving their destination routes.
+- Added `tests/route-contracts.test.mjs` and CI step `npm run test:regression`.
+- CI passed: run 48835201252.
+
+### Batch 2 — shared visual story records
+- Added `src/data/visual-stories.ts`.
+- Homepage and Visual Stories now consume the same five repeated records: Mara River crossing, Victoria Falls, elephant, sunrise and Diani coast.
+- Regression tests assert one source for these repeated media URLs and metadata.
+- CI passed: run 48835653116.
+
+### Batch 3 — shared Kenya day framework
+- Added `src/data/kenya-experience.ts` as the canonical source for the proposed 23–25 July 2027 day labels, chapter themes and shared date structure.
+- `ExperiencePages.tsx` and `EventCalendarPage.tsx` now consume the same day framework while retaining page-specific explanatory copy.
+- Regression test asserts one owner for the day-theme data.
+- Initial test assertion was over-broad (it rejected a legitimate Saturday reference in another proposed presentation); it was narrowed to test data ownership. The corrected suite and CI passed: run 48836436577.
+
+### Batch 4 — browser-role privilege hardening
+A direct ACL inspection found effective browser-role privileges that bypassed RLS:
+- `authenticated` had TRUNCATE on 128 public base tables.
+- `anon` had TRUNCATE and direct DML on 8 public base tables.
+- Browser roles also had REFERENCES, TRIGGER and PostgreSQL 17 MAINTAIN privileges on numerous public tables.
+
+Applied and source-controlled migration:
+- `20261211173255_revoke_unsafe_public_browser_table_privileges.sql`
+- Live migration record: `20261211173255`.
+
+Post-migration verification:
+- 0 public base tables with effective browser-role TRUNCATE.
+- 0 public base tables with effective browser-role REFERENCES, TRIGGER or MAINTAIN.
+- 0 public base tables with effective anonymous INSERT, UPDATE or DELETE.
+- RLS remains enabled on all 151 tables.
+- Authenticated INSERT/UPDATE/DELETE grants remain subject to table RLS policies.
+
+**Still open:** default privileges for future public tables owned by `postgres` and `supabase_admin` continue to include broad browser-role table privileges. The available migration executor rejected ALTER DEFAULT PRIVILEGES with permission denied; the SQL executor session is `postgres` but is not a superuser, while `supabase_admin` is. This must be corrected through an appropriately privileged `supabase_admin` operation before creating more public tables. Do not claim this future-default issue is resolved.
+
+Security advisor snapshot still reports:
+- Leaked-password protection disabled.
+- `public.event_booking_requests` has RLS enabled and no policies; its intended write path is the service-role `event-booking-intake` Edge Function. Confirm grants and function validation remain least-privilege.
+
+### Current migration totals
+- Live applied records: **86**.
+- Active SQL files: **54**.
+- Matched versions: **41**.
+- Live versions missing source SQL: **45**.
+- Active repository files not recorded as applied: **13**.
