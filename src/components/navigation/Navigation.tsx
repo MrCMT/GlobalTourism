@@ -55,7 +55,7 @@ export function Navigation() {
   useEffect(() => {
     setMobileOpen(false);
     setMobileGroup(null);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.065em] transition-colors 2xl:text-xs ${isActive ? 'text-gold-200' : 'text-sand-100/90 hover:text-gold-200'}`;
