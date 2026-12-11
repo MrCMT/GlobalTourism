@@ -336,3 +336,14 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
     transition-duration: .01ms !important;
   }
 }
+
+
+/* AFRICA SPECTACLE page-section links are secondary wayfinding, not primary navigation. */
+.spectacle-site-shell main nav[aria-label="Africa Spectacle page sections"] a {
+  font-size: .625rem !important;
+  line-height: 1.35;
+  letter-spacing: .045em;
+}
+.spectacle-site-shell main nav[aria-label="Africa Spectacle page sections"] a:hover {
+  text-decoration: none;
+}
