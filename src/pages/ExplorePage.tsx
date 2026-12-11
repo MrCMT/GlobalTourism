@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Clock, Map as MapIcon } from 'lucide-react';
 import { MigrationMap } from '../components/maps/MigrationMap';
-import { MIGRATION_PHASES } from '../data/ecosystem';
 import { PageHeader } from '../components/common/PageHeader';
 
 export function ExplorePage() {
@@ -27,30 +26,25 @@ export function ExplorePage() {
           </p>
         </div>
 
-        <div className="mt-14">
-          <div className="mb-8 flex items-center gap-3">
-            <Clock className="h-5 w-5 text-savannah-700" aria-hidden="true" />
-            <h2 className="font-serif text-2xl leading-tight text-savannah-900 sm:text-3xl">
-              The annual cycle
-            </h2>
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-savannah-200 bg-white p-7 sm:flex-row sm:items-center sm:p-9">
+          <div className="flex items-start gap-3">
+            <Clock className="mt-1 h-5 w-5 shrink-0 text-savannah-700" aria-hidden="true" />
+            <div>
+              <h2 className="font-serif text-2xl leading-tight text-savannah-900">Understand the annual migration cycle</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal-600">
+                Explore the five broad seasonal phases, the influence of rainfall and why herd
+                movements cannot be predicted for a fixed date. The detailed cycle has one
+                dedicated reference page.
+              </p>
+            </div>
           </div>
-
-          <ol className="relative ml-3 space-y-10 border-l-2 border-savannah-200">
-            {MIGRATION_PHASES.map((phase) => (
-              <li key={phase.id} className="ml-6">
-                <span className="absolute -left-[9px] mt-1.5 flex h-4 w-4 rounded-full border-2 border-gold-400 bg-sand-50" aria-hidden="true" />
-                <h3 className="font-serif text-xl text-savannah-900">
-                  {phase.name}
-                  <span className="ml-3 inline-block text-sm font-sans font-medium text-earth-600">
-                    {phase.months}
-                  </span>
-                </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal-600">
-                  {phase.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <Link
+            to="/intelligence/cycle"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-savannah-300 px-6 py-3 text-sm font-semibold text-savannah-800 transition-colors hover:bg-savannah-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+          >
+            Explore the annual cycle
+            <Clock className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-savannah-900 p-7 sm:flex-row sm:items-center sm:p-10">
