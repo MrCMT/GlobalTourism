@@ -8,6 +8,7 @@ import {
   ShieldCheck, Camera, HeartHandshake,
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
+import { KENYA_EXPERIENCE_DAYS } from '../data/kenya-experience';
 
 type Row = {
   id: string;
@@ -91,11 +92,7 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
   );
 }
 
-const DAYS = [// Illustrative day themes; not a confirmed event schedule.
-  { day: 'FRIDAY · 23 JULY', title: 'THE INAUGURAL', body: 'THE WORLD IS INVITED', items: ['Official opening', 'Inaugural address', 'International and institutional welcome'] },
-  { day: 'SATURDAY · 24 JULY', title: 'THE GRAND SPECTACLE', body: 'THE WORLD COMES ALIVE', items: ['Kenya’s natural and cultural heritage', 'Food, creativity and contemporary expression', 'Enterprise, innovation and the people shaping Kenya'] },
-  { day: 'SUNDAY · 25 JULY', title: 'THE LEGACY', body: 'THE STORY CONTINUES', items: ['Relationships and selected engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'] },
-];
+
 
 export function GreatExperiencePage() {
   const programme = useQuery({
@@ -113,15 +110,15 @@ export function GreatExperiencePage() {
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         
         <div className="mb-6"><StatusNote>The three day themes below describe the intended shape of the experience. They are not a published event schedule. Specific activities, speakers, venues and timings will appear only after formal confirmation.</StatusNote></div><div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {DAYS.map((day) => (
-            <article key={day.day} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
+          {KENYA_EXPERIENCE_DAYS.map((day) => (
+            <article key={day.id} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
               <div className="bg-savannah-950 p-6 text-sand-50">
-                <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-gold-300">{day.day}</p>
-                <h2 className="mt-2 font-serif text-2xl">{day.title}</h2>
+                <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-gold-300">{day.dayLabel}</p>
+                <h2 className="mt-2 font-serif text-2xl">{day.chapter}</h2>
               </div>
               <div className="p-6">
-                <p className="text-sm leading-relaxed text-charcoal-600">{day.body}</p>
-                <ul className="mt-5 space-y-3">{day.items.map((item) => <li key={item} className="flex gap-2 text-sm text-charcoal-700"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />{item}</li>)}</ul>
+                <p className="text-sm leading-relaxed text-charcoal-600">{day.theme}</p>
+                <ul className="mt-5 space-y-3">{day.experienceItems.map((item) => <li key={item} className="flex gap-2 text-sm text-charcoal-700"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />{item}</li>)}</ul>
                 
               </div>
             </article>
