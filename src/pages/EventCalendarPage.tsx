@@ -48,7 +48,7 @@ export function EventCalendarPage() {
       <section className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:px-10 lg:grid-cols-[.9fr_1.1fr] lg:py-20">
         <div className="rounded-2xl border border-[#d6c49b] bg-white p-6 shadow-sm sm:p-8">
           <div className="flex items-center justify-between gap-3">
-            <div><p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#98702c]">Save the dates</p><h2 className="mt-1 font-serif text-3xl text-[#182016]">July 2027</h2></div>
+            <div><p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#98702c]">Event dates</p><h2 className="mt-1 font-serif text-3xl text-[#182016]">July 2027</h2></div>
             <CalendarDays className="h-8 w-8 text-[#a47a2e]" />
           </div>
           <div className="mt-7 grid grid-cols-7 gap-1 text-center">
@@ -62,9 +62,9 @@ export function EventCalendarPage() {
           </div>
         </div>
         <div className="flex flex-col justify-center">
-          <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#98702c]">The three-day experience</p>
+          <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#98702c]">The intended three-day framework</p>
           <h2 className="mt-3 font-serif text-3xl leading-tight text-[#182016] sm:text-4xl">A journey from inaugural vision to lasting legacy.</h2>
-          <p className="mt-5 text-base leading-relaxed text-[#5c5b50]">Each day has its own identity and purpose. Together, they introduce the platform, bring the public experience to life and carry its relationships and ambition forward.</p>
+          <p className="mt-5 text-base leading-relaxed text-[#5c5b50]">The day themes below communicate the intended shape of the occasion, not a confirmed programme. Activities, venues, speakers, timings and access arrangements will be published after formal approval.</p>
           <div className="mt-7 flex flex-wrap gap-5">
             <Link to="/experience" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Explore the experience <ArrowUpRight className="h-4 w-4" /></Link>
             <Link to="/book" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Attend Saturday <ArrowUpRight className="h-4 w-4" /></Link>
@@ -74,8 +74,8 @@ export function EventCalendarPage() {
 
       <section className="bg-[#101810] px-5 py-16 text-[#f8f0dc] sm:px-10 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
-          <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#e5c579]">23–25 July 2027</p>
-          <h2 className="mt-3 font-serif text-4xl">Three days. Three defining chapters.</h2>
+          <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#e5c579]">Proposed day themes · 23–25 July 2027</p>
+          <h2 className="mt-3 font-serif text-4xl">Three days. One intended journey.</h2>
           <div className="mt-9 grid gap-5 lg:grid-cols-3">
             {EVENT_DAYS.map((day, index) => <article key={day.date} className={`border p-6 sm:p-7 ${index === 1 ? 'border-[#d7ad46] bg-[#d7ad46]/10' : 'border-white/15 bg-white/[.035]'}`}>
               <p className="text-sm font-bold uppercase tracking-[.16em] text-[#e5c579]">{day.date}</p>
@@ -91,9 +91,9 @@ export function EventCalendarPage() {
 
       <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-10">
         <div className="grid gap-6 md:grid-cols-3">
-          <article className="border border-[#ded3bb] bg-white p-6"><Globe2 className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">A shared national stage</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A platform for Kenya’s regions, communities and contributors to present the country’s many landscapes, traditions and contemporary achievements.</p></article>
+          <article className="border border-[#ded3bb] bg-white p-6"><Globe2 className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">A shared national stage</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">The experience is intended to provide a shared platform for Kenya’s regions, communities and contributors. Participation and presentation details remain subject to confirmation.</p></article>
           <article className="border border-[#ded3bb] bg-white p-6"><Utensils className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">Kenya, Beyond What You Know</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A window into the places, people, food, culture, agriculture, creativity and enterprise that make Kenya a country of many worlds.</p></article>
-          <article className="border border-[#ded3bb] bg-white p-6"><Sparkles className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">The Grand Spectacle</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">An original creative culmination bringing together Kenya’s stories, artistic expression and the spirit of a shared national moment.</p></article>
+          <article className="border border-[#ded3bb] bg-white p-6"><Sparkles className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl">The Grand Spectacle</h3><p className="mt-2 text-base leading-relaxed text-[#626054]">A creative culmination is being developed to bring together Kenya’s stories and artistic expression. The production and programme are not yet confirmed.</p></article>
         </div>
       </section>
 
