@@ -21,14 +21,6 @@ const PILLARS = [
   { icon: PartyPopper, title: 'GLOBAL SPECTACLE', text: 'Festivals, gatherings, sport, performance, storytelling and shared global moments.', image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85', alt: 'A large live gathering and performance' },
 ];
 
-const REGIONS = [
-  { id: 'north', name: 'Northern Africa', countries: 'Mediterranean shores, the Sahara and historic cities', text: 'Civilisations, desert worlds, architecture, ancient knowledge, coastal cities, food, craftsmanship and contemporary creativity.', image: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1400&q=85', alt: 'Historic North African architecture and desert landscape' },
-  { id: 'west', name: 'Western Africa', countries: 'Atlantic coast, Sahel and vibrant urban centres', text: 'Music, fashion, festivals, storytelling, creative industries, craftsmanship, food and extraordinary urban energy.', image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=85', alt: 'West African cultural music and celebration' },
-  { id: 'central', name: 'Central Africa', countries: 'The Congo Basin, great rivers and forest worlds', text: 'The Congo Basin, rivers, forests, biodiversity, powerful cultural expressions, artistic creativity and human ingenuity.', image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85', alt: 'Dense tropical rainforest canopy' },
-  { id: 'east', name: 'Eastern Africa', countries: 'The Great Lakes, Horn and Indian Ocean region', text: 'The Great Migration, highlands, lakes, coastlines, wildlife, cultural heritage, emerging cities and innovation.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85', alt: 'East African savannah and wildlife landscape' },
-  { id: 'south', name: 'Southern Africa', countries: 'From the Zambezi to the Cape and the southern oceans', text: 'Dramatic landscapes, waterfalls, deserts, coastlines, wildlife, architecture, music, sport and creative excellence.', image: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1400&q=85', alt: 'Southern African mountain and coastal landscape' },
-];
-
 function ManifestoImage({ src, alt, caption, className = '' }: { src: string; alt: string; caption: string; className?: string }) {
   return <figure className={`relative overflow-hidden bg-[#172018] ${className}`}><img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover"/><figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-4 pt-12 text-[10px] tracking-wide text-white/75">{caption}</figcaption></figure>;
 }
@@ -54,7 +46,7 @@ export function FoundingManifestoPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('africa_spectacle_host_cycles')
-        .select('id,cycle_year,edition_number,country_code,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt,image_source,image_rights_note')
+        .select('id,cycle_year,edition_number,country_code,country_name,proposed_month,start_date,end_date,status,summary,hero_image_url,hero_image_alt,image_source,image_rights_note')
         .eq('is_public', true)
         .order('cycle_year')
         .order('edition_number');
@@ -64,20 +56,11 @@ export function FoundingManifestoPage() {
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
-  const regionItems = foundingContent.data?.regions.length
-    ? foundingContent.data.regions.map(item => ({ id: item.slug, name: item.title, countries: item.subheading, text: item.description, image: item.image_url, alt: item.image_alt }))
-    : REGIONS;
+  const regionItems = (foundingContent.data?.regions ?? []).map(item => ({ id: item.slug, name: item.title, countries: item.subheading, text: item.description, image: item.image_url, alt: item.image_alt }));
   const iconByKey = { leaf: Leaf, heart: Heart, sparkles: Sparkles, compass: Compass, 'party-popper': PartyPopper };
-  const pillarItems = foundingContent.data?.pillars.length
-    ? foundingContent.data.pillars.map(item => ({ title: item.title, text: item.description, image: item.image_url, alt: item.image_alt, icon: iconByKey[item.icon_key as keyof typeof iconByKey] ?? Sparkles }))
-    : PILLARS;
-  const region = regionItems.find(item => item.id === activeRegion) || regionItems[3] || REGIONS[3];
-  const hostCycleItems = hostCyclesQuery.data?.length
-    ? hostCyclesQuery.data.filter(item => item.cycle_year >= 2028)
-    : [
-        { id: 'south-africa-2028', cycle_year: 2028, edition_number: 1, country_code: 'ZA', country_name: 'South Africa', proposed_month: 7, status: 'proposed', summary: 'Proposed July 2028 host concept: South Africa’s coastlines, landscapes, cities, cultures, creative industries and human achievement.', hero_image_url: 'https://images.pexels.com/photos/4752433/pexels-photo-4752433.jpeg?auto=compress&cs=tinysrgb&w=1800', hero_image_alt: 'Aerial view of Cape Town coastline with Table Mountain in the background', image_source: 'Pexels · Wade Whitear', image_rights_note: 'Reference image; verify source and permissions before paid promotion.' },
-        { id: 'ghana-2028', cycle_year: 2028, edition_number: 2, country_code: 'GH', country_name: 'Ghana', proposed_month: 12, status: 'proposed', summary: 'Proposed December 2028 host concept: Ghana’s history, music, festivals, design, craftsmanship, food, enterprise and contemporary creative energy.', hero_image_url: 'https://images.unsplash.com/photo-1660675134044-6f1990caba94?auto=format&fit=crop&w=1800&q=85', hero_image_alt: 'Ghanaian cultural celebration with dancers wearing colourful kente cloth and traditional beads', image_source: 'Unsplash', image_rights_note: 'Reference image; verify source and permissions before paid promotion.' },
-      ];
+  const pillarItems = (foundingContent.data?.pillars ?? []).map(item => ({ title: item.title, text: item.description, image: item.image_url, alt: item.image_alt, icon: iconByKey[item.icon_key as keyof typeof iconByKey] ?? Sparkles }));
+  const region = regionItems.find(item => item.id === activeRegion) ?? regionItems[0];
+  const hostCycleItems = (hostCyclesQuery.data ?? []).filter(item => item.cycle_year >= 2028);
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 
@@ -157,13 +140,13 @@ export function FoundingManifestoPage() {
               <div className="relative aspect-[16/9] overflow-hidden bg-[#182019]">
                 <img src={item.hero_image_url || ''} alt={item.hero_image_alt || `${item.country_name} landscape and cultural life`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"/>
-                <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">Proposed host · {months[item.proposed_month - 1]} {item.cycle_year}</p>
+                <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">{item.start_date ? new Date(`${item.start_date}T12:00:00`).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'}) : `${months[item.proposed_month - 1]} ${item.cycle_year}`}</p><p className="absolute bottom-2 left-5 text-[8px] text-white/60">{item.image_source ? `Photo: ${item.image_source}` : ''}</p>
               </div>
               <div className="p-6 sm:p-8">
                 <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">{item.country_code === 'ZA' ? 'Southern Africa' : item.country_code === 'GH' ? 'Western Africa' : 'Africa'}</p>
                 <h3 className="mt-3 font-serif text-3xl sm:text-4xl">{item.country_name.toUpperCase()}</h3>
                 <p className="mt-4 max-w-xl text-sm leading-[1.85] text-white/70">{item.summary}</p>
-                <p className="mt-5 text-[9px] uppercase tracking-[.14em] text-white/40">Visual reference · {item.image_source || 'Source pending verification'}</p>
+                
               </div>
             </article>
           ))}
@@ -216,20 +199,20 @@ export function FoundingManifestoPage() {
               {id:'central',x:253,y:287,label:'C'},
               {id:'east',x:333,y:262,label:'E'},
               {id:'south',x:277,y:423,label:'S'},
-            ].map(pin => <g key={pin.id} onClick={() => setActiveRegion(pin.id)} role="button" tabIndex={0} aria-label={REGIONS.find(item => item.id === pin.id)?.name} onKeyDown={event => {if(event.key === 'Enter' || event.key === ' '){event.preventDefault();setActiveRegion(pin.id);}}} className="cursor-pointer">
+            ].map(pin => <g key={pin.id} onClick={() => setActiveRegion(pin.id)} role="button" tabIndex={0} aria-label={regionItems.find(item => item.id === pin.id)?.name} onKeyDown={event => {if(event.key === 'Enter' || event.key === ' '){event.preventDefault();setActiveRegion(pin.id);}}} className="cursor-pointer">
               <circle cx={pin.x} cy={pin.y} r={activeRegion === pin.id ? 19 : 13} fill="#d7ad46" fillOpacity={activeRegion === pin.id ? .28 : .12} filter={activeRegion === pin.id ? 'url(#glow)' : undefined}/>
               <circle cx={pin.x} cy={pin.y} r={activeRegion === pin.id ? 7 : 5} fill={activeRegion === pin.id ? '#fff0bd' : '#d7ad46'} stroke="#fff0bd" strokeWidth="1.5"/>
               <text x={pin.x+13} y={pin.y+4} fontSize="10" fill="#f6e4ac" fontWeight="700">{pin.label}</text>
             </g>)}
             <circle cx="365" cy="278" r="7" fill="#f7e7ad" stroke="#fff" strokeWidth="1.5"/><circle cx="365" cy="278" r="18" fill="none" stroke="#f7e7ad" strokeOpacity=".8" strokeWidth="1.2"/><text x="384" y="282" fontSize="10" fill="#fff0bd" fontWeight="700">KENYA</text>
           </svg>
-          <div className="mt-5 border-t border-[#d7ad46]/25 pt-5">
+          {region ? <div className="mt-5 border-t border-[#d7ad46]/25 pt-5">
             <p className="text-[9px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">Selected region</p>
             <h3 className="mt-2 font-serif text-2xl text-[#f7e7ad]">{region.name}</h3>
             <p className="mt-1 text-xs text-white/50">{region.countries}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/75">{region.text}</p>
-            <div className="mt-5 overflow-hidden"><img src={region.image} alt={region.alt} loading="lazy" decoding="async" className="h-48 w-full object-cover sm:h-56"/></div>
-          </div>
+            {region.image && <div className="mt-5 overflow-hidden"><img src={region.image} alt={region.alt ?? region.name} loading="lazy" decoding="async" className="h-48 w-full object-cover sm:h-56"/></div>}
+          </div> : <p className="mt-5 text-sm text-white/60">{foundingContent.isLoading ? 'Loading regional stories…' : 'Regional stories are not currently published.'}</p>}
           <p className="mt-5 text-[9px] leading-relaxed text-white/35">Illustrative regional concept map — not a political boundary map or a representation of confirmed country participation. Regional stories are not exhaustive.</p>
         </div>
       </div>
