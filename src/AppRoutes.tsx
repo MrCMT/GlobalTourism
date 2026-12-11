@@ -26,6 +26,8 @@ import { MyObservationsPage } from './pages/observations/MyObservationsPage';
 import { FoundingManifestoPage } from './pages/FoundingManifestoPage';
 import { AfricaSpectaclePage } from './pages/AfricaSpectaclePage';
 import { AdminAfricaSpectaclePage } from './pages/AdminAfricaSpectaclePage';
+import { DestinationVotePage } from './pages/DestinationVotePage';
+import { AdminDestinationVotePage } from './pages/AdminDestinationVotePage';
 import { EventCalendarPage } from './pages/EventCalendarPage';
 import {
   GreatExperiencePage,
@@ -48,6 +50,8 @@ export function AppRoutes() {
       <Route path="/" element={<HomePage />} />
       <Route path="/africa-spectacle" element={<AfricaSpectaclePage />} />
       <Route path="/admin/africa-spectacle" element={<AdminAfricaSpectaclePage />} />
+      <Route path="/vote/next-africa-destination" element={<DestinationVotePage />} />
+      <Route path="/admin/destination-vote" element={<AdminDestinationVotePage />} />
       <Route path="/founding-story" element={<FoundingManifestoPage />} />
       <Route path="/calendar" element={<EventCalendarPage />} />
       <Route path="/motherland" element={<MotherlandPage />} />
