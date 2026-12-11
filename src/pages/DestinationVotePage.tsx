@@ -10,7 +10,7 @@ type Evidence = { id:string; publisher:string; source_title:string; source_url:s
 type Option = { id:string; country_code:string; country_name:string; destination_name:string; region_name:string|null; description:string; image_url:string|null; image_alt:string|null; vote_count:number; display_order:number; selection_rationale:string|null; evidence_summary:string|null; source_name:string|null; source_url:string|null; destination_vote_evidence:Evidence[] };
 type OwnVote = { id:string; option_id:string };
 
-const CAMPAIGN_SLUG = 'next-africa-destination';
+const CAMPAIGN_SLUG = 'next-upcoming-africa-destination';
 const VOTE_PATH = '/vote/next-africa-destination';
 
 function formatDate(value:string|null) {
@@ -37,7 +37,7 @@ export function DestinationVotePage() {
 
   const campaign = useQuery({
     queryKey:['destination-vote-campaign',CAMPAIGN_SLUG],
-    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_campaigns').select('id,slug,title,subtitle,introduction,edition_year,status,starts_at,ends_at,is_public,results_public,rules_text').eq('slug',CAMPAIGN_SLUG).maybeSingle();if(error)throw error;return data as Campaign|null;},
+    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_campaigns').select('id,slug,title,subtitle,introduction,edition_year,status,starts_at,ends_at,is_public,results_public,rules_text').eq('is_public',true).in('status',['draft','scheduled','open']).gte('edition_year',new Date().getFullYear()).order('edition_year',{ascending:true}).order('created_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;return data as Campaign|null;},
   });
   const options = useQuery({
     queryKey:['destination-vote-options',campaign.data?.id],
@@ -111,7 +111,7 @@ export function DestinationVotePage() {
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666456]"><span>{options.data?.length??0} eligible destinations · {votingOpen?'Voting is open':campaign.data.status==='draft'?'Voting has not opened':'Voting closed'}</span><button type="button" onClick={()=>options.refetch()} className="border border-[#b89a5a] px-3 py-2 font-bold uppercase">Refresh now</button></div>
             <div className="grid gap-3 sm:grid-cols-2">{(options.data??[]).map(option=><button type="button" key={option.id} onClick={()=>setSelected(option.id)} className={`flex gap-3 border p-3 text-left transition ${selected===option.id?'border-[#9a7129] bg-[#f0e4c8]':'border-[#ded4c0] bg-white hover:border-[#b89a5a]'}`}>
               <div className="h-20 w-24 shrink-0 bg-[#172318]">{option.image_url?<img src={option.image_url} alt={option.image_alt||option.destination_name} className="h-full w-full object-cover"/>:<div className="flex h-full items-center justify-center text-[#e5c579]"><Globe2 className="h-7 w-7"/></div>}</div>
-              <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-wider text-[#99722c]">{option.region_name||'Africa'} · {option.country_name}</p><p className="mt-1 font-serif text-lg">{option.destination_name}</p><p className="mt-2 text-xs text-[#666456]">{Number(option.vote_count).toLocaleString()} votes{totalVotes? ` · ${Math.round(Number(option.vote_count)/totalVotes*100)}%`:''}</p></div>
+              <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-wider text-[#99722c]">{option.region_name||'Africa'} · {option.country_name}</p><p className="mt-1 font-serif text-lg">{option.destination_name}</p><p className="mt-2 text-xs text-[#666456]">{(votingOpen||resultsVisible)?Number(option.vote_count).toLocaleString()+' votes':'Results pending'}{(votingOpen||resultsVisible)&&totalVotes? ` · ${Math.round(Number(option.vote_count)/totalVotes*100)}%`:''}</p></div>
               <span className={`mt-1 h-4 w-4 shrink-0 rounded-full border ${selected===option.id?'border-[#99722c] bg-[#99722c] ring-2 ring-[#99722c]/25':'border-[#aaa18e]'}`}/>
             </button>)}</div>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d8c9a8] pt-4"><p className="text-xs text-[#777366]">Live totals refresh every 30 seconds. Last updated: {options.dataUpdatedAt?new Date(options.dataUpdatedAt).toLocaleTimeString():'waiting for first update'}.</p><button type="button" onClick={()=>{setShowVoteModal(false);document.getElementById('cast-your-vote')?.scrollIntoView({behavior:'smooth',block:'center'});}} disabled={!selected||!votingOpen} className="bg-[#101810] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white disabled:opacity-40">Continue to secure vote</button></div>
