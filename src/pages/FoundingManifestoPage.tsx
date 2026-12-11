@@ -49,6 +49,21 @@ export function FoundingManifestoPage() {
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
+  const hostCyclesQuery = useQuery({
+    queryKey: ['africa-spectacle-host-cycles'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('africa_spectacle_host_cycles')
+        .select('id,cycle_year,edition_number,country_code,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt,image_source,image_rights_note')
+        .eq('is_public', true)
+        .order('cycle_year')
+        .order('edition_number');
+      if (error) throw error;
+      return data ?? [];
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
   const regionItems = foundingContent.data?.regions.length
     ? foundingContent.data.regions.map(item => ({ id: item.slug, name: item.title, countries: item.subheading, text: item.description, image: item.image_url, alt: item.image_alt }))
     : REGIONS;
@@ -57,6 +72,14 @@ export function FoundingManifestoPage() {
     ? foundingContent.data.pillars.map(item => ({ title: item.title, text: item.description, image: item.image_url, alt: item.image_alt, icon: iconByKey[item.icon_key as keyof typeof iconByKey] ?? Sparkles }))
     : PILLARS;
   const region = regionItems.find(item => item.id === activeRegion) || regionItems[3] || REGIONS[3];
+  const hostCycleItems = hostCyclesQuery.data?.length
+    ? hostCyclesQuery.data.filter(item => item.cycle_year >= 2028)
+    : [
+        { id: 'south-africa-2028', cycle_year: 2028, edition_number: 1, country_code: 'ZA', country_name: 'South Africa', proposed_month: 7, status: 'proposed', summary: 'Proposed July 2028 host concept: South Africa’s coastlines, landscapes, cities, cultures, creative industries and human achievement.', hero_image_url: 'https://images.pexels.com/photos/4752433/pexels-photo-4752433.jpeg?auto=compress&cs=tinysrgb&w=1800', hero_image_alt: 'Aerial view of Cape Town coastline with Table Mountain in the background', image_source: 'Pexels · Wade Whitear', image_rights_note: 'Reference image; verify source and permissions before paid promotion.' },
+        { id: 'ghana-2028', cycle_year: 2028, edition_number: 2, country_code: 'GH', country_name: 'Ghana', proposed_month: 12, status: 'proposed', summary: 'Proposed December 2028 host concept: Ghana’s history, music, festivals, design, craftsmanship, food, enterprise and contemporary creative energy.', hero_image_url: 'https://images.unsplash.com/photo-1660675134044-6f1990caba94?auto=format&fit=crop&w=1800&q=85', hero_image_alt: 'Ghanaian cultural celebration with dancers wearing colourful kente cloth and traditional beads', image_source: 'Unsplash', image_rights_note: 'Reference image; verify source and permissions before paid promotion.' },
+      ];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
 
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[#080d09] text-white">
@@ -129,30 +152,21 @@ export function FoundingManifestoPage() {
         <h2 id="two-editions" className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">Two editions. Two nations. <span className="spectacle-gold-text">One continuous African story.</span></h2>
         <p className="mt-7 max-w-4xl text-base leading-[1.9] text-white/75 sm:text-lg">Kenya 2027 establishes the founding chapter. From 2028, AFRICA SPECTACLE is designed to stage two international editions each year, in two different African nations, approximately six months apart. Between the live gatherings, the previous host country's story remains in the global spotlight while the next host prepares to welcome the world.</p>
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          <article className="group overflow-hidden border border-[#d7ad46]/35 bg-[#121a13]">
-            <div className="relative aspect-[16/9] overflow-hidden bg-[#182019]">
-              <img src="https://images.pexels.com/photos/4752433/pexels-photo-4752433.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Aerial view of Cape Town's coastline with Table Mountain in the background, South Africa" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"/>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"/>
-              <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">Proposed host · July 2028</p>
-            </div>
-            <div className="p-6 sm:p-8">
-              <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">Southern Africa</p>
-              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">SOUTH AFRICA</h3>
-              <p className="mt-4 max-w-xl text-sm leading-[1.85] text-white/70">A country of dramatic coastlines, extraordinary landscapes, vibrant cities, living cultures, creative industries and human achievement.</p>
-            </div>
-          </article>
-          <article className="group overflow-hidden border border-[#d7ad46]/35 bg-[#121a13]">
-            <div className="relative aspect-[16/9] overflow-hidden bg-[#182019]">
-              <img src="https://images.unsplash.com/photo-1660675134044-6f1990caba94?auto=format&fit=crop&w=1800&q=85" alt="Ghanaian cultural celebration with dancers wearing colourful kente cloth and traditional beads" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"/>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"/>
-              <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">Proposed host · December 2028</p>
-            </div>
-            <div className="p-6 sm:p-8">
-              <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">Western Africa</p>
-              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">GHANA</h3>
-              <p className="mt-4 max-w-xl text-sm leading-[1.85] text-white/70">A rich cultural landscape of history, music, festivals, design, craftsmanship, food, enterprise and contemporary creative energy.</p>
-            </div>
-          </article>
+          {hostCycleItems.map(item => (
+            <article key={item.id} className="group overflow-hidden border border-[#d7ad46]/35 bg-[#121a13]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#182019]">
+                <img src={item.hero_image_url || ''} alt={item.hero_image_alt || `${item.country_name} landscape and cultural life`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"/>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"/>
+                <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">Proposed host · {months[item.proposed_month - 1]} {item.cycle_year}</p>
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">{item.country_code === 'ZA' ? 'Southern Africa' : item.country_code === 'GH' ? 'Western Africa' : 'Africa'}</p>
+                <h3 className="mt-3 font-serif text-3xl sm:text-4xl">{item.country_name.toUpperCase()}</h3>
+                <p className="mt-4 max-w-xl text-sm leading-[1.85] text-white/70">{item.summary}</p>
+                <p className="mt-5 text-[9px] uppercase tracking-[.14em] text-white/40">Visual reference · {item.image_source || 'Source pending verification'}</p>
+              </div>
+            </article>
+          ))}
         </div>
         <p className="mt-5 text-[10px] leading-relaxed text-white/45">South Africa and Ghana are illustrative proposed host-country concepts for 2028. They are not confirmed host agreements or announced event commitments. The images are visual references; final campaign use requires source, licence and permission checks.</p>
         <div className="mt-14 grid gap-4 border-t border-white/15 pt-10 md:grid-cols-3">
