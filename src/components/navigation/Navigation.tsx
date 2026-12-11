@@ -78,7 +78,7 @@ export function Navigation() {
 
           <nav className="hidden min-w-0 flex-1 items-center justify-center gap-2 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
-              <div key={item.to} className="relative py-3" onMouseEnter={() => setDesktopOpen(item.label)} onMouseLeave={() => setDesktopOpen(null)}>
+              <div key={item.to} className="relative py-3" onMouseEnter={() => setDesktopOpen(item.label)} onMouseLeave={() => setDesktopOpen(null)} onClickCapture={() => setDesktopOpen(null)}>
                 <NavLink to={item.to} onClick={() => setDesktopOpen(null)} aria-expanded={desktopOpen === item.label} className={linkClass}>
                   <span className="inline-flex items-center gap-1">{item.label}<ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#f0cf78] transition-transform duration-200 " aria-hidden="true" /></span>
                 </NavLink>
