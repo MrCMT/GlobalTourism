@@ -23,7 +23,6 @@ export function PageHeader({
         src={image}
         alt={imageAlt}
         aria-hidden="true"
-        fetchPriority="high"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,10,6,.91)_0%,rgba(5,10,6,.68)_54%,rgba(5,10,6,.34)_100%),linear-gradient(0deg,rgba(5,10,6,.48),transparent_70%)]" />
