@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, CheckCircle2, Clapperboard, Flag, Layers3, Plus, RefreshCw, ShieldCheck } from 'lucide-react';
@@ -92,7 +92,7 @@ export function AdminAfricaSpectaclePage() {
   return <main className="min-h-[70vh] bg-[#f6f0e4] text-[#1c241b]">
     <header className="bg-[#101810] px-5 py-12 text-white sm:px-10"><div className="mx-auto max-w-[1320px]"><p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#e5c579]">AFRICA SPECTACLE · Secure editorial administration</p><h1 className="mt-3 font-serif text-4xl sm:text-5xl">Country stories & editions</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65">Manage host-nation records, country collections and editorial episodes. Public release is controlled by publication status and database permissions.</p><div className="mt-7 flex flex-wrap gap-3"><Link to="/africa-spectacle" className="border border-white/30 px-4 py-3 text-xs font-bold uppercase tracking-wider">View public programme</Link><button type="button" onClick={()=>void refresh()} className="inline-flex items-center gap-2 border border-[#d7ad46]/60 px-4 py-3 text-xs font-bold uppercase tracking-wider"><RefreshCw className="h-4 w-4"/> Refresh records</button></div></div></header>
     <section className="mx-auto max-w-[1320px] px-5 py-9 sm:px-10">
-      <div className="grid gap-3 sm:grid-cols-4">{[['Host nations',stats.hosts,Flag],['Country collections',stats.collections,Layers3],['Editorial episodes',stats.episodes,Clapperboard],['Published episodes',stats.published,CheckCircle2]].map(([label,value,Icon])=><div key={String(label)} className="border border-[#d9cfb9] bg-white p-5"><Icon className="h-5 w-5 text-[#98702c]"/><p className="mt-3 text-xs uppercase tracking-wider text-[#6a695e]">{String(label)}</p><p className="mt-1 font-serif text-3xl">{Number(value)}</p></div>)}</div>
+      <div className="grid gap-3 sm:grid-cols-4">{[{label:'Host nations',value:stats.hosts,Icon:Flag},{label:'Country collections',value:stats.collections,Icon:Layers3},{label:'Editorial episodes',value:stats.episodes,Icon:Clapperboard},{label:'Published episodes',value:stats.published,Icon:CheckCircle2}].map(({label,value,Icon})=><div key={label} className="border border-[#d9cfb9] bg-white p-5"><Icon className="h-5 w-5 text-[#98702c]"/><p className="mt-3 text-xs uppercase tracking-wider text-[#6a695e]">{label}</p><p className="mt-1 font-serif text-3xl">{value}</p></div>)}</div>
       {(notice||errorMessage)&&<div className={`mt-6 border p-4 text-sm ${errorMessage?'border-red-200 bg-red-50 text-red-800':'border-[#d5c59e] bg-white text-[#394333]'}`} role={errorMessage?'alert':'status'}>{errorMessage||notice}</div>}
       <div className="mt-10 grid gap-7 xl:grid-cols-2">
         <section className="border border-[#d9cfb9] bg-white p-6 sm:p-8"><div className="flex items-center gap-3"><Flag className="h-5 w-5 text-[#98702c]"/><h2 className="font-serif text-2xl">Host-nation record</h2></div><form className="mt-6 grid gap-4 sm:grid-cols-2" onSubmit={(e:FormEvent)=>{e.preventDefault();createHost.mutate();}}>
@@ -137,6 +137,6 @@ export function AdminAfricaSpectaclePage() {
   </main>;
 }
 
-function Field({label,children}:{label:string;children:React.ReactNode}) {
+function Field({label,children}:{label:string;children:ReactNode}) {
   return <label className="block text-xs font-semibold text-[#46483e]">{label}<div className="mt-1.5 [&_input]:w-full [&_input]:border [&_input]:border-[#d8cfbd] [&_input]:bg-[#fcfaf5] [&_input]:px-3 [&_input]:py-2.5 [&_input]:text-sm [&_input]:text-[#1c241b] [&_select]:w-full [&_select]:border [&_select]:border-[#d8cfbd] [&_select]:bg-[#fcfaf5] [&_select]:px-3 [&_select]:py-2.5 [&_select]:text-sm [&_textarea]:w-full [&_textarea]:border [&_textarea]:border-[#d8cfbd] [&_textarea]:bg-[#fcfaf5] [&_textarea]:px-3 [&_textarea]:py-2.5 [&_textarea]:text-sm [&_textarea]:text-[#1c241b]">{children}</div></label>;
 }
