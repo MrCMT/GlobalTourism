@@ -6,7 +6,7 @@
 ## 1. Executive inventory
 
 - Repository: **169 tracked files**, **55 TypeScript/TSX source files**, **29 page files**, **11 component files**, **54 active SQL migration files**, **10 archived legacy migrations**.
-- Live database: **151 tables** (**149 public, 2 private**), **151/151 RLS enabled**, **0 RLS disabled**, **7 public views**, **86 applied migration records**.
+- Live database: **151 tables** (**149 public, 2 private**), **151/151 RLS enabled**, **0 RLS disabled**, **7 public views**, **87 applied migration records**.
 - Migration comparison: **40 active files match live history**, **45 live versions have no matching SQL file**, **13 active files are not recorded as applied**.
 - No byte-identical duplicate TS/TSX blobs found.
 - The project has no `test` script or test-runner dependency. Existing CI covers typecheck, lint and build, not unit/integration/browser regression.
@@ -128,73 +128,84 @@ Frontend ownership:
 - `src/pages/ExperiencePages.tsx` → programme, cultural exhibitors, organisations, visitor categories, accommodation, transport, announcements and media assets.
 - `src/pages/FoundingManifestoPage.tsx` → founding regions, pillars and host cycles.
 
-## 5. Migration history — current exact comparison
+## 5. Migration history — corrected name-aware comparison (11 December 2026)
 
-Live migration history contains **85** unique versions; the branch contains **53** unique active SQL files. **41** versions match. **45** live versions have no matching SQL source file. **13** active repository migrations are not recorded as applied.
+The earlier register compared migration files and live history by timestamp only. That produced a false “13 unapplied files” result: all 13 repository migrations have corresponding live history entries with the same migration name but a different timestamp. This is name alignment, not proof that the SQL bytes are identical; live schema checks were used for the key host-bid and destination-vote changes.
 
-### Live versions missing source SQL
-- `20261201164358` — gkme_001_institutional_foundation
-- `20261201164429` — gkme_002_participation_education
-- `20261201164502` — gkme_003_commerce_finance
-- `20261201164536` — gkme_004_access_operations_support
-- `20261201164630` — gkme_005_ecosystem_partners_content
-- `20261201164711` — gkme_006_impact_reporting_storage
-- `20261201164826` — gkme_007_access_control_hardening
-- `20261201164849` — gkme_008_campaign_edition_admin
-- `20261201164914` — gkme_009_security_and_fk_indexes
-- `20261201195645` — gkme_010_complete_operational_domain_modules
-- `20261201195706` — gkme_011_complete_foreign_key_index_coverage
-- `20261201195759` — gkme_012_split_steward_policies_by_command
-- `20261201195836` — gkme_013_finish_fk_indexes_and_secure_views
-- `20261201195904` — gkme_014_consolidate_governance_and_owner_policies
-- `20261201195936` — gkme_015_consolidate_owner_and_steward_policies
-- `20261201200011` — gkme_016_transactional_booking_capacity_controls
-- `20261201200054` — gkme_017_maintain_updated_timestamps
-- `20261201200812` — gkme_018_advisor_fk_index_fixes
-- `20261201201108` — gkme_destination_intelligence_catalogue
-- `20261201201159` — gkme_destination_visitation_metrics
-- `20261201201233` — gkme_destination_catalogue_rls_policy_optimization
-- `20261201201256` — gkme_tourism_licence_verification_workflow
-- `20261202031555` — gkme_tourism_accreditation_evidence_and_destination_links
-- `20261202031654` — gkme_tourism_directory_policy_and_fk_index_fixes
-- `20261202032246` — gkme_migration_ecology_intelligence_core
-- `20261202032343` — gkme_migration_observation_submission_rls
-- `20261202032421` — gkme_migration_intelligence_rls_performance_hardening
-- `20261202032501` — gkme_migration_intelligence_least_privilege_grants
-- `20261202032700` — gkme_data_gap_register_and_governance
-- `20261202033206` — gkme_migration_intelligence_global_experience_platform
-- `20261205175156` — explicit_deny_policies_for_internal_tables
-- `20261205175805` — add_missing_foreign_key_indexes
-- `20261211081511` — founding_declaration_content
-- `20261211112154` — harden_host_bid_authorization_and_atomic_decisions
-- `20261211112348` — link_public_vote_candidates_to_accepted_national_bids
-- `20261211112433` — reuse_matching_destination_vote_campaign_for_host_bids
-- `20261211112509` — run_accepted_bid_publication_after_bid_insert
-- `20261211112603` — secure_private_national_bid_document_storage
-- `20261211112734` — use_invoker_rights_for_host_bid_decision_rpc
-- `20261211112914` — prevent_bidder_self_acceptance_and_reviewer_field_spoofing
-- `20261211112953` — enforce_distinct_host_nations_per_edition_year
-- `20261211114418` — protect_destination_vote_tallies_until_authorised
-- `20261211114609` — move_public_vote_tally_gate_to_private_rls
-- `20261211114653` — index_host_bid_and_vote_foreign_keys
-- `20261211114715` — consolidate_host_bid_rls_policies
+- Live applied migration records: **87**.
+- Active repository SQL migration files: **55**.
+- Exact timestamp/version matches: **42**.
+- Active migration names present in live history: **55/55**.
+- Name matches with timestamp differences: **13**.
+- Live migration names with no active SQL source: **33**.
+- Archived legacy SQL files: **10**.
+- New default-privilege migration: `20261211182233_revoke_postgres_owned_public_default_browser_privileges`, applied and source-controlled.
 
-### Active repository migrations not recorded as applied
-- `supabase/migrations/20261211090000_founding_declaration_content.sql`
-- `supabase/migrations/20261211112000_harden_host_bid_authorization_and_atomic_decisions.sql`
-- `supabase/migrations/20261211112100_link_public_vote_candidates_to_accepted_national_bids.sql`
-- `supabase/migrations/20261211112200_reuse_matching_destination_vote_campaign_for_host_bids.sql`
-- `supabase/migrations/20261211112400_secure_private_national_bid_document_storage.sql`
-- `supabase/migrations/20261211112500_run_accepted_bid_publication_after_bid_insert.sql`
-- `supabase/migrations/20261211112700_use_invoker_rights_for_host_bid_decision_rpc.sql`
-- `supabase/migrations/20261211112800_prevent_bidder_self_acceptance_and_reviewer_field_spoofing.sql`
-- `supabase/migrations/20261211112900_enforce_distinct_host_nations_per_edition_year.sql`
-- `supabase/migrations/20261211113000_protect_destination_vote_tallies_until_authorised.sql`
-- `supabase/migrations/20261211113100_move_public_vote_tally_gate_to_private_rls.sql`
-- `supabase/migrations/20261211113200_index_host_bid_and_vote_foreign_keys.sql`
-- `supabase/migrations/20261211113300_consolidate_host_bid_rls_policies.sql`
+### Thirteen timestamp-only mismatches
 
-**Hard stop:** do not run `supabase db push`, replay migrations against an empty database, run migration repair, or mark versions applied until missing source is recovered or a trusted schema-only baseline is verified. Do not apply the 13 unrecorded files blindly.
+| Live version | Repository source version | Migration name |
+|---|---|---|
+| 20261211081511 | 20261211090000 | founding_declaration_content |
+| 20261211112154 | 20261211112000 | harden_host_bid_authorization_and_atomic_decisions |
+| 20261211112348 | 20261211112100 | link_public_vote_candidates_to_accepted_national_bids |
+| 20261211112433 | 20261211112200 | reuse_matching_destination_vote_campaign_for_host_bids |
+| 20261211112509 | 20261211112500 | run_accepted_bid_publication_after_bid_insert |
+| 20261211112603 | 20261211112400 | secure_private_national_bid_document_storage |
+| 20261211112734 | 20261211112700 | use_invoker_rights_for_host_bid_decision_rpc |
+| 20261211112914 | 20261211112800 | prevent_bidder_self_acceptance_and_reviewer_field_spoofing |
+| 20261211112953 | 20261211112900 | enforce_distinct_host_nations_per_edition_year |
+| 20261211114418 | 20261211113000 | protect_destination_vote_tallies_until_authorised |
+| 20261211114609 | 20261211113100 | move_public_vote_tally_gate_to_private_rls |
+| 20261211114653 | 20261211113200 | index_host_bid_and_vote_foreign_keys |
+| 20261211114715 | 20261211113300 | consolidate_host_bid_rls_policies |
+
+Live schema verification confirmed the founding-story tables, host-bid authorization and applicant policies, accepted-bid publication function/trigger, bid-to-ballot link and indexes, invoker-rights decision RPC, private vote-tally table and RLS policy, public tally view, host-cycle uniqueness index, host-bid document storage policies, and supporting foreign-key indexes. These checks establish presence of the relevant schema features; they do not prove byte-for-byte equality with the source migrations.
+
+### Live versions with no active source SQL
+
+- 20261201164358 — gkme_001_institutional_foundation
+- 20261201164429 — gkme_002_participation_education
+- 20261201164502 — gkme_003_commerce_finance
+- 20261201164536 — gkme_004_access_operations_support
+- 20261201164630 — gkme_005_ecosystem_partners_content
+- 20261201164711 — gkme_006_impact_reporting_storage
+- 20261201164826 — gkme_007_access_control_hardening
+- 20261201164849 — gkme_008_campaign_edition_admin
+- 20261201164914 — gkme_009_security_and_fk_indexes
+- 20261201195645 — gkme_010_complete_operational_domain_modules
+- 20261201195706 — gkme_011_complete_foreign_key_index_coverage
+- 20261201195759 — gkme_012_split_steward_policies_by_command
+- 20261201195836 — gkme_013_finish_fk_indexes_and_secure_views
+- 20261201195904 — gkme_014_consolidate_governance_and_owner_policies
+- 20261201195936 — gkme_015_consolidate_owner_and_steward_policies
+- 20261201200011 — gkme_016_transactional_booking_capacity_controls
+- 20261201200054 — gkme_017_maintain_updated_timestamps
+- 20261201200812 — gkme_018_advisor_fk_index_fixes
+- 20261201201108 — gkme_destination_intelligence_catalogue
+- 20261201201159 — gkme_destination_visitation_metrics
+- 20261201201233 — gkme_destination_catalogue_rls_policy_optimization
+- 20261201201256 — gkme_tourism_licence_verification_workflow
+- 20261202031555 — gkme_tourism_accreditation_evidence_and_destination_links
+- 20261202031654 — gkme_tourism_directory_policy_and_fk_index_fixes
+- 20261202032246 — gkme_migration_ecology_intelligence_core
+- 20261202032343 — gkme_migration_observation_submission_rls
+- 20261202032421 — gkme_migration_intelligence_rls_performance_hardening
+- 20261202032501 — gkme_migration_intelligence_least_privilege_grants
+- 20261202032700 — gkme_data_gap_register_and_governance
+- 20261202033206 — gkme_migration_intelligence_global_experience_platform
+- 20261205175156 — explicit_deny_policies_for_internal_tables
+- 20261205175805 — add_missing_foreign_key_indexes
+
+GitHub path-history checks for representative original migration paths returned no commits. The ten archived legacy SQL files are separate later legacy migrations and do not reconstruct these 33 sources. Do not fabricate their SQL from migration names.
+
+### Reconciliation restrictions
+
+- Do not run `supabase db push`, replay the active folder against an empty database, or run remote migration repair.
+- Do not mark versions applied merely to make version lists match.
+- Do not apply source files based on timestamp-only differences; their live name counterparts already exist.
+- Recover the 33 original SQL sources from trusted backups if available, or build and validate a schema-only baseline in a dedicated recovery branch.
+- Compare the full live schema (tables, columns, constraints, indexes, views, routines, triggers, policies, grants, storage policies and extensions) with the baseline before any remote history change.
+- Take a verified backup and obtain explicit approval before remote migration-history reconciliation.
 
 ## 6. Controlled consolidation batches
 
@@ -284,15 +295,35 @@ Post-migration verification:
 - RLS remains enabled on all 151 tables.
 - Authenticated INSERT/UPDATE/DELETE grants remain subject to table RLS policies.
 
-**Still open:** default privileges for future public tables owned by `postgres` and `supabase_admin` continue to include broad browser-role table privileges. The available migration executor rejected ALTER DEFAULT PRIVILEGES with permission denied; the SQL executor session is `postgres` but is not a superuser, while `supabase_admin` is. This must be corrected through an appropriately privileged `supabase_admin` operation before creating more public tables. Do not claim this future-default issue is resolved.
+**Updated:** default privileges owned by `postgres` are now corrected for public tables, sequences and functions and verified to exclude `PUBLIC`, `anon` and `authenticated`. Defaults owned by `supabase_admin` remain broad and unresolved because the connected database session cannot assume that role. Do not create new public objects under `supabase_admin` until a project-owner/supabase_admin session applies the corresponding revokes.
 
 Security advisor snapshot still reports:
 - Leaked-password protection disabled.
 - `public.event_booking_requests` has RLS enabled and no policies; its intended write path is the service-role `event-booking-intake` Edge Function. Confirm grants and function validation remain least-privilege.
 
 ### Current migration totals
-- Live applied records: **86**.
-- Active SQL files: **54**.
-- Matched versions: **41**.
-- Live versions missing source SQL: **45**.
-- Active repository files not recorded as applied: **13**.
+- Live applied records: **87**.
+- Active SQL files: **55**.
+- Exact timestamp matches: **42**.
+- Active migration names present in live history: **55/55** (13 have different timestamps).
+- Live migration names with no active source SQL: **33**.
+
+## 11. Privilege-default and migration-source follow-up (11 December 2026)
+
+### Default privileges
+- Applied `20261211182233_revoke_postgres_owned_public_default_browser_privileges` and committed its exact SQL source.
+- Verified the `postgres` defaults for public tables, sequences and functions now grant only to the owner and `service_role`; `PUBLIC`, `anon` and `authenticated` are absent.
+- Verified `supabase_admin` defaults still include `anon` and `authenticated` for tables, sequences and functions. The active SQL connection is `postgres`, not a superuser, and cannot assume `supabase_admin`; no safe in-chat privilege escalation is available.
+- Required owner action: run the following in the Supabase SQL Editor as `supabase_admin` / project owner, then verify `pg_default_acl` before creating further objects under that owner:
+
+```sql
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL PRIVILEGES ON TABLES FROM PUBLIC, anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE ALL PRIVILEGES ON SEQUENCES FROM PUBLIC, anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon, authenticated;
+```
+
+### Migration source recovery
+- Recomputed alignment by both exact version and migration name from the live migration list and repository directory.
+- All 55 active repository migration names have live counterparts; 13 differ only by timestamp. The earlier 13 “unapplied” classification is withdrawn.
+- 33 live migration names remain without active SQL source. Representative GitHub history lookups did not find their original files; archived legacy SQL is not a substitute.
+- No source reconstruction, replay, remote repair, legacy-table drop or production-data mutation was performed.
