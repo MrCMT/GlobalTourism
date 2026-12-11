@@ -11,7 +11,7 @@ const FOOTER_SECTIONS = [
     { label: 'Explore Africa', to: '/africa-spectacle#explore' },
     { label: 'The Legacy', to: '/africa-spectacle#legacy' },
     { label: 'The Next Chapter', to: '/africa-spectacle#next-chapter' },
-    { label: 'The World Chooses · Vote', to: '/vote/next-africa-destination?open=1' },
+    { label: 'The World Chooses · Vote', to: '/vote/next-africa-destination' },
     { label: 'Bid to Host · National Governments', to: '/host/bid' },
   ] },
   { heading: 'The Story', links: [
