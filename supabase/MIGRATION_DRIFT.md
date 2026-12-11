@@ -1,14 +1,14 @@
 # Live Supabase migration alignment
 
 **Project:** `sxjtwgwcxusxebweapod`  
-**Checked:** 10 December 2026  
+**Checked:** 11 December 2026  
 **Development branch:** `feat/kenya-spectacle-bookings-payments`  
 **Branch head at audit:** `b7fb80e15370517f0167a6ac28c8a412d3931939`
 
 ## Current state
 
-- Live database migration history: **53** versions.
-- Active migration files in this branch: **21**.
+- Live database migration history: **54** versions.
+- Active migration files in this branch: **22**.
 - Active repository migrations not recorded in the live database: **0**.
 - Live migration versions with no matching source file in this branch: **32**.
 - Legacy, unapplied migrations moved out of the active queue: **10**.
@@ -88,3 +88,10 @@ These files were moved to `supabase/archive/legacy-migrations/` because they are
 2. Review recovered SQL against the live schema before adding it to version control.
 3. Create a verified baseline for new environments only after the complete dependency order is understood.
 4. Re-run schema, RLS, grants, and Edge Function checks before any deployment or migration replay.
+
+
+## Founding declaration content (11 December 2026)
+
+The migration `20261211090000_founding_declaration_content.sql` adds two editorial data tables: `founding_story_regions` and `founding_story_pillars`. Both have RLS enabled. Anonymous and authenticated clients have SELECT only, and the policies expose published rows only. Public INSERT/UPDATE/DELETE permissions are not granted. Five region records and five spectacle-pillar records are seeded. The Founding Declaration page reads these records through Supabase and retains static editorial fallbacks if the content query is temporarily unavailable.
+
+This is a controlled, migration-managed content model, not yet an editorial CMS. Do not grant browser-side write permissions until a dedicated editor role, review workflow, audit trail and media-rights process have been designed.
