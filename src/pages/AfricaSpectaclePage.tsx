@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Globe2, Clapperboard, Compass, UsersRound, Flag, PlayCircle, Sparkles } from 'lucide-react';
@@ -58,6 +58,8 @@ function HostStatus({ status }: { status: string }) {
 }
 
 export function AfricaSpectaclePage() {
+  const [showSectionNavigation, setShowSectionNavigation] = useState(true);
+
   useEffect(() => {
     const previousTitle = document.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -127,11 +129,11 @@ export function AfricaSpectaclePage() {
       </div>
     </section>
 
-    <nav aria-label="Africa Spectacle section navigation" className="absolute inset-x-0 top-0 z-20 border-b border-white/15 bg-[#080f09]/65 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2.5 text-[8px] font-bold uppercase tracking-[.09em] text-white/85 sm:gap-x-6 sm:px-8 sm:text-[9px]">
-        {sections.map(s => <a key={s.id} href={`#${s.id}`} className="shrink-0 py-1 transition hover:text-[#f1d58b]">{s.title}</a>)}
+    {showSectionNavigation && <nav aria-label="Africa Spectacle page sections" className="absolute inset-x-0 top-0 z-20 border-b border-[#d7c18a]/15 bg-[#111a12]/45 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-3 gap-y-0 px-4 py-1.5 sm:gap-x-5 sm:px-8">
+        {sections.map(s => <a key={s.id} href={`#${s.id}`} onClick={() => setShowSectionNavigation(false)} className="shrink-0 py-1 text-[9px] font-medium uppercase tracking-[.045em] text-[#e8dfc9]/65 transition-colors hover:text-[#e4c77e] focus-visible:text-[#e4c77e]">{s.title}</a>)}
       </div>
-    </nav>
+    </nav>}
 
     <section id="vision" className="scroll-mt-40 mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.75fr_1.25fr] lg:py-28">
       <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">01 · The Vision</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">An African platform. A global invitation.</h2></div>
