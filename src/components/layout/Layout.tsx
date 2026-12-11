@@ -16,7 +16,7 @@ export function Layout() {
       });
       return () => window.cancelAnimationFrame(frame);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    // Preserve the visitor's current reading position when changing routes.
   }, [location.pathname, location.search, location.hash]);
 
   return (
