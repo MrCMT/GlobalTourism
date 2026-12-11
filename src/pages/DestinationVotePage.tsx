@@ -64,7 +64,7 @@ export function DestinationVotePage() {
 
   const now = Date.now();
   const votingOpen = Boolean(campaign.data?.status==='open'&&campaign.data.starts_at&&campaign.data.ends_at&&now>=new Date(campaign.data.starts_at).getTime()&&now<new Date(campaign.data.ends_at).getTime());
-  const resultsVisible = Boolean(votingOpen || (campaign.data?.results_public&&campaign.data.status!=='open'));
+  const resultsVisible = Boolean(campaign.data?.results_public && ['closed','results_published','archived'].includes(campaign.data.status));
   const optionsWithVotes = useMemo(()=>{
     const counts = new Map((voteCounts.data??[]).map(item=>[item.option_id,item.vote_count]));
     return (options.data??[]).map(option=>({...option,vote_count:counts.get(option.id)??null}));
