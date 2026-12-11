@@ -18,6 +18,8 @@ type HostCycle = {
   id: string;
   cycle_year: number;
   edition_number: number;
+  start_date: string | null;
+  end_date: string | null;
   country_name: string;
   proposed_month: number;
   status: string;
@@ -33,6 +35,11 @@ type StoryCollection = { id: string; country_name: string; title: string; introd
 type StoryEpisode = { id: string; collection_id: string; content_type: string; title: string; summary: string; video_url: string | null; thumbnail_url: string | null; duration_seconds: number | null; source_name: string | null; source_url: string | null; is_featured: boolean; display_order: number };
 
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const formatEditionDate = (start: string | null, end: string | null, year: number, month: number) => {
+  if (!start) return `${MONTH_NAMES[month - 1]} ${year}`;
+  const format = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  return end && end !== start ? `${format(start)} – ${format(end)}` : format(start);
+};
 
 const statusLabel: Record<string, string> = {
   inaugural: 'Inaugural edition',
@@ -67,7 +74,7 @@ export function AfricaSpectaclePage() {
     queryKey: ['africa-spectacle-host-cycles'],
     queryFn: async () => {
       const { data, error } = await supabase.from('africa_spectacle_host_cycles')
-        .select('id,cycle_year,edition_number,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt,image_source,confirmation_reference,confirmed_at')
+        .select('id,cycle_year,edition_number,start_date,end_date,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt,image_source,confirmation_reference,confirmed_at')
         .eq('is_public', true).order('cycle_year').order('edition_number');
       if (error) throw error;
       return (data ?? []) as HostCycle[];
@@ -103,7 +110,7 @@ export function AfricaSpectaclePage() {
   });
 
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
-    <section className="relative isolate flex min-h-[590px] items-end overflow-hidden bg-[#0a120c] text-white sm:min-h-[680px]">
+    <section className="relative isolate flex min-h-[590px] items-end overflow-hidden bg-[#0a120c] pt-12 text-white sm:min-h-[680px]">
       <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=90" alt="The vast landscapes and wildlife of Africa" className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071009]/95 via-[#071009]/65 to-[#071009]/20"/>
       <div className="mx-auto w-full max-w-[1320px] px-5 pb-16 pt-36 sm:px-10 sm:pb-24">
@@ -119,9 +126,9 @@ export function AfricaSpectaclePage() {
       </div>
     </section>
 
-    <nav aria-label="Africa Spectacle section navigation" className="sticky top-[86px] z-30 border-b border-[#d9cfb9] bg-[#f8f3e9]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1320px] gap-6 overflow-x-auto px-5 py-4 text-[9px] font-extrabold uppercase tracking-[.13em] text-[#555747] sm:px-10">
-        {sections.map(s => <a key={s.id} href={`#${s.id}`} className="shrink-0 transition hover:text-[#9a7129]">{s.title}</a>)}
+    <nav aria-label="Africa Spectacle section navigation" className="absolute inset-x-0 top-0 z-20 border-b border-white/15 bg-[#080f09]/65 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2.5 text-[8px] font-bold uppercase tracking-[.09em] text-white/85 sm:gap-x-6 sm:px-8 sm:text-[9px]">
+        {sections.map(s => <a key={s.id} href={`#${s.id}`} className="shrink-0 py-1 transition hover:text-[#f1d58b]">{s.title}</a>)}
       </div>
     </nav>
 
@@ -148,7 +155,7 @@ export function AfricaSpectaclePage() {
       <div className="flex flex-wrap items-end justify-between gap-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">03 · Host Nations</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Nations take the stage.</h2></div><p className="max-w-xl text-sm leading-[1.9] text-[#666457]">A growing programme of host-country stories. Proposed concepts are clearly identified and are not announcements of confirmed host agreements.</p></div>
       {hosts.isLoading ? <p className="mt-10 text-sm text-[#777366]">Loading the host programme…</p> : hosts.isError ? <p className="mt-10 border border-[#d8cdb6] p-5 text-sm text-[#625b4b]">Host programme information is temporarily unavailable.</p> : <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{hosts.data?.map(host => <article key={host.id} className="overflow-hidden border border-[#d9cfb9] bg-white">
         <div className="relative aspect-[16/10] bg-[#172018]">{host.hero_image_url && <img src={host.hero_image_url} alt={host.hero_image_alt ?? `${host.country_name} landscape`} loading="lazy" className="h-full w-full object-cover"/>}<div className="absolute left-4 top-4"><HostStatus status={host.status}/></div></div>
-        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{host.cycle_year} · Edition {host.edition_number}{host.proposed_month ? ` · ${MONTH_NAMES[host.proposed_month - 1]}` : ''}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p>{host.image_source && <p className="mt-4 border-t border-[#e6dece] pt-3 text-[9px] uppercase tracking-wider text-[#777366]">Illustrative image reference · {host.image_source}</p>}{host.confirmation_reference && <a href={host.confirmation_reference} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f] underline">Official host confirmation <ArrowUpRight className="h-3.5 w-3.5"/></a>}</div>
+        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#9a7129]">{formatEditionDate(host.start_date, host.end_date, host.cycle_year, host.proposed_month)}</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[.12em] text-[#8a7957]">Edition {host.edition_number} · {statusLabel[host.status] ?? host.status}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p>{host.image_source && <p className="mt-3 text-left text-[8px] tracking-wide text-[#8a877c]">Photo: {host.image_source}</p>}{host.confirmation_reference && <a href={host.confirmation_reference} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f] underline">Official host confirmation <ArrowUpRight className="h-3.5 w-3.5"/></a>}</div>
       </article>)}</div>}
     </section>
 
