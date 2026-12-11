@@ -112,13 +112,69 @@ export function FoundingManifestoPage() {
           </div>
           <div className="flex flex-col justify-center gap-5 px-6 py-8 sm:px-9 sm:py-10 lg:px-10">
             <p className="text-xs font-black uppercase tracking-[.3em] text-[#e2bd66]">AFRICA SPECTACLE</p>
-            <p className="max-w-2xl font-serif text-2xl leading-tight text-white sm:text-3xl">An African-founded global platform and recurring international occasion that brings the world's attention to Africa through its extraordinary natural wonders, people, cultures, destinations, creativity and human achievement.</p>
+            <p className="max-w-2xl font-serif text-2xl leading-tight text-white sm:text-3xl">An African-founded global platform and recurring international occasion, staged twice each year in two different African nations, approximately six months apart. Each edition brings the world's attention to Africa through its extraordinary natural wonders, people, cultures, destinations, creativity and human achievement.</p>
             <p className="max-w-2xl text-xs leading-relaxed text-white/60">Its continental vision connects regional experiences and stories. Its inaugural expression begins in Kenya in 2027, with the Great Migration at its centre.</p>
           </div>
         </div>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link to="/experience" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">See the first chapter · Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link>
           <Link to="/migration" className="inline-flex items-center gap-3 border border-white/35 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white hover:border-[#f4dc91] hover:text-[#f4dc91]">Discover the Great Migration <ArrowUpRight className="h-4 w-4"/></Link>
+        </div>
+      </div>
+    </section>
+
+    <section className="bg-[#0b100c] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-28" aria-labelledby="two-editions">
+      <div className="mx-auto max-w-[1320px]">
+        <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#d7ad46]">The platform beyond the inaugural year</p>
+        <h2 id="two-editions" className="mt-5 max-w-5xl font-serif text-4xl leading-tight sm:text-6xl">Two editions. Two nations. <span className="spectacle-gold-text">One continuous African story.</span></h2>
+        <p className="mt-7 max-w-4xl text-base leading-[1.9] text-white/75 sm:text-lg">Kenya 2027 establishes the founding chapter. From 2028, AFRICA SPECTACLE is designed to stage two international editions each year, in two different African nations, approximately six months apart. Between the live gatherings, the previous host country's story remains in the global spotlight while the next host prepares to welcome the world.</p>
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <article className="group overflow-hidden border border-[#d7ad46]/35 bg-[#121a13]">
+            <div className="relative aspect-[16/9] overflow-hidden bg-[#182019]">
+              <img src="https://images.pexels.com/photos/4752433/pexels-photo-4752433.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Aerial view of Cape Town's coastline with Table Mountain in the background, South Africa" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"/>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"/>
+              <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">Proposed host · July 2028</p>
+            </div>
+            <div className="p-6 sm:p-8">
+              <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">Southern Africa</p>
+              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">SOUTH AFRICA</h3>
+              <p className="mt-4 max-w-xl text-sm leading-[1.85] text-white/70">A country of dramatic coastlines, extraordinary landscapes, vibrant cities, living cultures, creative industries and human achievement.</p>
+            </div>
+          </article>
+          <article className="group overflow-hidden border border-[#d7ad46]/35 bg-[#121a13]">
+            <div className="relative aspect-[16/9] overflow-hidden bg-[#182019]">
+              <img src="https://images.unsplash.com/photo-1660675134044-6f1990caba94?auto=format&fit=crop&w=1800&q=85" alt="Ghanaian cultural celebration with dancers wearing colourful kente cloth and traditional beads" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"/>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"/>
+              <p className="absolute bottom-5 left-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#f3d88e]">Proposed host · December 2028</p>
+            </div>
+            <div className="p-6 sm:p-8">
+              <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">Western Africa</p>
+              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">GHANA</h3>
+              <p className="mt-4 max-w-xl text-sm leading-[1.85] text-white/70">A rich cultural landscape of history, music, festivals, design, craftsmanship, food, enterprise and contemporary creative energy.</p>
+            </div>
+          </article>
+        </div>
+        <p className="mt-5 text-[10px] leading-relaxed text-white/45">South Africa and Ghana are illustrative proposed host-country concepts for 2028. They are not confirmed host agreements or announced event commitments. The images are visual references; final campaign use requires source, licence and permission checks.</p>
+        <div className="mt-14 grid gap-4 border-t border-white/15 pt-10 md:grid-cols-3">
+          <article>
+            <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#d7ad46]">01 · The live edition</p>
+            <h3 className="mt-3 font-serif text-2xl">The world gathers.</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/65">A host nation takes centre stage through a distinctive international experience.</p>
+          </article>
+          <article>
+            <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#d7ad46]">02 · The country legacy</p>
+            <h3 className="mt-3 font-serif text-2xl">The story continues.</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/65">The 15-Minute Global Spotlight opens the door to deeper films, regional journeys and country explorations.</p>
+          </article>
+          <article>
+            <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#d7ad46]">03 · The next host journey</p>
+            <h3 className="mt-3 font-serif text-2xl">The next nation prepares.</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/65">During the same six-month period, host-country research, partnerships, storytelling and event readiness move forward.</p>
+          </article>
+        </div>
+        <div className="mt-10 border-l-2 border-[#d7ad46] bg-white/[.035] px-6 py-6 sm:px-8">
+          <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#d7ad46]">The continuous promise</p>
+          <p className="mt-3 max-w-4xl font-serif text-2xl leading-relaxed text-white sm:text-3xl">One nation continues to be celebrated. Another prepares to be discovered. Africa never leaves the stage.</p>
         </div>
       </div>
     </section>
