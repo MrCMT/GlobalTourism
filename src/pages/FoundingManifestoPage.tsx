@@ -31,12 +31,12 @@ export function FoundingManifestoPage() {
 
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[#080d09] text-white">
-      <img src={migrationImage} alt="Wildebeest moving across the vast Serengeti–Mara landscape" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center"/>
+      <img src={foundingImage} alt="A diverse crowd gathered in celebration, representing the people and shared cultural life at the heart of Africa" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_42%]"/>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,8,5,.9),rgba(4,8,5,.32)),linear-gradient(0deg,rgba(4,8,5,.9),transparent_78%)]"/>
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-28 sm:px-10 lg:px-16 lg:pb-24">
         <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#f0d38b] sm:text-xs">A founding declaration · AFRICA SPECTACLE</p>
-        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-[100px]">Africa is not<br/>a footnote.<br/><span className="spectacle-gold-text">It is the story.</span></h1>
-        <p className="mt-7 max-w-2xl font-serif text-xl leading-relaxed text-white/90 sm:text-2xl">AFRICA SPECTACLE is founded on a simple proposition: Africa should be experienced, understood and represented in the full breadth of its own natural and human worlds.</p>
+        <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-[100px]">Africa is<br/><span className="spectacle-gold-text">the story.</span><br/><span className="text-white/80">Never a footnote.</span></h1>
+        <p className="mt-7 max-w-2xl font-serif text-xl leading-relaxed text-white/90 sm:text-2xl">A continent of many worlds. A living inheritance of people, places, cultures, creativity and possibility. AFRICA SPECTACLE exists to bring that breadth into the world’s view — on Africa’s own terms.</p>
         <div className="mt-9 flex flex-wrap gap-3"><Link to="/calendar" className="inline-flex items-center gap-3 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#11150e]">Discover Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link><Link to="/participate" className="inline-flex items-center border border-white/55 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white hover:border-[#f4dc91] hover:text-[#f4dc91]">Be part of the movement</Link></div>
       </div>
     </section>
