@@ -13,14 +13,6 @@ const womenImages = [
   'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85',
 ];
 
-const PILLARS = [
-  { icon: Leaf, title: 'THE LIVING PLANET', text: 'Nature, wildlife, ecosystems, oceans, forests, rivers and extraordinary landscapes.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85', alt: 'African wildlife and open savannah landscape' },
-  { icon: Heart, title: 'PEOPLE & CIVILISATIONS', text: 'Heritage, languages, knowledge, food, music, culture, identity and human expression.', image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=85', alt: 'People celebrating music and culture together' },
-  { icon: Sparkles, title: 'HUMAN EXCELLENCE & INNOVATION', text: 'Science, technology, entrepreneurship, education, design, industry and achievement.', image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85', alt: 'People collaborating on ideas and innovation' },
-  { icon: Compass, title: 'DISCOVERY & EXPERIENCE', text: 'Destinations, journeys, cities, communities, hospitality and remarkable experiences.', image: 'https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=900&q=85', alt: 'Aerial view of a destination and landscape' },
-  { icon: PartyPopper, title: 'GLOBAL SPECTACLE', text: 'Festivals, gatherings, sport, performance, storytelling and shared global moments.', image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85', alt: 'A large live gathering and performance' },
-];
-
 function ManifestoImage({ src, alt, caption, className = '' }: { src: string; alt: string; caption: string; className?: string }) {
   return <figure className={`relative overflow-hidden bg-[#172018] ${className}`}><img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover"/><figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-4 pt-12 text-[10px] tracking-wide text-white/75">{caption}</figcaption></figure>;
 }
