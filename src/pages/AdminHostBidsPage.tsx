@@ -11,7 +11,7 @@ type Bid={id:string;country_name:string;country_code:string;proposed_host_city:s
 type Authz={id:string;country_code:string;representative_email:string;representative_name:string;official_title:string;institution_name:string;institution_type:string;authorization_reference:string;status:string};
 type BidDocument={id:string;bid_id:string;document_title:string;storage_path:string;document_type:string};
 export function AdminHostBidsPage(){
- const {user,loading}=useAuth();const qc=useQueryClient();const [form,setForm]=useState(empty);const [notice,setNotice]=useState('');const [errorMessage,setErrorMessage]=useState('');
+ const {user,loading}=useAuth();const qc=useQueryClient();const [form,setForm]=useState(empty);const [notice,setNotice]=useState('');const [errorMessage,setErrorMessage]=useState('');const [documentLinks,setDocumentLinks]=useState<Record<string,string>>({});
  const roles=useQuery({queryKey:['host-bid-admin-roles',user?.id],enabled:Boolean(user),queryFn:async()=>{const {data,error}=await supabase.from('user_roles').select('role').eq('user_id',user!.id);if(error)throw error;return(data??[]).map(r=>String(r.role));}});
  const authorised=Boolean(roles.data?.some(r=>ROLES.includes(r)));
  const superAdmin=Boolean(roles.data?.includes('super_admin'));
