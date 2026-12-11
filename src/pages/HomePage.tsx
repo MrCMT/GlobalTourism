@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Globe2, HeartHandshake, PawPrint, Sparkles, Users } from 'lucide-react';
 import { EventHero } from '../components/common/EventHero';
+import { SHARED_VISUAL_STORIES } from '../data/visual-stories';
 
 const PILLARS = [
   { icon: PawPrint, title: 'Nature & the Living Planet', text: 'Wildlife, migration, biodiversity and extraordinary natural places.' },
@@ -12,15 +13,15 @@ const PILLARS = [
 
 const VISUAL_STORIES = [
   { eyebrow: 'The living migration', title: 'A journey written by nature', text: 'Witness the movement of immense herds across the connected Serengeti–Mara ecosystem.', image: 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000', alt: 'A vast herd of wildebeest moving across the African savannah', credit: 'Photo: Doina Gavrilov / Unsplash · Serengeti, Tanzania', href: '/migration' },
-  { eyebrow: 'Guardians of the wild', title: 'A world worth protecting', text: 'The beauty of the Mara is also the living future we share responsibility for.', image: 'https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000', alt: 'An elephant standing in the Maasai Mara landscape', credit: 'Photo: Craig Stevenson / Unsplash · Maasai Mara, Kenya', href: '/discover' },
-  { eyebrow: 'First light over Africa', title: 'Moments that stay with you', text: 'From first light to the last glow on the horizon, Africa invites us to feel the world differently.', image: 'https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000', alt: 'An acacia tree silhouetted against a dramatic orange African sunrise', credit: 'Photo: Catherine Merlin / Unsplash · Maasai Mara, Kenya', href: '/experience' },
+  { ...SHARED_VISUAL_STORIES.elephant, href: '/discover' },
+  { ...SHARED_VISUAL_STORIES.sunrise, href: '/experience' },
   { eyebrow: 'The women of our world', title: 'Heritage carried forward', text: 'Celebrate women whose artistry, knowledge, leadership and care help shape communities.', image: 'https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/mothers.jpeg', alt: 'A mother and child sharing a moment of care and connection', credit: 'AFRICA SPECTACLE · Motherland collection', href: '/motherland' },
-  { eyebrow: 'The Indian Ocean coast', title: 'Where the land meets the sea', text: 'Discover Kenya beyond the savannah: coastal light, palm-lined shores and the Indian Ocean.', image: 'https://images.unsplash.com/photo-1691161510065-298039a5b51b?auto=format&fit=crop&w=1800&q=80', alt: 'Sunset over a palm-lined beach at Diani on the Kenyan coast', credit: 'Photo: Flo P / Unsplash · Diani Beach, Kenya', href: '/discover' },
-  { eyebrow: 'The river crossing', title: 'The moment the world holds its breath', text: 'A documented Mara River crossing within the connected Serengeti–Mara ecosystem.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg', alt: 'Wildebeest crossing the Mara River in a dense moving herd', credit: 'Photo: Kidoleeee / Wikimedia Commons · CC BY-SA 4.0', href: '/migration' },
-  { eyebrow: 'The thunder of Victoria Falls', title: 'A continent in breathtaking motion', text: 'Feel the power of one of Africa’s great natural wonders, where the Zambezi pours into a vast curtain of water and rising mist.', image: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Victoria_Falls_Image.jpg', alt: 'Wide view of Victoria Falls with water cascading over the cliff into mist', credit: 'Photo: Ludovico Mazzocchi / Wikimedia Commons · CC BY-SA 4.0', href: '/discover' },
+  { ...SHARED_VISUAL_STORIES.dianiCoast, href: '/discover' },
+  { ...SHARED_VISUAL_STORIES.maraRiver, href: '/migration' },
+  { ...SHARED_VISUAL_STORIES.victoriaFalls, href: '/discover' },
   { eyebrow: 'People and possibility', title: 'A continent shaped by its people', text: 'Meet the creativity, confidence and everyday brilliance that move African communities forward.', image: 'https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/builders.webp', alt: 'African women contributing to their communities and building the future', credit: 'AFRICA SPECTACLE · Motherland collection', href: '/motherland' },
   { eyebrow: 'The living continent', title: 'Landscapes without limits', text: 'From open plains to ancient horizons, discover the scale and diversity of Africa’s natural world.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85', alt: 'African wildlife in a wide natural landscape', credit: 'Photo: Unsplash', href: '/discover' },
-];
+];;
 
 export function HomePage() {
   return (
