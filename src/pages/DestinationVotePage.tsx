@@ -146,9 +146,9 @@ export function DestinationVotePage() {
         <p className="text-[10px] font-extrabold uppercase tracking-[.34em] text-[#e5c579]">AFRICA SPECTACLE · A GLOBAL PUBLIC INVITATION</p>
         <h1 className="mt-6 max-w-5xl font-serif text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">THE WORLD<br/><span className="text-[#e5c579]">CHOOSES.</span></h1>
         <p className="mt-7 max-w-2xl font-serif text-2xl leading-relaxed text-[#f2e5c7] sm:text-3xl">Which African destination should the world discover next?</p>
-        <p className="mt-6 max-w-2xl text-sm leading-8 text-white/75 sm:text-base">This is your invitation to help shape the next chapter of AFRICA SPECTACLE. Explore the destinations. Make your choice. Share the invitation with the world.</p>
+        <p className="mt-6 max-w-2xl text-sm leading-8 text-white/75 sm:text-base">This is your invitation to help shape the next chapter of AFRICA SPECTACLE. Explore the evidence-backed destination shortlist and share the invitation. Voting opens only when the campaign’s approved candidates, dates and safeguards are ready.</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <button type="button" onClick={()=>setShowVoteModal(true)} className="inline-flex items-center gap-3 bg-[#e2c16e] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#171b12]">Cast your vote <Vote className="h-4 w-4"/></button>
+          <button type="button" onClick={()=>setShowVoteModal(true)} disabled={!votingOpen} className="inline-flex items-center gap-3 bg-[#e2c16e] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#171b12] enabled:hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60">{votingOpen ? 'Cast your vote' : 'Voting not yet open'} <Vote className="h-4 w-4"/></button>
           <button onClick={share} className="inline-flex items-center gap-3 border border-white/45 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white"><Share2 className="h-4 w-4"/> Share the campaign</button>
         </div>
       </div>
