@@ -53,7 +53,7 @@ export function CyclePage() {
             </p>
           </div>
           <Link
-            to="/explore"
+            to="/migration"
             className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 transition-colors shrink-0"
           >
             Open the Migration Explorer
