@@ -32,6 +32,57 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="relative overflow-hidden bg-[#f7f2e8] px-5 py-20 sm:px-10 lg:py-28">
+        <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
+        <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+          <div><p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p><h2 className="mt-5 font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">THE WORLD COMES<br/><span className="spectacle-gold-text">TO WITNESS AFRICA.</span></h2></div>
+          <div className="max-w-2xl">
+            <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE is a permanent Africa-wide platform and recurring global showcase. It brings together the continent’s natural worlds, people, cultures, destinations, knowledge, creativity, industries, achievements and opportunities — connecting African audiences with the wider world.</p>
+            <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the founding home and the first national edition. THE KENYA EXPERIENCE, 23–25 July 2027, places the Great Wildebeest Migration at the centre of a wider presentation of Kenya’s landscapes, communities, culture and enterprise. The migration is the anchor of this edition, not the limit of the AFRICA SPECTACLE platform.</p>
+            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4"><Link to="/founding-story" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover our founding story <ArrowUpRight className="h-4 w-4"/></Link><Link to="/experience" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link><Link to="/calendar" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">View the 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link></div>
+          </div>
+        </div>
+      </section>
+      <section className="bg-[#f7f2e8] px-5 py-16 sm:px-10 lg:py-20" aria-labelledby="africa-pathways-heading">
+        <div className="mx-auto max-w-[1320px]">
+          <div className="max-w-3xl">
+            <p className="spectacle-eyebrow">One continent · Many worlds</p>
+            <h2 id="africa-pathways-heading" className="mt-4 font-serif text-4xl leading-tight text-[#182016] sm:text-5xl">Discover the Africa beyond the headlines.</h2>
+            <p className="mt-5 text-base leading-relaxed text-[#5c5b50]">Explore the places, people, cultures, knowledge, industries and ideas that make every African country distinct. AFRICA SPECTACLE connects these stories in one growing platform.</p>
+          </div>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Link to="/discover" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">01 · Places & nature</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Destinations & discovery</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Explore landscapes, wildlife, natural wonders, cities and journeys across Africa.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore destinations <ArrowUpRight className="h-4 w-4"/></span>
+            </Link>
+            <Link to="/culture" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">02 · People & identity</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Culture & living heritage</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Meet the traditions, contemporary creativity, food, music and knowledge of communities.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore culture <ArrowUpRight className="h-4 w-4"/></span>
+            </Link>
+            <Link to="/business" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">03 · Capability & enterprise</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Industry & opportunity</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Discover African enterprise, agriculture, innovation, production and trade potential.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore enterprise <ArrowUpRight className="h-4 w-4"/></span>
+            </Link>
+            <Link to="/visual-stories" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">04 · Stories & media</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Africa stories</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Experience the continent through visual stories, films, people and places.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">View the stories <ArrowUpRight className="h-4 w-4"/></span>
+            </Link>
+            <Link to="/participate" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">05 · People-powered</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Participate & contribute</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Take part as a visitor, school, community, contributor or African ambassador.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Get involved <ArrowUpRight className="h-4 w-4"/></span>
+            </Link>
+            <Link to="/partners" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">06 · Collaboration</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Partner with us</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Connect as a government, institution, business, sponsor, media or delivery partner.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore partnership <ArrowUpRight className="h-4 w-4"/></span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#111810] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-24">
+        <div className="mx-auto max-w-[1320px]">
+          <p className="spectacle-eyebrow text-gold-300">The inaugural national edition · Kenya · 23–25 July 2027</p>
+          <div className="mt-5 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <h2 className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Kenya opens the stage.<br/><span className="spectacle-gold-text">Africa tells its story.</span></h2>
+
+          </div>
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience takes place across 23–25 July 2027: THE INAUGURAL on Friday, THE GRAND SPECTACLE on Saturday and THE LEGACY on Sunday.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The Great Wildebeest Migration is the central natural attraction of the inaugural Kenya experience. Kenya’s wider landscapes, cultures, creativity and enterprise complete the story.</p><Link to="/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
+        </div>
+      </section>
       <section className="bg-[#111810] px-5 pb-20 pt-16 text-[#f8f0dc] sm:px-10 lg:pb-28 lg:pt-24" aria-labelledby="visual-stories-heading">
         <div className="mx-auto max-w-[1320px]">
           <p className="spectacle-eyebrow text-gold-300">AFRICA SPECTACLE</p>
@@ -57,17 +108,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#f7f2e8] px-5 py-20 sm:px-10 lg:py-28">
-        <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
-        <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-          <div><p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p><h2 className="mt-5 font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">THE WORLD COMES<br/><span className="spectacle-gold-text">TO WITNESS AFRICA.</span></h2></div>
-          <div className="max-w-2xl">
-            <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE is a permanent Africa-wide platform and recurring global showcase. It brings together the continent’s natural worlds, people, cultures, destinations, knowledge, creativity, industries, achievements and opportunities — connecting African audiences with the wider world.</p>
-            <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the founding home and the first national edition. THE KENYA EXPERIENCE, 23–25 July 2027, places the Great Wildebeest Migration at the centre of a wider presentation of Kenya’s landscapes, communities, culture and enterprise. The migration is the anchor of this edition, not the limit of the AFRICA SPECTACLE platform.</p>
-            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4"><Link to="/founding-story" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover our founding story <ArrowUpRight className="h-4 w-4"/></Link><Link to="/experience" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link><Link to="/calendar" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">View the 2027 calendar <ArrowUpRight className="h-4 w-4"/></Link></div>
-          </div>
-        </div>
-      </section>
       <section className="relative overflow-hidden border-y border-[#d6c9a9] bg-[#eee5d2] px-5 py-16 sm:px-10 lg:py-20" aria-labelledby="motherland-dedication-heading">
         <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-[.9fr_1.1fr] md:items-center">
           <div><p className="spectacle-eyebrow">A dedication to the women of our world</p><h2 id="motherland-dedication-heading" className="mt-4 max-w-xl font-serif text-4xl leading-tight text-[#182016] sm:text-5xl">To the women who have helped make the world a home for humanity.</h2></div>
@@ -77,16 +117,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="bg-[#111810] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-24">
-        <div className="mx-auto max-w-[1320px]">
-          <p className="spectacle-eyebrow text-gold-300">The inaugural chapter · 2027</p>
-          <div className="mt-5 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <h2 className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Kenya opens the stage.<br/><span className="spectacle-gold-text">Africa tells its story.</span></h2>
 
-          </div>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience takes place across 23–25 July 2027: THE INAUGURAL on Friday, THE GRAND SPECTACLE on Saturday and THE LEGACY on Sunday.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The Great Wildebeest Migration is the central natural attraction of the inaugural Kenya experience. Kenya’s wider landscapes, cultures, creativity and enterprise complete the story.</p><Link to="/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
-        </div>
-      </section>
     </div>
   );
 }
