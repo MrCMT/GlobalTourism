@@ -44,7 +44,7 @@ export function DestinationVotePage() {
   const options = useQuery({
     queryKey:['destination-vote-options',campaign.data?.id],
     enabled:Boolean(campaign.data?.id),
-    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,vote_count,display_order,selection_rationale,evidence_summary,source_name,source_url,destination_vote_evidence(id,publisher,source_title,source_url,evidence_note,is_primary)').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
+    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,vote_count,display_order,selection_rationale,evidence_summary,source_name,source_url,destination_vote_evidence(id,publisher,source_title,source_url,evidence_note,is_primary)').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).not('host_country_bid_id','is',null).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
     refetchInterval:30_000,
     refetchIntervalInBackground:false,
   });
