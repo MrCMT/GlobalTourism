@@ -28,7 +28,7 @@ export function DestinationVotePage() {
   const [message,setMessage] = useState('');
   const [errorMessage,setErrorMessage] = useState('');
   const url = typeof window !== 'undefined' ? window.location.origin + VOTE_PATH : VOTE_PATH;
-  const shareText = 'The world should have a say in where AFRICA SPECTACLE goes next. Choose the next African destination. Cast your vote.';
+  const shareText = 'Which African destination should the world discover next? Follow the AFRICA SPECTACLE global destination vote and share the invitation.';
   const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=svg&margin=16&data=' + encodeURIComponent(url);
   const encodedUrl = encodeURIComponent(url);
   const encodedText = encodeURIComponent(shareText);
@@ -125,7 +125,7 @@ export function DestinationVotePage() {
             <span className="border border-[#c8b98e] px-3 py-2">Next chapter · {campaign.data.edition_year}</span>
             <span className="border border-[#c8b98e] px-3 py-2">{campaign.data.status==='open'?'Voting window announced':campaign.data.status==='draft'?'Candidate destinations in preparation':campaign.data.status==='scheduled'?'Voting opens soon':campaign.data.status==='closed'?'Voting closed':campaign.data.status==='results_published'?'Results published':'Campaign archived'}</span>
           </div>
-          {campaign.data.status==='draft'&&<div className="mt-8 border-l-2 border-[#bd984b] bg-white/65 p-6"><h3 className="font-serif text-2xl">The destination shortlist is being prepared.</h3><p className="mt-3 text-sm leading-7 text-[#656153]">We are assembling a considered shortlist of African destinations with credible local interest, cultural and environmental integrity, visitor readiness and a meaningful story to share. The vote will open when the candidates and voting dates are formally announced.</p></div>}
+          {campaign.data.status==='draft'&&<div className="mt-8 border-l-2 border-[#bd984b] bg-white/65 p-6"><h3 className="font-serif text-2xl">{options.data?.length?'The candidate destinations are being introduced.':'The destination shortlist is being prepared.'}</h3><p className="mt-3 text-sm leading-7 text-[#656153]">{options.data?.length?'Explore the published candidates and share this invitation. Voting will open after the full shortlist and official dates are announced.':'We are assembling a considered shortlist of African destinations with credible local interest, cultural and environmental integrity, visitor readiness and a meaningful story to share. The vote will open when the candidates and voting dates are formally announced.'}</p></div>}
           {options.data&&options.data.length>0&&<div className="mt-10">
             <div className="flex items-end justify-between gap-4"><h3 className="font-serif text-3xl">Meet the destinations.</h3><span className="text-xs text-[#777366]">{options.data.length} candidates</span></div>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
