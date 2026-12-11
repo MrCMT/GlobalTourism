@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Heart, Leaf, Sparkles, Building2, Compass, PartyPopper } from 'lucide-react';
+import { ArrowUpRight, Heart, Leaf, Sparkles, Compass, PartyPopper } from 'lucide-react';
+import { supabase } from '../services/supabase/client';
 
 const foundingImage = 'https://images.pexels.com/photos/33687040/pexels-photo-33687040/free-photo-of-vibrant-cultural-festival-crowd-gathering-outdoors.jpeg?auto=compress&dpr=1&h=1400&w=2400';
 const migrationImage = 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=85';
@@ -33,7 +35,28 @@ function ManifestoImage({ src, alt, caption, className = '' }: { src: string; al
 
 export function FoundingManifestoPage() {
   const [activeRegion, setActiveRegion] = useState('east');
-  const region = REGIONS.find(item => item.id === activeRegion) || REGIONS[3];
+  const foundingContent = useQuery({
+    queryKey: ['founding-declaration-content'],
+    queryFn: async () => {
+      const [regionsResult, pillarsResult] = await Promise.all([
+        supabase.from('founding_story_regions').select('slug,title,subheading,description,image_url,image_alt,display_order').eq('is_published', true).order('display_order'),
+        supabase.from('founding_story_pillars').select('slug,title,description,image_url,image_alt,icon_key,display_order').eq('is_published', true).order('display_order'),
+      ]);
+      if (regionsResult.error) throw regionsResult.error;
+      if (pillarsResult.error) throw pillarsResult.error;
+      return { regions: regionsResult.data ?? [], pillars: pillarsResult.data ?? [] };
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+  const regionItems = foundingContent.data?.regions.length
+    ? foundingContent.data.regions.map(item => ({ id: item.slug, name: item.title, countries: item.subheading, text: item.description, image: item.image_url, alt: item.image_alt }))
+    : REGIONS;
+  const iconByKey = { leaf: Leaf, heart: Heart, sparkles: Sparkles, compass: Compass, 'party-popper': PartyPopper };
+  const pillarItems = foundingContent.data?.pillars.length
+    ? foundingContent.data.pillars.map(item => ({ title: item.title, text: item.description, image: item.image_url, alt: item.image_alt, icon: iconByKey[item.icon_key as keyof typeof iconByKey] ?? Sparkles }))
+    : PILLARS;
+  const region = regionItems.find(item => item.id === activeRegion) || regionItems[3] || REGIONS[3];
 
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[#080d09] text-white">
@@ -108,7 +131,7 @@ export function FoundingManifestoPage() {
           <p className="mt-6 text-sm leading-[1.9] text-white/70">AFRICA SPECTACLE is conceived as a distributed continental experience: a connected map of destinations, stories, cultural gatherings, natural wonders and opportunities. It is a long-term vision, not a claim that every country or region has already joined or scheduled an event.</p>
           <p className="mt-5 text-xs leading-relaxed text-[#e7cd91]/70">Explore five distinctive regional story worlds. These are creative lenses, not rigid political or cultural boundaries.</p>
           <div className="mt-8 space-y-2">
-            {REGIONS.map(item => <button key={item.id} type="button" onClick={() => setActiveRegion(item.id)} aria-pressed={activeRegion === item.id} className={`flex w-full items-center justify-between border px-4 py-3 text-left transition ${activeRegion === item.id ? 'border-[#d7ad46] bg-[#d7ad46]/10 text-[#f5dfa2]' : 'border-white/10 text-white/65 hover:border-white/30'}`}><span className="text-xs font-bold uppercase tracking-[.12em]">{item.name}</span><ArrowUpRight className="h-4 w-4"/></button>)}
+            {regionItems.map(item => <button key={item.id} type="button" onClick={() => setActiveRegion(item.id)} aria-pressed={activeRegion === item.id} className={`flex w-full items-center justify-between border px-4 py-3 text-left transition ${activeRegion === item.id ? 'border-[#d7ad46] bg-[#d7ad46]/10 text-[#f5dfa2]' : 'border-white/10 text-white/65 hover:border-white/30'}`}><span className="text-xs font-bold uppercase tracking-[.12em]">{item.name}</span><ArrowUpRight className="h-4 w-4"/></button>)}
           </div>
         </div>
         <div className="relative rounded-sm border border-[#d7ad46]/25 bg-[radial-gradient(ellipse_at_50%_45%,rgba(191,145,51,.16),transparent_68%)] p-4 sm:p-8">
@@ -146,7 +169,7 @@ export function FoundingManifestoPage() {
       <p className="spectacle-eyebrow">The five spectacle pillars</p>
       <h2 className="mt-5 max-w-4xl font-serif text-4xl leading-tight sm:text-6xl">A collective experience built around what makes a place extraordinary.</h2>
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {PILLARS.map(({icon:Icon,title,text,image,alt},index)=><article key={title} className="overflow-hidden border border-[#d9c9a7] bg-[#fbf7ee]"><div className="relative aspect-[4/3] overflow-hidden bg-[#172018]"><img src={image} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover"/></div><div className="p-5"><span className="text-[10px] font-extrabold tracking-[.2em] text-[#b68b37]">0{index+1}</span><Icon className="mt-4 h-6 w-6 text-[#98702c]"/><h3 className="mt-3 font-serif text-lg leading-snug">{title}</h3><p className="mt-3 text-xs leading-relaxed text-[#5b5a50]">{text}</p></div></article>)}
+        {pillarItems.map(({icon:Icon,title,text,image,alt},index)=><article key={title} className="overflow-hidden border border-[#d9c9a7] bg-[#fbf7ee]"><div className="relative aspect-[4/3] overflow-hidden bg-[#172018]"><img src={image} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover"/></div><div className="p-5"><span className="text-[10px] font-extrabold tracking-[.2em] text-[#b68b37]">0{index+1}</span><Icon className="mt-4 h-6 w-6 text-[#98702c]"/><h3 className="mt-3 font-serif text-lg leading-snug">{title}</h3><p className="mt-3 text-xs leading-relaxed text-[#5b5a50]">{text}</p></div></article>)}
       </div>
     </section>
 
