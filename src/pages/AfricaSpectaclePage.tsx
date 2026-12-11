@@ -114,6 +114,7 @@ export function AfricaSpectaclePage() {
         <div className="mt-9 flex flex-wrap gap-3">
           <a href="#editions" className="inline-flex items-center gap-3 bg-[#e2c16e] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#171b12]">Discover the editions <ArrowUpRight className="h-4 w-4"/></a>
           <a href="#spotlight" className="inline-flex items-center gap-3 border border-white/40 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white">The Global Spotlight <ArrowUpRight className="h-4 w-4"/></a>
+          <Link to="/vote/next-africa-destination" className="inline-flex items-center gap-3 border border-[#e5c579]/70 bg-[#e5c579]/10 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#f2d991]">The World Chooses · Vote for the next destination <ArrowUpRight className="h-4 w-4"/></Link>
         </div>
       </div>
     </section>
