@@ -50,8 +50,15 @@ function HostStatus({ status }: { status: string }) {
 
 export function AfricaSpectaclePage() {
   useEffect(() => {
+    const previousTitle = document.title;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const previousDescription = description?.content;
     document.title = 'AFRICA SPECTACLE | Two Editions. Two Nations. One Continuous African Story.';
-    return () => { document.title = 'AFRICA SPECTACLE'; };
+    if (description) description.content = 'Discover the AFRICA SPECTACLE platform: its inaugural Kenya 2027 chapter, proposed future host nations, the Global Spotlight and a continuous programme of African country stories.';
+    return () => {
+      document.title = previousTitle;
+      if (description && previousDescription) description.content = previousDescription;
+    };
   }, []);
 
   const hosts = useQuery({
