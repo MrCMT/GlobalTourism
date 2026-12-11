@@ -9,9 +9,14 @@ export function Layout() {
   const location = useLocation();
 
   useLayoutEffect(() => {
-    // A route change starts the visitor at the beginning of the new page,
-    // regardless of the scroll position on the previous route.
-    window.scrollTo(0, 0);
+    if (location.hash) {
+      const targetId = decodeURIComponent(location.hash.slice(1));
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname, location.search, location.hash]);
 
   return (
