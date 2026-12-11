@@ -16,8 +16,10 @@ export function Layout() {
       });
       return () => window.cancelAnimationFrame(frame);
     }
-    // Preserve the visitor's current reading position when changing routes.
-  }, [location.pathname, location.search, location.hash]);
+
+    // A new page always starts at the top; query-only changes preserve position.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="spectacle-site-shell min-h-screen flex flex-col bg-[#090d0a]">
