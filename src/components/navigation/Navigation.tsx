@@ -18,7 +18,7 @@ const NAV_ITEMS = [
     { label: 'Host Nations', to: '/africa-spectacle#hosts' },
     { label: 'The Global Spotlight', to: '/africa-spectacle#spotlight' },
     { label: 'Kenya 2027 Calendar', to: '/calendar' },
-    { label: 'The World Chooses · Destination Vote', to: '/vote/next-africa-destination?open=1' },
+    { label: 'The World Chooses · Destination Vote', to: '/vote/next-africa-destination' },
     { label: 'Bid to Host · National Governments', to: '/host/bid' },
   ] },
   { label: 'Stories', to: '/visual-stories', children: [
