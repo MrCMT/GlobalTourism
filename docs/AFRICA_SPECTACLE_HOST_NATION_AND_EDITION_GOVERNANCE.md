@@ -32,7 +32,7 @@ The model should never be described as confirmed until the relevant host arrange
 | Exploratory engagement | Initial discussions with relevant national and local stakeholders may be underway. | Documented contact and permission to continue discussions; no implied endorsement. |
 | Feasibility | The platform and local stakeholders examine whether an edition is practical and responsible. | Written feasibility assessment, stakeholder map, risk register and indicative resource plan. |
 | Formal engagement | A structured institutional process is underway. | Written record of engagement and agreed next steps. |
-| Confirmed | The host arrangement has been formally authorised. | Signed agreement or other legally valid written authorisation from the competent parties, with scope, dates/period, roles and permissions clear. |
+| Confirmed | The host arrangement has been formally authorised. | Signed agreement or other legally valid written authorisation from the competent parties, with scope, dates/period, roles and permissions clear. Retain the full legal instrument in restricted governance records; the public host-cycle record must carry a publicly shareable official confirmation URL and confirmation date. |
 | Preparing | The confirmed edition is in delivery preparation. | Approved governance, delivery plan, budget, safety, environmental, visitor and communications plans. |
 | Live | The edition is taking place. | Operational readiness and relevant approvals complete. |
 | Completed | The live edition has concluded. | Close-out review, attendance/economic impact reporting plan and legacy transition. |
@@ -161,7 +161,7 @@ A host edition must not be publicly confirmed until the platform has documented:
 - Data protection, registration and visitor communications approach.
 - Legacy and post-edition reporting plan.
 
-The readiness decision must be recorded and approved by authorised platform leadership. A public website status is not a substitute for the underlying evidence.
+The readiness decision must be recorded and approved by authorised platform leadership. A public website status is not a substitute for the underlying evidence. Never place confidential agreement text or private document locations in a publicly readable host-cycle record.
 
 ---
 
