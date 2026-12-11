@@ -7,7 +7,8 @@ import { useAuth } from '../hooks/useAuth';
 
 type Campaign = { id:string; slug:string; title:string; subtitle:string; introduction:string; edition_year:number; status:string; starts_at:string|null; ends_at:string|null; is_public:boolean; results_public:boolean; rules_text:string };
 type Evidence = { id:string; publisher:string; source_title:string; source_url:string; evidence_note:string; is_primary:boolean };
-type Option = { id:string; country_code:string; country_name:string; destination_name:string; region_name:string|null; description:string; image_url:string|null; image_alt:string|null; vote_count:number; display_order:number; selection_rationale:string|null; evidence_summary:string|null; source_name:string|null; source_url:string|null; destination_vote_evidence:Evidence[] };
+type Option = { id:string; country_code:string; country_name:string; destination_name:string; region_name:string|null; description:string; image_url:string|null; image_alt:string|null; vote_count:number|null; display_order:number; selection_rationale:string|null; evidence_summary:string|null; source_name:string|null; source_url:string|null; destination_vote_evidence:Evidence[] };
+type VoteCount = { campaign_id:string; option_id:string; vote_count:number|null };
 type OwnVote = { id:string; option_id:string };
 
 const VOTE_PATH = '/vote/next-africa-destination';
@@ -43,10 +44,18 @@ export function DestinationVotePage() {
   const options = useQuery({
     queryKey:['destination-vote-options',campaign.data?.id],
     enabled:Boolean(campaign.data?.id),
-    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,vote_count,display_order,selection_rationale,evidence_summary,source_name,source_url,destination_vote_evidence(id,publisher,source_title,source_url,evidence_note,is_primary)').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).not('host_country_bid_id','is',null).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
+    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,display_order,selection_rationale,evidence_summary,source_name,source_url,destination_vote_evidence(id,publisher,source_title,source_url,evidence_note,is_primary)').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).not('host_country_bid_id','is',null).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
     refetchInterval:30_000,
     refetchIntervalInBackground:false,
   });
+  const voteCounts = useQuery({
+    queryKey:['destination-vote-counts',campaign.data?.id],
+    enabled:Boolean(campaign.data?.id),
+    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_counts_public').select('campaign_id,option_id,vote_count').eq('campaign_id',campaign.data!.id);if(error)throw error;return (data??[]) as VoteCount[];},
+    refetchInterval:30_000,
+    refetchIntervalInBackground:false,
+  });
+
   const ownVote = useQuery({
     queryKey:['destination-vote-own',campaign.data?.id,user?.id],
     enabled:Boolean(campaign.data?.id&&user),
@@ -56,8 +65,12 @@ export function DestinationVotePage() {
   const now = Date.now();
   const votingOpen = Boolean(campaign.data?.status==='open'&&campaign.data.starts_at&&campaign.data.ends_at&&now>=new Date(campaign.data.starts_at).getTime()&&now<new Date(campaign.data.ends_at).getTime());
   const resultsVisible = Boolean(votingOpen || (campaign.data?.results_public&&campaign.data.status!=='open'));
-  const totalVotes = useMemo(()=>options.data?.reduce((sum,item)=>sum+Number(item.vote_count||0),0)??0,[options.data]);
-  const regionGroups = useMemo(()=>{const groups=new Map<string,Option[]>();for(const option of options.data??[]){const region=option.region_name||'Africa';const items=groups.get(region)??[];items.push(option);groups.set(region,items);}return Array.from(groups,([region,items])=>({region,items}));},[options.data]);
+  const optionsWithVotes = useMemo(()=>{
+    const counts = new Map((voteCounts.data??[]).map(item=>[item.option_id,item.vote_count]));
+    return (options.data??[]).map(option=>({...option,vote_count:counts.get(option.id)??null}));
+  },[options.data,voteCounts.data]);
+  const totalVotes = useMemo(()=>optionsWithVotes.reduce((sum,item)=>sum+Number(item.vote_count||0),0),[optionsWithVotes]);
+  const regionGroups = useMemo(()=>{const groups=new Map<string,Option[]>();for(const option of optionsWithVotes){const region=option.region_name||'Africa';const items=groups.get(region)??[];items.push(option);groups.set(region,items);}return Array.from(groups,([region,items])=>({region,items}));},[optionsWithVotes]);
 
   async function requestEmailLink(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();setErrorMessage('');setMessage('');
@@ -83,6 +96,7 @@ export function DestinationVotePage() {
       setShowVoteModal(false);
       await Promise.all([
         queryClient.invalidateQueries({queryKey:['destination-vote-options',campaign.data.id]}),
+        queryClient.invalidateQueries({queryKey:['destination-vote-counts',campaign.data.id]}),
         queryClient.invalidateQueries({queryKey:['destination-vote-own',campaign.data.id,user?.id]}),
       ]);
     } catch(e) {
@@ -109,13 +123,13 @@ export function DestinationVotePage() {
         <div className="flex items-start justify-between gap-4 border-b border-[#d8c9a8] bg-[#101810] px-5 py-5 text-white sm:px-7"><div><p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-[#e5c579]">AFRICA SPECTACLE · THE WORLD CHOOSES</p><h2 id="destination-vote-modal-title" className="mt-2 font-serif text-2xl sm:text-3xl">Choose the next destination.</h2><p className="mt-2 text-xs text-white/65">Your place on this page is preserved while you vote.</p></div><button type="button" onClick={()=>setShowVoteModal(false)} aria-label="Close destination vote" className="shrink-0 border border-white/30 px-3 py-2 text-xs font-bold uppercase">Close ×</button></div>
         <div className="overflow-y-auto p-5 sm:p-7">
           {!campaign.data?.is_public?<p className="text-sm text-[#666456]">The public campaign is being prepared. Please return when the destination shortlist is announced.</p>:<>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666456]"><span>{options.data?.length??0} eligible destinations · {votingOpen?'Voting is open':campaign.data.status==='draft'?'Voting has not opened':'Voting closed'}</span><button type="button" onClick={()=>options.refetch()} className="border border-[#b89a5a] px-3 py-2 font-bold uppercase">Refresh now</button></div>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666456]"><span>{options.data?.length??0} eligible destinations · {votingOpen?'Voting is open':campaign.data.status==='draft'?'Voting has not opened':'Voting closed'}</span><button type="button" onClick={()=>{void Promise.all([options.refetch(),voteCounts.refetch()]);}} className="border border-[#b89a5a] px-3 py-2 font-bold uppercase">Refresh now</button></div>
             <div className="grid gap-3 sm:grid-cols-2">{(options.data??[]).map(option=><button type="button" key={option.id} onClick={()=>setSelected(option.id)} className={`flex gap-3 border p-3 text-left transition ${selected===option.id?'border-[#9a7129] bg-[#f0e4c8]':'border-[#ded4c0] bg-white hover:border-[#b89a5a]'}`}>
               <div className="h-20 w-24 shrink-0 bg-[#172318]">{option.image_url?<img src={option.image_url} alt={option.image_alt||option.destination_name} className="h-full w-full object-cover"/>:<div className="flex h-full items-center justify-center text-[#e5c579]"><Globe2 className="h-7 w-7"/></div>}</div>
               <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-wider text-[#99722c]">{option.region_name||'Africa'} · {option.country_name}</p><p className="mt-1 font-serif text-lg">{option.destination_name}</p><p className="mt-2 text-xs text-[#666456]">{(votingOpen||resultsVisible)?Number(option.vote_count).toLocaleString()+' votes':'Results pending'}{(votingOpen||resultsVisible)&&totalVotes? ` · ${Math.round(Number(option.vote_count)/totalVotes*100)}%`:''}</p></div>
               <span className={`mt-1 h-4 w-4 shrink-0 rounded-full border ${selected===option.id?'border-[#99722c] bg-[#99722c] ring-2 ring-[#99722c]/25':'border-[#aaa18e]'}`}/>
             </button>)}</div>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d8c9a8] pt-4"><p className="text-xs text-[#777366]">Live totals refresh every 30 seconds. Last updated: {options.dataUpdatedAt?new Date(options.dataUpdatedAt).toLocaleTimeString():'waiting for first update'}.</p><button type="button" onClick={()=>options.refetch()} className="border border-[#b89a5a] px-3 py-2 text-xs font-bold uppercase">Refresh totals</button></div>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d8c9a8] pt-4"><p className="text-xs text-[#777366]">Live totals refresh every 30 seconds. Last updated: {voteCounts.dataUpdatedAt?new Date(voteCounts.dataUpdatedAt).toLocaleTimeString():'waiting for first update'}.</p><button type="button" onClick={()=>options.refetch()} className="border border-[#b89a5a] px-3 py-2 text-xs font-bold uppercase">Refresh totals</button></div>
             {ownVote.data&&<p className="mt-4 text-sm font-semibold text-green-800">Your vote has already been recorded for this campaign.</p>}
             {votingOpen&&!ownVote.data&&!user&&<form onSubmit={requestEmailLink} className="mt-5 border-t border-[#d8c9a8] pt-5"><p className="text-sm font-semibold">Sign in securely to cast your vote.</p><p className="mt-1 text-xs leading-5 text-[#777366]">One verified email account may vote once. Your identity and individual vote are never shown publicly.</p><div className="mt-3 flex flex-col gap-2 sm:flex-row"><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email address" className="min-h-11 flex-1 border border-[#d7cfbd] bg-white px-3 text-sm"/><button disabled={sending} className="min-h-11 bg-[#101810] px-5 text-xs font-extrabold uppercase tracking-wider text-white disabled:opacity-50">{sending?'Sending secure link':'Email me a secure link'}</button></div>{otpSent&&<p className="mt-3 text-sm text-green-800" role="status">{message}</p>}{errorMessage&&<p className="mt-3 text-sm text-red-800" role="alert">{errorMessage}</p>}</form>}
             {votingOpen&&user&&!ownVote.data&&<div className="mt-5 border-t border-[#d8c9a8] pt-5"><p className="text-xs text-[#666456]">Signed in as <strong>{user.email}</strong></p>{!user.email_confirmed_at&&<p className="mt-2 text-xs text-amber-800">Verify your email before voting.</p>}<button type="button" onClick={castVote} disabled={!selected||voting||!user.email_confirmed_at} className="mt-3 min-h-11 bg-[#101810] px-5 text-xs font-extrabold uppercase tracking-wider text-white disabled:opacity-40">{voting?'Recording your vote':'Confirm my destination vote'}</button></div>}
