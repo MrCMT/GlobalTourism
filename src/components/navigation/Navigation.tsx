@@ -11,6 +11,8 @@ const NAV_ITEMS = [
     { label: 'Business & Enterprise', to: '/business' },
   ] },
   { label: 'The Spectacle', to: '/africa-spectacle', children: [
+    { label: 'Platform Overview', to: '/africa-spectacle' },
+    { label: 'The Kenya Experience · 2027', to: '/experience' },
     { label: 'The Vision', to: '/africa-spectacle#vision' },
     { label: 'The Editions', to: '/africa-spectacle#editions' },
     { label: 'Host Nations', to: '/africa-spectacle#hosts' },
