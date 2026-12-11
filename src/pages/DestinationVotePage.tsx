@@ -28,6 +28,7 @@ export function DestinationVotePage() {
   const [voting,setVoting] = useState(false);
   const [message,setMessage] = useState('');
   const [errorMessage,setErrorMessage] = useState('');
+  const [showVoteModal,setShowVoteModal] = useState(false);
   const url = typeof window !== 'undefined' ? window.location.origin + VOTE_PATH : VOTE_PATH;
   const shareText = 'Which African destination should the world discover next? Follow the AFRICA SPECTACLE global destination vote and share the invitation.';
   const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=svg&margin=16&data=' + encodeURIComponent(url);
@@ -42,6 +43,8 @@ export function DestinationVotePage() {
     queryKey:['destination-vote-options',campaign.data?.id],
     enabled:Boolean(campaign.data?.id),
     queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,vote_count,display_order,selection_rationale,evidence_summary,source_name,source_url,destination_vote_evidence(id,publisher,source_title,source_url,evidence_note,is_primary)').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
+    refetchInterval:30_000,
+    refetchIntervalInBackground:false,
   });
   const ownVote = useQuery({
     queryKey:['destination-vote-own',campaign.data?.id,user?.id],
@@ -51,7 +54,7 @@ export function DestinationVotePage() {
 
   const now = Date.now();
   const votingOpen = Boolean(campaign.data?.status==='open'&&campaign.data.starts_at&&campaign.data.ends_at&&now>=new Date(campaign.data.starts_at).getTime()&&now<new Date(campaign.data.ends_at).getTime());
-  const resultsVisible = Boolean(campaign.data?.results_public&&campaign.data.status!=='open');
+  const resultsVisible = Boolean(votingOpen || (campaign.data?.results_public&&campaign.data.status!=='open'));
   const totalVotes = useMemo(()=>options.data?.reduce((sum,item)=>sum+Number(item.vote_count||0),0)??0,[options.data]);
   const regionGroups = useMemo(()=>{const groups=new Map<string,Option[]>();for(const option of options.data??[]){const region=option.region_name||'Africa';const items=groups.get(region)??[];items.push(option);groups.set(region,items);}return Array.from(groups,([region,items])=>({region,items}));},[options.data]);
 
@@ -76,6 +79,7 @@ export function DestinationVotePage() {
       const {error}=await supabase.from('destination_votes').insert({campaign_id:campaign.data.id,option_id:selected,user_id:user!.id});
       if(error)throw error;
       setMessage('Your vote has been recorded. Thank you for helping shape the next chapter.');
+      setShowVoteModal(false);
       await Promise.all([
         queryClient.invalidateQueries({queryKey:['destination-vote-options',campaign.data.id]}),
         queryClient.invalidateQueries({queryKey:['destination-vote-own',campaign.data.id,user?.id]}),
@@ -99,6 +103,25 @@ export function DestinationVotePage() {
   }
 
   return <main className="min-h-screen bg-[#f5efe3] text-[#1b251b]">
+    {showVoteModal&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="destination-vote-modal-title" onMouseDown={e=>{if(e.target===e.currentTarget)setShowVoteModal(false);}}>
+      <section className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-[#f5efe3] shadow-2xl">
+        <div className="flex items-start justify-between gap-4 border-b border-[#d8c9a8] bg-[#101810] px-5 py-5 text-white sm:px-7"><div><p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-[#e5c579]">AFRICA SPECTACLE · THE WORLD CHOOSES</p><h2 id="destination-vote-modal-title" className="mt-2 font-serif text-2xl sm:text-3xl">Choose the next destination.</h2><p className="mt-2 text-xs text-white/65">Your place on this page is preserved while you vote.</p></div><button type="button" onClick={()=>setShowVoteModal(false)} aria-label="Close destination vote" className="shrink-0 border border-white/30 px-3 py-2 text-xs font-bold uppercase">Close ×</button></div>
+        <div className="overflow-y-auto p-5 sm:p-7">
+          {!campaign.data?.is_public?<p className="text-sm text-[#666456]">The public campaign is being prepared. Please return when the destination shortlist is announced.</p>:<>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#666456]"><span>{options.data?.length??0} eligible destinations · {votingOpen?'Voting is open':campaign.data.status==='draft'?'Voting has not opened':'Voting closed'}</span><button type="button" onClick={()=>options.refetch()} className="border border-[#b89a5a] px-3 py-2 font-bold uppercase">Refresh now</button></div>
+            <div className="grid gap-3 sm:grid-cols-2">{(options.data??[]).map(option=><button type="button" key={option.id} onClick={()=>setSelected(option.id)} className={`flex gap-3 border p-3 text-left transition ${selected===option.id?'border-[#9a7129] bg-[#f0e4c8]':'border-[#ded4c0] bg-white hover:border-[#b89a5a]'}`}>
+              <div className="h-20 w-24 shrink-0 bg-[#172318]">{option.image_url?<img src={option.image_url} alt={option.image_alt||option.destination_name} className="h-full w-full object-cover"/>:<div className="flex h-full items-center justify-center text-[#e5c579]"><Globe2 className="h-7 w-7"/></div>}</div>
+              <div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-wider text-[#99722c]">{option.region_name||'Africa'} · {option.country_name}</p><p className="mt-1 font-serif text-lg">{option.destination_name}</p><p className="mt-2 text-xs text-[#666456]">{Number(option.vote_count).toLocaleString()} votes{totalVotes? ` · ${Math.round(Number(option.vote_count)/totalVotes*100)}%`:''}</p></div>
+              <span className={`mt-1 h-4 w-4 shrink-0 rounded-full border ${selected===option.id?'border-[#99722c] bg-[#99722c] ring-2 ring-[#99722c]/25':'border-[#aaa18e]'}`}/>
+            </button>)}</div>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#d8c9a8] pt-4"><p className="text-xs text-[#777366]">Live totals refresh every 30 seconds. Last updated: {options.dataUpdatedAt?new Date(options.dataUpdatedAt).toLocaleTimeString():'waiting for first update'}.</p><button type="button" onClick={()=>{setShowVoteModal(false);document.getElementById('cast-your-vote')?.scrollIntoView({behavior:'smooth',block:'center'});}} disabled={!selected||!votingOpen} className="bg-[#101810] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white disabled:opacity-40">Continue to secure vote</button></div>
+            {ownVote.data&&<p className="mt-4 text-sm font-semibold text-green-800">Your vote has already been recorded for this campaign.</p>}
+            {!votingOpen&&<p className="mt-4 text-xs text-[#777366]">The ballot is not currently open. You can still explore the eligible destinations and view published results.</p>}
+          </>}
+        </div>
+      </section>
+    </div>}
+
     <section className="relative isolate overflow-hidden bg-[#0b160d] text-white">
       <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=90" alt="African wilderness at the edge of a new journey" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071009]/95 via-[#071009]/75 to-[#071009]/40"/>
@@ -108,7 +131,7 @@ export function DestinationVotePage() {
         <p className="mt-7 max-w-2xl font-serif text-2xl leading-relaxed text-[#f2e5c7] sm:text-3xl">Which African destination should the world discover next?</p>
         <p className="mt-6 max-w-2xl text-sm leading-8 text-white/75 sm:text-base">This is your invitation to help shape the next chapter of AFRICA SPECTACLE. Explore the destinations. Make your choice. Share the invitation with the world.</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <a href="#cast-your-vote" className="inline-flex items-center gap-3 bg-[#e2c16e] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#171b12]">Cast your vote <Vote className="h-4 w-4"/></a>
+          <button type="button" onClick={()=>setShowVoteModal(true)} className="inline-flex items-center gap-3 bg-[#e2c16e] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#171b12]">Cast your vote <Vote className="h-4 w-4"/></button>
           <button onClick={share} className="inline-flex items-center gap-3 border border-white/45 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white"><Share2 className="h-4 w-4"/> Share the campaign</button>
         </div>
       </div>
