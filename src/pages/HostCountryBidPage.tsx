@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { ArrowLeft, Building2, LockKeyhole, Send, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, LockKeyhole, Send, ShieldCheck, FileUp } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import { useAuth } from '../hooks/useAuth';
 
@@ -13,6 +13,7 @@ export function HostCountryBidPage() {
   const [form,setForm] = useState(initialForm);
   const [notice,setNotice] = useState('');
   const [errorMessage,setErrorMessage] = useState('');
+  const [selectedFiles,setSelectedFiles] = useState<File[]>([]);
   const authorization = useQuery({
     queryKey:['host-bid-authorization',user?.id,user?.email],
     enabled:Boolean(user?.email),
@@ -23,11 +24,23 @@ export function HostCountryBidPage() {
       if(!user)throw new Error('Sign in before submitting a national bid.');
       const auth = authorization.data?.find(a=>a.country_code===form.country_code.toUpperCase());
       if(!auth)throw new Error('This account is not authorised to submit a bid for the selected country.');
+      const allowedTypes=['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      for(const file of selectedFiles){if(file.size>25*1024*1024)throw new Error('Each supporting document must be 25 MB or smaller.');if(!allowedTypes.includes(file.type))throw new Error('Supporting documents must be PDF, DOC or DOCX files.');}
       const payload={...form,country_code:form.country_code.trim().toUpperCase(),proposed_edition_year:Number(form.proposed_edition_year),proposed_edition_number:Number(form.proposed_edition_number),submitted_by:user.id,representative_email:user.email!.toLowerCase()};
-      const {error}=await supabase.from('host_country_bids').insert(payload);
+      const {data:created,error}=await supabase.from('host_country_bids').insert(payload).select('id').single();
       if(error)throw error;
+      const attachmentWarnings:string[]=[];
+      for(const [index,file] of selectedFiles.entries()){
+        const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+        const storagePath=user.id+'/'+created.id+'/'+Date.now()+'-'+index+'-'+safeName;
+        const {error:uploadError}=await supabase.storage.from('host-bid-documents').upload(storagePath,file,{contentType:file.type,upsert:false});
+        if(uploadError){attachmentWarnings.push(file.name+': '+uploadError.message);continue;}
+        const {error:documentError}=await supabase.from('host_country_bid_documents').insert({bid_id:created.id,document_title:file.name,document_type:'other',storage_path:storagePath,uploaded_by:user.id});
+        if(documentError)attachmentWarnings.push(file.name+': '+documentError.message);
+      }
+      return {bidId:created.id,attachmentWarnings};
     },
-    onSuccess:()=>{setNotice('Your country’s formal hosting proposal has been submitted securely to AFRICA SPECTACLE. The application is confidential and will enter institutional review.');setErrorMessage('');setForm(initialForm);},
+    onSuccess:(result)=>{setNotice('National bid submitted. Reference: '+result.bidId+'. The confidential application is now in institutional review.'+(result.attachmentWarnings.length?' Some attachments need to be resubmitted: '+result.attachmentWarnings.join('; '):''));setErrorMessage('');setForm(initialForm);setSelectedFiles([]);},
     onError:e=>setErrorMessage(e instanceof Error?e.message:'The bid could not be submitted. Please check the information and try again.'),
   });
   const permittedCountries = useMemo(()=>new Set((authorization.data??[]).map(a=>a.country_code)),[authorization.data]);
@@ -55,7 +68,7 @@ export function HostCountryBidPage() {
       </section>
       <section className="grid gap-4 border border-[#d8c9a8] bg-white p-6"><h2 className="font-serif text-2xl">03 · National hosting proposition</h2>
         <Area label="National hosting vision" value={form.hosting_vision} onChange={v=>setForm({...form,hosting_vision:v})}/><Area label="Programme and experience proposal" value={form.programme_proposal} onChange={v=>setForm({...form,programme_proposal:v})}/><Area label="Accommodation and visitor capacity" value={form.accommodation_capacity} onChange={v=>setForm({...form,accommodation_capacity:v})}/><Area label="Transport and infrastructure readiness" value={form.transport_infrastructure} onChange={v=>setForm({...form,transport_infrastructure:v})}/><Area label="National security and visitor protection plan" value={form.security_plan_summary} onChange={v=>setForm({...form,security_plan_summary:v})}/><Area label="Conservation, environmental and community safeguards" value={form.conservation_plan_summary} onChange={v=>setForm({...form,conservation_plan_summary:v})}/><Area label="Government endorsement and inter-ministerial coordination" value={form.government_endorsement_summary} onChange={v=>setForm({...form,government_endorsement_summary:v})}/>
-        <Field label="Official evidence / endorsement URL" value={form.supporting_evidence_url} onChange={v=>setForm({...form,supporting_evidence_url:v})}/>
+        <Field label="Official evidence / endorsement URL" value={form.supporting_evidence_url} onChange={v=>setForm({...form,supporting_evidence_url:v})}/><label className="block text-xs font-bold uppercase tracking-wider">Confidential supporting documents <span className="font-normal normal-case text-[#777366]">(PDF, DOC, DOCX · 25 MB each)</span><span className="mt-2 flex min-h-12 cursor-pointer items-center gap-3 border border-dashed border-[#b89a5a] bg-[#fbf8f1] px-4 text-sm font-normal"><FileUp className="h-4 w-4 text-[#99722c]"/>Choose official bid documents<input type="file" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={e=>setSelectedFiles(Array.from(e.target.files??[]))} className="sr-only"/></span>{selectedFiles.length>0&&<span className="mt-2 block text-xs font-normal normal-case text-[#666456]">{selectedFiles.length} document(s) selected: {selectedFiles.map(file=>file.name).join(
       </section>
       <div className="flex flex-wrap items-center justify-between gap-4"><p className="max-w-2xl text-xs leading-6 text-[#777366]">By submitting, the authorised representative confirms that this is an official national proposal and that the institution is entitled to make this submission.</p><button disabled={submitBid.isPending||!permittedCountries.has(form.country_code.toUpperCase())} className="inline-flex min-h-12 items-center gap-3 bg-[#101810] px-6 text-xs font-extrabold uppercase tracking-wider text-white disabled:opacity-40">{submitBid.isPending?'Submitting securely':'Submit national bid'} <Send className="h-4 w-4"/></button></div>
     </form>
