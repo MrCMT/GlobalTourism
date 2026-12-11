@@ -8,7 +8,9 @@ const FOOTER_SECTIONS = [
     { label: 'The Editions', to: '/africa-spectacle#editions' },
     { label: 'Host Nations', to: '/africa-spectacle#hosts' },
     { label: 'The Global Spotlight', to: '/africa-spectacle#spotlight' },
+    { label: 'Explore Africa', to: '/africa-spectacle#explore' },
     { label: 'The Legacy', to: '/africa-spectacle#legacy' },
+    { label: 'The Next Chapter', to: '/africa-spectacle#next-chapter' },
   ] },
   { heading: 'The Story', links: [
     { label: 'Founding Story', to: '/founding-story' },
