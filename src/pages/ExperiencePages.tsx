@@ -91,7 +91,7 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
   );
 }
 
-const DAYS = [
+const DAYS = [// Illustrative day themes; not a confirmed event schedule.
   { day: 'FRIDAY · 23 JULY', title: 'THE INAUGURAL', body: 'THE WORLD IS INVITED', items: ['Official opening', 'Inaugural address', 'International and institutional welcome'] },
   { day: 'SATURDAY · 24 JULY', title: 'THE GRAND SPECTACLE', body: 'THE WORLD COMES ALIVE', items: ['Kenya’s natural and cultural heritage', 'Food, creativity and contemporary expression', 'Enterprise, innovation and the people shaping Kenya'] },
   { day: 'SUNDAY · 25 JULY', title: 'THE LEGACY', body: 'THE STORY CONTINUES', items: ['Relationships and selected engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'] },
@@ -109,10 +109,10 @@ export function GreatExperiencePage() {
 
   return (
     <div>
-      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="The inaugural AFRICA SPECTACLE experience places the Great Wildebeest Migration at the centre of Kenya’s story, alongside the country’s landscapes, people, cultures and contemporary enterprise." />
+      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="The inaugural AFRICA SPECTACLE experience is planned around the Great Wildebeest Migration and the wider story of Kenya’s landscapes, people, cultures and contemporary enterprise. The event dates are 23–25 July 2027; detailed programme, venues and participation arrangements will be confirmed through official announcements." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        <div className="mb-6"><StatusNote>The three day themes below describe the intended shape of the experience. They are not a published event schedule. Specific activities, speakers, venues and timings will appear only after formal confirmation.</StatusNote></div><div className="mt-10 grid gap-6 lg:grid-cols-3">
           {DAYS.map((day) => (
             <article key={day.day} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
               <div className="bg-savannah-950 p-6 text-sand-50">
@@ -132,7 +132,7 @@ export function GreatExperiencePage() {
           <div className="relative isolate overflow-hidden px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
             <div className="absolute right-0 top-0 -z-10 h-72 w-72 translate-x-1/4 -translate-y-1/4 rounded-full bg-gold-400/10 blur-3xl" />
             <p className="text-xs font-extrabold uppercase tracking-[.24em] text-gold-300">Saturday · 24 July 2027 · THE GRAND SPECTACLE</p>
-            <p className="mt-5 text-sm font-bold uppercase tracking-[.2em] text-sand-100/65">The signature presentation</p>
+            <p className="mt-5 text-sm font-bold uppercase tracking-[.2em] text-sand-100/65">Proposed signature presentation · subject to confirmation</p>
             <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">THE KENYA <span className="spectacle-gold-text">MOMENT.</span></h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sand-100/85 sm:text-xl">Fifteen minutes to experience Kenya. One minute for the world to witness it together.</p>
             <div className="mt-9 grid gap-4 sm:grid-cols-2">
@@ -155,9 +155,9 @@ export function GreatExperiencePage() {
 
           <div className="border-t border-white/10 px-6 py-9 sm:px-10 lg:px-14">
             <div className="mb-7 max-w-3xl">
-              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">15 minutes · Five movements</p>
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">Creative concept · 15 minutes · Five movements</p>
               <h3 className="mt-3 font-serif text-3xl sm:text-4xl">A journey through Kenya.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-sand-100/70">Five connected movements, each three minutes long, build one story. The Great Migration is the natural heartbeat; Kenya’s people and possibilities reveal the wider country.</p>
+              <p className="mt-3 text-sm leading-relaxed text-sand-100/70">The proposed creative treatment uses five connected movements to build one story. This is a concept for development, not a confirmed stage or broadcast schedule.</p>
             </div>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
               {[
@@ -178,10 +178,10 @@ export function GreatExperiencePage() {
 
           <div className="grid gap-6 border-t border-white/10 bg-[#0a100b] px-6 py-9 sm:px-10 md:grid-cols-[.8fr_1.2fr] md:items-center lg:px-14">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The final minute · 01:00</p>
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">Proposed closing movement · 01:00</p>
               <h3 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya meets the world.</h3>
             </div>
-            <p className="text-base leading-relaxed text-sand-100/75">The presentation moves from Kenya’s story to a synchronised global invitation: one shared minute, carried live beyond the venue, bringing the physical audience and international viewers into the same moment. It closes with the AFRICA SPECTACLE identity and its invitation to witness Africa.</p>
+            <p className="text-base leading-relaxed text-sand-100/75">The concept envisages a synchronised global invitation carried beyond the venue. Broadcast arrangements, production, timing and participating partners remain subject to confirmation.</p>
           </div>
           <div className="border-t border-gold-300/25 bg-[#d6b45f] px-6 py-5 text-center text-[#172116] sm:px-10">
             <p className="text-xs font-extrabold uppercase tracking-[.2em]">AFRICA SPECTACLE</p>
@@ -190,7 +190,7 @@ export function GreatExperiencePage() {
         </section>
 
         <div className="mt-14">
-          <SectionHeading eyebrow="Published programme" title="Confirmed activities" text="Only activities formally published by the event team appear in this section." />
+          <SectionHeading eyebrow="Official programme" title="Confirmed activities" text="Only activities formally published by the event team appear here. The day themes and creative concepts elsewhere on this page are not confirmed programme entries." />
           {programme.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : programme.error ? <EmptyPublicState title="Programme information unavailable" text="Programme information is temporarily unavailable. Please try again later." /> : programme.data?.length ? (
             <div className="grid gap-4 md:grid-cols-2">{programme.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{item.activity_category}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.title}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p>{item.venue_name && <p className="mt-3 text-xs text-charcoal-500">{item.venue_name}</p>}</article>)}</div>
           ) : <EmptyPublicState title="Published activities will appear here" text="The programme team is developing the schedule. Official programme announcements will be published here." />}
