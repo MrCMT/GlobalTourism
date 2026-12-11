@@ -21,7 +21,7 @@ const VISUAL_STORIES = [
   { ...SHARED_VISUAL_STORIES.victoriaFalls, href: '/discover' },
   { eyebrow: 'People and possibility', title: 'A continent shaped by its people', text: 'Meet the creativity, confidence and everyday brilliance that move African communities forward.', image: 'https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/builders.webp', alt: 'African women contributing to their communities and building the future', credit: 'AFRICA SPECTACLE · Motherland collection', href: '/motherland' },
   { eyebrow: 'The living continent', title: 'Landscapes without limits', text: 'From open plains to ancient horizons, discover the scale and diversity of Africa’s natural world.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85', alt: 'African wildlife in a wide natural landscape', credit: 'Photo: Unsplash', href: '/discover' },
-];;
+];
 
 export function HomePage() {
   return (
