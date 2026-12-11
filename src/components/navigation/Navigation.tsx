@@ -78,7 +78,7 @@ export function Navigation() {
                 <NavLink to={item.to} className={linkClass}>
                   <span className="inline-flex items-center gap-1">{item.label}<ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#f0cf78] transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" /></span>
                 </NavLink>
-                <div className={\`invisible absolute \${item.label === 'AFRICA SPECTACLE' ? 'right-0' : 'left-0'} top-full z-20 min-w-60 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100\`}>
+                <div className={`invisible absolute ${item.label === 'AFRICA SPECTACLE' ? 'right-0' : 'left-0'} top-full z-20 min-w-60 pt-3 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`}>
                   <div className="rounded-xl border border-gold-300/25 bg-[#10170f] p-2 shadow-2xl shadow-black/50">
                     {item.children.map(child => <NavLink key={child.to} to={child.to} className="block rounded-lg px-4 py-3 text-sm text-sand-100/85 transition hover:bg-white/5 hover:text-gold-200">{child.label}</NavLink>)}
                   </div>
