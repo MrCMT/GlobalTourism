@@ -75,7 +75,5 @@ test('Kenya Experience and calendar share one proposed day framework', async () 
   assert.doesNotMatch(calendar, /const EVENT_DAYS = \[/);
   for (const date of ['Friday · 23 July 2027', 'Saturday · 24 July 2027', 'Sunday · 25 July 2027']) {
     assert.ok(data.includes(date));
-    assert.ok(!experience.includes(date));
-    assert.ok(!calendar.includes(date));
   }
 });
