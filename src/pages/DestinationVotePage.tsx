@@ -10,7 +10,6 @@ type Evidence = { id:string; publisher:string; source_title:string; source_url:s
 type Option = { id:string; country_code:string; country_name:string; destination_name:string; region_name:string|null; description:string; image_url:string|null; image_alt:string|null; vote_count:number; display_order:number; selection_rationale:string|null; evidence_summary:string|null; source_name:string|null; source_url:string|null; destination_vote_evidence:Evidence[] };
 type OwnVote = { id:string; option_id:string };
 
-const CAMPAIGN_SLUG = 'next-upcoming-africa-destination';
 const VOTE_PATH = '/vote/next-africa-destination';
 
 function formatDate(value:string|null) {
@@ -38,7 +37,7 @@ export function DestinationVotePage() {
   const encodedText = encodeURIComponent(shareText);
 
   const campaign = useQuery({
-    queryKey:['destination-vote-campaign',CAMPAIGN_SLUG],
+    queryKey:['destination-vote-campaign'],
     queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_campaigns').select('id,slug,title,subtitle,introduction,edition_year,status,starts_at,ends_at,is_public,results_public,rules_text').eq('is_public',true).in('status',['draft','scheduled','open']).gte('edition_year',new Date().getFullYear()).order('edition_year',{ascending:true}).order('created_at',{ascending:false}).limit(1).maybeSingle();if(error)throw error;return data as Campaign|null;},
   });
   const options = useQuery({
@@ -172,7 +171,8 @@ export function DestinationVotePage() {
           <div id="cast-your-vote" className="mt-12 scroll-mt-28 border border-[#d8c9ad] bg-white p-6 sm:p-8">
             <p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-[#9a7129]">Have your say</p>
             <h3 className="mt-3 font-serif text-3xl">One voice. One verified vote.</h3>
-            <p className="mt-3 text-sm leading-7 text-[#666456]">To protect the integrity of the result, voting requires a verified email account. One account can vote once in this campaign. No voter email or individual vote is displayed publicly.</p>\n            <p className="mt-2 text-xs text-[#777366]">Your email is used for account verification and vote integrity. Read our <Link to="/privacy" className="underline">privacy notice</Link>.</p>
+            <p className="mt-3 text-sm leading-7 text-[#666456]">To protect the integrity of the result, voting requires a verified email account. One account can vote once in this campaign. No voter email or individual vote is displayed publicly.</p>
+            <p className="mt-2 text-xs text-[#777366]">Your email is used for account verification and vote integrity. Read our <Link to="/privacy" className="underline">privacy notice</Link>.</p>
             {authLoading?<p className="mt-5 text-sm">Checking your sign-in…</p>:!votingOpen?<p className="mt-5 text-sm text-[#777366]">Voting is not open yet. The approved shortlist and official voting dates will be announced here.</p>:!user?<form onSubmit={requestEmailLink} className="mt-6 max-w-xl">
               <label className="block text-xs font-bold uppercase tracking-wider text-[#555747]" htmlFor="vote-email">Your email address</label>
               <div className="mt-2 flex flex-col gap-3 sm:flex-row"><input id="vote-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" className="min-h-12 flex-1 border border-[#d7cfbd] px-4 text-sm outline-none focus:border-[#a77d32]"/><button disabled={sending} className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#101810] px-5 text-xs font-bold uppercase tracking-wider text-white disabled:opacity-50">{sending?'Sending…':<><Mail className="h-4 w-4"/> Email me a secure link</>}</button></div>
