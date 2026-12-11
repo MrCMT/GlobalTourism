@@ -102,7 +102,7 @@ export function AfricaSpectaclePage() {
 
   return <article className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[590px] items-end overflow-hidden bg-[#0a120c] text-white sm:min-h-[680px]">
-      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=90" alt="The vast landscapes and wildlife of Africa" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high"/>
+      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=90" alt="The vast landscapes and wildlife of Africa" className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071009]/95 via-[#071009]/65 to-[#071009]/20"/>
       <div className="mx-auto w-full max-w-[1320px] px-5 pb-16 pt-36 sm:px-10 sm:pb-24">
         <p className="text-[10px] font-extrabold uppercase tracking-[.32em] text-[#e5c579]">The permanent African platform</p>
