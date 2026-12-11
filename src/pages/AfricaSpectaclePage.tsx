@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Globe2, Clapperboard, Compass, Crown, Flag, PlayCircle } from 'lucide-react';
@@ -47,6 +48,11 @@ function HostStatus({ status }: { status: string }) {
 }
 
 export function AfricaSpectaclePage() {
+  useEffect(() => {
+    document.title = 'AFRICA SPECTACLE | Two Editions. Two Nations. One Continuous African Story.';
+    return () => { document.title = 'AFRICA SPECTACLE'; };
+  }, []);
+
   const hosts = useQuery({
     queryKey: ['africa-spectacle-host-cycles'],
     queryFn: async () => {
@@ -86,7 +92,7 @@ export function AfricaSpectaclePage() {
     retry: 1,
   });
 
-  return <main className="bg-[#f6f0e4] text-[#1c241b]">
+  return <article className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[590px] items-end overflow-hidden bg-[#0a120c] text-white sm:min-h-[680px]">
       <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=90" alt="The vast landscapes and wildlife of Africa" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071009]/95 via-[#071009]/65 to-[#071009]/20"/>
@@ -165,5 +171,5 @@ export function AfricaSpectaclePage() {
     <section id="legacy" className="scroll-mt-40 bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28"><div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-2"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">06 · The Legacy</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">The experience ends. The country’s story continues.</h2></div><p className="self-end text-base leading-[1.9] text-white/70">{sections[5].body}</p></div><div className="mx-auto mt-12 grid max-w-[1320px] gap-4 md:grid-cols-3">{[{title:'The Global Spotlight',desc:'A recurring 15-minute introduction to the host nation.'},{title:'Documentary Deep-dives',desc:'Longer films exploring the stories behind the first encounter.'},{title:'Regional Explorations',desc:'A deeper journey through landscapes, communities and ideas.'}].map((item,i)=><article key={item.title} className="border border-white/15 p-6"><p className="text-[10px] font-bold tracking-[.2em] text-[#e5c579]">0{i+1}</p><h3 className="mt-4 font-serif text-2xl">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/60">{item.desc}</p></article>)}</div></section>
 
     <section id="next-chapter" className="scroll-mt-40 mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28"><div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">07 · The Next Chapter</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Africa never leaves the stage.</h2></div><div><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[6].body}</p><p className="mt-6 border-l-2 border-[#bd984b] pl-5 font-serif text-2xl leading-relaxed text-[#5b4b2c]">One nation continues to be celebrated. Another prepares to be discovered.</p></div></div><div className="mt-12 flex flex-wrap gap-3"><Link to="/founding-story" className="inline-flex items-center gap-3 bg-[#172116] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#f6e4b4]">Read the founding declaration <ArrowUpRight className="h-4 w-4"/></Link><Link to="/contact" className="inline-flex items-center gap-3 border border-[#9c792f] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#684d1e]">Contact AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4"/></Link></div></section>
-  </main>;
+  </article>;
 }
