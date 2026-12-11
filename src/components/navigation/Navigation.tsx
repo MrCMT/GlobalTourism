@@ -11,6 +11,7 @@ const AFRICA_SPECTACLE_LINKS = [
   { label: 'The Legacy', to: '/africa-spectacle#legacy' },
   { label: 'The Next Chapter', to: '/africa-spectacle#next-chapter' },
   { label: 'The World Chooses · Destination Vote', to: '/vote/next-africa-destination' },
+  { label: 'Bid to Host · National Governments', to: '/host/bid' },
 ];
 
 const NAV_ITEMS = [
