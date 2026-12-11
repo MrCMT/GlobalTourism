@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, ExternalLink, Flag, Plus, RefreshCw, ShieldCheck } from 'lucide-react';
@@ -15,6 +15,7 @@ export function AdminDestinationVotePage(){
  const [form,setForm]=useState({country_code:'',country_name:'',destination_name:'',region_name:'',description:'',image_url:'',image_alt:'',source_name:'',source_url:'',rights_note:'',display_order:'0'});
  const roles=useQuery({queryKey:['destination-vote-admin-roles',user?.id],enabled:Boolean(user),queryFn:async()=>{const {data,error}=await supabase.from('user_roles').select('role').eq('user_id',user!.id);if(error)throw error;return(data??[]).map(x=>String(x.role));}});
  const authorised=Boolean(roles.data?.some(x=>ROLES.includes(x)));
+ useEffect(()=>{if(!campaign.data)return;const local=(value:string|null)=>{if(!value)return '';const date=new Date(value);return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);};setCampaignForm({status:campaign.data.status,starts_at:local(campaign.data.starts_at),ends_at:local(campaign.data.ends_at),is_public:campaign.data.is_public,results_public:campaign.data.results_public});},[campaign.data]);
  const campaign=useQuery({queryKey:['destination-vote-admin-campaign'],enabled:authorised,queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_campaigns').select('*').eq('slug','next-africa-destination').single();if(error)throw error;return data as Campaign;}});
  const options=useQuery({queryKey:['destination-vote-admin-options',campaign.data?.id],enabled:Boolean(campaign.data?.id&&authorised),queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('*').eq('campaign_id',campaign.data!.id).order('display_order').order('country_name');if(error)throw error;return(data??[]) as Option[];}});
  const [campaignForm,setCampaignForm]=useState<{status:string;starts_at:string;ends_at:string;is_public:boolean;results_public:boolean}>({status:'draft',starts_at:'',ends_at:'',is_public:true,results_public:false});
