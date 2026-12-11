@@ -45,3 +45,20 @@ test('unreferenced placeholder and unmounted welcome components are retired', as
     await assert.rejects(access(new URL(`../${path}`, import.meta.url)));
   }
 });
+
+test('homepage and visual stories share one canonical source for repeated story media', async () => {
+  const [home, visualStories, shared] = await Promise.all([
+    read('src/pages/HomePage.tsx'),
+    read('src/pages/VisualStoriesPage.tsx'),
+    read('src/data/visual-stories.ts'),
+  ]);
+  for (const key of ['maraRiver', 'victoriaFalls', 'elephant', 'sunrise', 'dianiCoast']) {
+    assert.ok(home.includes(`SHARED_VISUAL_STORIES.${key}`), `Homepage is missing shared story ${key}`);
+    assert.ok(visualStories.includes(`SHARED_VISUAL_STORIES.${key}`), `Visual Stories is missing shared story ${key}`);
+  }
+  for (const imageId of ['Maasai_Mara_Wildebeest_Migrations.jpg', 'Victoria_Falls_Image.jpg', 'photo-1745526180300', 'photo-1756475471671', 'photo-1691161510065']) {
+    assert.ok(shared.includes(imageId), `Canonical story media is missing ${imageId}`);
+    assert.ok(!home.includes(imageId), `Homepage duplicates shared media ${imageId}`);
+    assert.ok(!visualStories.includes(imageId), `Visual Stories duplicates shared media ${imageId}`);
+  }
+});
