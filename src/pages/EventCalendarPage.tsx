@@ -1,32 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CalendarDays, Globe2, Utensils, Sparkles, ShieldCheck } from 'lucide-react';
+import { KENYA_EXPERIENCE_DAYS } from '../data/kenya-experience';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const JULY_DAYS = Array.from({ length: 35 }, (_, index) => index < 3 ? null : index - 2).filter(day => day === null || day <= 31);
 
-const EVENT_DAYS = [
-  {
-    date: 'Friday · 23 July 2027',
-    label: 'THE INAUGURAL',
-    title: 'THE WORLD IS INVITED',
-    description: 'A formal opening introducing AFRICA SPECTACLE and its founding vision to leaders, international guests, institutional partners and media.',
-    points: ['Official welcome and inaugural address', 'International and institutional exchange', 'The beginning of the AFRICA SPECTACLE story'],
-  },
-  {
-    date: 'Saturday · 24 July 2027',
-    label: 'THE GRAND SPECTACLE',
-    title: 'THE WORLD COMES ALIVE',
-    description: 'The defining public experience: Kenya’s natural wonders, cultures, food, creativity, enterprise and innovation brought together on one shared stage.',
-    points: ['Kenya’s natural and cultural worlds', 'Food, creativity, enterprise and innovation', 'A shared public experience'],
-  },
-  {
-    date: 'Sunday · 25 July 2027',
-    label: 'THE LEGACY',
-    title: 'THE STORY CONTINUES',
-    description: 'A considered continuation focused on relationships, selected engagements and the enduring work of connecting Africa with the world.',
-    points: ['Relationships and selected engagements', 'Cultural and destination experiences', 'The next chapter of AFRICA SPECTACLE'],
-  },
-];
+
 
 export function EventCalendarPage() {
   return (
@@ -77,12 +56,12 @@ export function EventCalendarPage() {
           <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#e5c579]">Proposed day themes · 23–25 July 2027</p>
           <h2 className="mt-3 font-serif text-4xl">Three days. One intended journey.</h2>
           <div className="mt-9 grid gap-5 lg:grid-cols-3">
-            {EVENT_DAYS.map((day, index) => <article key={day.date} className={`border p-6 sm:p-7 ${index === 1 ? 'border-[#d7ad46] bg-[#d7ad46]/10' : 'border-white/15 bg-white/[.035]'}`}>
-              <p className="text-sm font-bold uppercase tracking-[.16em] text-[#e5c579]">{day.date}</p>
-              <p className="mt-4 text-sm font-extrabold uppercase tracking-[.16em] text-white/65">{day.label}</p>
-              <h3 className="mt-3 font-serif text-2xl sm:text-3xl">{day.title}</h3>
-              <p className="mt-4 text-base leading-relaxed text-white/80">{day.description}</p>
-              <ul className="mt-6 space-y-3">{day.points.map(point => <li key={point} className="flex gap-3 text-sm leading-relaxed text-white/80"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d7ad46]" />{point}</li>)}</ul>
+            {KENYA_EXPERIENCE_DAYS.map((day, index) => <article key={day.id} className={`border p-6 sm:p-7 ${index === 1 ? 'border-[#d7ad46] bg-[#d7ad46]/10' : 'border-white/15 bg-white/[.035]'}`}>
+              <p className="text-sm font-bold uppercase tracking-[.16em] text-[#e5c579]">{day.dateLabel}</p>
+              <p className="mt-4 text-sm font-extrabold uppercase tracking-[.16em] text-white/65">{day.chapter}</p>
+              <h3 className="mt-3 font-serif text-2xl sm:text-3xl">{day.theme}</h3>
+              <p className="mt-4 text-base leading-relaxed text-white/80">{day.calendarDescription}</p>
+              <ul className="mt-6 space-y-3">{day.calendarPoints.map(point => <li key={point} className="flex gap-3 text-sm leading-relaxed text-white/80"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d7ad46]" />{point}</li>)}</ul>
               {index === 1 && <Link to="/experience#kenya-moment" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#e5c579] pb-2 text-sm font-extrabold uppercase tracking-[.12em] text-[#f0d58f] transition hover:text-white">Discover THE KENYA MOMENT <ArrowUpRight className="h-4 w-4" /></Link>}
             </article>)}
           </div>
