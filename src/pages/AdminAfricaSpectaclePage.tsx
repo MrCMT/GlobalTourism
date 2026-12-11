@@ -29,7 +29,7 @@ export function AdminAfricaSpectaclePage() {
   const [notice, setNotice] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [hostForm, setHostForm] = useState({ cycle_year:'2028', edition_number:'1', country_code:'', country_name:'', proposed_month:'7', status:'proposed', summary:'', hero_image_url:'', hero_image_alt:'', image_source:'', image_rights_note:'' });
-  const [collectionForm, setCollectionForm] = useState({ host_cycle_id:'', slug:'', country_code:'', country_name:'', title:'', introduction:'' });
+  const [collectionForm, setCollectionForm] = useState({ host_cycle_id:'', slug:'', country_code:'', country_name:'', title:'', introduction:'', hero_image_url:'', hero_image_alt:'' });
   const [episodeForm, setEpisodeForm] = useState({ collection_id:'', slug:'', content_type:'15_minute_spotlight', title:'', summary:'', description:'', video_url:'', thumbnail_url:'', duration_seconds:'900', source_name:'', source_url:'', rights_note:'' });
 
   const roles = useQuery({
