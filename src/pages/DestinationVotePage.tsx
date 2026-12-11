@@ -30,6 +30,8 @@ export function DestinationVotePage() {
   const url = typeof window !== 'undefined' ? window.location.origin + VOTE_PATH : VOTE_PATH;
   const shareText = 'The world should have a say in where AFRICA SPECTACLE goes next. Choose the next African destination. Cast your vote.';
   const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=svg&margin=16&data=' + encodeURIComponent(url);
+  const encodedUrl = encodeURIComponent(url);
+  const encodedText = encodeURIComponent(shareText);
 
   const campaign = useQuery({
     queryKey:['destination-vote-campaign',CAMPAIGN_SLUG],
@@ -142,7 +144,7 @@ export function DestinationVotePage() {
             <p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-[#9a7129]">Have your say</p>
             <h3 className="mt-3 font-serif text-3xl">One voice. One verified vote.</h3>
             <p className="mt-3 text-sm leading-7 text-[#666456]">To protect the integrity of the result, voting requires a verified email account. One account can vote once in this campaign. No voter email or individual vote is displayed publicly.</p>
-            {authLoading?<p className="mt-5 text-sm">Checking your sign-in…</p>:!user?<form onSubmit={requestEmailLink} className="mt-6 max-w-xl">
+            {authLoading?<p className="mt-5 text-sm">Checking your sign-in…</p>:!votingOpen?<p className="mt-5 text-sm text-[#777366]">Voting is not open yet. The approved shortlist and official voting dates will be announced here.</p>:!user?<form onSubmit={requestEmailLink} className="mt-6 max-w-xl">
               <label className="block text-xs font-bold uppercase tracking-wider text-[#555747]" htmlFor="vote-email">Your email address</label>
               <div className="mt-2 flex flex-col gap-3 sm:flex-row"><input id="vote-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" className="min-h-12 flex-1 border border-[#d7cfbd] px-4 text-sm outline-none focus:border-[#a77d32]"/><button disabled={sending} className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#101810] px-5 text-xs font-bold uppercase tracking-wider text-white disabled:opacity-50">{sending?'Sending…':<><Mail className="h-4 w-4"/> Email me a secure link</>}</button></div>
               {otpSent&&<p className="mt-3 text-sm text-green-800" role="status">{message}</p>}
@@ -170,6 +172,12 @@ export function DestinationVotePage() {
           <p className="mt-3 text-sm leading-7 text-white/70">Share the vote with friends, communities, travel networks and audiences across the world.</p>
           <button onClick={share} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#e2c16e] px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#171b12]">Share campaign <Share2 className="h-4 w-4"/></button>
           <button onClick={copyLink} className="mt-3 flex w-full items-center justify-center gap-2 border border-white/25 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white">Copy voting link <Copy className="h-4 w-4"/></button>
+          <div className="mt-4 grid grid-cols-2 gap-2 text-center text-[10px] font-bold uppercase tracking-wider">
+            <a className="border border-white/20 px-2 py-3 hover:bg-white/5" href={"https://wa.me/?text="+encodedText+"%20"+encodedUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+            <a className="border border-white/20 px-2 py-3 hover:bg-white/5" href={"https://www.facebook.com/sharer/sharer.php?u="+encodedUrl} target="_blank" rel="noreferrer">Facebook</a>
+            <a className="border border-white/20 px-2 py-3 hover:bg-white/5" href={"https://twitter.com/intent/tweet?text="+encodedText+"&url="+encodedUrl} target="_blank" rel="noreferrer">X</a>
+            <a className="border border-white/20 px-2 py-3 hover:bg-white/5" href={"https://www.linkedin.com/sharing/share-offsite/?url="+encodedUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
           <div className="mt-5 border-t border-white/15 pt-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#e5c579]">Permanent campaign link</p><p className="mt-2 break-all text-xs text-white/80">{url}</p></div>
         </div>
         <div className="border border-[#d8c9a8] bg-white p-6"><ShieldCheck className="h-6 w-6 text-[#99722c]"/><h3 className="mt-3 font-serif text-xl">A vote that informs. A process that protects.</h3><p className="mt-2 text-sm leading-7 text-[#666456]">The public result is advisory. Final destination selection requires local consultation, host consent, safety and conservation assessment, institutional engagement and delivery readiness.</p></div>
