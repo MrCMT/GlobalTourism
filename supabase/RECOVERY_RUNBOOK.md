@@ -1,148 +1,52 @@
-# Live database recovery runbook
+# Live Supabase database recovery runbook
 
 **Project:** `sxjtwgwcxusxebweapod`  
 **Repository branch:** `feat/kenya-spectacle-bookings-payments`  
 **Database engine:** PostgreSQL 17.12  
-**Last checked:** 10 December 2026
+**Current audit:** 11 December 2026
 
-## Why this recovery is necessary
+## Current migration status — read this before any CLI operation
 
-The live project has **53 applied migration-history records**. This branch has **21 active SQL migration files**, all of which are already recorded as applied. The other **32 applied migration versions have no matching SQL file in this branch**.
+The prior numerical snapshot in this runbook is superseded. The latest direct comparison is recorded in [the duplicate, dependency and canonical register](../docs/AFRICA_SPECTACLE_DUPLICATE_DEPENDENCY_AND_CANONICAL_REGISTER_2026-12-11.md).
 
-I also checked the other available GitHub branches. The original SQL for those 32 versions is not present in the available branch histories. The missing files include the original institutional foundation, operational domain, tourism directory, and migration-intelligence schema migrations.
+- Live migration-history records: **85**.
+- Active SQL files in the branch: **53**.
+- Versions matched: **40**.
+- Live versions missing source SQL: **45**.
+- Active repository SQL files not recorded as applied: **13**.
+- Archived legacy SQL files: **10**.
 
-The existing 21-file directory is not a complete fresh-install sequence. Do not try to replay it against an empty database: foundational migrations are missing.
+**Do not run `supabase db push`, `supabase db reset --remote`, `supabase migration repair`, or replay the current active folder against an empty database.** Do not apply the 13 unrecorded files blindly. Do not recreate missing SQL from names alone.
 
-## Non-negotiable safety rules
+## Recovery principles
 
-- Do not run `supabase db push` against the live project while this gap remains.
-- Do not run `supabase db reset --remote`.
-- Do not mark missing versions as applied merely to make the migration list look aligned.
-- Do not invent historical migration SQL from migration names.
-- Do not export production table data, Auth users, or personal information as part of this recovery.
-- Do not put a database password, service-role key, or secret key into GitHub, a `VITE_` variable, or a chat message.
+- Recover the original 45 missing SQL files from trusted Git history or a verified database backup, or create a schema-only baseline in a dedicated recovery branch.
+- Review each of the 13 unrecorded repository migrations individually against the live schema before deciding whether it is already represented, obsolete, or pending.
+- Keep production data, Auth user exports, database passwords, service-role keys and secret keys out of Git and chat.
+- Do not change remote migration metadata until a complete baseline has been built and tested against an empty disposable Supabase/PostgreSQL environment.
+- Take a verified backup before any remote migration-history operation.
 
-## Phase A — export a schema-only snapshot
+## Controlled recovery procedure
 
-The repository currently has `supabase/migrations/` but no `supabase/config.toml`. Run these steps in a local terminal from the repository root.
+1. Confirm the repository branch and clean working tree locally.
+2. Link the Supabase CLI to project `sxjtwgwcxusxebweapod`; enter the database password only in the local terminal prompt.
+3. Run `npx supabase migration list --remote` and save the output for comparison.
+4. Export a schema-only snapshot using the CLI. Do not export production data.
+5. Review tables, views, routines, triggers, policies, grants, indexes, constraints, storage buckets and Auth-managed triggers.
+6. Build a baseline in a dedicated recovery branch; preserve existing migration files and legacy archives in Git history.
+7. Test the baseline from an empty disposable local database and verify the resulting schema and security posture.
+8. Compare the validated baseline with the live project and obtain approval before any remote migration-history repair.
+9. Re-run the migration list and database integrity/security checks after reconciliation.
 
-### 1. Confirm the current branch
+## Project-specific managed objects to include in the reviewed baseline
 
-```powershell
-git status --short
-git branch --show-current
-git pull --ff-only origin feat/kenya-spectacle-bookings-payments
-```
+The existing recovery inventory identified an Auth user-creation trigger calling a private helper and multiple Storage buckets with public/private access distinctions. Re-inventory these live objects from the current project before preparing a baseline; do not assume an older inventory is complete.
 
-Expected branch: `feat/kenya-spectacle-bookings-payments`.
+## Completion state
 
-### 2. Initialise and link the Supabase CLI
-
-```powershell
-npx supabase --version
-npx supabase init
-npx supabase login
-npx supabase link --project-ref sxjtwgwcxusxebweapod
-```
-
-The CLI will ask for the database password locally. Enter it in the terminal prompt only; do not send it to ChatGPT or commit it. Docker Desktop must be installed and running because the CLI runs the database dump through a container.
-
-Supabase CLI v3 defaults many database commands to the local stack. Always include `--remote` for this hosted project.
-
-### 3. Verify the remote migration history (read-only)
-
-```powershell
-npx supabase migration list --remote
-```
-
-Confirm the remote project is `sxjtwgwcxusxebweapod` and that it reports the expected 53 applied versions.
-
-### 4. Export schema only (read-only against the live database)
-
-```powershell
-New-Item -ItemType Directory -Force supabase/recovery | Out-Null
-npx supabase db dump --remote -f supabase/recovery/live-schema.sql
-```
-
-The default `db dump` is schema-only: it does not export table data or custom roles. It excludes Supabase-managed schemas such as `auth` and `storage`, and extension-owned objects. That is intentional for this first snapshot; the project-specific managed-schema customisations are inventoried separately below.
-
-**Do not add `--data-only` or export production data. Do not run `db push`, `db reset`, or `migration repair` yet.**
-
-### 5. Return the export for review
-
-Upload `supabase/recovery/live-schema.sql` here. I will check its object coverage, dependencies, RLS policies, grants, functions, views, constraints, and indexes before preparing a baseline. Do not commit the dump until it has been reviewed.
-
-## Phase B — project-specific managed-schema inventory
-
-The live database has the following customisations that the default schema dump does not include:
-
-### Auth
-
-- Trigger: `auth.users.on_auth_user_created_gkme`
-- Action: calls `private.handle_new_user()` after a new Auth user is inserted.
-- The function body is in the private application schema; the trigger on the managed Auth table needs a separately reviewed baseline step.
-
-### Storage buckets
-
-| Bucket | Public | Max size |
-|---|---:|---:|
-| gkme-education-resources | No | 50 MiB |
-| gkme-institutional-documents | No | 50 MiB |
-| gkme-press-assets | No | 100 MiB |
-| gkme-public-media | Yes | 50 MiB |
-| gkme-registration-documents | No | 20 MiB |
-| gkme-sponsor-documents | No | 50 MiB |
-| gkme-supplier-documents | No | 50 MiB |
-| gkme-support-attachments | No | 20 MiB |
-
-### Storage object policies
-
-The live project has five custom policies on `storage.objects`:
-
-- Public SELECT only for `gkme-public-media`.
-- Staff INSERT and UPDATE on `gkme-public-media`, restricted to the media-management roles.
-- Staff SELECT and INSERT on the seven private document buckets, restricted to their authorised operational roles.
-- No public read policy on the private document buckets.
-
-These policy definitions have been inspected and will be reconstructed only as part of the verified baseline.
-
-### Extensions and roles
-
-- PostgreSQL is version 17.12.
-- Extension inventory was checked against the live project. The actual installed extension set must be captured from the reviewed schema export and local environment; do not enable every extension shown as merely available.
-- The live database includes a custom login role named `cosmas`; the managed `pgbouncer` role is also present. No role-only dump will be committed without a separate privilege and secret review.
-
-## Phase C — create and validate a clean baseline
-
-This phase begins only after the schema export has been reviewed.
-
-1. Preserve the current 21 active migration files and 10 archived legacy files in Git history.
-2. Build a new baseline in a dedicated recovery branch, using the reviewed schema export and the managed-schema customisations above.
-3. Keep production data out of the baseline. Prepare only sanitised reference seed data where required.
-4. Test the baseline on a disposable local Supabase stack with PostgreSQL 17 and the required extensions.
-5. Verify the expected tables, views, functions, policies, triggers, indexes, foreign keys, storage buckets, and Auth trigger.
-6. Confirm the baseline creates the current schema from an empty local database before changing any remote migration-history records.
-
-## Phase D — reconcile remote migration metadata
-
-Only after Phase C passes:
-
-1. Take a fresh database backup.
-2. Compare the validated baseline against the live schema one final time.
-3. Agree on the migration-history squash plan.
-4. Use Supabase migration-history repair to replace the old remote tracking entries with the single verified baseline version. This changes migration metadata, not the live application tables or their data.
-5. Run `supabase migration list --remote` and verify local and remote histories match.
-6. Create the next schema change as a normal timestamped migration and test it locally before deployment.
-
-**No remote migration-history repair has been performed as part of this runbook.**
-
-## Current completion state
-
-- Live schema inventory: captured through Supabase metadata tools.
-- Active migration files: 21.
-- Applied remote migration records: 53.
-- Missing original SQL files: 32.
-- Production data export: not performed.
-- Live schema dump: awaiting local CLI export.
-- Baseline: not created.
+- Live table and migration metadata: inventoried.
+- Migration-source reconciliation: **not resolved** (45 missing SQL sources; 13 unrecorded active files).
+- Schema-only export: not confirmed in this audit.
+- Reproducible baseline: not created.
 - Remote migration-history repair: not performed.
+- Production schema/data: unchanged by this audit.
