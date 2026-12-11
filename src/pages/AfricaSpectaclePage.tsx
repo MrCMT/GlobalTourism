@@ -25,6 +25,8 @@ type HostCycle = {
   hero_image_url: string | null;
   hero_image_alt: string | null;
   image_source: string | null;
+  confirmation_reference: string | null;
+  confirmed_at: string | null;
 };
 
 type StoryCollection = { id: string; country_name: string; title: string; introduction: string; hero_image_url: string | null; hero_image_alt: string | null; display_order: number };
@@ -65,7 +67,7 @@ export function AfricaSpectaclePage() {
     queryKey: ['africa-spectacle-host-cycles'],
     queryFn: async () => {
       const { data, error } = await supabase.from('africa_spectacle_host_cycles')
-        .select('id,cycle_year,edition_number,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt,image_source')
+        .select('id,cycle_year,edition_number,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt,image_source,confirmation_reference,confirmed_at')
         .eq('is_public', true).order('cycle_year').order('edition_number');
       if (error) throw error;
       return (data ?? []) as HostCycle[];
@@ -145,7 +147,7 @@ export function AfricaSpectaclePage() {
       <div className="flex flex-wrap items-end justify-between gap-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">03 · Host Nations</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Nations take the stage.</h2></div><p className="max-w-xl text-sm leading-[1.9] text-[#666457]">A growing programme of host-country stories. Proposed concepts are clearly identified and are not announcements of confirmed host agreements.</p></div>
       {hosts.isLoading ? <p className="mt-10 text-sm text-[#777366]">Loading the host programme…</p> : hosts.isError ? <p className="mt-10 border border-[#d8cdb6] p-5 text-sm text-[#625b4b]">Host programme information is temporarily unavailable.</p> : <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{hosts.data?.map(host => <article key={host.id} className="overflow-hidden border border-[#d9cfb9] bg-white">
         <div className="relative aspect-[16/10] bg-[#172018]">{host.hero_image_url && <img src={host.hero_image_url} alt={host.hero_image_alt ?? `${host.country_name} landscape`} loading="lazy" className="h-full w-full object-cover"/>}<div className="absolute left-4 top-4"><HostStatus status={host.status}/></div></div>
-        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{host.cycle_year} · Edition {host.edition_number}{host.proposed_month ? ` · ${MONTH_NAMES[host.proposed_month - 1]}` : ''}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p>{host.image_source && <p className="mt-4 border-t border-[#e6dece] pt-3 text-[9px] uppercase tracking-wider text-[#777366]">Illustrative image reference · {host.image_source}</p>}</div>
+        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{host.cycle_year} · Edition {host.edition_number}{host.proposed_month ? ` · ${MONTH_NAMES[host.proposed_month - 1]}` : ''}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p>{host.image_source && <p className="mt-4 border-t border-[#e6dece] pt-3 text-[9px] uppercase tracking-wider text-[#777366]">Illustrative image reference · {host.image_source}</p>}{host.confirmation_reference && <a href={host.confirmation_reference} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f] underline">Official host confirmation <ArrowUpRight className="h-3.5 w-3.5"/></a>}</div>
       </article>)}</div>}
     </section>
 
