@@ -62,3 +62,20 @@ test('homepage and visual stories share one canonical source for repeated story 
     assert.ok(!visualStories.includes(imageId), `Visual Stories duplicates shared media ${imageId}`);
   }
 });
+
+test('Kenya Experience and calendar share one proposed day framework', async () => {
+  const [data, experience, calendar] = await Promise.all([
+    read('src/data/kenya-experience.ts'),
+    read('src/pages/ExperiencePages.tsx'),
+    read('src/pages/EventCalendarPage.tsx'),
+  ]);
+  assert.match(experience, /KENYA_EXPERIENCE_DAYS\.map/);
+  assert.match(calendar, /KENYA_EXPERIENCE_DAYS\.map/);
+  assert.doesNotMatch(experience, /const DAYS = \[/);
+  assert.doesNotMatch(calendar, /const EVENT_DAYS = \[/);
+  for (const date of ['Friday · 23 July 2027', 'Saturday · 24 July 2027', 'Sunday · 25 July 2027']) {
+    assert.ok(data.includes(date));
+    assert.ok(!experience.includes(date));
+    assert.ok(!calendar.includes(date));
+  }
+});
