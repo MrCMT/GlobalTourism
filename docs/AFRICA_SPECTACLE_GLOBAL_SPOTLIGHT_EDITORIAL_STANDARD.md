@@ -90,7 +90,7 @@ Before publication, confirm:
 - Accessibility: legible subtitles, adequate contrast, meaningful audio mix and a transcript.
 - No footage or captions that imply an event, endorsement, species sighting or wildlife movement that did not occur.
 
-A source URL alone is not proof of a commercial licence. Record the actual licence or permission and its scope.
+A source URL alone is not proof of a commercial licence. Record the actual licence or permission and its scope in restricted production records. The public CMS rights note must contain only a shareable attribution or rights statement, never confidential contract terms or private document locations.
 
 ## 7. Editorial workflow
 
