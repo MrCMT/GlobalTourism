@@ -18,12 +18,17 @@ type HostCycle = {
   cycle_year: number;
   edition_number: number;
   country_name: string;
-  proposed_month: string | null;
+  proposed_month: number;
   status: string;
   summary: string | null;
   hero_image_url: string | null;
   hero_image_alt: string | null;
 };
+
+type StoryCollection = { id: string; country_name: string; title: string; introduction: string; hero_image_url: string | null; hero_image_alt: string | null; display_order: number };
+type StoryEpisode = { id: string; collection_id: string; content_type: string; title: string; summary: string; video_url: string | null; thumbnail_url: string | null; duration_seconds: number | null; source_name: string | null; source_url: string | null; is_featured: boolean; display_order: number };
+
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const statusLabel: Record<string, string> = {
   inaugural: 'Inaugural edition',
@@ -55,6 +60,32 @@ export function AfricaSpectaclePage() {
     retry: 1,
   });
 
+  const storyCollections = useQuery({
+    queryKey: ['africa-spectacle-public-collections'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('country_story_collections')
+        .select('id,country_name,title,introduction,hero_image_url,hero_image_alt,display_order')
+        .eq('is_published', true).eq('status', 'published').order('display_order');
+      if (error) throw error;
+      return (data ?? []) as StoryCollection[];
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+
+  const storyEpisodes = useQuery({
+    queryKey: ['africa-spectacle-public-episodes'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('country_story_episodes')
+        .select('id,collection_id,content_type,title,summary,video_url,thumbnail_url,duration_seconds,source_name,source_url,is_featured,display_order')
+        .eq('status', 'published').order('display_order');
+      if (error) throw error;
+      return (data ?? []) as StoryEpisode[];
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+
   return <main className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate flex min-h-[590px] items-end overflow-hidden bg-[#0a120c] text-white sm:min-h-[680px]">
       <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=90" alt="The vast landscapes and wildlife of Africa" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high"/>
@@ -77,12 +108,12 @@ export function AfricaSpectaclePage() {
       </div>
     </nav>
 
-    <section id="vision" className="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.75fr_1.25fr] lg:py-28">
+    <section id="vision" className="scroll-mt-40 mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.75fr_1.25fr] lg:py-28">
       <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">01 · The Vision</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">An African platform. A global invitation.</h2></div>
       <div className="space-y-6"><p className="font-serif text-2xl leading-relaxed text-[#31392d] sm:text-3xl">{sections[0].intro}</p><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[0].body}</p><p className="border-l-2 border-[#bd984b] pl-5 font-serif text-xl leading-relaxed text-[#5b4b2c]">THE WORLD COMES TO WITNESS AFRICA.</p></div>
     </section>
 
-    <section id="editions" className="bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28">
+    <section id="editions" className="scroll-mt-40 bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28">
       <div className="mx-auto max-w-[1320px]">
         <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">02 · The Editions</p>
         <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end"><h2 className="font-serif text-4xl leading-tight sm:text-6xl">A living programme across the continent.</h2><p className="text-sm leading-[1.9] text-white/65">{sections[1].body}</p></div>
@@ -96,28 +127,43 @@ export function AfricaSpectaclePage() {
       </div>
     </section>
 
-    <section id="hosts" className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
+    <section id="hosts" className="scroll-mt-40 mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
       <div className="flex flex-wrap items-end justify-between gap-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">03 · Host Nations</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Nations take the stage.</h2></div><p className="max-w-xl text-sm leading-[1.9] text-[#666457]">A growing programme of host-country stories. Proposed concepts are clearly identified and are not announcements of confirmed host agreements.</p></div>
       {hosts.isLoading ? <p className="mt-10 text-sm text-[#777366]">Loading the host programme…</p> : hosts.isError ? <p className="mt-10 border border-[#d8cdb6] p-5 text-sm text-[#625b4b]">Host programme information is temporarily unavailable.</p> : <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{hosts.data?.map(host => <article key={host.id} className="overflow-hidden border border-[#d9cfb9] bg-white">
         <div className="relative aspect-[16/10] bg-[#172018]">{host.hero_image_url && <img src={host.hero_image_url} alt={host.hero_image_alt ?? `${host.country_name} landscape`} loading="lazy" className="h-full w-full object-cover"/>}<div className="absolute left-4 top-4"><HostStatus status={host.status}/></div></div>
-        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{host.cycle_year} · Edition {host.edition_number}{host.proposed_month ? ` · ${host.proposed_month}` : ''}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p></div>
+        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{host.cycle_year} · Edition {host.edition_number}{host.proposed_month ? ` · ${MONTH_NAMES[host.proposed_month - 1]}` : ''}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p></div>
       </article>)}</div>}
     </section>
 
-    <section id="spotlight" className="bg-[#eae1cf] px-5 py-20 sm:px-10 lg:py-28">
+    <section id="spotlight" className="scroll-mt-40 bg-[#eae1cf] px-5 py-20 sm:px-10 lg:py-28">
       <div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
         <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">04 · The Global Spotlight</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Fifteen minutes into a world of discovery.</h2><p className="mt-6 font-serif text-2xl leading-relaxed text-[#4d4a3d]">One country. One powerful introduction. A thousand stories beyond it.</p><p className="mt-5 text-sm leading-[1.9] text-[#626054]">{sections[3].body}</p></div>
         <div className="relative flex min-h-[360px] items-end overflow-hidden bg-[#101810] p-8 text-white sm:min-h-[460px] sm:p-12"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1500&q=85" alt="A view across an African landscape" className="absolute inset-0 h-full w-full object-cover opacity-45"/><div className="absolute inset-0 bg-gradient-to-t from-[#071009] via-[#071009]/35 to-transparent"/><div className="relative"><Clapperboard className="h-8 w-8 text-[#e5c579]"/><p className="mt-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#e5c579]">The 15-Minute Global Spotlight</p><h3 className="mt-3 font-serif text-4xl sm:text-5xl">A nation, seen more deeply.</h3><p className="mt-4 max-w-lg text-sm leading-relaxed text-white/75">The editorial format is established. Films and episodes will appear here as they are commissioned, produced and approved for publication.</p><span className="mt-6 inline-flex items-center gap-2 border border-white/35 px-4 py-3 text-[9px] font-bold uppercase tracking-[.16em] text-white/70"><PlayCircle className="h-4 w-4"/> Editorial series · In development</span></div></div>
       </div>
+      <div className="mx-auto mt-14 max-w-[1320px] px-5 sm:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-5 border-t border-[#cbbfA8] pt-8">
+          <div><p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#9a7129]">Published country films</p><h3 className="mt-3 font-serif text-3xl sm:text-4xl">The stories now in the spotlight.</h3></div>
+          <p className="max-w-lg text-xs leading-relaxed text-[#666457]">Only episodes cleared for publication appear here. Drafts and productions remain private.</p>
+        </div>
+        {storyCollections.isLoading || storyEpisodes.isLoading ? <p className="mt-7 text-sm text-[#68675c]">Loading published stories…</p> : storyCollections.isError || storyEpisodes.isError ? <p className="mt-7 border border-[#d8cdb6] bg-white p-5 text-sm text-[#625b4b]">Published stories are temporarily unavailable.</p> : storyCollections.data?.length ? <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{storyCollections.data.map(collection => {
+          const episodes = storyEpisodes.data?.filter(episode => episode.collection_id === collection.id) ?? [];
+          return <article key={collection.id} className="overflow-hidden border border-[#d9cfb9] bg-white">
+            {collection.hero_image_url && <img src={collection.hero_image_url} alt={collection.hero_image_alt ?? collection.country_name} loading="lazy" className="aspect-[16/9] w-full object-cover"/>}
+            <div className="p-6"><p className="text-[9px] font-extrabold uppercase tracking-[.18em] text-[#9a7129]">{collection.country_name} · Country collection</p><h4 className="mt-2 font-serif text-2xl">{collection.title}</h4><p className="mt-3 text-sm leading-relaxed text-[#68675c]">{collection.introduction}</p>
+              {episodes.length ? <div className="mt-5 space-y-4">{episodes.map(episode => <div key={episode.id} className="border-t border-[#e6dece] pt-4">{episode.thumbnail_url && <img src={episode.thumbnail_url} alt="" loading="lazy" className="mb-3 aspect-video w-full object-cover"/>}<p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#9a7129]">{episode.content_type.replace(/_/g,' ')}{episode.duration_seconds ? ` · ${Math.round(episode.duration_seconds/60)} min` : ''}</p><h5 className="mt-1 font-serif text-xl">{episode.title}</h5><p className="mt-2 text-xs leading-relaxed text-[#68675c]">{episode.summary}</p>{episode.video_url && <a href={episode.video_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f] underline">Watch the film <ArrowUpRight className="h-3.5 w-3.5"/></a>}{episode.source_name && <p className="mt-2 text-[10px] text-[#777366]">Production/source: {episode.source_name}</p>}</div>)}</div> : <p className="mt-5 border-t border-[#e6dece] pt-4 text-xs text-[#777366]">The collection is published; its next editorial episodes are in development.</p>}
+            </div>
+          </article>;
+        })}</div> : <div className="mt-8 border border-[#d8cdb6] bg-white p-7"><p className="font-serif text-2xl">The first films are in preparation.</p><p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#68675c]">The Global Spotlight is an editorial commitment, not a placeholder for unverified footage. Country films will appear here after production, source verification, rights clearance and editorial approval.</p></div>}
+      </div>
     </section>
 
-    <section id="explore" className="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.8fr_1.2fr] lg:py-28">
+    <section id="explore" className="scroll-mt-40 mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.8fr_1.2fr] lg:py-28">
       <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">05 · Explore Africa</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">A continent of extraordinary worlds.</h2></div>
       <div><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[4].body}</p><div className="mt-8 grid gap-3 sm:grid-cols-2">{[{icon:Globe2,title:'The Living Planet',desc:'Wildlife, ecosystems, oceans, forests and landscapes.'},{icon:Crown,title:'People & Civilisations',desc:'Heritage, knowledge, culture, food and identity.'},{icon:Compass,title:'Discovery & Experience',desc:'Places, journeys, cities and communities.'},{icon:Flag,title:'Human Excellence & Innovation',desc:'Science, enterprise, design, industry and achievement.'}].map(item=><article key={item.title} className="border border-[#d9cfb9] bg-white p-5"><item.icon className="h-5 w-5 text-[#9a7129]"/><h3 className="mt-3 font-serif text-xl">{item.title}</h3><p className="mt-2 text-xs leading-relaxed text-[#68675c]">{item.desc}</p></article>)}</div></div>
     </section>
 
-    <section id="legacy" className="bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28"><div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-2"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">06 · The Legacy</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">The experience ends. The country’s story continues.</h2></div><p className="self-end text-base leading-[1.9] text-white/70">{sections[5].body}</p></div><div className="mx-auto mt-12 grid max-w-[1320px] gap-4 md:grid-cols-3">{[{title:'The Global Spotlight',desc:'A recurring 15-minute introduction to the host nation.'},{title:'Documentary Deep-dives',desc:'Longer films exploring the stories behind the first encounter.'},{title:'Regional Explorations',desc:'A deeper journey through landscapes, communities and ideas.'}].map((item,i)=><article key={item.title} className="border border-white/15 p-6"><p className="text-[10px] font-bold tracking-[.2em] text-[#e5c579]">0{i+1}</p><h3 className="mt-4 font-serif text-2xl">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/60">{item.desc}</p></article>)}</div></section>
+    <section id="legacy" className="scroll-mt-40 bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28"><div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-2"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">06 · The Legacy</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">The experience ends. The country’s story continues.</h2></div><p className="self-end text-base leading-[1.9] text-white/70">{sections[5].body}</p></div><div className="mx-auto mt-12 grid max-w-[1320px] gap-4 md:grid-cols-3">{[{title:'The Global Spotlight',desc:'A recurring 15-minute introduction to the host nation.'},{title:'Documentary Deep-dives',desc:'Longer films exploring the stories behind the first encounter.'},{title:'Regional Explorations',desc:'A deeper journey through landscapes, communities and ideas.'}].map((item,i)=><article key={item.title} className="border border-white/15 p-6"><p className="text-[10px] font-bold tracking-[.2em] text-[#e5c579]">0{i+1}</p><h3 className="mt-4 font-serif text-2xl">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/60">{item.desc}</p></article>)}</div></section>
 
-    <section id="next-chapter" className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28"><div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">07 · The Next Chapter</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Africa never leaves the stage.</h2></div><div><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[6].body}</p><p className="mt-6 border-l-2 border-[#bd984b] pl-5 font-serif text-2xl leading-relaxed text-[#5b4b2c]">One nation continues to be celebrated. Another prepares to be discovered.</p></div></div><div className="mt-12 flex flex-wrap gap-3"><Link to="/founding-story" className="inline-flex items-center gap-3 bg-[#172116] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#f6e4b4]">Read the founding declaration <ArrowUpRight className="h-4 w-4"/></Link><Link to="/contact" className="inline-flex items-center gap-3 border border-[#9c792f] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#684d1e]">Contact AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4"/></Link></div></section>
+    <section id="next-chapter" className="scroll-mt-40 mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28"><div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">07 · The Next Chapter</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Africa never leaves the stage.</h2></div><div><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[6].body}</p><p className="mt-6 border-l-2 border-[#bd984b] pl-5 font-serif text-2xl leading-relaxed text-[#5b4b2c]">One nation continues to be celebrated. Another prepares to be discovered.</p></div></div><div className="mt-12 flex flex-wrap gap-3"><Link to="/founding-story" className="inline-flex items-center gap-3 bg-[#172116] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#f6e4b4]">Read the founding declaration <ArrowUpRight className="h-4 w-4"/></Link><Link to="/contact" className="inline-flex items-center gap-3 border border-[#9c792f] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#684d1e]">Contact AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4"/></Link></div></section>
   </main>;
 }
