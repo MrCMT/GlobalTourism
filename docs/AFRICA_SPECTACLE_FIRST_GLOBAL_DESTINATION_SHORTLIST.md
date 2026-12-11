@@ -63,5 +63,6 @@ The database distinguishes candidate editorial status, host-interest status, loc
 - `destination_vote_options`: candidate records, region, narrative, themes, evidence summary, review status, host-interest status, consent status, readiness status and verification dates.
 - `destination_vote_evidence`: one-to-many evidence sources per candidate, including publisher, title, URL, evidence note, source type and verification timestamp.
 - `destination_votes`: private voter records, unchanged and protected by the existing one-vote-per-account and RLS controls.
+- Campaign-level regional balance controls: `require_all_regions` and `minimum_candidates_per_region`. The database blocks opening the campaign unless every configured region meets the active, public candidate minimum, and prevents candidate visibility/region changes from breaking the balance while voting is open.
 
 The ten candidates are seeded into the database as `under_review`, active but **not public**. The public site must fetch candidate details and references from Supabase; it must not contain a hardcoded destination list.
