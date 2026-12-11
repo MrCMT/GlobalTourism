@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
+const AFRICA_SPECTACLE_LINKS = [
+  { label: 'The Vision', to: '/africa-spectacle#vision' },
+  { label: 'The Editions', to: '/africa-spectacle#editions' },
+  { label: 'Host Nations', to: '/africa-spectacle#hosts' },
+  { label: 'The Global Spotlight', to: '/africa-spectacle#spotlight' },
+  { label: 'Explore Africa', to: '/africa-spectacle#explore' },
+  { label: 'The Legacy', to: '/africa-spectacle#legacy' },
+  { label: 'The Next Chapter', to: '/africa-spectacle#next-chapter' },
+];
+
 const NAV_ITEMS = [
   { label: 'The Experience', to: '/experience' },
   { label: 'The Migration', to: '/migration' },
@@ -26,6 +36,7 @@ const NAV_ITEMS = [
     { label: 'Motherland', to: '/motherland' },
     { label: 'Founding Story', to: '/founding-story' },
   ] },
+  { label: 'AFRICA SPECTACLE', to: '/africa-spectacle', children: AFRICA_SPECTACLE_LINKS },
 ];
 
 export function Navigation() {
@@ -61,7 +72,7 @@ export function Navigation() {
             </span>
           </Link>
 
-          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 xl:flex" aria-label="Primary navigation">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => item.children ? (
               <div key={item.to} className="group relative py-3">
                 <NavLink to={item.to} className={linkClass}>
@@ -76,31 +87,21 @@ export function Navigation() {
             ) : <NavLink key={item.to} to={item.to} className={linkClass}>{item.label}</NavLink>)}
           </nav>
 
-          <Link to="/attend" className="hidden shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-3 py-3 text-[10px] font-extrabold uppercase tracking-[0.07em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110 xl:inline-flex">
-            Attend the Experience
-          </Link>
-          <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <Link to="/attend" className="hidden shrink-0 items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-3 py-3 text-[10px] font-extrabold uppercase tracking-[0.07em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110 xl:inline-flex">Attend the Experience</Link>
+          <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">{mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
         </div>
       </div>
       {mobileOpen && <nav id="mobile-primary-navigation" className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-gold-300/15 bg-[#080b08] px-4 pb-7 pt-4 sm:px-6 xl:hidden" aria-label="Mobile navigation">
         <div className="grid gap-1 sm:grid-cols-2">
           {NAV_ITEMS.map(item => <div key={item.to} className="rounded-lg border border-white/5 px-4 py-2">
             {item.children ? <>
-              <button type="button" onClick={() => setMobileGroup(v => v === item.label ? null : item.label)} aria-expanded={mobileGroup === item.label} className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold uppercase tracking-[0.09em] text-sand-100">
-                {item.label}<ChevronDown className={`h-5 w-5 shrink-0 text-[#f0cf78] transition-transform ${mobileGroup === item.label ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
+              <button type="button" onClick={() => setMobileGroup(v => v === item.label ? null : item.label)} aria-expanded={mobileGroup === item.label} className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold uppercase tracking-[.09em] text-sand-100">{item.label}<ChevronDown className={`h-5 w-5 shrink-0 text-[#f0cf78] transition-transform ${mobileGroup === item.label ? 'rotate-180' : ''}`} aria-hidden="true" /></button>
               {mobileGroup === item.label && <div className="border-t border-white/10 pb-2 pt-1">{item.children.map(child => <NavLink key={child.to} to={child.to} className={({ isActive }) => `block rounded-md px-3 py-3 text-base transition hover:bg-white/5 ${isActive ? 'text-gold-200' : 'text-sand-200/80'}`}>{child.label}</NavLink>)}</div>}
-            </> : <NavLink to={item.to} className={({ isActive }) => `block py-3 text-sm font-semibold uppercase tracking-[0.09em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}</NavLink>}
+            </> : <NavLink to={item.to} className={({ isActive }) => `block py-3 text-sm font-semibold uppercase tracking-[.09em] ${isActive ? 'text-gold-200' : 'text-sand-100'}`}>{item.label}</NavLink>}
           </div>)}
         </div>
-        <Link to="/attend" className="mt-5 inline-flex min-h-12 w-full items-center justify-center bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[0.09em] text-[#11150e]">Attend the Experience</Link>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-4 text-sm text-sand-200/70">
-          <Link to="/calendar" className="hover:text-gold-200">Three-day calendar</Link>
-          <Link to="/travel" className="hover:text-gold-200">Travel information</Link>
-          <Link to="/contact" className="hover:text-gold-200">Contact</Link>
-        </div>
+        <Link to="/attend" className="mt-5 inline-flex min-h-12 w-full items-center justify-center bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[.09em] text-[#11150e]">Attend the Experience</Link>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-4 text-sm text-sand-200/70"><Link to="/calendar" className="hover:text-gold-200">Three-day calendar</Link><Link to="/travel" className="hover:text-gold-200">Travel information</Link><Link to="/contact" className="hover:text-gold-200">Contact</Link></div>
       </nav>}
     </header>
   );
