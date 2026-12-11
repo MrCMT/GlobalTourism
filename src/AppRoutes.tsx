@@ -28,6 +28,8 @@ import { AfricaSpectaclePage } from './pages/AfricaSpectaclePage';
 import { AdminAfricaSpectaclePage } from './pages/AdminAfricaSpectaclePage';
 import { DestinationVotePage } from './pages/DestinationVotePage';
 import { AdminDestinationVotePage } from './pages/AdminDestinationVotePage';
+import { HostCountryBidPage } from './pages/HostCountryBidPage';
+import { AdminHostBidsPage } from './pages/AdminHostBidsPage';
 import { EventCalendarPage } from './pages/EventCalendarPage';
 import {
   GreatExperiencePage,
@@ -52,6 +54,8 @@ export function AppRoutes() {
       <Route path="/admin/africa-spectacle" element={<AdminAfricaSpectaclePage />} />
       <Route path="/vote/next-africa-destination" element={<DestinationVotePage />} />
       <Route path="/admin/destination-vote" element={<AdminDestinationVotePage />} />
+      <Route path="/host/bid" element={<HostCountryBidPage />} />
+      <Route path="/admin/host-bids" element={<AdminHostBidsPage />} />
       <Route path="/founding-story" element={<FoundingManifestoPage />} />
       <Route path="/calendar" element={<EventCalendarPage />} />
       <Route path="/motherland" element={<MotherlandPage />} />
