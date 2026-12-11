@@ -1,5 +1,5 @@
-import { useMemo, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpRight, CheckCircle2, Copy, Globe2, Mail, QrCode, Share2, ShieldCheck, Vote } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
@@ -29,6 +29,8 @@ export function DestinationVotePage() {
   const [message,setMessage] = useState('');
   const [errorMessage,setErrorMessage] = useState('');
   const [showVoteModal,setShowVoteModal] = useState(false);
+  const [searchParams] = useSearchParams();
+  useEffect(()=>{if(searchParams.get('open')==='1')setShowVoteModal(true);},[searchParams]);
   const url = typeof window !== 'undefined' ? window.location.origin + VOTE_PATH : VOTE_PATH;
   const shareText = 'Which African destination should the world discover next? Follow the AFRICA SPECTACLE global destination vote and share the invitation.';
   const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&format=svg&margin=16&data=' + encodeURIComponent(url);
