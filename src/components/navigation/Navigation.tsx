@@ -24,7 +24,6 @@ const NAV_ITEMS = [
   { label: 'Stories', to: '/visual-stories', children: [
     { label: 'Visual Stories', to: '/visual-stories' },
     { label: 'Motherland', to: '/motherland' },
-    { label: 'Founding Story', to: '/founding-story' },
     { label: 'Media Centre', to: '/media' },
   ] },
   { label: 'Participate', to: '/participate', children: [
@@ -36,7 +35,6 @@ const NAV_ITEMS = [
     { label: 'Our Founding Story', to: '/founding-story' },
     { label: 'About AFRICA SPECTACLE', to: '/africa-spectacle#vision' },
     { label: 'Responsible Tourism', to: '/responsible-tourism' },
-    { label: 'Contact', to: '/contact' },
   ] },
 ];
 
