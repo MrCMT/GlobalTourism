@@ -347,3 +347,26 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
 .spectacle-site-shell main nav[aria-label="Africa Spectacle page sections"] a:hover {
   text-decoration: none;
 }
+
+
+/* Keep the global navigation legible above both dark and light page sections. */
+.spectacle-site-shell > header {
+  background-color: #080b08 !important;
+  color: #f8f0dc;
+  border-bottom-color: rgba(215,173,70,.24);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.spectacle-site-shell > header nav[aria-label="Primary navigation"] a,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] a,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] button {
+  color: #f3ead5;
+}
+.spectacle-site-shell > header nav[aria-label="Primary navigation"] a:hover,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] a:hover,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] button:hover {
+  color: #f0cf78;
+}
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] {
+  background-color: #080b08 !important;
+}
