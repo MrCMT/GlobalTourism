@@ -6,7 +6,8 @@ import { supabase } from '../services/supabase/client';
 import { useAuth } from '../hooks/useAuth';
 
 type Campaign = { id:string; slug:string; title:string; subtitle:string; introduction:string; edition_year:number; status:string; starts_at:string|null; ends_at:string|null; is_public:boolean; results_public:boolean; rules_text:string };
-type Option = { id:string; country_code:string; country_name:string; destination_name:string; region_name:string|null; description:string; image_url:string|null; image_alt:string|null; vote_count:number; display_order:number };
+type Evidence = { id:string; publisher:string; source_title:string; source_url:string; evidence_note:string; is_primary:boolean };
+type Option = { id:string; country_code:string; country_name:string; destination_name:string; region_name:string|null; description:string; image_url:string|null; image_alt:string|null; vote_count:number; display_order:number; selection_rationale:string|null; evidence_summary:string|null; source_name:string|null; source_url:string|null; destination_vote_evidence:Evidence[] };
 type OwnVote = { id:string; option_id:string };
 
 const CAMPAIGN_SLUG = 'next-africa-destination';
@@ -40,7 +41,7 @@ export function DestinationVotePage() {
   const options = useQuery({
     queryKey:['destination-vote-options',campaign.data?.id],
     enabled:Boolean(campaign.data?.id),
-    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,vote_count,display_order').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
+    queryFn:async()=>{const {data,error}=await supabase.from('destination_vote_options').select('id,country_code,country_name,destination_name,region_name,description,image_url,image_alt,vote_count,display_order,selection_rationale,evidence_summary,source_name,source_url,destination_vote_evidence(id,publisher,source_title,source_url,evidence_note,is_primary)').eq('campaign_id',campaign.data!.id).eq('is_public',true).eq('is_active',true).order('display_order').order('country_name');if(error)throw error;return (data??[]) as Option[];},
   });
   const ownVote = useQuery({
     queryKey:['destination-vote-own',campaign.data?.id,user?.id],
@@ -129,14 +130,14 @@ export function DestinationVotePage() {
           {options.data&&options.data.length>0&&<div className="mt-10">
             <div className="flex items-end justify-between gap-4"><h3 className="font-serif text-3xl">Meet the destinations.</h3><span className="text-xs text-[#777366]">{options.data.length} candidates</span></div>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
-              {options.data.map(option=><article key={option.id} className="overflow-hidden border border-[#ded4c0] bg-white">
+              {options.data.map((option,index)=><div key={option.id}>{(index===0||options.data?.[index-1]?.region_name!==option.region_name)&&<div className="mb-4 mt-8 border-b border-[#cdbb94] pb-3"><p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-[#99722c]">{option.region_name||'Africa'}</p></div>}<article className="overflow-hidden border border-[#ded4c0] bg-white">
                 <div className="relative aspect-[16/9] bg-[#172318]">{option.image_url?<img src={option.image_url} alt={option.image_alt||option.destination_name} className="h-full w-full object-cover"/>:<div className="flex h-full items-center justify-center text-[#e5c579]"><Globe2 className="h-12 w-12"/></div>}<span className="absolute bottom-3 left-3 bg-[#0b160d]/85 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white">{option.country_name}</span></div>
-                <div className="p-5"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#9a7129]">{option.region_name||'Africa'}</p><h4 className="mt-2 font-serif text-2xl">{option.destination_name}</h4><p className="mt-3 text-sm leading-7 text-[#666456]">{option.description}</p>
+                <div className="p-5"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#9a7129]">{option.region_name||'Africa'}</p><h4 className="mt-2 font-serif text-2xl">{option.destination_name}</h4><p className="mt-3 text-sm leading-7 text-[#666456]">{option.description}</p>{option.selection_rationale&&<p className="mt-3 text-xs leading-6 text-[#777366]"><strong>Why it is included:</strong> {option.selection_rationale}</p>}{(option.destination_vote_evidence?.length||option.source_url)&&<div className="mt-4 border-t border-[#eee6d8] pt-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#99722c]">Evidence and references</p><div className="mt-2 space-y-2">{(option.destination_vote_evidence||[]).map(source=><p key={source.id} className="text-xs leading-5 text-[#666456]"><a href={source.source_url} target="_blank" rel="noreferrer" className="font-semibold underline">{source.source_title}</a> · {source.publisher}<br/>{source.evidence_note}</p>)}</div></div>}
                   {votingOpen&&user&&!ownVote.data&&<label className="mt-5 flex cursor-pointer items-center gap-3 border-t border-[#eee6d8] pt-4 text-sm font-semibold"><input type="radio" name="destination-choice" checked={selected===option.id} onChange={()=>setSelected(option.id)} className="h-4 w-4 accent-[#99722c]"/> I choose this destination</label>}
                   {ownVote.data?.option_id===option.id&&<p className="mt-5 border-t border-[#eee6d8] pt-4 text-xs font-bold uppercase tracking-wider text-green-800">Your choice</p>}
                   {resultsVisible&&<div className="mt-5 border-t border-[#eee6d8] pt-4"><div className="flex justify-between text-xs"><span>Votes</span><strong>{Number(option.vote_count).toLocaleString()}</strong></div><div className="mt-2 h-2 bg-[#eee8dc]"><div className="h-2 bg-[#b28b3d]" style={{width:totalVotes?((Number(option.vote_count)/totalVotes)*100)+'%':'0%'}}/></div><p className="mt-1 text-right text-[10px] text-[#777366]">{totalVotes?Math.round(Number(option.vote_count)/totalVotes*100):0}%</p></div>}
                 </div>
-              </article>)}
+              </article></div>)}
             </div>
           </div>}
           {options.data?.length===0&&campaign.data.status!=='draft'&&<p className="mt-8 rounded-xl border border-[#d7c9a7] bg-white p-5 text-sm">The candidate destinations are not yet published. The voting window will be announced with the approved shortlist.</p>}
