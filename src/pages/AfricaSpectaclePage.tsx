@@ -1,0 +1,123 @@
+import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Globe2, Clapperboard, Compass, Crown, Flag, PlayCircle } from 'lucide-react';
+import { supabase } from '../services/supabase/client';
+
+const sections = [
+  { id: 'vision', number: '01', title: 'The Vision', intro: 'An African-founded platform with a global horizon.', body: 'AFRICA SPECTACLE brings the world into closer encounter with Africa: its living planet, people and civilisations, creativity, destinations, knowledge and human achievement. It is a permanent platform expressed through live international editions and year-round storytelling.' },
+  { id: 'editions', number: '02', title: 'The Editions', intro: 'Two editions. Two nations. One continuous African story.', body: 'The inaugural 2027 edition establishes Kenya as the founding home. From 2028, the ambition is to stage two editions each year in two different African nations, approximately six months apart. Each edition gives a host nation a distinct moment of international attention and participation.' },
+  { id: 'hosts', number: '03', title: 'Host Nations', intro: 'Every host nation brings a world of its own to the stage.', body: 'Host nations are presented with transparent status and a clear distinction between proposed concepts, active engagement and formally confirmed editions. A country is never represented as a confirmed host without an authorised agreement.' },
+  { id: 'spotlight', number: '04', title: 'The Global Spotlight', intro: 'A country’s story should not end when its gathering does.', body: 'The 15-Minute Global Spotlight is the recurring editorial doorway into each host nation: a concise, cinematic introduction designed to lead audiences into deeper documentaries, regional explorations and stories of people, nature, culture, innovation and place. Episodes will be published when researched, produced and cleared for release.' },
+  { id: 'explore', number: '05', title: 'Explore Africa', intro: 'A continent of extraordinary worlds.', body: 'Explore Africa through connected stories of landscapes and biodiversity, heritage and contemporary culture, cities and communities, science and enterprise, journeys and discovery. Regional lenses help audiences navigate the continent without reducing its diversity to rigid boundaries or stereotypes.' },
+  { id: 'legacy', number: '06', title: 'The Legacy', intro: 'The experience ends. The country’s story continues.', body: 'After each live edition, the host nation remains in the global programme through its country collection: the Global Spotlight, documentary deep-dives, regional journeys and enduring stories. The archive grows over time, preserving the substance of each host nation’s contribution.' },
+  { id: 'next-chapter', number: '07', title: 'The Next Chapter', intro: 'One nation continues to be celebrated. Another prepares to be discovered.', body: 'While one host nation remains in the spotlight, work for the next edition advances through research, local relationships, institutional engagement, responsible visitor planning and production readiness. Future host announcements follow formal confirmation, not speculation.' },
+];
+
+type HostCycle = {
+  id: string;
+  cycle_year: number;
+  edition_number: number;
+  country_name: string;
+  proposed_month: string | null;
+  status: string;
+  summary: string | null;
+  hero_image_url: string | null;
+  hero_image_alt: string | null;
+};
+
+const statusLabel: Record<string, string> = {
+  inaugural: 'Inaugural edition',
+  proposed: 'Proposed host concept',
+  in_engagement: 'Engagement in progress',
+  confirmed: 'Confirmed host',
+  preparing: 'In preparation',
+  live: 'Live edition',
+  completed: 'Completed edition',
+  deferred: 'Deferred',
+  cancelled: 'Cancelled',
+};
+
+function HostStatus({ status }: { status: string }) {
+  return <span className="inline-flex border border-[#c6a65b]/50 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.16em] text-[#e7ce91]">{statusLabel[status] ?? 'Status to be verified'}</span>;
+}
+
+export function AfricaSpectaclePage() {
+  const hosts = useQuery({
+    queryKey: ['africa-spectacle-host-cycles'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('africa_spectacle_host_cycles')
+        .select('id,cycle_year,edition_number,country_name,proposed_month,status,summary,hero_image_url,hero_image_alt')
+        .eq('is_public', true).order('cycle_year').order('edition_number');
+      if (error) throw error;
+      return (data ?? []) as HostCycle[];
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 1,
+  });
+
+  return <main className="bg-[#f6f0e4] text-[#1c241b]">
+    <section className="relative isolate flex min-h-[590px] items-end overflow-hidden bg-[#0a120c] text-white sm:min-h-[680px]">
+      <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2400&q=90" alt="The vast landscapes and wildlife of Africa" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high"/>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071009]/95 via-[#071009]/65 to-[#071009]/20"/>
+      <div className="mx-auto w-full max-w-[1320px] px-5 pb-16 pt-36 sm:px-10 sm:pb-24">
+        <p className="text-[10px] font-extrabold uppercase tracking-[.32em] text-[#e5c579]">The permanent African platform</p>
+        <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-[1.04] sm:text-7xl lg:text-8xl">AFRICA IS A CONTINENT IN MOTION.</h1>
+        <p className="mt-7 max-w-2xl font-serif text-2xl leading-relaxed text-[#f5e7c6] sm:text-3xl">Two editions. Two nations. One continuous African story.</p>
+        <p className="mt-6 max-w-2xl text-sm leading-[1.9] text-white/75 sm:text-base">A global platform born in Africa — bringing the world to witness the continent through its extraordinary natural wonders, people, cultures, destinations, creativity and human achievement.</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href="#editions" className="inline-flex items-center gap-3 bg-[#e2c16e] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#171b12]">Discover the editions <ArrowUpRight className="h-4 w-4"/></a>
+          <a href="#spotlight" className="inline-flex items-center gap-3 border border-white/40 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.16em] text-white">The Global Spotlight <ArrowUpRight className="h-4 w-4"/></a>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Africa Spectacle section navigation" className="sticky top-[86px] z-30 border-b border-[#d9cfb9] bg-[#f8f3e9]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-[1320px] gap-6 overflow-x-auto px-5 py-4 text-[9px] font-extrabold uppercase tracking-[.13em] text-[#555747] sm:px-10">
+        {sections.map(s => <a key={s.id} href={`#${s.id}`} className="shrink-0 transition hover:text-[#9a7129]">{s.title}</a>)}
+      </div>
+    </nav>
+
+    <section id="vision" className="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.75fr_1.25fr] lg:py-28">
+      <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">01 · The Vision</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">An African platform. A global invitation.</h2></div>
+      <div className="space-y-6"><p className="font-serif text-2xl leading-relaxed text-[#31392d] sm:text-3xl">{sections[0].intro}</p><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[0].body}</p><p className="border-l-2 border-[#bd984b] pl-5 font-serif text-xl leading-relaxed text-[#5b4b2c]">THE WORLD COMES TO WITNESS AFRICA.</p></div>
+    </section>
+
+    <section id="editions" className="bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28">
+      <div className="mx-auto max-w-[1320px]">
+        <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">02 · The Editions</p>
+        <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_.8fr] lg:items-end"><h2 className="font-serif text-4xl leading-tight sm:text-6xl">A living programme across the continent.</h2><p className="text-sm leading-[1.9] text-white/65">{sections[1].body}</p></div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <article className="relative min-h-[330px] overflow-hidden border border-[#c9a95f]/35 bg-[#1c2b1c]">
+            <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=85" alt="Kenyan Maasai Mara landscape" className="absolute inset-0 h-full w-full object-cover opacity-45"/>
+            <div className="relative flex min-h-[330px] flex-col justify-end p-7"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#f1d58b]">23–25 July 2027 · Founding chapter</span><h3 className="mt-3 font-serif text-4xl">THE KENYA EXPERIENCE</h3><p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80">The inaugural edition, centred on the Great Wildebeest Migration and opening a wider invitation to discover Kenya.</p><Link to="/experience" className="mt-6 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#f1d58b]">Explore Kenya 2027 <ArrowUpRight className="h-4 w-4"/></Link></div>
+          </article>
+          <article className="flex min-h-[330px] flex-col justify-center border border-white/15 bg-white/[.04] p-7 sm:p-9"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#e5c579]">From 2028 · Intended annual model</p><h3 className="mt-4 font-serif text-4xl">Two editions each year.</h3><p className="mt-5 text-sm leading-[1.9] text-white/70">Two different African nations, approximately six months apart. Each live gathering opens a new chapter while the previous host nation remains present through its continuing global story.</p><p className="mt-6 text-xs leading-relaxed text-white/45">The annual model is the platform’s intended programme. Future editions and host arrangements remain subject to formal confirmation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hosts" className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28">
+      <div className="flex flex-wrap items-end justify-between gap-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">03 · Host Nations</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Nations take the stage.</h2></div><p className="max-w-xl text-sm leading-[1.9] text-[#666457]">A growing programme of host-country stories. Proposed concepts are clearly identified and are not announcements of confirmed host agreements.</p></div>
+      {hosts.isLoading ? <p className="mt-10 text-sm text-[#777366]">Loading the host programme…</p> : hosts.isError ? <p className="mt-10 border border-[#d8cdb6] p-5 text-sm text-[#625b4b]">Host programme information is temporarily unavailable.</p> : <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{hosts.data?.map(host => <article key={host.id} className="overflow-hidden border border-[#d9cfb9] bg-white">
+        <div className="relative aspect-[16/10] bg-[#172018]">{host.hero_image_url && <img src={host.hero_image_url} alt={host.hero_image_alt ?? `${host.country_name} landscape`} loading="lazy" className="h-full w-full object-cover"/>}<div className="absolute left-4 top-4"><HostStatus status={host.status}/></div></div>
+        <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{host.cycle_year} · Edition {host.edition_number}{host.proposed_month ? ` · ${host.proposed_month}` : ''}</p><h3 className="mt-3 font-serif text-3xl">{host.country_name}</h3><p className="mt-3 min-h-16 text-sm leading-relaxed text-[#68675c]">{host.summary}</p></div>
+      </article>)}</div>}
+    </section>
+
+    <section id="spotlight" className="bg-[#eae1cf] px-5 py-20 sm:px-10 lg:py-28">
+      <div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">04 · The Global Spotlight</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Fifteen minutes into a world of discovery.</h2><p className="mt-6 font-serif text-2xl leading-relaxed text-[#4d4a3d]">One country. One powerful introduction. A thousand stories beyond it.</p><p className="mt-5 text-sm leading-[1.9] text-[#626054]">{sections[3].body}</p></div>
+        <div className="relative flex min-h-[360px] items-end overflow-hidden bg-[#101810] p-8 text-white sm:min-h-[460px] sm:p-12"><img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1500&q=85" alt="A view across an African landscape" className="absolute inset-0 h-full w-full object-cover opacity-45"/><div className="absolute inset-0 bg-gradient-to-t from-[#071009] via-[#071009]/35 to-transparent"/><div className="relative"><Clapperboard className="h-8 w-8 text-[#e5c579]"/><p className="mt-5 text-[10px] font-extrabold uppercase tracking-[.22em] text-[#e5c579]">The 15-Minute Global Spotlight</p><h3 className="mt-3 font-serif text-4xl sm:text-5xl">A nation, seen more deeply.</h3><p className="mt-4 max-w-lg text-sm leading-relaxed text-white/75">The editorial format is established. Films and episodes will appear here as they are commissioned, produced and approved for publication.</p><span className="mt-6 inline-flex items-center gap-2 border border-white/35 px-4 py-3 text-[9px] font-bold uppercase tracking-[.16em] text-white/70"><PlayCircle className="h-4 w-4"/> Editorial series · In development</span></div></div>
+      </div>
+    </section>
+
+    <section id="explore" className="mx-auto grid max-w-[1320px] gap-10 px-5 py-20 sm:px-10 lg:grid-cols-[.8fr_1.2fr] lg:py-28">
+      <div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">05 · Explore Africa</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">A continent of extraordinary worlds.</h2></div>
+      <div><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[4].body}</p><div className="mt-8 grid gap-3 sm:grid-cols-2">{[{icon:Globe2,title:'The Living Planet',desc:'Wildlife, ecosystems, oceans, forests and landscapes.'},{icon:Crown,title:'People & Civilisations',desc:'Heritage, knowledge, culture, food and identity.'},{icon:Compass,title:'Discovery & Experience',desc:'Places, journeys, cities and communities.'},{icon:Flag,title:'Human Excellence & Innovation',desc:'Science, enterprise, design, industry and achievement.'}].map(item=><article key={item.title} className="border border-[#d9cfb9] bg-white p-5"><item.icon className="h-5 w-5 text-[#9a7129]"/><h3 className="mt-3 font-serif text-xl">{item.title}</h3><p className="mt-2 text-xs leading-relaxed text-[#68675c]">{item.desc}</p></article>)}</div></div>
+    </section>
+
+    <section id="legacy" className="bg-[#101810] px-5 py-20 text-[#f7f0df] sm:px-10 lg:py-28"><div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-2"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">06 · The Legacy</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">The experience ends. The country’s story continues.</h2></div><p className="self-end text-base leading-[1.9] text-white/70">{sections[5].body}</p></div><div className="mx-auto mt-12 grid max-w-[1320px] gap-4 md:grid-cols-3">{[{title:'The Global Spotlight',desc:'A recurring 15-minute introduction to the host nation.'},{title:'Documentary Deep-dives',desc:'Longer films exploring the stories behind the first encounter.'},{title:'Regional Explorations',desc:'A deeper journey through landscapes, communities and ideas.'}].map((item,i)=><article key={item.title} className="border border-white/15 p-6"><p className="text-[10px] font-bold tracking-[.2em] text-[#e5c579]">0{i+1}</p><h3 className="mt-4 font-serif text-2xl">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/60">{item.desc}</p></article>)}</div></section>
+
+    <section id="next-chapter" className="mx-auto max-w-[1320px] px-5 py-20 sm:px-10 lg:py-28"><div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center"><div><p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#9a7129]">07 · The Next Chapter</p><h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">Africa never leaves the stage.</h2></div><div><p className="text-base leading-[1.9] text-[#5b5b50]">{sections[6].body}</p><p className="mt-6 border-l-2 border-[#bd984b] pl-5 font-serif text-2xl leading-relaxed text-[#5b4b2c]">One nation continues to be celebrated. Another prepares to be discovered.</p></div></div><div className="mt-12 flex flex-wrap gap-3"><Link to="/founding-story" className="inline-flex items-center gap-3 bg-[#172116] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#f6e4b4]">Read the founding declaration <ArrowUpRight className="h-4 w-4"/></Link><Link to="/contact" className="inline-flex items-center gap-3 border border-[#9c792f] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[.15em] text-[#684d1e]">Contact AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4"/></Link></div></section>
+  </main>;
+}
