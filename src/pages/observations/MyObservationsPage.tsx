@@ -72,7 +72,7 @@ function ObservationRow({ obs, publicVisible }: { obs: Observation; publicVisibl
 
 export function MyObservationsPage() {
   const { session, loading: authLoading } = useAuth();
-  const { data, isLoading, error, refetch } = useMyObservations(!!session);
+  const { data, isLoading, error, refetch } = useMyObservations(!!session, session?.user.id);
 
   if (authLoading) return <LoadingState label="Checking your session…" />;
 

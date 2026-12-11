@@ -80,7 +80,7 @@ export function ObservationsPage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No verified observations yet"
-            description="As reviews complete, verified community observations will appear here. Be the first to contribute one."
+            description="No community observations have been verified for publication yet. Submit an observation to contribute to the review process."
           />
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

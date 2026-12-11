@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { LogIn, UserPlus, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
@@ -8,6 +8,9 @@ type Mode = 'signin' | 'signup';
 export function AuthPage({ initialMode = 'signin' }: { initialMode?: Mode }) {
   const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const nextPath = searchParams.get('next');
+  const safeNextPath = nextPath && nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : '/participate/observe';
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -40,7 +43,7 @@ export function AuthPage({ initialMode = 'signin' }: { initialMode?: Mode }) {
       }
       setNotice('Account created — you are signed in and can now submit observations.');
       setBusy(false);
-      navigate('/participate/observe');
+      navigate(safeNextPath);
     } else {
       const { error: err } = await signIn(email, password);
       if (err) {

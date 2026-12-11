@@ -8,6 +8,7 @@ import {
   ShieldCheck, Camera, HeartHandshake,
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
+import { KENYA_EXPERIENCE_DAYS } from '../data/kenya-experience';
 
 type Row = {
   id: string;
@@ -91,11 +92,7 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
   );
 }
 
-const DAYS = [
-  { day: 'Friday', title: 'The Great Migration Spectacle', body: 'The natural-world opening: authorised Mara-region visitor experiences, conservation storytelling, guided wildlife viewing and the first global broadcast moments.', items: ['Authorised, guided Mara-region experiences', 'Migration science, conservation and community stories', 'Opening broadcast and international welcome'] },
-  { day: 'Saturday', title: 'Africa Takes the World Stage', body: 'The Nairobi flagship festival brings together culture, music, food, fashion, technology, agriculture, tourism, enterprise and international participation.', items: ['Nairobi flagship festival and main stage', 'Culture, music, food, fashion and family experiences', 'Agriculture, innovation, tourism and investment showcases'] },
-  { day: 'Sunday', title: 'The Great Kenya Celebration', body: 'A national celebration connecting counties, communities, schools, youth, creatives, conservationists, entrepreneurs and visitors.', items: ['County and community showcases across Kenya', 'Schools, youth, entrepreneurs and cultural creators', 'Conservation commitments and closing celebration'] },
-];
+
 
 export function GreatExperiencePage() {
   const programme = useQuery({
@@ -109,29 +106,91 @@ export function GreatExperiencePage() {
 
   return (
     <div>
-      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="Three days. One country. A world of experiences." lede="The Great Kenya Experience is conceived as a national and global gathering around the Great Migration — and a wider invitation to discover Kenya's people, culture, landscapes, productive economy and possibilities." />
+      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="The inaugural AFRICA SPECTACLE experience is planned around the Great Wildebeest Migration and the wider story of Kenya’s landscapes, people, cultures and contemporary enterprise. The event dates are 23–25 July 2027; detailed programme, venues and participation arrangements will be confirmed through official announcements." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <StatusNote><strong>Programme status: in development.</strong> The founding model connects a Nairobi flagship festival, authorised Mara-region experiences, county participation and a global digital stage. Dates, the specific Nairobi venue, performers, partners, access arrangements and individual activities will be published only after formal confirmation.</StatusNote>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {DAYS.map((day) => (
-            <article key={day.day} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
+        
+        <div className="mb-6"><StatusNote>The three day themes below describe the intended shape of the experience. They are not a published event schedule. Specific activities, speakers, venues and timings will appear only after formal confirmation.</StatusNote></div><div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {KENYA_EXPERIENCE_DAYS.map((day) => (
+            <article key={day.id} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
               <div className="bg-savannah-950 p-6 text-sand-50">
-                <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-gold-300">{day.day}</p>
-                <h2 className="mt-2 font-serif text-2xl">{day.title}</h2>
+                <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-gold-300">{day.dayLabel}</p>
+                <h2 className="mt-2 font-serif text-2xl">{day.chapter}</h2>
               </div>
               <div className="p-6">
-                <p className="text-sm leading-relaxed text-charcoal-600">{day.body}</p>
-                <ul className="mt-5 space-y-3">{day.items.map((item) => <li key={item} className="flex gap-2 text-sm text-charcoal-700"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />{item}</li>)}</ul>
-                <span className="mt-6 inline-flex rounded-full border border-gold-300 bg-gold-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-earth-700">Proposed framework</span>
+                <p className="text-sm leading-relaxed text-charcoal-600">{day.theme}</p>
+                <ul className="mt-5 space-y-3">{day.experienceItems.map((item) => <li key={item} className="flex gap-2 text-sm text-charcoal-700"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />{item}</li>)}</ul>
+                
               </div>
             </article>
           ))}
         </div>
+
+        <section id="kenya-moment" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-[#101810] text-[#f8f0dc] shadow-xl">
+          <div className="relative isolate overflow-hidden px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+            <div className="absolute right-0 top-0 -z-10 h-72 w-72 translate-x-1/4 -translate-y-1/4 rounded-full bg-gold-400/10 blur-3xl" />
+            <p className="text-xs font-extrabold uppercase tracking-[.24em] text-gold-300">Saturday · 24 July 2027 · THE GRAND SPECTACLE</p>
+            <p className="mt-5 text-sm font-bold uppercase tracking-[.2em] text-sand-100/65">Proposed signature presentation · subject to confirmation</p>
+            <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">THE KENYA <span className="spectacle-gold-text">MOMENT.</span></h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sand-100/85 sm:text-xl">Fifteen minutes to experience Kenya. One minute for the world to witness it together.</p>
+            <div className="mt-9 grid gap-4 sm:grid-cols-2">
+              <div className="border border-gold-300/35 bg-white/[.045] p-6">
+                <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The Kenya experience</p>
+                <p className="mt-2 font-serif text-5xl tabular-nums">15<span className="ml-2 text-lg">MIN</span></p>
+                <p className="mt-3 text-sm leading-relaxed text-sand-100/75">A continuous cinematic and live presentation of Kenya’s natural wonders, places, people, creativity and future.</p>
+              </div>
+              <div className="border border-white/20 bg-white/[.045] p-6">
+                <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The global live moment</p>
+                <p className="mt-2 font-serif text-5xl tabular-nums">01<span className="ml-2 text-lg">MIN</span></p>
+                <p className="mt-3 text-sm leading-relaxed text-sand-100/75">One synchronised live window designed to carry the moment beyond Kenya and invite the world to witness it together.</p>
+              </div>
+            </div>
+            <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6">
+              <div><p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">One continuous presentation</p><p className="mt-1 font-serif text-3xl sm:text-4xl">16 minutes. One Kenya.</p></div>
+              <p className="max-w-sm text-sm leading-relaxed text-sand-100/65">The global minute is conceived as a shared live broadcast moment, not simply a recording of the stage programme.</p>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 px-6 py-9 sm:px-10 lg:px-14">
+            <div className="mb-7 max-w-3xl">
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">Creative concept · 15 minutes · Five movements</p>
+              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">A journey through Kenya.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-sand-100/70">The proposed creative treatment uses five connected movements to build one story. This is a concept for development, not a confirmed stage or broadcast schedule.</p>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+              {[
+                { number: '01', duration: '03 MIN', title: 'The Land of Wonders', text: 'The Great Migration, the Mara, wildlife and the extraordinary natural heritage of Kenya.' },
+                { number: '02', duration: '03 MIN', title: 'A Country of Many Worlds', text: 'Mountains, lakes, forests, deserts, coastlines, cities and places beyond the familiar.' },
+                { number: '03', duration: '03 MIN', title: 'The People Who Make Kenya', text: 'Communities, generations, heritage, music, dance, fashion, hospitality and everyday life.' },
+                { number: '04', duration: '03 MIN', title: 'The Hands That Build Tomorrow', text: 'Agriculture, food, craftsmanship, enterprise, technology, design and innovation.' },
+                { number: '05', duration: '03 MIN', title: 'The Spirit of Kenya', text: 'A unifying expression of Kenyan creativity, pride, movement and invitation to the world.' },
+              ].map((chapter) => (
+                <article key={chapter.number} className="flex flex-col border border-white/15 bg-white/[.035] p-5">
+                  <div className="flex items-center justify-between gap-2"><span className="font-serif text-3xl text-gold-300">{chapter.number}</span><span className="text-[10px] font-extrabold tracking-[.16em] text-sand-100/55">{chapter.duration}</span></div>
+                  <h4 className="mt-5 font-serif text-xl leading-snug text-sand-50">{chapter.title}</h4>
+                  <p className="mt-3 text-sm leading-relaxed text-sand-100/70">{chapter.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-6 border-t border-white/10 bg-[#0a100b] px-6 py-9 sm:px-10 md:grid-cols-[.8fr_1.2fr] md:items-center lg:px-14">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">Proposed closing movement · 01:00</p>
+              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya meets the world.</h3>
+            </div>
+            <p className="text-base leading-relaxed text-sand-100/75">The concept envisages a synchronised global invitation carried beyond the venue. Broadcast arrangements, production, timing and participating partners remain subject to confirmation.</p>
+          </div>
+          <div className="border-t border-gold-300/25 bg-[#d6b45f] px-6 py-5 text-center text-[#172116] sm:px-10">
+            <p className="text-xs font-extrabold uppercase tracking-[.2em]">AFRICA SPECTACLE</p>
+            <p className="mt-1 font-serif text-2xl sm:text-3xl">THE WORLD COMES TO WITNESS AFRICA.</p>
+          </div>
+        </section>
+
         <div className="mt-14">
-          <SectionHeading eyebrow="Published programme" title="Confirmed activities" text="Only activities formally published by the event team appear in this section." />
-          {programme.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : programme.error ? <EmptyPublicState title="Programme feed temporarily unavailable" text="The public programme could not be loaded. Please revisit this page later." /> : programme.data?.length ? (
+          <SectionHeading eyebrow="Official programme" title="Confirmed activities" text="Only activities formally published by the event team appear here. The day themes and creative concepts elsewhere on this page are not confirmed programme entries." />
+          {programme.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : programme.error ? <EmptyPublicState title="Programme information unavailable" text="Programme information is temporarily unavailable. Please try again later." /> : programme.data?.length ? (
             <div className="grid gap-4 md:grid-cols-2">{programme.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{item.activity_category}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.title}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p>{item.venue_name && <p className="mt-3 text-xs text-charcoal-500">{item.venue_name}</p>}</article>)}</div>
-          ) : <EmptyPublicState title="Published activities will appear here" text="The programme team is developing the schedule. Draft activities remain private until reviewed and approved for publication." />}
+          ) : <EmptyPublicState title="Published activities will appear here" text="The programme team is developing the schedule. Official programme announcements will be published here." />}
         </div>
         <div className="mt-14 flex flex-wrap gap-3"><Link to="/attend" className="rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300">Plan to attend <ArrowRight className="ml-2 inline h-4 w-4" /></Link><Link to="/partners" className="rounded-full border border-savannah-300 px-6 py-3 text-sm font-semibold text-savannah-900 hover:bg-savannah-50">Explore partnership</Link></div>
       </section>
@@ -140,24 +199,28 @@ export function GreatExperiencePage() {
 }
 
 const DESTINATIONS = [
-  { name: 'Maasai Mara', region: 'South-west Kenya', type: 'Wildlife & migration', detail: 'The Kenyan chapter of the Serengeti–Mara ecosystem and the flagship wildlife story of this inaugural experience.' },
-  { name: 'Amboseli', region: 'Kajiado County', type: 'Wildlife & landscapes', detail: 'Open plains, wetlands and iconic views towards Mount Kilimanjaro across the border.' },
-  { name: 'Tsavo', region: 'South-eastern Kenya', type: 'Wilderness', detail: 'A vast wilderness landscape connecting distinctive ecosystems, wildlife and volcanic terrain.' },
-  { name: 'Samburu', region: 'Northern Kenya', type: 'Wildlife & culture', detail: 'Arid-country landscapes, riverine habitats and distinctive northern Kenyan heritage.' },
-  { name: 'Lake Nakuru & the Rift Valley', region: 'Rift Valley', type: 'Lakes & escarpments', detail: 'A dramatic landscape of lakes, escarpments, wildlife habitats and highland scenery.' },
-  { name: 'Mount Kenya', region: 'Central Kenya', type: 'Mountain adventure', detail: 'High-altitude landscapes, forest ecosystems and one of Africa’s great mountain environments.' },
-  { name: 'Kenyan Coast', region: 'Indian Ocean', type: 'Coast & heritage', detail: 'Indian Ocean beaches, Swahili heritage, marine experiences and historic coastal towns.' },
-  { name: 'Nairobi', region: 'Capital region', type: 'City & culture', detail: 'A dynamic capital with urban culture, enterprise, national institutions and a remarkable wildlife setting.' },
+  { name: 'Maasai Mara', region: 'South-west Kenya', type: 'Wildlife & migration', detail: 'The Kenyan chapter of the Serengeti–Mara ecosystem and the flagship wildlife story of this inaugural experience.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg', alt: 'Wildebeest moving through the Maasai Mara migration landscape' },
+  { name: 'Amboseli', region: 'Kajiado County', type: 'Wildlife & landscapes', detail: 'Open plains, wetlands and iconic views towards Mount Kilimanjaro across the border.', image: 'https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=1800&q=85', alt: 'African elephant in a natural savannah habitat' },
+  { name: 'Tsavo', region: 'South-eastern Kenya', type: 'Wilderness', detail: 'A vast wilderness landscape connecting distinctive ecosystems, wildlife and volcanic terrain.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85', alt: 'Wide African wilderness landscape' },
+  { name: 'Samburu', region: 'Northern Kenya', type: 'Wildlife & culture', detail: 'Arid-country landscapes, riverine habitats and distinctive northern Kenyan heritage.', image: 'https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&w=1800&q=85', alt: 'African savannah at sunrise' },
+  { name: 'Lake Nakuru & the Rift Valley', region: 'Rift Valley', type: 'Lakes & escarpments', detail: 'A dramatic landscape of lakes, escarpments, wildlife habitats and highland scenery.', image: 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=1800&q=85', alt: 'Wide East African plains' },
+  { name: 'Mount Kenya', region: 'Central Kenya', type: 'Mountain adventure', detail: 'High-altitude landscapes, forest ecosystems and one of Africa’s great mountain environments.', image: 'https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1800&q=85', alt: 'Natural landscape in East Africa' },
+  { name: 'Kenyan Coast', region: 'Indian Ocean', type: 'Coast & heritage', detail: 'Indian Ocean beaches, Swahili heritage, marine experiences and historic coastal towns.', image: 'https://images.unsplash.com/photo-1691161510065-298039a5b51b?auto=format&fit=crop&w=1800&q=85', alt: 'Palm-lined Indian Ocean coastline' },
+  { name: 'Nairobi', region: 'Capital region', type: 'City & culture', detail: 'A dynamic capital with urban culture, enterprise, national institutions and a remarkable wildlife setting.', image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85', alt: 'Portrait celebrating African people and culture' },
 ];
 
 export function DiscoverKenyaPage() {
   return (
     <div>
-      <PageIntro eyebrow="Discover Kenya" title="Beyond the migration. A country waiting to be explored." lede="The Great Migration is the invitation. Kenya's extraordinary range of landscapes, wildlife, cities, heritage and coastal experiences makes the journey much bigger." />
+      <PageIntro eyebrow="Discover Kenya" title="The migration is the beginning. Explore Kenya beyond it." lede="From savannah and mountain to lake, city and coast, Kenya’s natural and cultural diversity gives the inaugural experience a wider national context." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="A country of many worlds" title="Explore the breadth of Kenya" text="These are editorial destination highlights, not a directory of approved tour operators or a confirmation of event-organised excursions. Check current access, conservation rules and travel conditions before visiting." />
+        <div className="mb-8 max-w-3xl rounded-xl border-l-4 border-[#a8751d] bg-[#f7f2e8] px-6 py-5 shadow-sm">
+          <p className="mb-2 text-xs font-extrabold uppercase tracking-[.18em] text-[#81550f]">Kenya · Destination highlights</p>
+          <h2 className="font-serif text-3xl font-semibold leading-tight text-[#182016] sm:text-4xl">Explore the breadth of <span className="text-[#81550f]">Kenya</span></h2>
+          <p className="mt-3 text-base leading-relaxed text-[#45483e]">These are editorial destination highlights, not a directory of approved tour operators or a confirmation of event-organised excursions. Check current access, conservation rules and travel conditions before visiting.</p>
+        </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {DESTINATIONS.map((destination, index) => <article key={destination.name} className="group rounded-2xl border border-savannah-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div className="mb-5 flex h-28 items-end overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_70%_20%,rgba(225,184,101,.8),transparent_45%),linear-gradient(145deg,#45583c,#17281d)] p-4"><span className="text-[10px] font-semibold uppercase tracking-[.24em] text-white/80">Kenya · 0{index + 1}</span></div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-earth-600">{destination.type}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{destination.name}</h3><p className="mt-1 text-xs text-charcoal-500">{destination.region}</p><p className="mt-3 text-sm leading-relaxed text-charcoal-600">{destination.detail}</p></article>)}
+          {DESTINATIONS.map((destination, index) => <article key={destination.name} className="group overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div className="relative h-40 overflow-hidden bg-savannah-900"><img src={destination.image} alt={destination.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"/><span className="absolute bottom-3 left-4 text-[11px] font-semibold uppercase tracking-[.18em] text-white">Kenya · 0{index + 1}</span></div><div className="px-5 pb-6 pt-5"><p className="text-xs font-semibold uppercase tracking-[.18em] text-earth-600">{destination.type}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{destination.name}</h3><p className="mt-1 text-sm text-charcoal-500">{destination.region}</p><p className="mt-3 text-base leading-relaxed text-charcoal-600">{destination.detail}</p></div></article>)}
         </div>
         <div className="mt-12 rounded-2xl bg-savannah-950 p-8 text-sand-50 sm:p-10"><h2 className="font-serif text-2xl sm:text-3xl">A connected journey across Kenya</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-100/75">Future releases will connect destination profiles to verified visitor information, approved operators, accommodation and transport. Listings will not appear as endorsed until verification and publication checks are complete.</p></div>
       </section>
@@ -184,9 +247,9 @@ export function CultureFoodPage() {
     <div>
       <PageIntro eyebrow="Culture & Food" title="The people are the heart of the experience." lede="Kenya is not one story or one tradition. This platform celebrates the country’s many communities, cultural expressions, regional cuisines and contemporary creativity with respect and context." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeading title="A living celebration of culture" text="The event will create space for communities and creators to present their own work, tell their own stories and participate on fair, transparent terms." />
+        <SectionHeading title="A living celebration of culture" text="AFRICA SPECTACLE intends to create space for communities and creators to present their work and tell their own stories. Participation will depend on confirmed arrangements and transparent terms." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{categories.map((category) => <PillarCard key={category.title} {...category} />)}</div>
-        <div className="mt-14"><SectionHeading eyebrow="Verified participants" title="Cultural exhibitors" text="Only exhibitors whose details have been reviewed and verified are listed here." />{exhibitors.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : exhibitors.error ? <EmptyPublicState title="Exhibitor directory unavailable" text="The public directory could not be loaded. Please try again later." /> : exhibitors.data?.length ? <div className="grid gap-4 md:grid-cols-2">{exhibitors.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{item.cultural_category}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.exhibitor_name}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p></article>)}</div> : <EmptyPublicState title="Exhibitor applications are being prepared" text="No cultural exhibitors have completed public verification yet. We will publish participants only after they have confirmed their details and participation." />}</div>
+        <div className="mt-14"><SectionHeading eyebrow="Verified cultural profiles" title="Cultural contributors" text="Verification of a profile does not itself confirm a place in the event programme. Any exhibitor or performance participation will be announced separately after written confirmation." />{exhibitors.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : exhibitors.error ? <EmptyPublicState title="Exhibitor directory unavailable" text="The public directory could not be loaded. Please try again later." /> : exhibitors.data?.length ? <div className="grid gap-4 md:grid-cols-2">{exhibitors.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">Verified profile · {item.cultural_category}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.exhibitor_name}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p></article>)}</div> : <EmptyPublicState title="Exhibitor applications are being prepared" text="No cultural exhibitors have completed public verification yet. We will publish participants only after they have confirmed their details and participation." />}</div>
       </section>
     </div>
   );
@@ -209,11 +272,11 @@ export function BusinessOpportunitiesPage() {
   ];
   return (
     <div>
-      <PageIntro eyebrow="Business & Opportunities" title="Show the world what Kenya can build." lede="The Great Kenya Experience connects the migration story to the people and enterprises building Kenya’s economy — from farms and food systems to manufacturing, technology, logistics, tourism and investment." />
+      <PageIntro eyebrow="Business & Opportunities" title="The people and enterprises shaping Kenya’s future." lede="The Kenya chapter connects the Great Migration story with the people and enterprises working across agriculture, food systems, manufacturing, technology, logistics and tourism." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeading title="Opportunity across the economy" text="This is an invitation to discover, connect and build. It is not a promise of investment returns, a government investment offer or an endorsement of any listed business." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{areas.map((area) => <PillarCard key={area.title} {...area} />)}</div>
-        <div className="mt-14"><SectionHeading eyebrow="Verified organisations" title="Participating organisations" />{organisations.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : organisations.error ? <EmptyPublicState title="Directory unavailable" text="Verified organisation records could not be loaded." /> : organisations.data?.length ? <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{organisations.data.map((org) => <article key={org.id} className="rounded-xl border border-savannah-200 bg-white p-5"><div className="flex items-center gap-2 text-xs text-savannah-700"><ShieldCheck className="h-4 w-4" />Verified organisation</div><h3 className="mt-3 font-serif text-lg text-savannah-950">{org.trading_name || org.legal_name}</h3><p className="mt-1 text-xs uppercase tracking-wider text-earth-600">{org.organisation_type}</p><p className="mt-3 text-sm text-charcoal-600">{org.description}</p>{org.website && <a href={org.website} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-semibold text-savannah-700 hover:text-gold-700">Organisation website <ArrowRight className="ml-1 h-3 w-3" /></a>}</article>)}</div> : <EmptyPublicState title="Verified directory is being built" text="Organisations are not listed publicly until their identity and details are verified. No participating business or investment partner is being represented as confirmed at this stage." />}</div>
+        <div className="mt-14"><SectionHeading eyebrow="Verified public profiles" title="Organisations & enterprises" text="A verified public profile is not proof of an event booking, sponsorship, partnership or endorsement." />{organisations.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : organisations.error ? <EmptyPublicState title="Directory unavailable" text="Verified organisation records could not be loaded." /> : organisations.data?.length ? <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{organisations.data.map((org) => <article key={org.id} className="rounded-xl border border-savannah-200 bg-white p-5"><div className="flex items-center gap-2 text-xs text-savannah-700"><ShieldCheck className="h-4 w-4" />Verified organisation</div><h3 className="mt-3 font-serif text-lg text-savannah-950">{org.trading_name || org.legal_name}</h3><p className="mt-1 text-xs uppercase tracking-wider text-earth-600">{org.organisation_type}</p><p className="mt-3 text-sm text-charcoal-600">{org.description}</p>{org.website && <a href={org.website} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-semibold text-savannah-700 hover:text-gold-700">Organisation website <ArrowRight className="ml-1 h-3 w-3" /></a>}</article>)}</div> : <EmptyPublicState title="Verified organisation directory" text="Only organisations whose identity and participation have been verified are displayed." />}</div>
       </section>
     </div>
   );
@@ -228,25 +291,18 @@ export function AttendPage() {
       return (data ?? []) as Row[];
     },
   });
-  const registrationTypes = useQuery({
-    queryKey: ['active-registration-types'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('registration_types').select('id,code,name,description,fee_amount,currency,capacity').eq('active', true).order('name');
-      if (error) throw error;
-      return (data ?? []) as Row[];
-    },
-  });
   return (
     <div>
-      <PageIntro eyebrow="Attend · Inaugural 2027" title="Be part of the experience." lede="Whether you are joining from Kenya or travelling from another part of the world, this is where you will find participation information for the Great Kenya Experience." />
+      <PageIntro eyebrow="Attend · July 2027" title="Attend THE GRAND SPECTACLE." lede="Plan your visit to the principal public day of THE KENYA EXPERIENCE: Saturday, 24 July 2027." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <StatusNote><strong>Expressions of interest are open.</strong> Visitors, partners, sponsors, media organisations and institutions can submit an application now. Event dates and ticketing remain subject to approval. This form does not issue tickets, create bookings or grant protected-area access. No payment is collected and no external email is sent.</StatusNote>
-        <div className="mt-6 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><h2 className="font-serif text-2xl">Choose how you want to participate.</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-100/75">One gateway connects visitors, tourism partners, sponsors, media and institutions with the AFRICA SPECTACLE team.</p></div><Link to="/participate" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 sm:mt-0">Register interest <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="rounded-xl border border-savannah-200 bg-white px-5 py-4 text-base leading-relaxed text-charcoal-700">The three-day occasion opens on Friday, 23 July, centres on the public experience on Saturday, 24 July, and continues with selected legacy engagements on Sunday, 25 July 2027.</div>
+        <div className="mt-6 rounded-2xl border border-gold-300 bg-gold-50 p-7"><p className="text-xs font-semibold uppercase tracking-[.2em] text-earth-700">Saturday · 24 July 2027</p><h2 className="mt-2 font-serif text-2xl text-savannah-950">Join THE GRAND SPECTACLE</h2><p className="mt-2 text-sm text-charcoal-700">A public experience centred on the Great Migration and extending to Kenya’s landscapes, people, cultures, food, creativity and enterprise.</p><Link to="/book" className="mt-5 inline-flex rounded-full bg-savannah-950 px-6 py-3 text-sm font-semibold text-white hover:bg-savannah-800">Register your interest <ArrowRight className="ml-2 h-4 w-4"/></Link></div>
+        <div className="mt-6 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><h2 className="font-serif text-2xl">Represent an organisation?</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-100/75">Partnership, sponsorship, media and institutional enquiries have a separate submission pathway.</p></div><Link to="/participate" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 sm:mt-0">Organisation enquiries <ArrowRight className="h-4 w-4" /></Link></div>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-2xl border border-savannah-200 bg-white p-7"><Users className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Who can participate?</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">The participation model is designed to include Kenyan families, schools, youth, volunteers, communities, cultural creators, businesses, tourism partners, diaspora and international visitors.</p>{categories.isLoading ? <p className="mt-4 text-xs text-charcoal-500">Loading participation categories…</p> : categories.data?.length ? <ul className="mt-5 space-y-3">{categories.data.map((item) => <li key={item.id}><h3 className="font-semibold text-savannah-900">{item.name}</h3>{item.description && <p className="text-sm text-charcoal-600">{item.description}</p>}</li>)}</ul> : <p className="mt-4 text-sm text-charcoal-500">Participation categories will be published as the event framework is approved.</p>}</article>
+          <article className="rounded-2xl border border-savannah-200 bg-white p-7"><Users className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Who can participate?</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">THE GRAND SPECTACLE welcomes Kenyan families, schools, young people, communities, cultural creators, businesses, tourism partners, the diaspora and international visitors.</p>{categories.isLoading ? <p className="mt-4 text-xs text-charcoal-500">Loading participation categories…</p> : categories.data?.length ? <ul className="mt-5 space-y-3">{categories.data.map((item) => <li key={item.id}><h3 className="font-semibold text-savannah-900">{item.name}</h3>{item.description && <p className="text-sm text-charcoal-600">{item.description}</p>}</li>)}</ul> : <p className="mt-4 text-sm text-charcoal-500">Participation categories will appear here when available.</p>}</article>
           <article className="rounded-2xl border border-savannah-200 bg-white p-7"><ShieldCheck className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Safe and responsible access</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">An event registration or digital attendance pass does not grant permission to enter a national park, reserve or conservancy. Wildlife-area entry remains subject to the relevant authorities, separate permits, fees, rules and capacity controls.</p><p className="mt-4 text-sm leading-relaxed text-charcoal-600">The platform will distinguish event participation from protected-area access and any separately booked travel services.</p></article>
         </div>
-        <div className="mt-12"><SectionHeading eyebrow="Registration options" title="Packages and fees" />{registrationTypes.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : registrationTypes.error ? <EmptyPublicState title="Registration information unavailable" text="We could not load current registration options." /> : registrationTypes.data?.length ? <div className="grid gap-4 md:grid-cols-2">{registrationTypes.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><h3 className="font-serif text-xl text-savannah-950">{item.name}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p><p className="mt-4 text-sm font-semibold text-savannah-800">{item.currency} {item.fee_amount}</p></article>)}</div> : <EmptyPublicState title="Packages will be announced after dates are approved" text="No registration package is currently active. Fees, capacity, payment methods and refund terms will be published together before registration opens." />}</div>
+
       </section>
     </div>
   );
@@ -271,12 +327,12 @@ export function TravelStayPage() {
   });
   return (
     <div>
-      <PageIntro eyebrow="Travel & Stay" title="Make the journey part of the experience." lede="Travel information will connect visitors with accommodation, transport and tour services whose details have been checked before publication." />
+      <PageIntro eyebrow="Travel & Stay" title="Plan your journey to Kenya." lede="Use this page for event-related travel information and, as verified providers are approved, accommodation and transport listings. Event attendance and protected-area access are separate arrangements." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <StatusNote>Only approved listings are shown. The absence of a listing does not mean that a service does not exist; it means that no provider is currently approved for public display through this platform.</StatusNote>
+        <StatusNote>Only listings approved for publication through this platform are shown. Platform listing approval is not a government licence, regulatory accreditation, guarantee of service or confirmation of an event contract. Independently check current operator credentials, licences, availability, prices and terms with the provider and relevant authorities. The absence of a listing does not mean that a service does not exist.</StatusNote>
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          <div><SectionHeading eyebrow="Places to stay" title="Accommodation" text="Hotels, lodges, camps and other accommodation options will appear here after verification." />{accommodation.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : accommodation.error ? <EmptyPublicState title="Accommodation directory unavailable" text="Please revisit this section later." /> : accommodation.data?.length ? <div className="space-y-3">{accommodation.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><div className="flex items-center gap-2 text-xs text-savannah-700"><BedDouble className="h-4 w-4" />{item.accommodation_type}</div><h3 className="mt-2 font-serif text-lg text-savannah-950">{item.property_name}</h3><p className="mt-1 text-sm text-charcoal-600">{item.town || 'Kenya'}{item.capacity ? ` · Capacity ${item.capacity}` : ''}</p>{item.indicative_price != null && <p className="mt-2 text-xs text-charcoal-500">Indicative price: {item.currency} {item.indicative_price}</p>}</article>)}</div> : <EmptyPublicState title="Approved accommodation listings are being prepared" text="No accommodation providers currently meet the public approval requirements. Verified listings will be added as the directory is completed." />}</div>
-          <div><SectionHeading eyebrow="Getting around" title="Transport & transfers" text="Transport services will be listed with their service areas, capacity and confirmed operating information." />{transport.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : transport.error ? <EmptyPublicState title="Transport directory unavailable" text="Please revisit this section later." /> : transport.data?.length ? <div className="space-y-3">{transport.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><div className="flex items-center gap-2 text-xs text-savannah-700"><CarFront className="h-4 w-4" />{item.transport_type}</div><p className="mt-2 text-sm text-charcoal-700">{item.service_area || 'Service area to be confirmed'}{item.passenger_capacity ? ` · Capacity ${item.passenger_capacity}` : ''}</p>{item.indicative_price != null && <p className="mt-2 text-xs text-charcoal-500">Indicative price: {item.currency} {item.indicative_price}</p>}</article>)}</div> : <EmptyPublicState title="Approved transport listings are being prepared" text="Transport operators will appear only after verification and approval." />}</div>
+          <div><SectionHeading eyebrow="Places to stay" title="Accommodation" text="Accommodation options appear here only after platform listing approval. Check each property's current registration, availability, prices and terms directly." />{accommodation.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : accommodation.error ? <EmptyPublicState title="Accommodation directory unavailable" text="Please revisit this section later." /> : accommodation.data?.length ? <div className="space-y-3">{accommodation.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><div className="flex items-center gap-2 text-xs text-savannah-700"><BedDouble className="h-4 w-4" />{item.accommodation_type}</div><h3 className="mt-2 font-serif text-lg text-savannah-950">{item.property_name}</h3><p className="mt-1 text-sm text-charcoal-600">{item.town || 'Kenya'}{item.capacity ? ` · Capacity ${item.capacity}` : ''}</p>{item.indicative_price != null && <p className="mt-2 text-xs text-charcoal-500">Indicative price: {item.currency} {item.indicative_price}</p>}</article>)}</div> : <EmptyPublicState title="Verified accommodation listings" text="No verified accommodation listings are currently available in this directory." />}</div>
+          <div><SectionHeading eyebrow="Getting around" title="Transport & transfers" text="Transport listings are shown only after platform review. Confirm current operator licensing, insurance, service areas, capacity, availability and terms directly before travel." />{transport.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : transport.error ? <EmptyPublicState title="Transport directory unavailable" text="Please revisit this section later." /> : transport.data?.length ? <div className="space-y-3">{transport.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><div className="flex items-center gap-2 text-xs text-savannah-700"><CarFront className="h-4 w-4" />{item.transport_type}</div><p className="mt-2 text-sm text-charcoal-700">{item.service_area || 'Service area to be confirmed'}{item.passenger_capacity ? ` · Capacity ${item.passenger_capacity}` : ''}</p>{item.indicative_price != null && <p className="mt-2 text-xs text-charcoal-500">Indicative price: {item.currency} {item.indicative_price}</p>}</article>)}</div> : <EmptyPublicState title="Approved transport listings are being prepared" text="Only verified transport operators are displayed." />}</div>
         </div>
         <div className="mt-12 rounded-2xl bg-savannah-950 p-8 text-sand-50"><div className="flex items-start gap-4"><Plane className="mt-1 h-6 w-6 shrink-0 text-gold-300" /><div><h2 className="font-serif text-2xl">International visitor information</h2><p className="mt-3 text-sm leading-relaxed text-sand-100/75">Before travel, visitors should check current entry requirements, health guidance, insurance, local transport conditions and protected-area rules through the relevant official authorities and service providers.</p></div></div></div>
       </section>
@@ -288,7 +344,7 @@ export function MediaUpdatesPage() {
   const announcements = useQuery({
     queryKey: ['published-announcements'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('announcements').select('id,title,body,audience,publish_at').eq('publication_status', 'published').order('publish_at', { ascending: false }).limit(20);
+      const { data, error } = await supabase.from('announcements').select('id,title,body,audience,publish_at').eq('publication_status', 'published').or('publish_at.is.null,publish_at.lte.' + new Date().toISOString()).or('expires_at.is.null,expires_at.gt.' + new Date().toISOString()).order('publish_at', { ascending: false }).limit(20);
       if (error) throw error;
       return (data ?? []) as Row[];
     },
@@ -303,25 +359,14 @@ export function MediaUpdatesPage() {
   });
   return (
     <div>
-      <PageIntro eyebrow="Media & Updates" title="The story of Kenya, told with evidence and imagination." lede="The media centre will bring together official announcements, campaign stories, press resources, photography and film — with clear publication status and usage rights." />
+      <PageIntro eyebrow="Media Centre" title="Official information and approved media." lede="Announcements, press information, photography and film will be published here when cleared for release, with source credits and usage terms." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-5 md:grid-cols-2"><PillarCard icon={Newspaper} title="News & announcements" body="Official event information, programme releases, public notices and campaign updates." /><PillarCard icon={Camera} title="Photography & film" body="Approved media assets with captions, creator attribution, rights status and permitted usage." /></div>
         <section className="mt-12 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[.25em] text-gold-300">Global broadcast concept</p>
-          <h2 className="mt-3 max-w-3xl font-serif text-3xl">One flagship story. Continuous coverage. A global audience.</h2>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/80">The adopted broadcast model combines a 30-minute global flagship programme with continuous live coverage and short-form storytelling across the three event days. Distribution will depend on production readiness, rights clearance, platform requirements and agreements with broadcasters and media partners.</p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ['00–03', 'The Great Migration'],
-              ['03–08', 'The Mara and shared ecosystem'],
-              ['08–13', 'Kenya’s people and culture'],
-              ['13–18', 'Food, agriculture and enterprise'],
-              ['18–23', 'Destinations and landscapes'],
-              ['23–27', 'African celebration'],
-              ['27–30', 'The invitation to experience Africa'],
-            ].map(([time, label]) => <div key={time} className="rounded-xl border border-white/15 bg-white/5 p-4"><p className="text-xs font-semibold tracking-wider text-gold-300">{time} MIN</p><p className="mt-2 text-sm text-sand-50">{label}</p></div>)}
-          </div>
-          <p className="mt-6 text-xs leading-relaxed text-sand-100/60">No broadcaster, streaming partner, filming permit or distribution agreement is represented as confirmed at this stage.</p>
+          <p className="text-sm font-semibold uppercase tracking-[.2em] text-gold-300">For journalists and storytellers</p>
+          <h2 className="mt-3 max-w-3xl font-serif text-3xl">Reliable information. Authentic African stories.</h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-sand-100/85">This section is reserved for official announcements, approved campaign imagery, event information and editorial stories. Each published asset will include relevant creator credits and usage information.</p>
+          <Link to="/contact" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-gold-300 pb-2 text-sm font-bold uppercase tracking-wider text-gold-200">Contact the media team <ArrowRight className="h-4 w-4" /></Link>
         </section>
         <div className="mt-14"><SectionHeading eyebrow="Official updates" title="Latest announcements" />{announcements.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : announcements.error ? <EmptyPublicState title="Announcements unavailable" text="The newsroom feed could not be loaded." /> : announcements.data?.length ? <div className="space-y-4">{announcements.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-6"><p className="text-xs uppercase tracking-wider text-earth-600">{item.audience}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-charcoal-600">{item.body}</p>{item.publish_at && <p className="mt-4 text-xs text-charcoal-400">{new Date(item.publish_at).toLocaleDateString()}</p>}</article>)}</div> : <EmptyPublicState title="Official announcements will appear here" text="There are no public announcements at this time. Draft notices are not visible to visitors." />}</div>
         <div className="mt-14"><SectionHeading eyebrow="Cleared media" title="Campaign media library" />{media.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : media.error ? <EmptyPublicState title="Media library unavailable" text="The media library could not be loaded." /> : media.data?.length ? <div className="grid gap-4 md:grid-cols-3">{media.data.map((asset) => <article key={asset.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{asset.asset_type}</p><h3 className="mt-2 font-serif text-lg text-savannah-950">{asset.title || 'Campaign asset'}</h3><p className="mt-2 text-sm text-charcoal-600">{asset.description}</p></article>)}</div> : <EmptyPublicState title="Media library is being prepared" text="No media assets have been cleared for public release yet. Images and video will be published only when their ownership, licences and usage permissions have been documented." />}</div>
@@ -345,14 +390,18 @@ export function PartnersPage() {
     { icon: Sprout, title: 'County & community partners', body: 'Local participation, cultural representation, enterprise development and place-based experiences.' },
     { icon: Camera, title: 'Media & creative partners', body: 'Broadcast, storytelling, production, photography, journalism and creative collaboration.' },
   ];
+
   return (
     <div>
-      <PageIntro eyebrow="Partners & Sponsors" title="Build a remarkable experience together." lede="AFRICA SPECTACLE is designed as an independent platform for collaboration across conservation, tourism, culture, enterprise, communities, media and investment." />
+      <PageIntro eyebrow="Partners & Sponsors" title="Partnership begins with a clear purpose." lede="AFRICA SPECTACLE is an independent platform seeking purposeful collaboration across conservation, tourism, culture, enterprise, communities and media." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <SectionHeading title="Partnership pathways" text="Partnership conversations will be governed by clear scopes, written agreements, due diligence and transparent recognition. No organisation is presented as a sponsor or official partner until an agreement is confirmed and approved for publication." />
+        <SectionHeading title="Partnership pathways" text="Partnership conversations will be governed by clear scopes, written agreements, due diligence and transparent recognition. No organisation is presented as a sponsor or official partner until an agreement is confirmed and approved for publication. A verified organisation profile alone does not establish a partnership." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{opportunities.map((item) => <PillarCard key={item.title} {...item} />)}</div>
-        <div className="mt-14"><SectionHeading eyebrow="Publicly verified organisations" title="Organisations in the ecosystem" />{organisations.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : organisations.error ? <EmptyPublicState title="Partner directory unavailable" text="The public organisation directory could not be loaded." /> : organisations.data?.length ? <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{organisations.data.map((org) => <article key={org.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs text-savannah-700">Verified organisation · {org.organisation_type}</p><h3 className="mt-2 font-serif text-lg text-savannah-950">{org.trading_name || org.legal_name}</h3><p className="mt-2 text-sm text-charcoal-600">{org.description}</p>{org.website && <a href={org.website} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-semibold text-savannah-700">Visit website <ArrowRight className="ml-1 h-3 w-3" /></a>}</article>)}</div> : <EmptyPublicState title="No partners have been confirmed for public display" text="This directory will show organisations only after verification and confirmation of their participation. No sponsor logos or endorsements are implied." />}</div>
-        <div className="mt-14 rounded-2xl bg-savannah-950 p-8 text-sand-50 sm:p-10"><div className="flex items-start gap-4"><Handshake className="mt-1 h-7 w-7 shrink-0 text-gold-300" /><div><h2 className="font-serif text-2xl">Partner with the experience</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-100/75">A structured partnership and sponsorship prospectus, eligibility process and contact channel will be published after governance and commercial terms are approved.</p></div></div></div>
+        <div className="mt-14">
+          <SectionHeading eyebrow="Verified directory" title="Organisations with public profiles" text="This directory is not a list of confirmed event partners or sponsors. Organisations appear only after profile verification and public-listing approval; partnership status is announced separately after a signed agreement and publication approval." />
+          {organisations.isLoading ? <div className="h-24 animate-pulse rounded-xl bg-savannah-100" /> : organisations.error ? <EmptyPublicState title="Partner directory unavailable" text="The public organisation directory could not be loaded." /> : organisations.data?.length ? <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{organisations.data.map((org) => <article key={org.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs text-savannah-700">Verified public profile · {org.organisation_type}</p><h3 className="mt-2 font-serif text-lg text-savannah-950">{org.trading_name || org.legal_name}</h3><p className="mt-2 text-sm text-charcoal-600">{org.description}</p>{org.website && <a href={org.website} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-xs font-semibold text-savannah-700">Visit website <ArrowRight className="ml-1 h-3 w-3" /></a>}</article>)}</div> : <EmptyPublicState title="No partners have been confirmed for public display" text="This directory will show organisations only after verification and confirmation of their participation. No sponsor logos or endorsements are implied." />}
+        </div>
+        <div className="mt-14 rounded-2xl bg-savannah-950 p-8 text-sand-50 sm:p-10"><div className="flex items-start gap-4"><Handshake className="mt-1 h-7 w-7 shrink-0 text-gold-300" /><div><h2 className="font-serif text-2xl">Partner with the experience</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-100/75">Organisations interested in contributing to AFRICA SPECTACLE can submit a partnership enquiry. Each proposal is assessed for alignment, capacity and mutual value.</p><Link to="/participate" className="mt-5 inline-flex items-center gap-2 border-b border-gold-300 pb-1 text-xs font-bold uppercase tracking-wider text-gold-200">Submit a partnership enquiry <ArrowRight className="h-3 w-3"/></Link></div></div></div>
       </section>
     </div>
   );

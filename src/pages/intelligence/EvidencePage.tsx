@@ -1,13 +1,11 @@
-import { BookOpen, ExternalLink, FlaskConical, History, CircleHelp } from 'lucide-react';
+import { BookOpen, ExternalLink, CircleHelp } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { LoadingState, ErrorState, EmptyState } from '../../components/common/States';
 import { useEvidence } from '../../hooks/useIntelligence';
 import type { EvidenceRecord } from '../../services/intelligence/intelligence';
 
 const STATUS_META: Record<EvidenceRecord['status'], { icon: typeof BookOpen; cls: string; label: string }> = {
-  published: { icon: BookOpen, cls: 'bg-savannah-50 border-savannah-200 text-savannah-700', label: 'Published' },
-  developing: { icon: FlaskConical, cls: 'bg-gold-50 border-gold-300 text-gold-700', label: 'Developing research' },
-  historical: { icon: History, cls: 'bg-earth-50 border-earth-300 text-earth-700', label: 'Historical record' },
+  'source-supported': { icon: BookOpen, cls: 'bg-savannah-50 border-savannah-200 text-savannah-700', label: 'Source-supported' },
 };
 
 export function EvidencePage() {
@@ -29,12 +27,12 @@ export function EvidencePage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No evidence records published yet"
-            description="Evidence records are being catalogued and will appear here with full attribution."
+            description="No evidence records are currently available for public viewing. Published records will include source details and attribution."
           />
         ) : (
           <div className="space-y-5">
             {data.map((ev) => {
-              const meta = STATUS_META[ev.status] ?? STATUS_META.published;
+              const meta = STATUS_META[ev.status] ?? STATUS_META['source-supported'];
               const Icon = meta.icon;
               return (
                 <article

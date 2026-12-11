@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('primary public visitor journeys have canonical route entries', async () => {
+  const routes = await read('src/AppRoutes.tsx');
+  for (const path of [
+    '/', '/discover', '/experience', '/calendar', '/attend', '/book',
+    '/culture', '/business', '/travel', '/media', '/partners',
+  ]) {
+    assert.ok(routes.includes(`path="${path}"`), `Missing route: ${path}`);
+  }
+});
+
+test('legacy explorer URL redirects to the single canonical migration route', async () => {
+  const routes = await read('src/AppRoutes.tsx');
+  assert.match(routes, /path="\/explore"\s+element={<Navigate to="\/migration" replace \/>}/);
+  assert.match(routes, /path="\/migration"\s+element={<ExplorePage \/>}/);
+});
+
+test('the annual migration phase timeline has one detailed page owner', async () => {
+  const explorer = await read('src/pages/ExplorePage.tsx');
+  const cycle = await read('src/pages/intelligence/CyclePage.tsx');
+  assert.doesNotMatch(explorer, /MIGRATION_PHASES\.map/);
+  assert.match(explorer, /to="\/intelligence\/cycle"/);
+  assert.match(cycle, /MIGRATION_PHASES\.map/);
+});
+
+test('primary navigation does not repeat founding story or contact menu entries', async () => {
+  const navigation = await read('src/components/navigation/Navigation.tsx');
+  assert.equal((navigation.match(/label: 'Founding Story'/g) ?? []).length, 0);
+  assert.equal((navigation.match(/label: 'Our Founding Story'/g) ?? []).length, 1);
+  assert.equal((navigation.match(/label: 'Contact'/g) ?? []).length, 1);
+});
+
+test('unreferenced placeholder and unmounted welcome components are retired', async () => {
+  for (const path of [
+    'src/pages/PlaceholderPage.tsx',
+    'src/components/common/SiteWelcome.tsx',
+    'src/components/common/FireworksReveal.tsx',
+    'src/components/common/RequireAuth.tsx',
+  ]) {
+    await assert.rejects(access(new URL(`../${path}`, import.meta.url)));
+  }
+});
+
+test('homepage and visual stories share one canonical source for repeated story media', async () => {
+  const [home, visualStories, shared] = await Promise.all([
+    read('src/pages/HomePage.tsx'),
+    read('src/pages/VisualStoriesPage.tsx'),
+    read('src/data/visual-stories.ts'),
+  ]);
+  for (const key of ['maraRiver', 'victoriaFalls', 'elephant', 'sunrise', 'dianiCoast']) {
+    assert.ok(home.includes(`SHARED_VISUAL_STORIES.${key}`), `Homepage is missing shared story ${key}`);
+    assert.ok(visualStories.includes(`SHARED_VISUAL_STORIES.${key}`), `Visual Stories is missing shared story ${key}`);
+  }
+  for (const imageId of ['Maasai_Mara_Wildebeest_Migrations.jpg', 'Victoria_Falls_Image.jpg', 'photo-1745526180300', 'photo-1756475471671', 'photo-1691161510065']) {
+    assert.ok(shared.includes(imageId), `Canonical story media is missing ${imageId}`);
+    assert.ok(!home.includes(imageId), `Homepage duplicates shared media ${imageId}`);
+    assert.ok(!visualStories.includes(imageId), `Visual Stories duplicates shared media ${imageId}`);
+  }
+});
+
+test('Kenya Experience and calendar share one proposed day framework', async () => {
+  const [data, experience, calendar] = await Promise.all([
+    read('src/data/kenya-experience.ts'),
+    read('src/pages/ExperiencePages.tsx'),
+    read('src/pages/EventCalendarPage.tsx'),
+  ]);
+  assert.match(experience, /KENYA_EXPERIENCE_DAYS\.map/);
+  assert.match(calendar, /KENYA_EXPERIENCE_DAYS\.map/);
+  assert.doesNotMatch(experience, /const DAYS = \[/);
+  assert.doesNotMatch(calendar, /const EVENT_DAYS = \[/);
+  for (const date of ['Friday · 23 July 2027', 'Saturday · 24 July 2027', 'Sunday · 25 July 2027']) {
+    assert.ok(data.includes(date));
+  }
+});

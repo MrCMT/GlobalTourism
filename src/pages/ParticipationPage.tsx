@@ -2,6 +2,7 @@ import { FormEvent, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
+import { COUNTRY_CALLING_CODES } from '../data/country-calling-codes';
 
 type ApplicationType = 'visitor' | 'partner' | 'sponsor' | 'media' | 'institution';
 
@@ -40,7 +41,7 @@ const EMPTY_FORM: FormState = {
 };
 
 const PATHWAYS: { value: ApplicationType; label: string; description: string }[] = [
-  { value: 'visitor', label: 'Visitor', description: 'Individuals, families, schools, groups and international visitors.' },
+  { value: 'visitor', label: 'Visitor enquiry', description: 'General questions and group participation enquiries. For a Saturday attendance request, use the Attend page.' },
   { value: 'partner', label: 'Partner', description: 'Tourism operators, accommodation, transport, conservation and service providers.' },
   { value: 'sponsor', label: 'Sponsor', description: 'Companies, brands, foundations and prospective commercial supporters.' },
   { value: 'media', label: 'Media', description: 'Broadcasters, journalists, production teams, photographers and creators.' },
@@ -55,13 +56,6 @@ const CATEGORIES: Record<ApplicationType, string[]> = {
   institution: ['National government', 'County government', 'School', 'University / college', 'Association', 'Conservation organisation', 'Community organisation', 'Other'],
 };
 
-const COUNTRIES = [
-  ['KE', 'Kenya'], ['TZ', 'Tanzania'], ['UG', 'Uganda'], ['RW', 'Rwanda'], ['ET', 'Ethiopia'],
-  ['ZA', 'South Africa'], ['NG', 'Nigeria'], ['GH', 'Ghana'], ['GB', 'United Kingdom'],
-  ['US', 'United States'], ['FR', 'France'], ['DE', 'Germany'], ['NL', 'Netherlands'],
-  ['CN', 'China'], ['IN', 'India'], ['AU', 'Australia'], ['CA', 'Canada'], ['OTHER', 'Other'],
-];
-
 const COUNTIES = [
   'Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado',
   'Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia',
@@ -75,6 +69,10 @@ export function ParticipationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+
+  const selectedCountry = COUNTRY_CALLING_CODES.find((item) => item.iso2 === form.country_code) ?? COUNTRY_CALLING_CODES.find((item) => item.iso2 === 'KE')!;
+  const localPhoneDigits = form.phone.replace(/\D/g, '').replace(/^0+/, '');
+  const phoneE164 = localPhoneDigits ? selectedCountry.dialCode + localPhoneDigits : '';
 
   const pathway = useMemo(
     () => PATHWAYS.find((item) => item.value === form.application_type)!,
@@ -114,7 +112,7 @@ export function ParticipationPage() {
     setSubmitting(true);
     try {
       const { data, error } = await supabase.functions.invoke('public-interest-intake', {
-        body: form,
+        body: { ...form, phone: phoneE164 || null, calling_code: selectedCountry.dialCode },
       });
       if (error) throw error;
       if (!data?.accepted || !data?.reference) {
@@ -147,9 +145,9 @@ export function ParticipationPage() {
         <div className="mx-auto max-w-4xl">
           <Link to="/attend" className="inline-flex items-center gap-2 text-sm text-sand-200 hover:text-gold-200"><ArrowLeft className="h-4 w-4" /> Participation information</Link>
           <p className="mt-8 text-xs font-semibold uppercase tracking-[.3em] text-gold-300">AFRICA SPECTACLE · INAUGURAL 2027</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Join the experience.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Register your interest as a visitor, partner, sponsor, media organisation or institution. Our team will review your submission and follow up through the contact details you provide.</p>
-          <p className="mt-5 text-sm text-gold-100">Nairobi flagship festival · Authorised Mara experiences · County participation · Global broadcast</p>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Make a contribution to AFRICA SPECTACLE.</h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Use this form for general visitor enquiries and proposals from partners, sponsors, media organisations and institutions. For a Saturday attendance request, use the dedicated Attend page.</p>
+          <p className="mt-5 text-sm text-gold-100">An independent platform founded in Africa, with its inaugural public experience in Kenya in July 2027.</p>
         </div>
       </section>
 
@@ -188,7 +186,7 @@ export function ParticipationPage() {
               <h2 className="mt-2 font-serif text-3xl text-savannah-950">Thank you for joining us.</h2>
               <p className="mt-3 text-sm text-charcoal-600">Your expression of interest has been received and is awaiting review.</p>
               <p className="mt-5 inline-flex rounded-lg bg-sand-100 px-4 py-3 font-mono text-sm font-semibold text-savannah-900">Reference: {reference}</p>
-              <p className="mt-5 text-xs text-charcoal-500">Please keep this reference. No email has been sent.</p>
+              <p className="mt-5 text-xs text-charcoal-500">Please save this reference for your records.</p>
               <button type="button" onClick={() => { setReference(''); setForm(EMPTY_FORM); }} className="mt-7 inline-flex items-center gap-2 rounded-full bg-savannah-900 px-6 py-3 text-sm font-semibold text-white hover:bg-savannah-800">Submit another expression of interest <ArrowRight className="h-4 w-4" /></button>
             </div>
           ) : (
@@ -211,11 +209,11 @@ export function ParticipationPage() {
                     <input id="email" type="email" required maxLength={254} autoComplete="email" value={form.email} onChange={(event) => update('email', event.target.value)} className={inputClass} />
                   </Field>
                   <Field label="Telephone" htmlFor="phone">
-                    <input id="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="+254..." value={form.phone} onChange={(event) => update('phone', event.target.value)} className={inputClass} />
+                    <div className="mt-1 flex gap-2"><span className="inline-flex items-center rounded-lg border border-savannah-300 bg-sand-50 px-3 text-sm font-semibold">{selectedCountry.dialCode}</span><input id="phone" type="tel" inputMode="numeric" maxLength={24} autoComplete="tel-national" placeholder="7XX XXX XXX" value={form.phone} onChange={(event) => update('phone', event.target.value)} className={inputClass + " mt-0"} /></div><span className="mt-1 block text-xs text-charcoal-500">Saved as {phoneE164 || "Add a number if you wish to be contacted by phone."}</span>
                   </Field>
                   <Field label="Country *" htmlFor="country_code">
                     <select id="country_code" required value={form.country_code} onChange={(event) => update('country_code', event.target.value === 'OTHER' ? 'OT' : event.target.value)} className={inputClass}>
-                      {COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+                      {COUNTRY_CALLING_CODES.map((item) => <option key={item.iso2} value={item.iso2}>{item.name} ({item.dialCode})</option>)}
                     </select>
                   </Field>
                   {organisationRequired && <Field label="Organisation / institution *" htmlFor="organisation_name">
@@ -259,7 +257,7 @@ export function ParticipationPage() {
                 <button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-400 px-7 py-3.5 text-sm font-semibold text-savannah-950 transition hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
                   {submitting ? 'Submitting securely…' : 'Submit expression of interest'} <ArrowRight className="h-4 w-4" />
                 </button>
-                <p className="text-xs leading-relaxed text-charcoal-500">No external email is sent. No payment is collected. Protected-area entry requires separate authorisation and arrangements.</p>
+                <p className="text-xs leading-relaxed text-charcoal-500">This form records an expression of interest. It does not issue a ticket or confirm accreditation, sponsorship or partnership.</p>
               </form>
             </>
           )}
