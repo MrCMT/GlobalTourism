@@ -119,7 +119,7 @@ test('the institutional navigation exposes the country catalogue and continuous 
 
 test('homepage uses the proposal spotlight and the country discovery filters', async () => {
   const [hero, home] = await Promise.all([
-    read('src/pages/HomePage.tsx'),
+    read('src/components/common/EventHero.tsx'),
     read('src/pages/HomePage.tsx'),
   ]);
   assert.match(hero, /EVENT_START/);
