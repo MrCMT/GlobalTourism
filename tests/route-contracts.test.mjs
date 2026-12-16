@@ -233,9 +233,10 @@ test('Kenya permanent country profile content is database-managed and its links 
 
 
 test('Batch 2 edition foundation links one canonical host cycle to one time-bound edition', async () => {
-  const [linkMigration, publicPolicyMigration, calendar] = await Promise.all([
+  const [linkMigration, publicPolicyMigration, publicGrantMigration, calendar] = await Promise.all([
     read('supabase/migrations/20261216191945_link_host_cycles_to_editions.sql'),
-    read('supabase/migrations/20261216192240_expose_public_host_cycle_editions.sql'),
+    read('supabase/migrations/20261216192023_expose_public_host_cycle_editions.sql'),
+    read('supabase/migrations/20261216192120_grant_public_select_editions.sql'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
   assert.match(linkMigration, /add column if not exists host_cycle_id uuid/);
@@ -245,6 +246,7 @@ test('Batch 2 edition foundation links one canonical host cycle to one time-boun
   assert.match(linkMigration, /e\.edition_year = 2027/);
   assert.match(publicPolicyMigration, /hc\.is_public = true/);
   assert.match(publicPolicyMigration, /status = any \(array\['open','live','completed'\]/);
+  assert.match(publicGrantMigration, /grant select on public\.editions to anon, authenticated/);
   assert.match(calendar, /edition:editions!editions_host_cycle_id_fkey/);
   assert.match(calendar, /host\.edition && host\.country_code === 'KE'/);
 });
