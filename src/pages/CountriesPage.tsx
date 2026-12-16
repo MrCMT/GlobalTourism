@@ -68,7 +68,7 @@ export function CountriesPage() {
         <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-[1.04] sm:text-7xl">Every country has a world to share.</h1>
         <p className="mt-7 max-w-3xl text-base leading-[1.9] text-white/75 sm:text-lg">Africa is not one story. It is a continent of distinct nations, communities, landscapes, histories, cultures, knowledge, industries and possibilities. This country index is the gateway to a growing collection of researched national stories.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <span className="border border-white/20 px-4 py-3 text-xs font-semibold">{countries.length || 54}-country working index</span>
+          <span className="border border-white/20 px-4 py-3 text-xs font-semibold">{countriesQuery.isLoading ? 'Loading country index…' : `${countries.length}-country working index`}</span>
           <Link to="/participate" className="inline-flex items-center gap-2 bg-[#e5c579] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#172016]">Contribute a country story <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
         <p className="mt-5 max-w-3xl text-xs leading-relaxed text-white/50">The index is a navigation framework, not a claim that every national profile is complete. Country collections are published only after source review, editorial approval and media-rights checks.</p>
