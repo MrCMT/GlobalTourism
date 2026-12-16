@@ -8,6 +8,8 @@ import { AFRICAN_COUNTRIES, AFRICAN_REGIONS } from '../data/african-countries';
 type CountryStory = { country_name: string; title: string; introduction: string; hero_image_url: string | null; hero_image_alt: string | null };
 type HostCycle = { country_code: string; country_name: string; cycle_year: number; edition_number: number; status: string; summary: string | null };
 
+const countrySlug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 const HOST_STATUS: Record<string, string> = {
   inaugural: 'Founding edition', proposed: 'Proposed host concept', in_engagement: 'Institutional engagement',
   confirmed: 'Confirmed host', preparing: 'In preparation', live: 'Live edition', completed: 'Completed edition',
@@ -76,7 +78,7 @@ export function CountriesPage() {
                 <p className="mt-3 text-xs leading-relaxed text-[#68675c]">{story?.introduction ?? cycle?.summary ?? 'The national collection is being developed through research, local perspectives, source verification and editorial review.'}</p>
                 {story?.hero_image_url && <img src={story.hero_image_url} alt={story.hero_image_alt ?? country.name} loading="lazy" className="mt-4 aspect-[16/9] w-full object-cover" />}
                 <p className="mt-4 border-t border-[#eee6d8] pt-3 text-[9px] font-bold uppercase tracking-wider text-[#8b7650]">{state}</p>
-                {story && <Link to="/africa-spectacle#spotlight" className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#76571f] underline">Read published stories <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
+                {story && <Link to={`/countries/${countrySlug(country.name)}`} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#76571f] underline">Read published stories <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
               </article>;
             })}
           </div>
