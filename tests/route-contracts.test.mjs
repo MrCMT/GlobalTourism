@@ -115,16 +115,15 @@ test('the institutional navigation exposes the country catalogue and continuous 
 });
 
 
-test('homepage discovery controls expose country and edition selection', async () => {
+test('homepage discovery controls load country choices from the canonical database service', async () => {
   const hero = await read('src/components/common/EventHero.tsx');
-  const countryData = await read('src/data/african-countries.ts');
   assert.match(hero, /Choose a country/);
   assert.match(hero, /Find an edition or event/);
-  assert.match(hero, /AFRICAN_COUNTRIES\.map/);
+  assert.match(hero, /useAfricanCountries/);
+  assert.match(hero, /countries\.map\(country =>/);
+  assert.match(hero, /value=\{country\.slug\}/);
+  assert.doesNotMatch(hero, /AFRICAN_COUNTRIES/);
   assert.match(hero, /\/editions\/kenya-2027/);
-  const codes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map(match => match[1]);
-  assert.equal(codes.length, 54);
-  assert.equal(new Set(codes).size, 54);
 });
 
 test('canonical routes keep the institution, country profile and Kenya edition separate', async () => {
@@ -156,4 +155,42 @@ test('Discover Africa theme links resolve to stable institutional section anchor
   assert.match(institution, /id=\{`discover-\$\{item\.id\}`\}/);
   assert.match(navigation, /African Countries/);
   assert.match(navigation, /to: '\/countries'/);
+});
+
+
+test('canonical country foundation migration seeds 54 African countries and preserves international country references', async () => {
+  const migration = await read('supabase/migrations/20261216181559_create_canonical_country_foundation.sql');
+  const africanInsert = migration.split('insert into public.countries')[1]?.split('on conflict')[0] ?? '';
+  const codes = [...africanInsert.matchAll(/^  \('([A-Z]{2})',/gm)].map(match => match[1]);
+  assert.equal(codes.length, 59, 'The country master seeds 54 African and five existing international country codes');
+  assert.equal(new Set(codes).size, 59, 'Country codes must be unique');
+  assert.match(migration, /create table public\.countries/);
+  assert.match(migration, /create table public\.country_profiles/);
+  assert.match(migration, /create table public\.country_profile_sections/);
+  assert.match(migration, /references public\.africa_regions\(code\)/);
+  assert.match(migration, /grant select on public\.countries to anon, authenticated/);
+  assert.match(migration, /enable row level security/);
+  assert.match(migration, /foreign key \(country_code\) references public\.countries\(code\)/);
+});
+
+test('country index, country profiles and homepage selector use the canonical country hooks', async () => {
+  const [index, profile, hero, service, hooks] = await Promise.all([
+    read('src/pages/CountriesPage.tsx'),
+    read('src/pages/CountryProfilePage.tsx'),
+    read('src/components/common/EventHero.tsx'),
+    read('src/services/countries/countries.service.ts'),
+    read('src/hooks/useAfricanCountries.ts'),
+  ]);
+  assert.match(index, /useAfricanCountries/);
+  assert.match(index, /country\.slug/);
+  assert.doesNotMatch(index, /AFRICAN_COUNTRIES/);
+  assert.match(profile, /useAfricanCountry/);
+  assert.match(profile, /usePublishedCountryProfile/);
+  assert.match(profile, /usePublishedCountrySections/);
+  assert.doesNotMatch(profile, /AFRICAN_COUNTRIES/);
+  assert.match(hero, /useAfricanCountries/);
+  assert.match(service, /from\('countries'\)/);
+  assert.match(service, /from\('country_profiles'\)/);
+  assert.match(service, /from\('country_profile_sections'\)/);
+  assert.match(hooks, /getAfricanCountries/);
 });
