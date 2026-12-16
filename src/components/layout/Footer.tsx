@@ -4,37 +4,35 @@ import { useOrganisationProfile } from '../../hooks/useOrganisationProfile';
 
 const FOOTER_SECTIONS = [
   { heading: 'AFRICA SPECTACLE', links: [
-    { label: 'The Vision & Programme', to: '/africa-spectacle#vision' },
-    { label: 'The Editions', to: '/africa-spectacle#editions' },
+    { label: 'Institutional Overview', to: '/africa-spectacle' },
+    { label: 'Founding Declaration', to: '/founding-story' },
     { label: 'Host Nations', to: '/africa-spectacle#hosts' },
-    { label: 'The Global Spotlight', to: '/africa-spectacle#spotlight' },
-    { label: 'Explore Africa', to: '/africa-spectacle#explore' },
-    { label: 'The Legacy', to: '/africa-spectacle#legacy' },
-    { label: 'The Next Chapter', to: '/africa-spectacle#next-chapter' },
+    { label: 'National Host Bids', to: '/host/bid' },
     { label: 'The World Chooses · Vote', to: '/vote/next-africa-destination' },
-    { label: 'Bid to Host · National Governments', to: '/host/bid' },
   ] },
-  { heading: 'The Story', links: [
-    { label: 'Founding Story', to: '/founding-story' },
-    { label: 'The Kenya Experience', to: '/experience' },
-    { label: 'The Great Migration', to: '/migration' },
-    { label: 'Motherland', to: '/motherland' },
-    { label: 'Visual Stories', to: '/visual-stories' },
+  { heading: 'Countries', links: [
+    { label: 'All African Countries', to: '/countries' },
+    { label: 'Kenya · Country Profile', to: '/countries/kenya' },
+    { label: 'The Great Migration', to: '/countries/kenya/living-planet/great-migration' },
+    { label: 'Kenya Destinations', to: '/countries/kenya/places' },
+    { label: 'Culture & Heritage', to: '/countries/kenya/culture' },
+    { label: 'Business & Enterprise', to: '/countries/kenya/business' },
   ] },
-  { heading: 'Explore Kenya', links: [
-    { label: 'Destinations', to: '/discover' },
-    { label: 'Culture & Food', to: '/culture' },
-    { label: 'Business & Enterprise', to: '/business' },
-    { label: 'Migration Intelligence', to: '/intelligence' },
-    { label: 'Responsible Tourism', to: '/responsible-tourism' },
+  { heading: 'Editions & Events', links: [
+    { label: 'Global Editions Calendar', to: '/editions' },
+    { label: 'THE KENYA EXPERIENCE 2027', to: '/editions/kenya-2027' },
+    { label: 'Three-day Calendar', to: '/editions/kenya-2027/calendar' },
+    { label: 'Attend the Experience', to: '/editions/kenya-2027/attend' },
+    { label: 'Registration Request', to: '/editions/kenya-2027/register' },
+    { label: 'Travel to Kenya', to: '/countries/kenya/travel' },
   ] },
-  { heading: 'Attend & Engage', links: [
-    { label: 'Three-day Calendar', to: '/calendar' },
-    { label: 'Attend the Experience', to: '/attend' },
-    { label: 'Registration Request', to: '/book' },
-    { label: 'Travel Information', to: '/travel' },
-    { label: 'Participation & Partnerships', to: '/participate' },
+  { heading: 'Stories & Participation', links: [
+    { label: 'Africa Stories', to: '/stories' },
     { label: 'Media Centre', to: '/media' },
+    { label: 'MOTHERLAND', to: '/motherland' },
+    { label: 'Participation Pathways', to: '/participate' },
+    { label: 'Partners & Sponsors', to: '/participate/partners' },
+    { label: 'Contact', to: '/contact' },
   ] },
 ];
 
