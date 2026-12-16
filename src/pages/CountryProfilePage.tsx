@@ -1,19 +1,19 @@
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowUpRight, BookOpen, Globe2, Leaf, MapPin, Users } from 'lucide-react';
-import { AFRICAN_COUNTRIES } from '../data/african-countries';
 import { supabase } from '../services/supabase/client';
+import {
+  useAfricanCountry,
+  usePublishedCountryProfile,
+  usePublishedCountrySections,
+} from '../hooks/useAfricanCountries';
 
 type CountryStory = {
-  country_name: string;
-  title: string;
+  country_code: string;
   introduction: string;
   hero_image_url: string | null;
   hero_image_alt: string | null;
 };
-
-const slugify = (value: string) => value.toLowerCase().normalize('NFKD')
-  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const KENYA_SECTIONS = [
   { id: 'living-planet', icon: Leaf, title: 'The Living Planet', description: 'Explore Kenya’s ecosystems and wildlife, including the Kenyan chapter of the shared Serengeti–Mara Great Migration.', links: [{ label: 'The Great Migration', to: '/countries/kenya/living-planet/great-migration' }, { label: 'Wildlife intelligence', to: '/intelligence' }] },
@@ -25,16 +25,19 @@ const KENYA_SECTIONS = [
 
 export function CountryProfilePage() {
   const { countrySlug = '' } = useParams();
-  const country = AFRICAN_COUNTRIES.find(item => slugify(item.name) === countrySlug);
+  const countryQuery = useAfricanCountry(countrySlug);
+  const country = countryQuery.data;
+  const profile = usePublishedCountryProfile(country?.code);
+  const sections = usePublishedCountrySections(country?.code);
 
   const story = useQuery({
-    queryKey: ['public-country-profile', country?.code],
-    enabled: Boolean(country),
+    queryKey: ['public-country-story-collection', country?.code],
+    enabled: Boolean(country?.code),
     queryFn: async () => {
-      if (!country) return null;
       const { data, error } = await supabase.from('country_story_collections')
-        .select('country_name,title,introduction,hero_image_url,hero_image_alt')
-        .eq('country_name', country.name).eq('is_published', true).eq('status', 'published')
+        .select('country_code,introduction,hero_image_url,hero_image_alt')
+        .eq('country_code', country?.code as string)
+        .eq('is_published', true).eq('status', 'published')
         .maybeSingle();
       if (error) throw error;
       return (data ?? null) as CountryStory | null;
@@ -43,31 +46,53 @@ export function CountryProfilePage() {
     retry: 1,
   });
 
-  if (!country) {
-    return <main className="min-h-[60vh] bg-[#f6f0e4] px-5 py-20 text-[#1c241b]"><div className="mx-auto max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">Country not found</p><h1 className="mt-4 font-serif text-4xl">This country profile is not in the current working index.</h1><Link to="/countries" className="mt-7 inline-flex items-center gap-2 font-bold text-[#76571f] underline">Return to countries <ArrowUpRight className="h-4 w-4" /></Link></div></main>;
+  if (countryQuery.isLoading) {
+    return <main className="min-h-[60vh] bg-[#f6f0e4] px-5 py-20 text-[#1c241b]"><div className="mx-auto max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">AFRICA SPECTACLE · Countries</p><h1 className="mt-4 font-serif text-4xl">Loading country profile…</h1></div></main>;
+  }
+
+  if (countryQuery.isError || !country) {
+    return <main className="min-h-[60vh] bg-[#f6f0e4] px-5 py-20 text-[#1c241b]"><div className="mx-auto max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">Country not found</p><h1 className="mt-4 font-serif text-4xl">{countryQuery.isError ? 'The country profile could not be loaded.' : 'This country is not in the current African index.'}</h1><Link to="/countries" className="mt-7 inline-flex items-center gap-2 font-bold text-[#76571f] underline">Return to countries <ArrowUpRight className="h-4 w-4" /></Link></div></main>;
   }
 
   const isKenya = country.code === 'KE';
-  const profile = story.data;
+  const profileData = profile.data;
+  const storyData = story.data;
+  const heroImage = profileData?.hero_image_url ?? storyData?.hero_image_url;
+  const heroAlt = profileData?.hero_image_alt ?? storyData?.hero_image_alt ?? country.name;
+  const introduction = profileData?.introduction ?? storyData?.introduction ?? (isKenya
+    ? 'Kenya is the founding home of AFRICA SPECTACLE. This permanent country profile brings together the country’s living planet, people, culture, places, enterprise and visitor information. It is distinct from the time-bound Kenya Experience 2027 edition.'
+    : 'This country has a permanent place in the AFRICA SPECTACLE country index. Its national collection will be expanded as researched stories, verified information and rights-cleared media are approved for publication.');
 
   return <main className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate overflow-hidden bg-[#101810] px-5 pb-16 pt-24 text-white sm:px-10 lg:pb-24 lg:pt-32">
-      {profile?.hero_image_url && <img src={profile.hero_image_url} alt={profile.hero_image_alt ?? country.name} className="absolute inset-0 -z-20 h-full w-full object-cover opacity-35" />}
+      {heroImage && <img src={heroImage} alt={heroAlt} className="absolute inset-0 -z-20 h-full w-full object-cover opacity-35" />}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080d09]/95 via-[#080d09]/75 to-[#080d09]/45" />
       <div className="mx-auto max-w-[1320px]">
         <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#e5c579]">AFRICA SPECTACLE · COUNTRY PROFILE · {country.code}</p>
         <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-[1.04] sm:text-7xl">{country.name}</h1>
-        <p className="mt-7 max-w-3xl text-base leading-[1.9] text-white/80 sm:text-lg">{profile?.introduction ?? (isKenya ? 'Kenya is the founding home of AFRICA SPECTACLE. This permanent country profile brings together the country’s living planet, people, culture, places, enterprise and visitor information. It is distinct from the time-bound Kenya Experience 2027 edition.' : 'This country has a permanent place in the AFRICA SPECTACLE country index. Its national collection will be expanded as researched stories, verified information and rights-cleared media are approved for publication.')}</p>
+        {profileData?.tagline && <p className="mt-4 text-sm font-semibold uppercase tracking-wider text-[#e5c579]">{profileData.tagline}</p>}
+        <p className="mt-7 max-w-3xl text-base leading-[1.9] text-white/80 sm:text-lg">{introduction}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/countries" className="border border-white/35 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white">All countries</Link>
           {isKenya && <Link to="/editions/kenya-2027" className="bg-[#e5c579] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#172016]">The Kenya Experience · 2027</Link>}
         </div>
-        {story.isLoading && <p className="mt-5 text-xs text-white/55">Checking the published country collection…</p>}
-        {story.isError && <p role="status" className="mt-5 text-xs text-white/70">The published country collection could not be loaded. The country index remains available.</p>}
+        {(profile.isLoading || story.isLoading) && <p className="mt-5 text-xs text-white/55">Checking published country information…</p>}
+        {(profile.isError || story.isError || sections.isError) && <p role="status" className="mt-5 text-xs text-white/70">Some published country information could not be loaded. The country identity remains available.</p>}
       </div>
     </section>
 
-    {isKenya ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
+    {sections.data && sections.data.length > 0 ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
+      <div className="flex flex-col gap-4 border-b border-[#d8cdb6] pb-8 md:flex-row md:items-end md:justify-between">
+        <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">The permanent country collection</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">{country.name} beyond any single edition.</h2></div>
+        <p className="max-w-xl text-sm leading-relaxed text-[#68675c]">This permanent country profile is managed separately from time-bound national editions.</p>
+      </div>
+      <div className="mt-8 grid gap-4 md:grid-cols-2">
+        {sections.data.map(section => <article id={section.section_key} key={section.id} className="border border-[#d9cfb9] bg-white p-6 sm:p-7">
+          <h3 className="font-serif text-2xl">{section.title}</h3>
+          {section.summary && <p className="mt-3 text-sm leading-relaxed text-[#68675c]">{section.summary}</p>}
+        </article>)}
+      </div>
+    </section> : isKenya ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
       <div className="flex flex-col gap-4 border-b border-[#d8cdb6] pb-8 md:flex-row md:items-end md:justify-between">
         <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">The permanent country collection</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya beyond the edition.</h2></div>
         <p className="max-w-xl text-sm leading-relaxed text-[#68675c]">The Kenya Experience is one national edition. Kenya’s country profile remains a continuing record of the country, its people, capabilities and places.</p>
