@@ -181,7 +181,7 @@ test('country index, country profiles and homepage selector use the canonical co
   const [index, profile, home, service, hooks] = await Promise.all([
     read('src/pages/CountriesPage.tsx'),
     read('src/pages/CountryProfilePage.tsx'),
-    read('src/components/common/EventHero.tsx'),
+    read('src/pages/HomePage.tsx'),
     read('src/services/countries/countries.service.ts'),
     read('src/hooks/useAfricanCountries.ts'),
   ]);
