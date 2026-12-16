@@ -202,3 +202,29 @@ test('canonical country foreign keys have supporting indexes', async () => {
     assert.match(migration, new RegExp('on public\\.' + table + ' \\(country_code|region_code\\)'));
   }
 });
+
+
+test('Kenya permanent country profile content is database-managed and its links are rendered safely', async () => {
+  const [migration, profile, service] = await Promise.all([
+    read('supabase/migrations/20261216190446_seed_kenya_country_profile_sections.sql'),
+    read('src/pages/CountryProfilePage.tsx'),
+    read('src/services/countries/countries.service.ts'),
+  ]);
+  assert.match(migration, /insert into public\.country_profiles/);
+  assert.match(migration, /'KE', 'living-planet'/);
+  for (const key of [
+    'living-planet',
+    'people-civilisations',
+    'culture-creativity',
+    'places-journeys',
+    'business-enterprise',
+    'institutions-opportunities',
+  ]) {
+    assert.ok(migration.includes(key), `Kenya profile seed is missing ${key}`);
+  }
+  assert.match(profile, /getCountrySectionLinks\(section\.content\)/);
+  assert.match(profile, /links\.map\(link =>/);
+  assert.match(profile, /!candidate\.to\.startsWith\('\/\/'\)/);
+  assert.match(profile, /THE KENYA EXPERIENCE 2027/);
+  assert.match(service, /from\('country_profile_sections'\)/);
+});
