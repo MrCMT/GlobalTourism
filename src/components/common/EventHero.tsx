@@ -1,12 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { AFRICAN_COUNTRIES } from '../../data/african-countries';
-
-const countrySlug = (name: string) => name.toLowerCase().normalize('NFKD')
-  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+import { useAfricanCountries } from '../../hooks/useAfricanCountries';
 
 export function EventHero() {
   const navigate = useNavigate();
+  const countriesQuery = useAfricanCountries();
+  const countries = countriesQuery.data ?? [];
 
   return (
     <section className="relative isolate min-h-[min(760px,calc(100svh-136px))] overflow-hidden bg-[#090d0a] text-white" aria-label="AFRICA SPECTACLE — THE WORLD COMES TO WITNESS AFRICA">
@@ -21,7 +20,7 @@ export function EventHero() {
           <p className="mt-6 max-w-3xl font-serif text-xl leading-relaxed text-white/95 sm:text-3xl">A continent of extraordinary worlds. A living planet. Remarkable people. Civilisations, cultures, creativity, discovery and human achievement.</p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">AFRICA SPECTACLE exists to bring the full wonder of Africa to the world — and to invite the world to experience it.</p>
           <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
-            <label className="block text-left"><span className="mb-2 block text-[9px] font-extrabold uppercase tracking-[.2em] text-[#f0d58f]">Choose a country</span><span className="relative block"><select defaultValue="" aria-label="Choose an African country" onChange={event => { if (event.target.value) navigate(`/countries/${event.target.value}`); }} className="h-12 w-full appearance-none border border-white/45 bg-[#101810]/90 px-4 pr-10 text-sm text-white outline-none transition focus:border-[#f0d58f]"><option value="" disabled className="text-[#182016]">Select a country profile</option>{AFRICAN_COUNTRIES.map(country => <option key={country.code} value={countrySlug(country.name)} className="text-[#182016]">{country.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#f0d58f]" /></span></label>
+            <label className="block text-left"><span className="mb-2 block text-[9px] font-extrabold uppercase tracking-[.2em] text-[#f0d58f]">Choose a country</span><span className="relative block"><select defaultValue="" aria-label="Choose an African country" onChange={event => { if (event.target.value) navigate(`/countries/${event.target.value}`); }} className="h-12 w-full appearance-none border border-white/45 bg-[#101810]/90 px-4 pr-10 text-sm text-white outline-none transition focus:border-[#f0d58f]"><option value="" disabled className="text-[#182016]">Select a country profile</option>{countries.map(country => <option key={country.code} value={country.slug} className="text-[#182016]">{country.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#f0d58f]" /></span></label>
             <label className="block text-left"><span className="mb-2 block text-[9px] font-extrabold uppercase tracking-[.2em] text-[#f0d58f]">Find an edition or event</span><span className="relative block"><select defaultValue="" aria-label="Choose an edition or event" onChange={event => { if (event.target.value) navigate(event.target.value); }} className="h-12 w-full appearance-none border border-white/45 bg-[#101810]/90 px-4 pr-10 text-sm text-white outline-none transition focus:border-[#f0d58f]"><option value="" disabled className="text-[#182016]">Select an edition or event</option><option value="/editions" className="text-[#182016]">Global editions calendar</option><option value="/editions/kenya-2027" className="text-[#182016]">THE KENYA EXPERIENCE · 2027</option><option value="/editions/kenya-2027/calendar" className="text-[#182016]">Kenya edition · 23–25 July 2027</option></select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#f0d58f]" /></span></label>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
