@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 test('primary public visitor journeys have canonical route entries', async () => {
   const routes = await read('src/AppRoutes.tsx');
   for (const path of [
-    '/', '/africa-spectacle', '/countries', '/countries/kenya', '/countries/kenya/places',
+    '/', '/africa-spectacle', '/countries', '/countries/:countrySlug', '/countries/kenya/places',
     '/countries/kenya/culture', '/countries/kenya/business', '/countries/kenya/travel',
     '/countries/kenya/living-planet/great-migration', '/editions', '/editions/kenya-2027',
     '/editions/kenya-2027/calendar', '/editions/kenya-2027/attend',
@@ -93,6 +93,12 @@ test('the institutional navigation exposes the country catalogue and continuous 
   ]);
   assert.match(navigation, /African Countries/);\n  assert.match(navigation, /THE KENYA EXPERIENCE 2027/);\n  assert.match(navigation, /Stories & Media/);\n  assert.doesNotMatch(navigation, /Kenya Destinations/);
   assert.match(navigation, /Global Calendar/);
+  assert.match(navigation, /Discover Africa/);
+  assert.match(navigation, /Countries/);
+  assert.match(navigation, /Editions & Events/);
+  assert.match(navigation, /Stories & Media/);
+  assert.match(navigation, /Participate/);
+  assert.doesNotMatch(navigation, /Kenya Destinations/);
   const countryCodes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map((match) => match[1]);
   assert.equal(countryCodes.length, 54, 'The working index must include 54 countries');
   assert.equal(new Set(countryCodes).size, 54, 'Country codes must be unique');
@@ -103,4 +109,26 @@ test('the institutional navigation exposes the country catalogue and continuous 
     assert.ok(calendar.includes(`month: '${month}'`), `Global calendar is missing ${month}`);
   }
   assert.match(calendar, /January–June/);
+});
+
+
+test('homepage discovery controls expose country and edition selection', async () => {
+  const hero = await read('src/components/common/EventHero.tsx');
+  const countryData = await read('src/data/african-countries.ts');
+  assert.match(hero, /Choose a country/);
+  assert.match(hero, /Find an edition or event/);
+  assert.match(hero, /AFRICAN_COUNTRIES\.map/);
+  assert.match(hero, /\/editions\/kenya-2027/);
+  const codes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map(match => match[1]);
+  assert.equal(codes.length, 54);
+  assert.equal(new Set(codes).size, 54);
+});
+
+test('canonical routes keep the institution, country profile and Kenya edition separate', async () => {
+  const routes = await read('src/AppRoutes.tsx');
+  assert.match(routes, /path="\/africa-spectacle"/);
+  assert.match(routes, /path="\/countries\/:[A-Za-z]+"/);
+  assert.match(routes, /path="\/editions\/kenya-2027"/);
+  assert.match(routes, /path="\/editions\/kenya-2027\/calendar"/);
+  assert.match(routes, /path="\/countries\/kenya\/living-planet\/great-migration"/);
 });
