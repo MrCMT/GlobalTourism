@@ -119,7 +119,7 @@ test('the institutional navigation exposes the country catalogue and continuous 
 
 test('homepage uses the proposal spotlight and the country discovery filters', async () => {
   const [hero, home] = await Promise.all([
-    read('src/components/common/EventHero.tsx'),
+    read('src/pages/HomePage.tsx'),
     read('src/pages/HomePage.tsx'),
   ]);
   assert.match(hero, /EVENT_START/);
@@ -178,7 +178,7 @@ test('canonical country foundation migration seeds 54 African countries and pres
 });
 
 test('country index, country profiles and homepage selector use the canonical country hooks', async () => {
-  const [index, profile, hero, service, hooks] = await Promise.all([
+  const [index, profile, home, service, hooks] = await Promise.all([
     read('src/pages/CountriesPage.tsx'),
     read('src/pages/CountryProfilePage.tsx'),
     read('src/components/common/EventHero.tsx'),
@@ -194,7 +194,7 @@ test('country index, country profiles and homepage selector use the canonical co
   assert.match(profile, /usePublishedCountryProfile/);
   assert.match(profile, /usePublishedCountrySections/);
   assert.doesNotMatch(profile, /AFRICAN_COUNTRIES/);
-  assert.match(hero, /useAfricanCountries/);
+  assert.match(home, /useAfricanCountries/);
   assert.match(service, /from\('countries'\)/);
   assert.match(service, /from\('country_profiles'\)/);
   assert.match(service, /from\('country_profile_sections'\)/);
