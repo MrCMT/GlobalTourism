@@ -4,6 +4,8 @@ import { AuthProvider } from './hooks/useAuth';
 import { Layout } from './components/layout/Layout';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
+import { CountriesPage } from './pages/CountriesPage';
+import { GlobalCalendarPage } from './pages/GlobalCalendarPage';
 import { MotherlandPage } from './pages/MotherlandPage';
 import { ContactPage } from './pages/ContactPage';
 import { VisualStoriesPage } from './pages/VisualStoriesPage';
@@ -51,6 +53,8 @@ export function AppRoutes() {
     <Route element={<Layout />}>
       <Route path="/" element={<HomePage />} />
       <Route path="/africa-spectacle" element={<AfricaSpectaclePage />} />
+      <Route path="/countries" element={<CountriesPage />} />
+      <Route path="/global-calendar" element={<GlobalCalendarPage />} />
       <Route path="/admin/africa-spectacle" element={<AdminAfricaSpectaclePage />} />
       <Route path="/vote/next-africa-destination" element={<DestinationVotePage />} />
       <Route path="/admin/destination-vote" element={<AdminDestinationVotePage />} />
