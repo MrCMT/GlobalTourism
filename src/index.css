@@ -46,7 +46,6 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Shared master-brand watermark and ambient gold light across every route. */
 .spectacle-site-shell { position: relative; isolation: isolate; overflow: clip; }
 .spectacle-site-shell::before {
   content: "";
@@ -71,16 +70,303 @@
   pointer-events: none;
 }
 
-/* Global gold accents for shared controls, content links and form focus. */
 .spectacle-site-shell main a:not([class*="bg-"]):hover { text-decoration-color: rgba(215,173,70,.8); }
 .spectacle-site-shell input:focus, .spectacle-site-shell select:focus, .spectacle-site-shell textarea:focus { border-color: #d7ad46; box-shadow: 0 0 0 3px rgba(215,173,70,.12); }
 
-/* MapLibre popup override to match the design system */
 .maplibregl-popup-content { @apply rounded-lg shadow-xl !important; font-family: 'Inter',system-ui,sans-serif; }
 .maplibregl-popup-tip { @apply border-t-charcoal-900 !important; }
 
-/* Keep third-party page translation from shifting the campaign header. */
 .goog-te-banner-frame.skiptranslate { display: none !important; }
 body { top: 0 !important; }
 .goog-tooltip, .goog-tooltip:hover { display: none !important; }
 .goog-text-highlight { background: transparent !important; box-shadow: none !important; }
+
+/* Editorial hero photography across route landing pages. Each image sits beneath a
+   dark treatment so the page title remains legible on desktop and mobile. */
+:where(.spectacle-site-shell main[data-route]:not([data-route="/"]) > div > section:first-child),
+:where(.spectacle-site-shell main[data-route]:not([data-route="/"]) > section:first-child),
+:where(.spectacle-site-shell main[data-route]:not([data-route="/"]) > main > section:first-child) {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.82),rgba(5,9,6,.44)),url('https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=2200&q=85') !important;
+  background-size: cover !important;
+  background-position: center 42% !important;
+  background-repeat: no-repeat !important;
+}
+.spectacle-site-shell main[data-route="/migration"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=2400&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/contact"] > div > section:first-child {
+  background-image: radial-gradient(ellipse at 78% 30%,rgba(215,173,70,.16),transparent 48%),linear-gradient(115deg,#080d09,#111a11 58%,#080d09) !important;
+}
+.spectacle-site-shell main[data-route="/motherland"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=2200&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/experience"] > div > section:first-child,
+.spectacle-site-shell main[data-route="/discover"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.42)),url('https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=2200&q=85') !important;
+}
+.spectacle-site-shell main[data-route="/participate"] > div > section:first-child,
+.spectacle-site-shell main[data-route="/book"] > div > section:first-child {
+  background-image: linear-gradient(90deg,rgba(5,9,6,.9),rgba(5,9,6,.48)),url('https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=2200&q=85') !important;
+}
+
+/* Keep the complete 3:2 emblem visible at every breakpoint; never crop the wordmark. */
+.spectacle-site-shell header.sticky { overflow: visible; }
+.spectacle-site-shell header.sticky > div > div { min-height: 100px; }
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex: 0 0 178px; width: 178px; min-width: 0; }
+.spectacle-site-shell header.sticky img.spectacle-logo-glow { display: block; width: 100%; height: auto; max-height: 104px; object-fit: contain; object-position: left center; }
+.spectacle-site-shell footer img.spectacle-logo-glow { display: block; height: auto; max-height: 130px; object-fit: contain; }
+@media (min-width: 640px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 190px; width: 190px; }
+}
+@media (min-width: 1536px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 205px; width: 205px; }
+}
+@media (max-width: 1279px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 88px; }
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 172px; width: 172px; }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { max-height: 84px; }
+}
+@media (max-width: 639px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: 150px; width: 150px; }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { max-height: 76px; }
+}
+
+
+/* Kenya inaugural marker: a restrained gold flare rather than a flashing alert. */
+@keyframes kenya-inaugural-flare {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242,195,75,.38), 0 0 8px 2px rgba(242,195,75,.42); }
+  50% { box-shadow: 0 0 0 7px rgba(242,195,75,0), 0 0 16px 5px rgba(242,195,75,.62); }
+}
+.kenya-inaugural-flare { animation: kenya-inaugural-flare 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kenya-inaugural-flare { animation: none !important; }
+}
+
+
+/* Cross-device comfort pass: readable content widths, touch targets and responsive social controls. */
+.spectacle-site-shell { width: 100%; min-width: 320px; }
+.spectacle-site-shell main { min-width: 0; }
+.spectacle-site-shell img, .spectacle-site-shell video, .spectacle-site-shell svg { max-width: 100%; }
+.spectacle-site-shell main :where(p,li) { overflow-wrap: anywhere; }
+.spectacle-site-shell main :where(button,a) { touch-action: manipulation; }
+.spectacle-site-shell main :where(input,select,textarea) { max-width: 100%; min-width: 0; font-size: max(16px, 1em); }
+.spectacle-site-shell main :where(.overflow-x-auto) { -webkit-overflow-scrolling: touch; }
+.spectacle-site-shell header.sticky > div > div { gap: clamp(.5rem,1.3vw,1.25rem); }
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] { min-width: 0; }
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] a { white-space: nowrap; }
+.spectacle-site-shell footer a { overflow-wrap: anywhere; }
+@media (max-width: 1279px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 82px; }
+}
+@media (max-width: 767px) {
+  .spectacle-site-shell header.sticky > div > div { min-height: 72px; }
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] { flex-basis: clamp(126px, 36vw, 154px); width: clamp(126px, 36vw, 154px); }
+  .spectacle-site-shell header.sticky img.spectacle-logo-glow { max-height: 66px; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] { top: auto; right: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(50%); }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] > div { flex-direction: row; gap: 4px; padding: 5px 7px; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] [writing-mode="vertical-rl"] { writing-mode: horizontal-tb; margin: 0 2px 0 0; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 30px; height: 30px; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a > span:last-child,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button > span { display: none; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] > div > span.my-0\.5 { width: 1px; height: 16px; margin: 0 2px; }
+  .spectacle-site-shell footer { padding-bottom: 5.5rem; }
+}
+@media (max-width: 420px) {
+  .spectacle-site-shell main h1 { overflow-wrap: anywhere; }
+  .spectacle-site-shell main :where(.px-5) { padding-left: 1rem; padding-right: 1rem; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 27px; height: 27px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] { right: 5px; }
+}
+
+
+/* Readability baseline: retain hierarchy while removing micro-sized copy. */
+.spectacle-site-shell main { font-size: 16px; }
+.spectacle-site-shell main p,
+.spectacle-site-shell main li,
+.spectacle-site-shell main label,
+.spectacle-site-shell main small { line-height: 1.65; }
+.spectacle-site-shell main p[class*="text-xs"],
+.spectacle-site-shell main li[class*="text-xs"],
+.spectacle-site-shell main label[class*="text-xs"] { font-size: .875rem; }
+.spectacle-site-shell main p[class*="text-sm"],
+.spectacle-site-shell main li[class*="text-sm"] { font-size: 1rem; }
+.spectacle-site-shell main [class*="text-[8px]"],
+.spectacle-site-shell main [class*="text-[9px]"],
+.spectacle-site-shell main [class*="text-[10px]"],
+.spectacle-site-shell main [class*="text-[11px]"] { font-size: .8125rem; line-height: 1.5; }
+.spectacle-site-shell header nav a { font-size: .78rem; }
+.spectacle-site-shell footer :where(p,li,a) { font-size: .9rem; line-height: 1.6; }
+.spectacle-site-shell :where(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 767px) {
+  .spectacle-site-shell main { font-size: 16px; }
+  .spectacle-site-shell main h1 { line-height: 1.08; }
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] a,
+  .spectacle-site-shell aside[aria-label="AFRICA SPECTACLE social media"] button { width: 32px; height: 32px; }
+}
+
+
+/* Global editorial typography: one dependable reading system across every route. */
+:root {
+  --spectacle-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --spectacle-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --spectacle-text-body: 1rem;
+  --spectacle-text-support: .9375rem;
+  --spectacle-text-meta: .75rem;
+}
+html, body, button, input, select, textarea { font-family: var(--spectacle-font-body); }
+.spectacle-site-shell main { font-family: var(--spectacle-font-body); font-size: var(--spectacle-text-body); }
+.spectacle-site-shell main :where(p, li, label, input, select, textarea) { font-size: var(--spectacle-text-body); line-height: 1.7; }
+.spectacle-site-shell main :where(p, li)[class*="text-sm"] { font-size: var(--spectacle-text-body); }
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-xs"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[8px]"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[9px]"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[10px]"],
+.spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[11px]"] { font-size: var(--spectacle-text-meta); line-height: 1.5; }
+.spectacle-site-shell main :where(h1, h2, h3, h4) { font-family: var(--spectacle-font-display); text-wrap: balance; }
+.spectacle-site-shell main :where(p, li) { max-width: 75ch; }
+.spectacle-site-shell main :where(.spectacle-eyebrow) { font-family: var(--spectacle-font-body); font-size: .75rem; line-height: 1.45; letter-spacing: .16em; }
+@media (max-width: 640px) {
+  .spectacle-site-shell main :where(p, li) { line-height: 1.7; }
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-xs"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[8px]"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[9px]"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[10px]"],
+  .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[11px]"] { font-size: .75rem; }
+}
+
+
+/* AFRICA SPECTACLE refinement pass: brand lockup, navigation breathing room,
+   cinematic Motherland motion and a consistent readable editorial scale. */
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  gap: .65rem;
+}
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] img.spectacle-logo-glow {
+  width: 68px !important;
+  height: 68px !important;
+  max-height: 68px !important;
+  object-fit: contain;
+}
+.spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] span {
+  flex: 0 0 auto;
+  font-size: 1rem;
+  letter-spacing: .13em;
+}
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] {
+  gap: clamp(.55rem, .9vw, 1rem);
+}
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] > a,
+.spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] > div > a {
+  font-size: .72rem;
+  letter-spacing: .065em;
+}
+.spectacle-site-shell header.sticky > div > div { gap: clamp(.5rem, .9vw, 1rem); }
+.motherland-hero-motion {
+  transform: scale(1.035);
+  animation: motherland-slow-pan 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes motherland-slow-pan {
+  from { transform: scale(1.035) translate3d(0,0,0); }
+  to { transform: scale(1.12) translate3d(-1.2%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motherland-hero-motion { animation: none !important; transform: none; }
+}
+@media (max-width: 1279px) {
+  .spectacle-site-shell header.sticky nav[aria-label="Primary navigation"] { display: none !important; }
+}
+@media (max-width: 767px) {
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] img.spectacle-logo-glow {
+    width: 56px !important; height: 56px !important; max-height: 56px !important;
+  }
+  .spectacle-site-shell header.sticky a[aria-label="Africa Spectacle home"] span { font-size: .86rem; }
+}
+
+
+/* AFRICA SPECTACLE shared design tokens — public experience refinement */
+:root {
+  --as-forest: #101810;
+  --as-ink: #171b16;
+  --as-gold: #c49a45;
+  --as-ivory: #f6f0e4;
+  --as-white: #ffffff;
+  --as-content-width: 82rem;
+  --as-reading-width: 46rem;
+  --as-section-space: clamp(3.5rem, 7vw, 6.5rem);
+  --as-card-radius: 1rem;
+}
+.spectacle-site-shell main :where(h1) {
+  text-wrap: balance;
+  line-height: 1.08;
+}
+.spectacle-site-shell main :where(h2) {
+  text-wrap: balance;
+  line-height: 1.14;
+}
+.spectacle-site-shell main :where(p) {
+  text-wrap: pretty;
+}
+.spectacle-site-shell main :where(.max-w-7xl) {
+  max-width: var(--as-content-width);
+}
+.spectacle-site-shell main :where(.prose, .reading-width) {
+  max-width: var(--as-reading-width);
+}
+.spectacle-site-shell :where(button, a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+.spectacle-site-shell :where(button, a) {
+  scroll-margin-top: 7rem;
+}
+@media (max-width: 767px) {
+  .spectacle-site-shell main :where(h1) { line-height: 1.1; }
+  .spectacle-site-shell main :where(h2) { line-height: 1.16; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectacle-site-shell *, .spectacle-site-shell *::before, .spectacle-site-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* AFRICA SPECTACLE page-section links are secondary wayfinding, not primary navigation. */
+.spectacle-site-shell main nav[aria-label="Africa Spectacle page sections"] a {
+  font-size: .625rem !important;
+  line-height: 1.35;
+  letter-spacing: .045em;
+}
+.spectacle-site-shell main nav[aria-label="Africa Spectacle page sections"] a:hover {
+  text-decoration: none;
+}
+
+
+/* Keep the global navigation legible above both dark and light page sections. */
+.spectacle-site-shell > header {
+  background-color: #080b08 !important;
+  color: #f8f0dc;
+  border-bottom-color: rgba(215,173,70,.24);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.spectacle-site-shell > header nav[aria-label="Primary navigation"] a,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] a,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] button {
+  color: #f3ead5;
+}
+.spectacle-site-shell > header nav[aria-label="Primary navigation"] a:hover,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] a:hover,
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] button:hover {
+  color: #f0cf78;
+}
+.spectacle-site-shell > header nav[aria-label="Mobile navigation"] {
+  background-color: #080b08 !important;
+}

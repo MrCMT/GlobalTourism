@@ -16,7 +16,7 @@ The golden African emblem is the master visual signature. Use it consistently in
 
 - Master brand prominence: AFRICA SPECTACLE must be more prominent than an individual edition.
 - Story-led: the Great Migration is the inaugural 2027 story, not the entirety of the permanent brand.
-- Five pillars: Nature & the Living Planet; People & Culture; Tourism & Discovery; Enterprise & Opportunity; Global Celebration.
+- Five spectacle pillars: THE LIVING PLANET; PEOPLE & CIVILISATIONS; HUMAN EXCELLENCE & INNOVATION; DISCOVERY & EXPERIENCE; GLOBAL SPECTACLE.
 - Global access: responsive mobile-first experience, accessible controls, clear language options and performance-conscious media.
 - Trust: distinguish confirmed facts, proposals, applications, partners and planned activities.
 - Conservation integrity: never promise sightings or fixed-date crossings; protected-area access remains subject to authorities and permits.
@@ -84,3 +84,15 @@ The existing Supabase project includes campaigns, editions, counties, organisati
 - Verify official mailbox, email delivery, payment provider and booking integrations before claiming they are operational.
 - Validate all current routes and content before launch.
 - Review Supabase security advisories, including leaked-password protection configuration and the two RLS-enabled/no-policy findings, before production readiness.
+
+
+## 8. Founding Declaration content architecture (11 December 2026)
+
+The Founding Declaration's regional story framework and five spectacle pillars are stored in Supabase tables:
+
+- `public.founding_story_regions`: five editorial region records, ordered and published with a title, geographic frame, description, image URL and alternative text.
+- `public.founding_story_pillars`: five ordered pillar records with description, image URL, alternative text and a constrained icon key.
+
+The React page loads published records through the public Supabase client and retains bundled fallback content if a query fails. Both tables have RLS enabled. Anonymous and authenticated clients receive SELECT only, with policies limited to published records. Browser-side INSERT, UPDATE and DELETE are not granted. Content is changed through reviewed migrations until an editorial CMS, role model, audit history, media-rights workflow and publication approvals are designed.
+
+The five regions are a creative storytelling framework, not rigid political/cultural boundaries or a statement of confirmed participation. Regional imagery and the Motherland montage are illustrative editorial photography. Image source, geographic accuracy, model/property releases and commercial-use rights must be reviewed and recorded before paid campaign or final launch use.

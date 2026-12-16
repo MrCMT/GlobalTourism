@@ -1,0 +1,12 @@
+create index if not exists destination_vote_options_host_country_bid_id_idx on public.destination_vote_options(host_country_bid_id);
+create index if not exists host_country_bid_authorizations_approved_by_idx on public.host_country_bid_authorizations(approved_by);
+create index if not exists host_country_bid_authorizations_revoked_by_idx on public.host_country_bid_authorizations(revoked_by);
+create index if not exists host_country_bid_decisions_bid_id_idx on public.host_country_bid_decisions(bid_id);
+create index if not exists host_country_bid_decisions_decided_by_idx on public.host_country_bid_decisions(decided_by);
+create index if not exists host_country_bid_documents_bid_id_idx on public.host_country_bid_documents(bid_id);
+create index if not exists host_country_bid_documents_uploaded_by_idx on public.host_country_bid_documents(uploaded_by);
+create index if not exists host_country_bids_destination_vote_option_id_idx on public.host_country_bids(destination_vote_option_id);
+create index if not exists host_country_bids_host_cycle_id_idx on public.host_country_bids(host_cycle_id);
+create index if not exists host_country_bids_reviewed_by_idx on public.host_country_bids(reviewed_by);
+create index if not exists host_country_bids_submitted_by_idx on public.host_country_bids(submitted_by);
+create index if not exists destination_vote_tallies_campaign_id_idx on private.destination_vote_tallies(campaign_id);

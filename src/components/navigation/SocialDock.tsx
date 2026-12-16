@@ -1,42 +1,54 @@
-import { Copy, Facebook, Linkedin, Mail, MessageCircle, Twitter } from 'lucide-react';
+import { useState } from 'react';
+import { Facebook, Instagram, Linkedin, Youtube, Share2 } from 'lucide-react';
+import { useOrganisationProfile } from '../../hooks/useOrganisationProfile';
 
-const CAMPAIGN_URL = 'https://www.africaspectacle.com/';
-const SHARE_TEXT = 'Discover Africa Spectacle — The Great Kenya Experience, Inaugural 2027. Experience Kenya. Experience Africa.';
-
-const CHANNELS = [
-  { name: 'Facebook', icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(CAMPAIGN_URL)}` },
-  { name: 'X', icon: Twitter, href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(CAMPAIGN_URL)}&text=${encodeURIComponent(SHARE_TEXT)}` },
-  { name: 'LinkedIn', icon: Linkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(CAMPAIGN_URL)}` },
-  { name: 'WhatsApp', icon: MessageCircle, href: `https://wa.me/?text=${encodeURIComponent(`${SHARE_TEXT} ${CAMPAIGN_URL}`)}` },
-  { name: 'Email', icon: Mail, href: `mailto:?subject=${encodeURIComponent('Africa Spectacle — The Great Kenya Experience')}&body=${encodeURIComponent(`${SHARE_TEXT}\n\n${CAMPAIGN_URL}`)}` },
+const SOCIALS = [
+  { name: 'Facebook', key: 'facebook', href: '', color: '#1877F2', icon: Facebook },
+  { name: 'Instagram', key: 'instagram', href: '', color: 'linear-gradient(45deg,#FEDA75,#D62976 55%,#4F5BD5)', icon: Instagram },
+  { name: 'TikTok', key: 'tiktok', href: '', color: '#111111', mark: '♪' },
+  { name: 'LinkedIn', key: 'linkedin', href: '', color: '#0A66C2', icon: Linkedin },
+  { name: 'X', key: 'x', href: '', color: '#111111', mark: '𝕏' },
+  { name: 'YouTube', key: 'youtube', href: '', color: '#FF0033', icon: Youtube },
 ];
 
 export function SocialDock() {
-  const copyLink = async () => {
+  const [shareStatus, setShareStatus] = useState('');
+  const { data: organisation } = useOrganisationProfile();
+  const socialUrls = organisation?.social_links ?? {};
+  const sharePage = async () => {
+    const shareData = { title: 'AFRICA SPECTACLE — The World Comes to Witness Africa', text: 'One continent. A thousand worlds. Infinite wonders. Discover AFRICA SPECTACLE.', url: window.location.href };
     try {
-      await navigator.clipboard.writeText(CAMPAIGN_URL);
-      const status = document.getElementById('social-dock-status');
-      if (status) status.textContent = 'Campaign link copied';
-    } catch {
-      const status = document.getElementById('social-dock-status');
-      if (status) status.textContent = 'Copy unavailable in this browser';
-    }
+      if (navigator.share) { await navigator.share(shareData); setShareStatus('Shared'); }
+      else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(shareData.url); setShareStatus('Link copied'); }
+      else {
+        const field = document.createElement('textarea'); field.value = shareData.url; field.setAttribute('readonly', '');
+        field.style.position = 'absolute'; field.style.left = '-9999px'; document.body.appendChild(field); field.select();
+        const copied = document.execCommand('copy'); field.remove(); setShareStatus(copied ? 'Link copied' : 'Copy unavailable');
+      }
+    } catch (error) { if (error instanceof Error && error.name === 'AbortError') return; setShareStatus('Share unavailable'); }
+    window.setTimeout(() => setShareStatus(''), 2400);
   };
 
   return (
-    <aside aria-label="Share Africa Spectacle" className="fixed right-2 top-1/2 z-[60] -translate-y-1/2 sm:right-3">
-      <div className="flex flex-col items-center gap-1.5 rounded-full border border-[#d7ad46]/40 bg-[#09100c]/90 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,.38)] backdrop-blur-xl sm:gap-2 sm:p-2">
-        <span className="mb-1 hidden px-1 text-[8px] font-bold uppercase tracking-[.2em] text-[#e9c66f] [writing-mode:vertical-rl] sm:block">Share</span>
-        {CHANNELS.map(({ name, icon: Icon, href }) => (
-          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Share Africa Spectacle on ${name}`} title={`Share on ${name}`} className="flex h-8 w-8 items-center justify-center rounded-full text-[#f5edda] transition duration-200 hover:bg-[#d7ad46] hover:text-[#10150e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9c66f] sm:h-10 sm:w-10">
-            <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.8}/>
+    <aside aria-label="AFRICA SPECTACLE social media" className="fixed right-1 top-1/2 z-[60] -translate-y-1/2 sm:right-1.5">
+      <div className="flex flex-col items-center gap-0.5 rounded-full border border-[#d7ad46]/40 bg-[#09100c]/95 p-0.5 shadow-[0_8px_24px_rgba(0,0,0,.36)] backdrop-blur-xl sm:gap-1 sm:p-1">
+        <span className="mb-0.5 px-0.5 text-[7px] font-extrabold uppercase tracking-[.12em] text-[#e9c66f] [writing-mode:vertical-rl]">Follow</span>
+        {SOCIALS.map(({ name, key, color, icon: Icon, mark }) => { const href = socialUrls[key] ?? ''; return (
+          <a key={name} href={href || undefined} aria-label={href ? `Follow AFRICA SPECTACLE on ${name}` : `${name} profile coming soon`} title={href ? `Follow on ${name}` : `${name} · profile coming soon`} aria-disabled={!href} onClick={event => { if (!href) event.preventDefault(); }} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined}
+            className={`group/social relative flex h-6 w-6 items-center justify-center rounded-full text-white shadow-sm transition duration-200 sm:h-7 sm:w-7 ${href ? 'hover:-translate-y-0.5 hover:brightness-110' : 'cursor-default opacity-90'}`}
+            style={{ background: color }}>
+            {Icon ? <Icon className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true"/> : <span className="text-sm font-bold" aria-hidden="true">{mark}</span>}
+            <span className="pointer-events-none absolute right-full mr-2 translate-x-1 whitespace-nowrap rounded-md border border-[#d7ad46]/30 bg-[#0b100c] px-3 py-2 text-xs font-semibold text-[#f7e7ad] opacity-0 shadow-lg transition group-hover/social:translate-x-0 group-hover/social:opacity-100">{href ? `Follow ${name}` : `${name} · coming soon`}</span>
           </a>
-        ))}
-        <button type="button" onClick={copyLink} aria-label="Copy Africa Spectacle website link" title="Copy campaign link" className="flex h-8 w-8 items-center justify-center rounded-full text-[#e9c66f] transition hover:bg-[#d7ad46] hover:text-[#10150e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e9c66f] sm:h-10 sm:w-10">
-          <Copy className="h-4 w-4 sm:h-[18px] sm:w-[18px]"/>
+        ); })}
+        <span className="my-0.5 h-px w-3 bg-[#d7ad46]/40" />
+        <button type="button" onClick={sharePage} aria-label="Share AFRICA SPECTACLE" title="Share this page"
+          className="group/share relative flex h-8 w-8 items-center justify-center rounded-full bg-[#c99d42] text-[#11170f] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#f0d58c] sm:h-9 sm:w-9">
+          <Share2 className="h-3.5 w-3.5" aria-hidden="true"/>
+          <span className="pointer-events-none absolute right-full mr-2 whitespace-nowrap rounded-md border border-[#d7ad46]/30 bg-[#0b100c] px-3 py-2 text-xs font-semibold text-[#f7e7ad] opacity-0 shadow-lg transition group-hover/share:opacity-100">Share this page</span>
         </button>
+        {shareStatus && <span role="status" aria-live="polite" className="absolute right-full mr-2 whitespace-nowrap rounded-md bg-[#0b100c] px-3 py-2 text-xs text-[#f7e7ad]">{shareStatus}</span>}
       </div>
-      <span id="social-dock-status" role="status" aria-live="polite" className="sr-only"/>
     </aside>
   );
 }

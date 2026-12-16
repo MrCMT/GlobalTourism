@@ -97,6 +97,7 @@ export function AdminIntakePage() {
           <p className="text-xs font-semibold uppercase tracking-[.25em] text-gold-300">Secure administration</p>
           <h1 className="mt-2 font-serif text-4xl">Participation applications</h1>
           <p className="mt-3 max-w-2xl text-sm text-sand-100/75">Private review queue for visitor, partner, sponsor, media and institutional expressions of interest.</p>
+          {roles.data?.some((role) => role === 'super_admin' || role === 'platform_steward') && <Link to="/admin/africa-spectacle" className="mt-5 inline-flex border border-gold-300/50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-gold-200 transition hover:bg-white/5">Manage AFRICA SPECTACLE editorial programme</Link>}
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

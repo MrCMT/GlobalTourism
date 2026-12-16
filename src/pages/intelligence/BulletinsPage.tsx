@@ -8,6 +8,7 @@ const STATUS_META: Record<Bulletin['status'], { icon: typeof BadgeCheck; cls: st
   verified: { icon: BadgeCheck, cls: 'bg-savannah-50 border-savannah-200 text-savannah-700', label: 'Verified' },
   historical: { icon: History, cls: 'bg-earth-50 border-earth-300 text-earth-700', label: 'Historical' },
   developing: { icon: FlaskConical, cls: 'bg-gold-50 border-gold-300 text-gold-700', label: 'Developing' },
+  'source-supported': { icon: BadgeCheck, cls: 'bg-savannah-50 border-savannah-200 text-savannah-700', label: 'Source-supported' },
 };
 
 function formatDate(iso: string | null): string | null {
@@ -39,7 +40,7 @@ export function BulletinsPage() {
         ) : !data || data.length === 0 ? (
           <EmptyState
             title="No bulletins published yet"
-            description="Bulletins will appear here as the Intelligence Centre publishes them."
+            description="No official intelligence bulletins are currently published."
           />
         ) : (
           <div className="max-w-3xl space-y-6">

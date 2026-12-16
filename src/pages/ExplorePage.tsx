@@ -1,81 +1,66 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Clock, Map as MapIcon } from 'lucide-react';
 import { MigrationMap } from '../components/maps/MigrationMap';
-import { MIGRATION_PHASES } from '../data/ecosystem';
+import { PageHeader } from '../components/common/PageHeader';
 
 export function ExplorePage() {
   return (
     <div>
-      <section className="bg-savannah-900">
-        <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <p className="text-xs uppercase tracking-[0.24em] text-gold-300 mb-3">
-            Explore the Migration
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-sand-50 text-balance max-w-3xl">
-            Follow the greatest overland journey on Earth
-          </h1>
-          <p className="mt-5 max-w-2xl text-sand-100/85 leading-relaxed">
-            The map below shows the Serengeti–Mara ecosystem and the broad seasonal rhythm of the
-            migration. Explore the layers, select a phase, and read what makes each stage of the
-            cycle extraordinary.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="The Great Wildebeest Migration · Serengeti–Mara ecosystem"
+        title="A living journey shaped by rain, grass and water"
+        lede="The Great Wildebeest Migration is a vast, seasonal movement across the connected Serengeti–Mara ecosystem. Explore its broad annual patterns and the Kenyan chapter in the Maasai Mara."
+      />
 
-      <section className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="mx-auto max-w-[1312px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <MigrationMap />
 
-        <div className="mt-6 rounded-xl border border-gold-300/60 bg-gold-50 p-4 flex gap-3">
-          <AlertTriangle className="h-5 w-5 text-gold-700 shrink-0 mt-0.5" />
-          <p className="text-sm text-charcoal-700 leading-relaxed">
-            <strong className="text-savannah-900">How to read this map.</strong> Established
-            geography (reserves, rivers) is drawn approximately for orientation. The shaded
-            seasonal zones are <em>indicative patterns based on historical science</em> — they show
-            where the herds typically are at a given time of year, not where any specific herd is
-            now. This is not live tracking, and no platform should claim it is.
+        <div className="mt-6 flex gap-3 rounded-xl border border-gold-300/60 bg-gold-50 p-4 sm:p-5">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-charcoal-700">
+            <strong className="text-savannah-900">About this map.</strong> Geographic features are
+            shown for orientation. Shaded zones represent indicative seasonal patterns based on
+            historical knowledge; they do not show the current location of individual herds. This
+            is not live tracking. Migration timing and river crossings vary with ecological
+            conditions and cannot be guaranteed for a particular date.
           </p>
         </div>
 
-        <div className="mt-14">
-          <div className="flex items-center gap-2.5 mb-8">
-            <Clock className="h-5 w-5 text-savannah-700" />
-            <h2 className="font-serif text-2xl sm:text-3xl text-savannah-900">
-              The annual cycle, season by season
-            </h2>
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-savannah-200 bg-white p-7 sm:flex-row sm:items-center sm:p-9">
+          <div className="flex items-start gap-3">
+            <Clock className="mt-1 h-5 w-5 shrink-0 text-savannah-700" aria-hidden="true" />
+            <div>
+              <h2 className="font-serif text-2xl leading-tight text-savannah-900">Understand the annual migration cycle</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal-600">
+                Explore the five broad seasonal phases, the influence of rainfall and why herd
+                movements cannot be predicted for a fixed date. The detailed cycle has one
+                dedicated reference page.
+              </p>
+            </div>
           </div>
-
-          <ol className="relative border-l-2 border-savannah-200 ml-3 space-y-10">
-            {MIGRATION_PHASES.map((phase) => (
-              <li key={phase.id} className="ml-6">
-                <span className="absolute -left-[9px] mt-1.5 flex h-4 w-4 rounded-full border-2 border-gold-400 bg-sand-50" />
-                <h3 className="font-serif text-xl text-savannah-900">
-                  {phase.name}
-                  <span className="ml-3 text-sm font-sans font-medium text-earth-600">
-                    {phase.months}
-                  </span>
-                </h3>
-                <p className="mt-2 text-sm text-charcoal-600 leading-relaxed max-w-2xl">
-                  {phase.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <Link
+            to="/intelligence/cycle"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-savannah-300 px-6 py-3 text-sm font-semibold text-savannah-800 transition-colors hover:bg-savannah-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+          >
+            Explore the annual cycle
+            <Clock className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="mt-14 rounded-2xl bg-savannah-900 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-savannah-900 p-7 sm:flex-row sm:items-center sm:p-10">
           <div>
-            <h2 className="font-serif text-2xl text-sand-50">Go deeper</h2>
-            <p className="mt-2 text-sm text-sand-100/80 max-w-xl">
-              The Migration Intelligence Centre carries species profiles, sourced population
-              estimates, threat assessments and the scientific evidence library behind this story.
+            <h2 className="font-serif text-2xl text-sand-50">Migration Intelligence</h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-sand-100/80">
+              Explore species profiles, sourced population estimates, threat assessments and the
+              evidence informing our understanding of this ecosystem.
             </p>
           </div>
           <Link
             to="/intelligence"
-            className="inline-flex items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 transition-colors shrink-0"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 transition-colors hover:bg-gold-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-200"
           >
-            <MapIcon className="h-4 w-4" />
-            Open the Intelligence Centre
+            <MapIcon className="h-4 w-4" aria-hidden="true" />
+            Open Intelligence Centre
           </Link>
         </div>
       </section>
