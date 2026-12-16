@@ -18,10 +18,12 @@ test('primary public visitor journeys have canonical route entries', async () =>
   }
 });
 
-test('legacy explorer URL redirects to the single canonical migration route', async () => {
+test('legacy Kenya and event URLs redirect to canonical country and edition routes', async () => {
   const routes = await read('src/AppRoutes.tsx');
-  assert.match(routes, /path="\/explore"\s+element={<Navigate to="\/migration" replace \/>}/);
-  assert.match(routes, /path="\/migration"\s+element={<ExplorePage \/>}/);
+  assert.match(routes, /path="\\/discover"\\s+element={<Navigate to="\\/countries\\/kenya" replace \\/>}/);
+  assert.match(routes, /path="\\/experience"\\s+element={<Navigate to="\\/editions\\/kenya-2027" replace \\/>}/);
+  assert.match(routes, /path="\\/calendar"\\s+element={<Navigate to="\\/editions\\/kenya-2027\\/calendar" replace \\/>}/);
+  assert.match(routes, /path="\\/migration"\\s+element={<Navigate to="\\/countries\\/kenya\\/living-planet\\/great-migration" replace \\/>}/);
 });
 
 test('the annual migration phase timeline has one detailed page owner', async () => {
