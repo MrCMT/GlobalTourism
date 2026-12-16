@@ -89,7 +89,7 @@ export function MotherlandPage() {
         </div>
         <div className="mx-auto w-full max-w-[1480px] px-5 pb-16 pt-32 sm:px-10 lg:px-16 lg:pb-24">
           <div className="max-w-4xl">
-            <Eyebrow>AFRICA SPECTACLE PRESENTS · A GLOBAL TRIBUTE</Eyebrow>
+            <Eyebrow>AFRICA SPECTACLE · A RECURRING GLOBAL EDITORIAL PROPERTY</Eyebrow>
             <h1 className="mt-6 font-serif text-[clamp(3.8rem,10vw,8.5rem)] leading-[.78] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
             <p className="mt-8 max-w-3xl font-serif text-2xl leading-snug text-white/95 sm:text-3xl lg:text-4xl">The Women Who Birth, Nurture and Build Nations.</p>
             <p className="mt-6 max-w-2xl text-base leading-[1.8] text-white/90 sm:text-lg">To the woman who gave us life. To the woman who raised us. To the woman who taught us. To the woman who stood when others could not. To every woman who imagined what did not yet exist, built what others thought impossible, and opened doors for generations she might never meet.</p>
