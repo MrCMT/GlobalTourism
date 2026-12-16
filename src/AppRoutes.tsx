@@ -5,6 +5,7 @@ import { Layout } from './components/layout/Layout';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { CountriesPage } from './pages/CountriesPage';
+import { CountryProfilePage } from './pages/CountryProfilePage';
 import { GlobalCalendarPage } from './pages/GlobalCalendarPage';
 import { MotherlandPage } from './pages/MotherlandPage';
 import { ContactPage } from './pages/ContactPage';
@@ -52,35 +53,65 @@ export function AppRoutes() {
   return <ErrorBoundary><QueryClientProvider client={queryClient}><AuthProvider><BrowserRouter><Routes>
     <Route element={<Layout />}>
       <Route path="/" element={<HomePage />} />
+
+      {/* Permanent institution */}
       <Route path="/africa-spectacle" element={<AfricaSpectaclePage />} />
-      <Route path="/countries" element={<CountriesPage />} />
-      <Route path="/global-calendar" element={<GlobalCalendarPage />} />
+      <Route path="/founding-story" element={<FoundingManifestoPage />} />
       <Route path="/admin/africa-spectacle" element={<AdminAfricaSpectaclePage />} />
+
+      {/* Permanent country directory and reusable country profiles */}
+      <Route path="/countries" element={<CountriesPage />} />
+      <Route path="/countries/:countrySlug" element={<CountryProfilePage />} />
+      <Route path="/countries/kenya/places" element={<DiscoverKenyaPage />} />
+      <Route path="/countries/kenya/culture" element={<CultureFoodPage />} />
+      <Route path="/countries/kenya/business" element={<BusinessOpportunitiesPage />} />
+      <Route path="/countries/kenya/travel" element={<TravelStayPage />} />
+      <Route path="/countries/kenya/living-planet/great-migration" element={<ExplorePage />} />
+
+      {/* Pan-African editions calendar and reusable national edition routes */}
+      <Route path="/editions" element={<GlobalCalendarPage />} />
+      <Route path="/editions/kenya-2027" element={<GreatExperiencePage />} />
+      <Route path="/editions/kenya-2027/calendar" element={<EventCalendarPage />} />
+      <Route path="/editions/kenya-2027/attend" element={<AttendPage />} />
+      <Route path="/editions/kenya-2027/register" element={<EventBookingPage />} />
+      <Route path="/editions/kenya-2027/travel" element={<TravelStayPage />} />
+      <Route path="/editions/kenya-2027/media" element={<MediaUpdatesPage />} />
+      <Route path="/editions/kenya-2027/partners" element={<PartnersPage />} />
+
+      {/* Stories, media and participation */}
+      <Route path="/stories" element={<VisualStoriesPage />} />
+      <Route path="/media" element={<MediaUpdatesPage />} />
+      <Route path="/motherland" element={<MotherlandPage />} />
+      <Route path="/participate" element={<ParticipationPage />} />
+      <Route path="/participate/partners" element={<PartnersPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+
+      {/* Global host programme and governance */}
       <Route path="/vote/next-africa-destination" element={<DestinationVotePage />} />
       <Route path="/admin/destination-vote" element={<AdminDestinationVotePage />} />
       <Route path="/host/bid" element={<HostCountryBidPage />} />
       <Route path="/admin/host-bids" element={<AdminHostBidsPage />} />
-      <Route path="/founding-story" element={<FoundingManifestoPage />} />
-      <Route path="/calendar" element={<EventCalendarPage />} />
-      <Route path="/motherland" element={<MotherlandPage />} />
-      <Route path="/contact" element={<ContactPage />} />
-      <Route path="/visual-stories" element={<VisualStoriesPage />} />
-      <Route path="/migration" element={<ExplorePage />} />
-      <Route path="/explore" element={<Navigate to="/migration" replace />} />
-      <Route path="/experience" element={<GreatExperiencePage />} />
-      <Route path="/discover" element={<DiscoverKenyaPage />} />
-      <Route path="/culture" element={<CultureFoodPage />} />
-      <Route path="/business" element={<BusinessOpportunitiesPage />} />
-      <Route path="/attend" element={<AttendPage />} />
-      <Route path="/book" element={<EventBookingPage />} />
-      <Route path="/participate" element={<ParticipationPage />} />
+
+      {/* Compatibility redirects: preserve existing shared links and bookmarks */}
+      <Route path="/experience" element={<Navigate to="/editions/kenya-2027" replace />} />
+      <Route path="/calendar" element={<Navigate to="/editions/kenya-2027/calendar" replace />} />
+      <Route path="/global-calendar" element={<Navigate to="/editions" replace />} />
+      <Route path="/attend" element={<Navigate to="/editions/kenya-2027/attend" replace />} />
+      <Route path="/book" element={<Navigate to="/editions/kenya-2027/register" replace />} />
+      <Route path="/discover" element={<Navigate to="/countries/kenya" replace />} />
+      <Route path="/culture" element={<Navigate to="/countries/kenya/culture" replace />} />
+      <Route path="/business" element={<Navigate to="/countries/kenya/business" replace />} />
+      <Route path="/travel" element={<Navigate to="/countries/kenya/travel" replace />} />
+      <Route path="/migration" element={<Navigate to="/countries/kenya/living-planet/great-migration" replace />} />
+      <Route path="/explore" element={<Navigate to="/countries/kenya/living-planet/great-migration" replace />} />
+      <Route path="/partners" element={<Navigate to="/participate/partners" replace />} />
+      <Route path="/visual-stories" element={<Navigate to="/stories" replace />} />
+
+      {/* Policies, intelligence and observation */}
       <Route path="/admin/intake" element={<AdminIntakePage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/responsible-tourism" element={<ResponsibleTourismPage />} />
-      <Route path="/travel" element={<TravelStayPage />} />
-      <Route path="/media" element={<MediaUpdatesPage />} />
-      <Route path="/partners" element={<PartnersPage />} />
       <Route path="/intelligence" element={<IntelligenceHubPage />} />
       <Route path="/intelligence/species" element={<SpeciesPage />} />
       <Route path="/intelligence/cycle" element={<CyclePage />} />
