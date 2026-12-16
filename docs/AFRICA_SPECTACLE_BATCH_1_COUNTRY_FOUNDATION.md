@@ -1,6 +1,6 @@
 # AFRICA SPECTACLE — Batch 1: Canonical Country Foundation
 
-**Status:** Implementation staged on `feat/kenya-spectacle-bookings-payments`; database migration not applied to the live project.
+**Status:** Migration applied and verified in the live Supabase project; front-end integration staged on `feat/kenya-spectacle-bookings-payments`; CI and browser acceptance checks remain outstanding.
 **Supabase project:** `sxjtwgwcxusxebweapod`
 **Repository:** `MrCMT/GlobalTourism`
 
@@ -92,13 +92,15 @@ The existing `src/data/african-countries.ts` file is no longer used by these pub
 
 ## 7. Migration and release controls
 
-- Migration file: `supabase/migrations/20261216181559_create_canonical_country_foundation.sql`.
-- No live DDL has been executed.
-- No existing rows have been updated or deleted.
-- No migration history has been changed.
+- Migration file: `supabase/migrations/20261216184150_create_canonical_country_foundation.sql`.
+- Live migration `20261216184150_create_canonical_country_foundation` was applied successfully.
+- Verified live counts: 59 countries (54 African and 5 international), 54 draft country profiles, zero published profiles and zero profile sections.
+- All 14 country-code foreign keys were created and validated; orphan checks returned zero for all 14 tables.
+- RLS is enabled on all three new tables. Public-read policies exist for active countries and published profile content; no browser write policies were added.
+- Existing application rows were preserved; no existing country-code values were rewritten or deleted.
 - No merge or deployment has been performed.
 
-The Supabase CLI is not installed in the current execution environment. The migration file was staged through the repository contents API using the repository's timestamped migration naming convention. Before applying it, the project operator should regenerate/validate the migration filename with the installed Supabase CLI and run it against a disposable development database or Supabase development branch. Do not apply it directly to production until all preflight checks pass.
+The migration was applied through the Supabase migration action, which recorded version `20261216184150`; the repository source file has been aligned to that exact version to keep source and live migration history consistent. The project has a known historical migration-source drift, so do not replay or repair older migrations as part of this batch.
 
 ## 8. Required preflight and acceptance checks
 
