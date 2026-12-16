@@ -5,6 +5,7 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 const NAV_ITEMS = [
   { label: 'Discover Africa', to: '/africa-spectacle#explore', children: [
     { label: 'Explore Africa', to: '/africa-spectacle#explore' },
+    { label: 'African Countries', to: '/countries' },
     { label: 'Kenya Destinations', to: '/discover' },
     { label: 'The Great Migration', to: '/migration' },
     { label: 'Culture & Food', to: '/culture' },
@@ -17,7 +18,8 @@ const NAV_ITEMS = [
     { label: 'The Editions', to: '/africa-spectacle#editions' },
     { label: 'Host Nations', to: '/africa-spectacle#hosts' },
     { label: 'The Global Spotlight', to: '/africa-spectacle#spotlight' },
-    { label: 'Kenya 2027 Calendar', to: '/calendar' },
+    { label: 'Global Calendar · July–December', to: '/global-calendar' },
+    { label: 'Kenya 2027 · Three-day Calendar', to: '/calendar' },
     { label: 'The World Chooses · Destination Vote', to: '/vote/next-africa-destination' },
     { label: 'Bid to Host · National Governments', to: '/host/bid' },
   ] },
@@ -109,7 +111,7 @@ export function Navigation() {
           </div>)}
         </div>
         <Link to="/attend" className="mt-5 inline-flex min-h-12 w-full items-center justify-center bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[.09em] text-[#11150e]">Attend Kenya 2027</Link>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-4 text-sm text-sand-200/70"><Link to="/calendar" className="hover:text-gold-200">Three-day calendar</Link><Link to="/travel" className="hover:text-gold-200">Travel information</Link><Link to="/contact" className="hover:text-gold-200">Contact</Link></div>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-4 text-sm text-sand-200/70"><Link to="/global-calendar" className="hover:text-gold-200">Global calendar</Link><Link to="/calendar" className="hover:text-gold-200">Kenya 2027 dates</Link><Link to="/travel" className="hover:text-gold-200">Travel information</Link><Link to="/contact" className="hover:text-gold-200">Contact</Link></div>
       </nav>}
     </header>
   );
