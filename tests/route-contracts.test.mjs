@@ -159,7 +159,7 @@ test('Discover Africa theme links resolve to stable institutional section anchor
 
 
 test('canonical country foundation migration seeds 54 African countries and preserves international country references', async () => {
-  const migration = await read('supabase/migrations/20261216181559_create_canonical_country_foundation.sql');
+  const migration = await read('supabase/migrations/20261216184150_create_canonical_country_foundation.sql');
   const africanInsert = migration.split('insert into public.countries')[1]?.split('on conflict')[0] ?? '';
   const codes = [...africanInsert.matchAll(/^  \('([A-Z]{2})',/gm)].map(match => match[1]);
   assert.equal(codes.length, 59, 'The country master seeds 54 African and five existing international country codes');
