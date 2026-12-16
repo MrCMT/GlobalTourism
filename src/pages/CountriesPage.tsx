@@ -12,6 +12,13 @@ type CountryStory = {
   hero_image_url: string | null;
   hero_image_alt: string | null;
 };
+type CountryProfileSummary = {
+  country_code: string;
+  title: string | null;
+  introduction: string | null;
+  hero_image_url: string | null;
+  hero_image_alt: string | null;
+};
 type HostCycle = {
   country_code: string;
   country_name: string;
@@ -34,6 +41,16 @@ const HOST_STATUS: Record<string, string> = {
 
 export function CountriesPage() {
   const countriesQuery = useAfricanCountries();
+  const profiles = useQuery({
+    queryKey: ['countries-published-profiles'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('country_profiles')
+        .select('country_code,title,introduction,hero_image_url,hero_image_alt')
+        .eq('publication_status', 'published');
+      if (error) throw error;
+      return (data ?? []) as CountryProfileSummary[];
+    },
+  });
   const stories = useQuery({
     queryKey: ['countries-public-story-collections'],
     queryFn: async () => {
@@ -57,6 +74,7 @@ export function CountriesPage() {
 
   const countries = countriesQuery.data ?? [];
   const regions = useMemo(() => [...new Set(countries.map(country => country.region_name))], [countries]);
+  const profileByCode = useMemo(() => new Map((profiles.data ?? []).map(item => [item.country_code.trim(), item])), [profiles.data]);
   const storyByCode = useMemo(() => new Map((stories.data ?? []).map(item => [item.country_code.trim(), item])), [stories.data]);
   const cyclesByCode = useMemo(() => new Map((hostCycles.data ?? []).map(item => [item.country_code.trim(), item])), [hostCycles.data]);
 
@@ -81,7 +99,7 @@ export function CountriesPage() {
         <div><ShieldCheck className="h-6 w-6 text-[#98702c]" /><h2 className="mt-3 font-serif text-2xl">Evidence before publication</h2><p className="mt-2 text-sm leading-relaxed text-[#68675c]">Facts, opportunities, partner claims and visitor information are sourced, dated and reviewed before publication.</p></div>
       </div>
       {countriesQuery.isLoading ? <p className="mt-8 border border-[#d8cdb6] bg-white p-5 text-sm text-[#625b4b]">Loading the national index…</p> : null}
-      {countriesQuery.isError || stories.isError || hostCycles.isError ? <p role="alert" className="mt-8 border border-[#d8cdb6] bg-white p-5 text-sm text-[#625b4b]">Country information is temporarily unavailable. Please try again later.</p> : null}
+      {countriesQuery.isError || profiles.isError || stories.isError || hostCycles.isError ? <p role="alert" className="mt-8 border border-[#d8cdb6] bg-white p-5 text-sm text-[#625b4b]">Country information is temporarily unavailable. Please try again later.</p> : null}
       {!countriesQuery.isLoading && !countriesQuery.isError && regions.map(region => {
         const regionalCountries = countries.filter(country => country.region_name === region);
         return <section key={region} className="mt-12" aria-labelledby={region.replace(/ /g, '-')}>
@@ -91,15 +109,19 @@ export function CountriesPage() {
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {regionalCountries.map(country => {
+              const profile = profileByCode.get(country.code);
               const story = storyByCode.get(country.code);
               const cycle = cyclesByCode.get(country.code);
-              const state = story ? 'Published country collection' : cycle ? (HOST_STATUS[cycle.status] ?? 'Host status to be verified') : 'Country story in development';
+              const state = profile ? 'Published country profile' : story ? 'Published country collection' : cycle ? (HOST_STATUS[cycle.status] ?? 'Host status to be verified') : 'Country story in development';
+              const introduction = profile?.introduction ?? story?.introduction ?? cycle?.summary ?? 'The national collection is being developed through research, local perspectives, source verification and editorial review.';
+              const heroImage = profile?.hero_image_url ?? story?.hero_image_url;
+              const heroAlt = profile?.hero_image_alt ?? story?.hero_image_alt ?? country.name;
               return <article key={country.code} className="border border-[#d9cfb9] bg-white p-5">
-                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{country.code} · {region}</p><h3 className="mt-2 font-serif text-2xl">{country.name}</h3></div><span className="border border-[#ded4c0] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#776c57]">{story ? 'Published' : cycle ? cycle.status.replace(/_/g, ' ') : 'In development'}</span></div>
-                <p className="mt-3 text-xs leading-relaxed text-[#68675c]">{story?.introduction ?? cycle?.summary ?? 'The national collection is being developed through research, local perspectives, source verification and editorial review.'}</p>
-                {story?.hero_image_url && <img src={story.hero_image_url} alt={story.hero_image_alt ?? country.name} loading="lazy" className="mt-4 aspect-[16/9] w-full object-cover" />}
+                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{country.code} · {region}</p><h3 className="mt-2 font-serif text-2xl">{country.name}</h3></div><span className="border border-[#ded4c0] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#776c57]">{profile ? 'Profile published' : story ? 'Collection published' : cycle ? cycle.status.replace(/_/g, ' ') : 'In development'}</span></div>
+                <p className="mt-3 text-xs leading-relaxed text-[#68675c]">{introduction}</p>
+                {heroImage && <img src={heroImage} alt={heroAlt} loading="lazy" className="mt-4 aspect-[16/9] w-full object-cover" />}
                 <p className="mt-4 border-t border-[#eee6d8] pt-3 text-[9px] font-bold uppercase tracking-wider text-[#8b7650]">{state}</p>
-                <Link to={`/countries/${country.slug}`} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#76571f] underline">{story ? 'Read country profile' : 'Open country profile'} <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                <Link to={`/countries/${country.slug}`} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#76571f] underline">{profile || story ? 'Read country profile' : 'Open country profile'} <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>;
             })}
           </div>
