@@ -92,11 +92,14 @@ The existing `src/data/african-countries.ts` file is no longer used by these pub
 
 ## 7. Migration and release controls
 
-- Migration file: `supabase/migrations/20261216184150_create_canonical_country_foundation.sql`.
+- Migration files:
+- `supabase/migrations/20261216184150_create_canonical_country_foundation.sql`
+- `supabase/migrations/20261216184307_index_canonical_country_foreign_keys.sql`
 - Live migration `20261216184150_create_canonical_country_foundation` was applied successfully.
 - Verified live counts: 59 countries (54 African and 5 international), 54 draft country profiles, zero published profiles and zero profile sections.
 - All 14 country-code foreign keys were created and validated; orphan checks returned zero for all 14 tables.
 - RLS is enabled on all three new tables. Public-read policies exist for active countries and published profile content; no browser write policies were added.
+- Supabase performance review identified 11 missing supporting indexes for the new country foreign keys; a second migration created those 11 indexes.
 - Existing application rows were preserved; no existing country-code values were rewritten or deleted.
 - No merge or deployment has been performed.
 
