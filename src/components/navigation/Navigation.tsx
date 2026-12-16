@@ -70,6 +70,7 @@ export function Navigation() {
                 </NavLink>
                 <div className={`${desktopOpen === item.label ? 'visible opacity-100' : 'invisible opacity-0'} absolute left-0 top-full z-20 min-w-60 pt-2 transition-opacity duration-150`}>
                   <div className="max-h-[75vh] overflow-y-auto rounded-xl border border-gold-300/25 bg-[#10170f] p-2 shadow-2xl shadow-black/50">
+                    {item.label === 'Take part' && <button type="button" onClick={() => { setDesktopOpen(null); openGatewayPanel('participate'); }} className="mb-2 block w-full rounded-lg bg-[#c99d42] px-4 py-3 text-left text-xs font-extrabold uppercase tracking-wider text-[#171b14]">Open participation pathways</button>}
                     {item.children.map(child => <NavLink key={child.label} to={child.to} onClick={() => setDesktopOpen(null)} className="block rounded-lg px-4 py-3 text-sm text-sand-100/85 transition hover:bg-white/5 hover:text-gold-200">{child.label}</NavLink>)}
                   </div>
                 </div>
