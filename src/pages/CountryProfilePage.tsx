@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUpRight, BookOpen, Globe2, Leaf, MapPin, Users } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Globe2, Landmark, Leaf, MapPin, Users } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import {
   useAfricanCountry,
@@ -32,6 +32,7 @@ const SECTION_ICONS = {
   'culture-creativity': BookOpen,
   'places-journeys': MapPin,
   'business-enterprise': Globe2,
+  'institutions-opportunities': Landmark,
 } as const;
 
 function getCountrySectionLinks(content: Record<string, unknown>): CountrySectionLink[] {
