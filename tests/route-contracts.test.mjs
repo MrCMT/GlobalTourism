@@ -254,3 +254,40 @@ test('Batch 2 edition foundation links one canonical host cycle to one time-boun
   assert.match(calendar, /edition:editions!editions_host_cycle_id_fkey/);
   assert.match(calendar, /host\.edition\?\.length && host\.country_code === 'KE'/);
 });
+
+
+test('gateway actions preserve the date strip and expose the proposal pop-ups and travel drawer', async () => {
+  const [strip, navigation, layout, panels] = await Promise.all([
+    read('src/components/common/TopAnnouncementStrip.tsx'),
+    read('src/components/navigation/Navigation.tsx'),
+    read('src/components/layout/Layout.tsx'),
+    read('src/components/common/GatewayPanels.tsx'),
+  ]);
+  assert.match(strip, /23–25 July 2027 · THE KENYA EXPERIENCE/);
+  assert.match(strip, /LanguageSelector compact/);
+  assert.match(navigation, /openGatewayPanel\('attend'\)/);
+  assert.match(navigation, /openGatewayPanel\('travel'\)/);
+  assert.match(navigation, /openGatewayPanel\('participate'\)/);
+  assert.match(layout, /<GatewayPanels \/>/);
+  assert.match(panels, /Attend the Kenya Experience/);
+  assert.match(panels, /role="dialog"/);
+  assert.match(panels, /role="dialog"/);
+  for (const route of ['/host/bid', '/vote/next-africa-destination', '/participate/partners', '/media']) {
+    assert.ok(panels.includes(route), `Participation popup is missing ${route}`);
+  }
+});
+
+test('MOTHERLAND and Watch retain distinct editorial treatment and cleared-media controls', async () => {
+  const [motherland, watch] = await Promise.all([
+    read('src/pages/MotherlandPage.tsx'),
+    read('src/pages/VisualStoriesPage.tsx'),
+  ]);
+  assert.match(motherland, /bg-\[#3a1d3f\]/);
+  assert.match(motherland, /#ebaFA4/i);
+  assert.match(motherland, /const chapters = \[/);
+  assert.match(watch, /watch-cleared-public-media/);
+  assert.match(watch, /rights_status', 'cleared'/);
+  assert.match(watch, /<video/);
+  assert.match(watch, /Filter media/);
+  assert.match(watch, /No live broadcast is implied/);
+});
