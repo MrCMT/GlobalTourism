@@ -80,9 +80,8 @@ test('Kenya Experience and calendar share one proposed day framework', async () 
 
 
 test('the institutional navigation exposes the country catalogue and continuous global calendar', async () => {
-  const [navigation, countries, countryData, calendar] = await Promise.all([
+  const [navigation, countryData, calendar] = await Promise.all([
     read('src/components/navigation/Navigation.tsx'),
-    read('src/pages/CountriesPage.tsx'),
     read('src/data/african-countries.ts'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
