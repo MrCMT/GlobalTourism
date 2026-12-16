@@ -27,12 +27,12 @@ const chapters = [
 ];
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#d6b36c] sm:text-xs">{children}</p>;
+  return <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#ebaFA4] sm:text-xs">{children}</p>;
 }
 
 function ChapterHeading({ number, title, light = false }: { number: string; title: string; light?: boolean }) {
   return (
-    <div className="mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#bd9148]">
+    <div className="mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#ebaFA4]">
       <span>{number}</span><span className="h-px w-10 bg-current opacity-60" /><span className={light ? 'text-white/65' : 'text-[#71654f]'}>{title}</span>
     </div>
   );
@@ -73,7 +73,7 @@ function ChapterProgress() {
 
 export function MotherlandPage() {
   return (
-    <article className="motherland-page overflow-hidden bg-[#f1eadb] text-[#211f19]">
+    <article className="motherland-page overflow-hidden bg-[#3a1d3f] text-[#fff5ed]">
       <ChapterProgress />
 
       <section id="beginning" className="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-[#10140f] text-white sm:min-h-[86svh]">
