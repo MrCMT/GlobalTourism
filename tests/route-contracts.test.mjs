@@ -135,3 +135,11 @@ test('canonical routes keep the institution, country profile and Kenya edition s
   assert.match(routes, /path="\/editions\/kenya-2027\/calendar"/);
   assert.match(routes, /path="\/countries\/kenya\/living-planet\/great-migration"/);
 });
+
+
+test('Kenya edition pages use the approved edition and signature-presentation names', async () => {
+  const experience = await read('src/pages/ExperiencePages.tsx');
+  assert.match(experience, /title="THE KENYA EXPERIENCE"/);
+  assert.match(experience, /THE KENYA MOMENT/);
+  assert.doesNotMatch(experience, /THE GRAND SPECTACLE/);
+});
