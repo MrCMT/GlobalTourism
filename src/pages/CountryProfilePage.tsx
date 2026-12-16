@@ -23,6 +23,30 @@ const KENYA_SECTIONS = [
   { id: 'business-enterprise', icon: Globe2, title: 'Business & Enterprise', description: 'Kenyan enterprise, agriculture, innovation, production, trade and opportunity.', links: [{ label: 'Explore enterprise', to: '/countries/kenya/business' }] },
 ];
 
+
+type CountrySectionLink = { label: string; to: string };
+
+const SECTION_ICONS = {
+  'living-planet': Leaf,
+  'people-civilisations': Users,
+  'culture-creativity': BookOpen,
+  'places-journeys': MapPin,
+  'business-enterprise': Globe2,
+} as const;
+
+function getCountrySectionLinks(content: Record<string, unknown>): CountrySectionLink[] {
+  const links = content.links;
+  if (!Array.isArray(links)) return [];
+  return links.filter((item): item is CountrySectionLink => {
+    if (typeof item !== 'object' || item === null) return false;
+    const candidate = item as Record<string, unknown>;
+    return typeof candidate.label === 'string'
+      && typeof candidate.to === 'string'
+      && candidate.to.startsWith('/')
+      && !candidate.to.startsWith('//');
+  });
+}
+
 export function CountryProfilePage() {
   const { countrySlug = '' } = useParams();
   const countryQuery = useAfricanCountry(countrySlug);
@@ -87,11 +111,23 @@ export function CountryProfilePage() {
         <p className="max-w-xl text-sm leading-relaxed text-[#68675c]">This permanent country profile is managed separately from time-bound national editions.</p>
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {sections.data.map(section => <article id={section.section_key} key={section.id} className="border border-[#d9cfb9] bg-white p-6 sm:p-7">
-          <h3 className="font-serif text-2xl">{section.title}</h3>
-          {section.summary && <p className="mt-3 text-sm leading-relaxed text-[#68675c]">{section.summary}</p>}
-        </article>)}
+        {sections.data.map(section => {
+          const Icon = SECTION_ICONS[section.section_key as keyof typeof SECTION_ICONS];
+          const links = getCountrySectionLinks(section.content);
+          return <article id={section.section_key} key={section.id} className="border border-[#d9cfb9] bg-white p-6 sm:p-7">
+            {Icon && <Icon className="h-6 w-6 text-[#98702c]" />}
+            <h3 className="mt-4 font-serif text-2xl">{section.title}</h3>
+            {section.summary && <p className="mt-3 text-sm leading-relaxed text-[#68675c]">{section.summary}</p>}
+            {links.length > 0 && <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">{links.map(link => <Link key={link.to} to={link.to} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f] underline">{link.label}<ArrowUpRight className="h-3.5 w-3.5" /></Link>)}</div>}
+          </article>;
+        })}
       </div>
+      {isKenya && <div className="mt-8 border border-[#cbb98f] bg-[#101810] p-6 text-white sm:p-8">
+        <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#e5c579]">A national edition · 23–25 July 2027</p>
+        <h3 className="mt-3 font-serif text-2xl">THE KENYA EXPERIENCE 2027</h3>
+        <p className="mt-3 text-sm leading-relaxed text-white/75">The inaugural national edition is a time-bound event. Its programme and participation information are maintained separately from this permanent country profile.</p>
+        <Link to="/editions/kenya-2027" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f0d58f] underline">Enter the edition <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+      </div>}
     </section> : isKenya ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
       <div className="flex flex-col gap-4 border-b border-[#d8cdb6] pb-8 md:flex-row md:items-end md:justify-between">
         <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">The permanent country collection</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya beyond the edition.</h2></div>
