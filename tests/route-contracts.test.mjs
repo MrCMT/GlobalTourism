@@ -80,15 +80,16 @@ test('Kenya Experience and calendar share one proposed day framework', async () 
 
 
 test('the institutional navigation exposes the country catalogue and continuous global calendar', async () => {
-  const [navigation, countries, calendar] = await Promise.all([
+  const [navigation, countries, countryData, calendar] = await Promise.all([
     read('src/components/navigation/Navigation.tsx'),
     read('src/pages/CountriesPage.tsx'),
+    read('src/data/african-countries.ts'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
   assert.match(navigation, /African Countries/);
   assert.match(navigation, /Global Calendar/);
   for (const region of ['Northern Africa', 'Western Africa', 'Central Africa', 'Eastern Africa', 'Southern Africa']) {
-    assert.ok(countries.includes(region), `Country index is missing ${region}`);
+    assert.ok(countryData.includes(region), `Country data is missing ${region}`);
   }
   for (const month of ['July', 'August', 'September', 'October', 'November', 'December']) {
     assert.ok(calendar.includes(`month: '${month}'`), `Global calendar is missing ${month}`);
