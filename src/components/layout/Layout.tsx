@@ -4,6 +4,7 @@ import { Navigation } from '../navigation/Navigation';
 import { Footer } from './Footer';
 import { SocialDock } from '../navigation/SocialDock';
 import { TopAnnouncementStrip } from '../common/TopAnnouncementStrip';
+import { GatewayPanels } from '../common/GatewayPanels';
 
 export function Layout() {
   const location = useLocation();
@@ -30,6 +31,7 @@ export function Layout() {
       </main>
       <Footer />
       <SocialDock />
+      <GatewayPanels />
     </div>
   );
 }

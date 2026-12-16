@@ -134,5 +134,13 @@ export function CountriesPage() {
         <div className="mt-6 flex flex-wrap gap-3"><Link to="/africa-spectacle" className="border border-[#8d6b2a] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#705321]">The institution <ArrowUpRight className="inline h-4 w-4" /></Link><Link to="/partners" className="bg-[#172116] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white">Partner with the programme</Link></div>
       </div>
     </section>
+    {selectedCountry && <div className="fixed inset-0 z-[90]">
+      <button type="button" aria-label="Close country details" onClick={() => setSelectedCountry(null)} className="absolute inset-0 bg-black/65" />
+      <aside role="dialog" aria-modal="true" aria-labelledby="country-drawer-title" className="absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col border-l border-[#c99d42]/30 bg-[#f6f0e4] text-[#1c241b] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#d8cdb6] px-6 py-5"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Discover Africa · Country profile</p><button type="button" onClick={() => setSelectedCountry(null)} aria-label="Close" className="rounded-full p-2 hover:bg-black/5"><X className="h-5 w-5" /></button></div>
+        <div className="flex-1 overflow-y-auto px-6 py-8"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#98702c]">{selectedCountry.code} · {selectedCountry.region}</p><h2 id="country-drawer-title" className="mt-3 font-serif text-4xl">{selectedCountry.name}</h2><p className="mt-5 text-sm leading-relaxed text-[#625e52]">{selectedCountry.introduction}</p><p className="mt-7 border-t border-[#d8cdb6] pt-4 text-[10px] font-bold uppercase tracking-[.14em] text-[#8b7650]">{selectedCountry.state}</p><p className="mt-4 text-xs leading-relaxed text-[#777366]">Country profiles are developed and published as verified national information becomes available. A country appearing in the index does not imply that its full profile is complete.</p></div>
+        <div className="border-t border-[#d8cdb6] p-5"><Link to={'/countries/' + selectedCountry.slug} onClick={() => setSelectedCountry(null)} className="flex min-h-12 items-center justify-center gap-2 bg-[#c99d42] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#171b14]">Open full country profile <ArrowUpRight className="h-4 w-4" /></Link></div>
+      </aside>
+    </div>}
   </main>;
 }
