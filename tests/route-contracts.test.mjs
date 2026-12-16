@@ -143,3 +143,17 @@ test('Kenya edition pages use the approved edition and signature-presentation na
   assert.match(experience, /THE KENYA MOMENT/);
   assert.doesNotMatch(experience, /THE GRAND SPECTACLE/);
 });
+
+
+test('Discover Africa theme links resolve to stable institutional section anchors', async () => {
+  const [navigation, institution] = await Promise.all([
+    read('src/components/navigation/Navigation.tsx'),
+    read('src/pages/AfricaSpectaclePage.tsx'),
+  ]);
+  for (const id of ['living-planet', 'people-civilisations', 'discovery-experience', 'human-excellence-innovation']) {
+    assert.ok(navigation.includes(`#discover-${id}`), `Navigation is missing the ${id} theme link`);
+  }
+  assert.match(institution, /id=\{`discover-\$\{item\.id\}`\}/);
+  assert.match(navigation, /African Countries/);
+  assert.match(navigation, /to: '\/countries'/);
+});
