@@ -18,7 +18,7 @@ export function EventCalendarPage() {
           <h1 className="mt-5 max-w-5xl font-serif text-5xl leading-tight sm:text-7xl">Three days.<br /><span className="spectacle-gold-text">A defining African experience.</span></h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85">The inaugural AFRICA SPECTACLE experience brings Kenya’s natural wonders, people, cultures and possibilities into focus across three distinct days.</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link to="/book" className="inline-flex min-h-12 items-center gap-2 bg-[#e5c579] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#172116]">Register your interest <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/editions/kenya-2027/register" className="inline-flex min-h-12 items-center gap-2 bg-[#e5c579] px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-[#172116]">Register your interest <ArrowUpRight className="h-4 w-4" /></Link>
             <Link to="/founding-story" className="inline-flex min-h-12 items-center gap-2 border border-white/50 px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-white">Discover the founding story</Link>
           </div>
         </div>
@@ -36,8 +36,8 @@ export function EventCalendarPage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-4 text-sm">
             <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm border border-[#c7a45d]" /> Friday · THE INAUGURAL</span>
-            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#172116]" /> Saturday · THE GRAND SPECTACLE</span>
-            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#e9dfca]" /> Sunday · THE LEGACY</span>
+            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#172116]" /> Saturday · THE KENYA MOMENT</span>
+            <span className="inline-flex items-center gap-2 text-[#5e604f]"><span className="h-3 w-3 rounded-sm bg-[#e9dfca]" /> Sunday · THE STORY CONTINUES</span>
           </div>
         </div>
         <div className="flex flex-col justify-center">
@@ -45,8 +45,8 @@ export function EventCalendarPage() {
           <h2 className="mt-3 font-serif text-3xl leading-tight text-[#182016] sm:text-4xl">A journey from inaugural vision to lasting legacy.</h2>
           <p className="mt-5 text-base leading-relaxed text-[#5c5b50]">The day themes below communicate the intended shape of the occasion, not a confirmed programme. Activities, venues, speakers, timings and access arrangements will be published after formal approval.</p>
           <div className="mt-7 flex flex-wrap gap-5">
-            <Link to="/experience" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Explore the experience <ArrowUpRight className="h-4 w-4" /></Link>
-            <Link to="/book" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Attend Saturday <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/editions/kenya-2027" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Explore the experience <ArrowUpRight className="h-4 w-4" /></Link>
+            <Link to="/editions/kenya-2027/register" className="inline-flex items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-bold uppercase tracking-[.12em] text-[#76571f]">Attend Saturday <ArrowUpRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
@@ -62,7 +62,7 @@ export function EventCalendarPage() {
               <h3 className="mt-3 font-serif text-2xl sm:text-3xl">{day.theme}</h3>
               <p className="mt-4 text-base leading-relaxed text-white/80">{day.calendarDescription}</p>
               <ul className="mt-6 space-y-3">{day.calendarPoints.map(point => <li key={point} className="flex gap-3 text-sm leading-relaxed text-white/80"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d7ad46]" />{point}</li>)}</ul>
-              {index === 1 && <Link to="/experience#kenya-moment" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#e5c579] pb-2 text-sm font-extrabold uppercase tracking-[.12em] text-[#f0d58f] transition hover:text-white">Discover THE KENYA MOMENT <ArrowUpRight className="h-4 w-4" /></Link>}
+              {index === 1 && <Link to="/editions/kenya-2027#kenya-moment" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#e5c579] pb-2 text-sm font-extrabold uppercase tracking-[.12em] text-[#f0d58f] transition hover:text-white">Discover THE KENYA MOMENT <ArrowUpRight className="h-4 w-4" /></Link>}
             </article>)}
           </div>
         </div>
@@ -78,7 +78,7 @@ export function EventCalendarPage() {
 
       <section className="bg-[#e9dfca] px-5 py-14">
         <div className="mx-auto grid max-w-[1320px] gap-6 md:grid-cols-2">
-          <article className="bg-white/75 p-6"><h3 className="font-serif text-xl text-[#182016]">Explore Kenya before and after the event</h3><p className="mt-3 text-base leading-relaxed text-[#626054]">Discover Kenya’s landscapes, wildlife, culture and coastal heritage, and plan a journey that extends beyond the event.</p><Link to="/discover" className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#76571f]">Discover Kenya <ArrowUpRight className="h-4 w-4" /></Link></article>
+          <article className="bg-white/75 p-6"><h3 className="font-serif text-xl text-[#182016]">Explore Kenya before and after the event</h3><p className="mt-3 text-base leading-relaxed text-[#626054]">Discover Kenya’s landscapes, wildlife, culture and coastal heritage, and plan a journey that extends beyond the event.</p><Link to="/countries/kenya/places" className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#76571f]">Discover Kenya <ArrowUpRight className="h-4 w-4" /></Link></article>
           <article className="bg-white/75 p-6"><ShieldCheck className="h-6 w-6 text-[#98702c]" /><h3 className="mt-4 font-serif text-xl text-[#182016]">Responsible wildlife experiences</h3><p className="mt-3 text-base leading-relaxed text-[#626054]">Event registration is separate from access to national parks, reserves and conservancies. Protected-area entry follows the relevant authorities’ rules, permits and arrangements.</p><Link to="/responsible-tourism" className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#76571f]">Visitor guidance <ArrowUpRight className="h-4 w-4" /></Link></article>
         </div>
       </section>
@@ -86,7 +86,7 @@ export function EventCalendarPage() {
       <section className="bg-[#101810] px-5 py-14 text-center text-white">
         <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#e5c579]">AFRICA SPECTACLE · THE KENYA EXPERIENCE</p>
         <h2 className="mx-auto mt-4 max-w-3xl font-serif text-3xl sm:text-4xl">THE WORLD COMES ALIVE.</h2>
-        <Link to="/book" className="mt-7 inline-flex min-h-12 items-center justify-center bg-[#e5c579] px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-[#172116]">Register your interest</Link>
+        <Link to="/editions/kenya-2027/register" className="mt-7 inline-flex min-h-12 items-center justify-center bg-[#e5c579] px-7 py-3 text-sm font-extrabold uppercase tracking-wider text-[#172116]">Register your interest</Link>
       </section>
     </div>
   );
