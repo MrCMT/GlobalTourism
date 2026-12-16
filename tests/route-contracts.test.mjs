@@ -248,5 +248,5 @@ test('Batch 2 edition foundation links one canonical host cycle to one time-boun
   assert.match(publicPolicyMigration, /status = any \(array\['open','live','completed'\]/);
   assert.match(publicGrantMigration, /grant select on public\.editions to anon, authenticated/);
   assert.match(calendar, /edition:editions!editions_host_cycle_id_fkey/);
-  assert.match(calendar, /host\.edition && host\.country_code === 'KE'/);
+  assert.match(calendar, /host\.edition\?\.length && host\.country_code === 'KE'/);
 });
