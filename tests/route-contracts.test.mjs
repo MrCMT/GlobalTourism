@@ -182,6 +182,8 @@ test('country index, country profiles and homepage selector use the canonical co
     read('src/hooks/useAfricanCountries.ts'),
   ]);
   assert.match(index, /useAfricanCountries/);
+  assert.match(index, /from\('country_profiles'\)/);
+  assert.match(index, /Published country profile/);
   assert.match(index, /country\.slug/);
   assert.doesNotMatch(index, /AFRICAN_COUNTRIES/);
   assert.match(profile, /useAfricanCountry/);
