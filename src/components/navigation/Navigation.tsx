@@ -14,12 +14,12 @@ const NAV_ITEMS = [
   { label: 'Discover Africa', to: '/countries', children: [
     { label: 'Explore Africa', to: '/africa-spectacle#explore' },
     { label: 'African Countries', to: '/countries' },
-    { label: 'Nature & Wildlife', to: '/countries' },
-    { label: 'People & Civilisations', to: '/countries' },
-    { label: 'Culture & Heritage', to: '/countries' },
-    { label: 'Places & Journeys', to: '/countries' },
-    { label: 'Business, Industry & Innovation', to: '/countries' },
-    { label: 'Knowledge, Education & Achievement', to: '/countries' },
+    { label: 'Nature & Wildlife', to: '/africa-spectacle#discover-living-planet' },
+    { label: 'People & Civilisations', to: '/africa-spectacle#discover-people-civilisations' },
+    { label: 'Culture & Heritage', to: '/africa-spectacle#discover-people-civilisations' },
+    { label: 'Places & Journeys', to: '/africa-spectacle#discover-discovery-experience' },
+    { label: 'Business, Industry & Innovation', to: '/africa-spectacle#discover-human-excellence-innovation' },
+    { label: 'Knowledge, Education & Achievement', to: '/africa-spectacle#discover-human-excellence-innovation' },
   ] },
   { label: 'Countries', to: '/countries', children: [
     { label: 'All African Countries', to: '/countries' },
