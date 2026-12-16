@@ -87,6 +87,9 @@ test('the institutional navigation exposes the country catalogue and continuous 
   ]);
   assert.match(navigation, /African Countries/);
   assert.match(navigation, /Global Calendar/);
+  const countryCodes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map((match) => match[1]);
+  assert.equal(countryCodes.length, 54, 'The working index must include 54 countries');
+  assert.equal(new Set(countryCodes).size, 54, 'Country codes must be unique');
   for (const region of ['Northern Africa', 'Western Africa', 'Central Africa', 'Eastern Africa', 'Southern Africa']) {
     assert.ok(countryData.includes(region), `Country data is missing ${region}`);
   }
