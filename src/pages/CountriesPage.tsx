@@ -78,7 +78,7 @@ export function CountriesPage() {
                 <p className="mt-3 text-xs leading-relaxed text-[#68675c]">{story?.introduction ?? cycle?.summary ?? 'The national collection is being developed through research, local perspectives, source verification and editorial review.'}</p>
                 {story?.hero_image_url && <img src={story.hero_image_url} alt={story.hero_image_alt ?? country.name} loading="lazy" className="mt-4 aspect-[16/9] w-full object-cover" />}
                 <p className="mt-4 border-t border-[#eee6d8] pt-3 text-[9px] font-bold uppercase tracking-wider text-[#8b7650]">{state}</p>
-                {story && <Link to={`/countries/${countrySlug(country.name)}`} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#76571f] underline">Read published stories <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
+                <Link to={`/countries/${countrySlug(country.name)}`} className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#76571f] underline">{story ? "Read country profile" : "Open country profile"} <ArrowUpRight className="h-3.5 w-3.5" /></Link>
               </article>;
             })}
           </div>
