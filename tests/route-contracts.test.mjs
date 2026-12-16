@@ -91,7 +91,10 @@ test('the institutional navigation exposes the country catalogue and continuous 
     read('src/data/african-countries.ts'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
-  assert.match(navigation, /African Countries/);\n  assert.match(navigation, /THE KENYA EXPERIENCE 2027/);\n  assert.match(navigation, /Stories & Media/);\n  assert.doesNotMatch(navigation, /Kenya Destinations/);
+  assert.match(navigation, /African Countries/);
+  assert.match(navigation, /THE KENYA EXPERIENCE 2027/);
+  assert.match(navigation, /Stories & Media/);
+  assert.doesNotMatch(navigation, /Kenya Destinations/);
   assert.match(navigation, /Global Calendar/);
   assert.match(navigation, /Discover Africa/);
   assert.match(navigation, /Countries/);
