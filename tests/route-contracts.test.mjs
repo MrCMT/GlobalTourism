@@ -7,8 +7,12 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 test('primary public visitor journeys have canonical route entries', async () => {
   const routes = await read('src/AppRoutes.tsx');
   for (const path of [
-    '/', '/discover', '/experience', '/calendar', '/global-calendar', '/countries', '/attend', '/book',
-    '/culture', '/business', '/travel', '/media', '/partners',
+    '/', '/africa-spectacle', '/countries', '/countries/kenya', '/countries/kenya/places',
+    '/countries/kenya/culture', '/countries/kenya/business', '/countries/kenya/travel',
+    '/countries/kenya/living-planet/great-migration', '/editions', '/editions/kenya-2027',
+    '/editions/kenya-2027/calendar', '/editions/kenya-2027/attend',
+    '/editions/kenya-2027/register', '/stories', '/media', '/motherland',
+    '/participate', '/participate/partners',
   ]) {
     assert.ok(routes.includes(`path="${path}"`), `Missing route: ${path}`);
   }
@@ -31,7 +35,7 @@ test('the annual migration phase timeline has one detailed page owner', async ()
 test('primary navigation does not repeat founding story or contact menu entries', async () => {
   const navigation = await read('src/components/navigation/Navigation.tsx');
   assert.equal((navigation.match(/label: 'Founding Story'/g) ?? []).length, 0);
-  assert.equal((navigation.match(/label: 'Our Founding Story'/g) ?? []).length, 1);
+  assert.equal((navigation.match(/label: 'Founding Declaration'/g) ?? []).length, 1);
   assert.equal((navigation.match(/label: 'Contact'/g) ?? []).length, 1);
 });
 
@@ -85,7 +89,7 @@ test('the institutional navigation exposes the country catalogue and continuous 
     read('src/data/african-countries.ts'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
-  assert.match(navigation, /African Countries/);
+  assert.match(navigation, /African Countries/);\n  assert.match(navigation, /THE KENYA EXPERIENCE 2027/);\n  assert.match(navigation, /Stories & Media/);\n  assert.doesNotMatch(navigation, /Kenya Destinations/);
   assert.match(navigation, /Global Calendar/);
   const countryCodes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map((match) => match[1]);
   assert.equal(countryCodes.length, 54, 'The working index must include 54 countries');
