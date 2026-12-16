@@ -42,9 +42,9 @@ Migration: `20261216191945_link_host_cycles_to_editions.sql`
 
 ### 3.2 Public read boundary
 
-Migration: `20261216192240_expose_public_host_cycle_editions.sql`
+Migration: `20261216192023_expose_public_host_cycle_editions.sql`
 
-The edition read policy now allows public readers to resolve an edition only when its linked host-cycle record is public. Existing public visibility for editions in `open`, `live` or `completed` status remains. Steward and edition-manager access remains.
+The edition read policy now allows public readers to resolve an edition only when its linked host-cycle record is public. Existing public visibility for editions in `open`, `live` or `completed` status remains. Steward and edition-manager access remains. Migration `20261216192120_grant_public_select_editions.sql` adds the explicit `SELECT` table privilege for `anon` and `authenticated`; RLS remains the row-level boundary.
 
 This allows the public global calendar to resolve the Kenya edition while preserving the existing separation between public host-cycle proposals and private/unpublished edition records.
 
@@ -85,7 +85,7 @@ Updated `tests/route-contracts.test.mjs` to cover the host-cycle foreign key, un
 
 ## 6. Remaining acceptance checks
 
-1. Confirm the public Data API can read the linked Kenya edition under the revised RLS policy.
+1. Confirm the public Data API can read the linked Kenya edition under the revised RLS policy and explicit table grant.
 2. Verify the embedded relation renders on the Global Calendar in desktop and mobile browsers.
 3. Confirm the proposed South Africa and Ghana host cards remain proposal-only.
 4. Verify programme and venue filtering is edition-specific across all relevant public pages before any future edition data is published.
