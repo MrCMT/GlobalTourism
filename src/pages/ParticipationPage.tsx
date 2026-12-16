@@ -148,6 +148,11 @@ export function ParticipationPage() {
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-semibold sm:text-5xl">Make a contribution to AFRICA SPECTACLE.</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-100/80">Use this form for general visitor enquiries and proposals from partners, sponsors, media organisations and institutions. For a Saturday attendance request, use the dedicated Attend page.</p>
           <p className="mt-5 text-sm text-gold-100">An independent platform founded in Africa, with its inaugural public experience in Kenya in July 2027.</p>
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+            <Link to="/attend" className="border border-white/25 bg-white/[.04] p-4 transition hover:border-[#e5c579]"><span className="text-[9px] font-bold uppercase tracking-[.18em] text-gold-300">Visitors</span><strong className="mt-2 block font-serif text-xl">Attend Kenya 2027</strong><span className="mt-2 block text-xs leading-relaxed text-sand-100/70">Follow the visitor information and attendance-request journey.</span></Link>
+            <Link to="/vote/next-africa-destination" className="border border-white/25 bg-white/[.04] p-4 transition hover:border-[#e5c579]"><span className="text-[9px] font-bold uppercase tracking-[.18em] text-gold-300">Public voice</span><strong className="mt-2 block font-serif text-xl">The World Chooses</strong><span className="mt-2 block text-xs leading-relaxed text-sand-100/70">Review the advisory destination-vote campaign and its launch status.</span></Link>
+            <Link to="/host/bid" className="border border-white/25 bg-white/[.04] p-4 transition hover:border-[#e5c579]"><span className="text-[9px] font-bold uppercase tracking-[.18em] text-gold-300">National governments</span><strong className="mt-2 block font-serif text-xl">Bid to Host</strong><span className="mt-2 block text-xs leading-relaxed text-sand-100/70">Restricted to representatives authorised by the Secretariat.</span></Link>
+          </div>
         </div>
       </section>
 
