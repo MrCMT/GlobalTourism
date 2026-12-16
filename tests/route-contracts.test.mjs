@@ -194,3 +194,11 @@ test('country index, country profiles and homepage selector use the canonical co
   assert.match(service, /from\('country_profile_sections'\)/);
   assert.match(hooks, /getAfricanCountries/);
 });
+
+
+test('canonical country foreign keys have supporting indexes', async () => {
+  const migration = await read('supabase/migrations/20261216184307_index_canonical_country_foreign_keys.sql');
+  for (const table of ['africa_spectacle_host_cycles', 'countries', 'country_story_collections', 'destination_vote_options', 'ecosystem_regions', 'migration_experience_guides', 'organisations', 'profiles', 'public_intake_applications', 'registration_participants', 'registrations']) {
+    assert.match(migration, new RegExp('on public\\.' + table + ' \\(country_code|region_code\\)'));
+  }
+});
