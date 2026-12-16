@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 test('primary public visitor journeys have canonical route entries', async () => {
   const routes = await read('src/AppRoutes.tsx');
   for (const path of [
-    '/', '/discover', '/experience', '/calendar', '/attend', '/book',
+    '/', '/discover', '/experience', '/calendar', '/global-calendar', '/countries', '/attend', '/book',
     '/culture', '/business', '/travel', '/media', '/partners',
   ]) {
     assert.ok(routes.includes(`path="${path}"`), `Missing route: ${path}`);
@@ -76,4 +76,22 @@ test('Kenya Experience and calendar share one proposed day framework', async () 
   for (const date of ['Friday · 23 July 2027', 'Saturday · 24 July 2027', 'Sunday · 25 July 2027']) {
     assert.ok(data.includes(date));
   }
+});
+
+
+test('the institutional navigation exposes the country catalogue and continuous global calendar', async () => {
+  const [navigation, countries, calendar] = await Promise.all([
+    read('src/components/navigation/Navigation.tsx'),
+    read('src/pages/CountriesPage.tsx'),
+    read('src/pages/GlobalCalendarPage.tsx'),
+  ]);
+  assert.match(navigation, /African Countries/);
+  assert.match(navigation, /Global Calendar/);
+  for (const region of ['Northern Africa', 'Western Africa', 'Central Africa', 'Eastern Africa', 'Southern Africa']) {
+    assert.ok(countries.includes(region), `Country index is missing ${region}`);
+  }
+  for (const month of ['July', 'August', 'September', 'October', 'November', 'December']) {
+    assert.ok(calendar.includes(`month: '${month}'`), `Global calendar is missing ${month}`);
+  }
+  assert.match(calendar, /January–June/);
 });
