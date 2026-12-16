@@ -61,9 +61,9 @@ export function CountriesPage() {
       {stories.isError || hostCycles.isError ? <p role="alert" className="mt-8 border border-[#d8cdb6] bg-white p-5 text-sm text-[#625b4b]">Country programme information is temporarily unavailable. Please try again later.</p> : null}
       {AFRICAN_REGIONS.map(region => {
         const countries = AFRICAN_COUNTRIES.filter(country => country.region === region);
-        return <section key={region} className="mt-12" aria-labelledby={region.replaceAll(' ', '-')}>
+        return <section key={region} className="mt-12" aria-labelledby={region.replace(/ /g, '-')}>
           <div className="flex items-end justify-between gap-4 border-b border-[#d8cdb6] pb-4">
-            <div><p className="text-[9px] font-extrabold uppercase tracking-[.22em] text-[#9a7129]">Regional lens</p><h2 id={region.replaceAll(' ', '-')} className="mt-2 font-serif text-3xl">{region}</h2></div>
+            <div><p className="text-[9px] font-extrabold uppercase tracking-[.22em] text-[#9a7129]">Regional lens</p><h2 id={region.replace(/ /g, '-')} className="mt-2 font-serif text-3xl">{region}</h2></div>
             <span className="text-xs text-[#777366]">{countries.length} countries</span>
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -72,7 +72,7 @@ export function CountriesPage() {
               const cycle = cyclesByCode.get(country.code);
               const state = story ? 'Published country collection' : cycle ? (HOST_STATUS[cycle.status] ?? 'Host status to be verified') : 'Country story in development';
               return <article key={country.code} className="border border-[#d9cfb9] bg-white p-5">
-                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{country.code} · {region}</p><h3 className="mt-2 font-serif text-2xl">{country.name}</h3></div><span className="border border-[#ded4c0] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#776c57]">{story ? 'Published' : cycle ? cycle.status.replaceAll('_', ' ') : 'In development'}</span></div>
+                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#9a7129]">{country.code} · {region}</p><h3 className="mt-2 font-serif text-2xl">{country.name}</h3></div><span className="border border-[#ded4c0] px-2 py-1 text-[8px] font-bold uppercase tracking-wider text-[#776c57]">{story ? 'Published' : cycle ? cycle.status.replace(/_/g, ' ') : 'In development'}</span></div>
                 <p className="mt-3 text-xs leading-relaxed text-[#68675c]">{story?.introduction ?? cycle?.summary ?? 'The national collection is being developed through research, local perspectives, source verification and editorial review.'}</p>
                 {story?.hero_image_url && <img src={story.hero_image_url} alt={story.hero_image_alt ?? country.name} loading="lazy" className="mt-4 aspect-[16/9] w-full object-cover" />}
                 <p className="mt-4 border-t border-[#eee6d8] pt-3 text-[9px] font-bold uppercase tracking-wider text-[#8b7650]">{state}</p>
