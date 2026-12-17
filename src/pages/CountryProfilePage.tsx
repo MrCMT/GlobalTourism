@@ -106,7 +106,7 @@ export function CountryProfilePage() {
   const publishedSections = sections.data ?? [];
   const chapters = useMemo<CountryChapter[]>(() => {
     if (publishedSections.length > 0) {
-      return publishedSections.map(section => ({
+      return publishedSections.filter(section => !(isKenya && section.section_key === 'film-video-experience')).map(section => ({
         id: section.section_key,
         title: section.title,
         summary: section.summary ?? '',
