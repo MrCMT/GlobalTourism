@@ -80,7 +80,7 @@ export function Navigation() {
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <button type="button" onClick={() => openGatewayPanel('travel')} className="px-3 py-3 text-[10px] font-bold uppercase tracking-[.08em] text-sand-100 transition hover:text-gold-200">Plan your visit</button>
-            <button type="button" onClick={() => openGatewayPanel('attend')} className="inline-flex items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">Attend</button>
+            <button type="button" onClick={() => openGatewayPanel('attend')} className="inline-flex items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">BUY TICKETS</button>
           </div>
           <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">{mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
         </div>
@@ -94,7 +94,7 @@ export function Navigation() {
         </div>
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           <button type="button" onClick={() => openGatewayPanel('travel')} className="min-h-12 border border-white/30 px-5 py-3.5 text-sm font-bold uppercase tracking-[.08em] text-sand-100">Plan your visit</button>
-          <button type="button" onClick={() => openGatewayPanel('attend')} className="min-h-12 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[.09em] text-[#11150e]">Attend</button>
+          <button type="button" onClick={() => openGatewayPanel('attend')} className="min-h-12 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[.09em] text-[#11150e]">BUY TICKETS</button>
         </div>
         <button type="button" onClick={() => openGatewayPanel('participate')} className="mt-3 w-full border border-gold-300/30 px-4 py-3 text-sm font-semibold text-gold-100">Other ways to take part</button>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-4 text-sm text-sand-200/70"><Link to="/editions" className="hover:text-gold-200">Global editions calendar</Link><Link to="/africa-spectacle" className="hover:text-gold-200">Institutional overview</Link><Link to="/contact" className="hover:text-gold-200">Contact</Link></div>
