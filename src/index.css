@@ -97,9 +97,8 @@ body { top: 0 !important; }
 .spectacle-site-shell main[data-route="/contact"] > div > section:first-child {
   background-image: radial-gradient(ellipse at 78% 30%,rgba(215,173,70,.16),transparent 48%),linear-gradient(115deg,#080d09,#111a11 58%,#080d09) !important;
 }
-.spectacle-site-shell main[data-route="/motherland"] > div > section:first-child {
-  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=2200&q=85') !important;
-}
+/* Motherland owns its editorial hero composition. Do not layer a second global
+   background photograph behind its lead portrait. */
 .spectacle-site-shell main[data-route="/experience"] > div > section:first-child,
 .spectacle-site-shell main[data-route="/discover"] > div > section:first-child {
   background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.42)),url('https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=2200&q=85') !important;
