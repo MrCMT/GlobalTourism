@@ -21,6 +21,7 @@ const KENYA_SECTIONS = [
   { id: 'culture-creativity', icon: BookOpen, title: 'Culture & Creativity', description: 'Food, music, heritage and creative expression across Kenya.', links: [{ label: 'Explore culture & food', to: '/countries/kenya/culture' }] },
   { id: 'places-journeys', icon: MapPin, title: 'Places & Journeys', description: 'Kenya’s destinations and visitor journeys, separate from any one national edition.', links: [{ label: 'Explore Kenya destinations', to: '/countries/kenya/places' }, { label: 'Travel information', to: '/countries/kenya/travel' }] },
   { id: 'business-enterprise', icon: Globe2, title: 'Business & Enterprise', description: 'Kenyan enterprise, agriculture, innovation, production, trade and opportunity.', links: [{ label: 'Explore enterprise', to: '/countries/kenya/business' }] },
+  { id: 'institutions-opportunities', icon: Landmark, title: 'Institutions & Opportunities', description: 'Public institutions, national capabilities, investment context and opportunities to connect with Kenya.', links: [{ label: 'Institutional participation', to: '/participate' }, { label: 'Business & enterprise', to: '/countries/kenya/business' }] },
 ];
 
 
@@ -104,6 +105,16 @@ export function CountryProfilePage() {
         {(profile.isLoading || story.isLoading) && <p className="mt-5 text-xs text-white/55">Checking published country information…</p>}
         {(profile.isError || story.isError || sections.isError) && <p role="status" className="mt-5 text-xs text-white/70">Some published country information could not be loaded. The country identity remains available.</p>}
       </div>
+    </section>
+
+    <nav aria-label="Country profile chapters" className="sticky top-[86px] z-30 border-b border-[#d8cdb6] bg-[#f6f0e4]/95 backdrop-blur">
+      <div className="mx-auto flex max-w-[1320px] gap-5 overflow-x-auto px-5 py-4 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#76571f] sm:px-10">
+        <a href="#country-overview" className="whitespace-nowrap">Overview</a><a href="#living-planet" className="whitespace-nowrap">Living planet</a><a href="#people-civilisations" className="whitespace-nowrap">People</a><a href="#culture-creativity" className="whitespace-nowrap">Culture</a><a href="#places-journeys" className="whitespace-nowrap">Places</a><a href="#business-enterprise" className="whitespace-nowrap">Enterprise</a><a href="#institutions-opportunities" className="whitespace-nowrap">Institutions</a>
+      </div>
+    </nav>
+    <section id="country-overview" className="mx-auto grid max-w-[1320px] gap-6 px-5 py-12 sm:px-10 lg:grid-cols-[1.2fr_.8fr]">
+      <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">A country in six dimensions</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">{country.name} · beyond the familiar.</h2><p className="mt-4 max-w-3xl text-sm leading-[1.9] text-[#68675c]">Explore the country through its living planet, people, cultures, destinations, enterprise and institutions. The collection combines the country’s greater story with practical routes for discovery and travel.</p></div>
+      <div className="border border-[#d9cfb9] bg-white p-6"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">Plan a journey</p><h3 className="mt-2 font-serif text-2xl">From country discovery to travel planning.</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Find destination information, accommodation, safari experiences and flight-search resources.</p><Link to={isKenya ? "/countries/kenya/travel" : "/countries"} className="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-[#76571f] underline">Plan your visit <ArrowUpRight className="ml-2 h-4 w-4"/></Link></div>
     </section>
 
     {sections.data && sections.data.length > 0 ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
