@@ -1,6 +1,7 @@
+import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUpRight, BookOpen, Globe2, Landmark, Leaf, MapPin, Users } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Film, Globe2, Landmark, Leaf, MapPin, PlayCircle, Users } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import {
   useAfricanCountry,
@@ -15,26 +16,33 @@ type CountryStory = {
   hero_image_alt: string | null;
 };
 
-const KENYA_SECTIONS = [
-  { id: 'living-planet', icon: Leaf, title: 'The Living Planet', description: 'Explore Kenya’s ecosystems and wildlife, including the Kenyan chapter of the shared Serengeti–Mara Great Migration.', links: [{ label: 'The Great Migration', to: '/countries/kenya/living-planet/great-migration' }, { label: 'Wildlife intelligence', to: '/intelligence' }] },
-  { id: 'people-civilisations', icon: Users, title: 'People & Civilisations', description: 'Kenya’s communities, histories, knowledge, identities and contemporary life.', links: [{ label: 'Culture & creativity', to: '/countries/kenya/culture' }] },
-  { id: 'culture-creativity', icon: BookOpen, title: 'Culture & Creativity', description: 'Food, music, heritage and creative expression across Kenya.', links: [{ label: 'Explore culture & food', to: '/countries/kenya/culture' }] },
-  { id: 'places-journeys', icon: MapPin, title: 'Places & Journeys', description: 'Kenya’s destinations and visitor journeys, separate from any one national edition.', links: [{ label: 'Explore Kenya destinations', to: '/countries/kenya/places' }, { label: 'Travel information', to: '/countries/kenya/travel' }] },
-  { id: 'business-enterprise', icon: Globe2, title: 'Business & Enterprise', description: 'Kenyan enterprise, agriculture, innovation, production, trade and opportunity.', links: [{ label: 'Explore enterprise', to: '/countries/kenya/business' }] },
-  { id: 'institutions-opportunities', icon: Landmark, title: 'Institutions & Opportunities', description: 'Public institutions, national capabilities, investment context and opportunities to connect with Kenya.', links: [{ label: 'Institutional participation', to: '/participate' }, { label: 'Business & enterprise', to: '/countries/kenya/business' }] },
+type CountrySectionLink = { label: string; to: string };
+type CountryChapter = {
+  id: string;
+  title: string;
+  summary: string;
+  content?: Record<string, unknown>;
+  links: CountrySectionLink[];
+  icon: typeof Leaf;
+};
+
+const KENYA_SECTIONS: CountryChapter[] = [
+  { id: 'living-planet', icon: Leaf, title: 'The Living Planet', summary: 'Explore Kenya’s ecosystems and wildlife, including the Kenyan chapter of the shared Serengeti–Mara Great Migration.', links: [{ label: 'The Great Migration', to: '/countries/kenya/living-planet/great-migration' }, { label: 'Wildlife intelligence', to: '/intelligence' }] },
+  { id: 'people-civilisations', icon: Users, title: 'People & Civilisations', summary: 'Kenya’s communities, histories, knowledge, identities and contemporary life.', links: [{ label: 'Culture & creativity', to: '/countries/kenya/culture' }] },
+  { id: 'culture-creativity', icon: BookOpen, title: 'Culture & Creativity', summary: 'Food, music, heritage and creative expression across Kenya.', links: [{ label: 'Explore culture & food', to: '/countries/kenya/culture' }] },
+  { id: 'places-journeys', icon: MapPin, title: 'Places & Journeys', summary: 'Kenya’s destinations and visitor journeys, separate from any one national edition.', links: [{ label: 'Explore Kenya destinations', to: '/countries/kenya/places' }, { label: 'Travel information', to: '/countries/kenya/travel' }] },
+  { id: 'business-enterprise', icon: Globe2, title: 'Business & Enterprise', summary: 'Kenyan enterprise, agriculture, innovation, production, trade and opportunity.', links: [{ label: 'Explore enterprise', to: '/countries/kenya/business' }] },
+  { id: 'institutions-opportunities', icon: Landmark, title: 'Institutions & Opportunities', summary: 'Public institutions, national capabilities, investment context and opportunities to connect with Kenya.', links: [{ label: 'Institutional participation', to: '/participate' }, { label: 'Business & enterprise', to: '/countries/kenya/business' }] },
 ];
 
-
-type CountrySectionLink = { label: string; to: string };
-
-const SECTION_ICONS = {
+const SECTION_ICONS: Record<string, typeof Leaf> = {
   'living-planet': Leaf,
   'people-civilisations': Users,
   'culture-creativity': BookOpen,
   'places-journeys': MapPin,
   'business-enterprise': Globe2,
   'institutions-opportunities': Landmark,
-} as const;
+};
 
 function getCountrySectionLinks(content: Record<string, unknown>): CountrySectionLink[] {
   const links = content.links;
@@ -49,12 +57,34 @@ function getCountrySectionLinks(content: Record<string, unknown>): CountrySectio
   });
 }
 
+function getPublishedBody(content?: Record<string, unknown>): string[] {
+  if (!content) return [];
+  const values: unknown[] = [content.body, content.description, content.editorial];
+  const paragraphs = content.paragraphs;
+  if (Array.isArray(paragraphs)) values.push(...paragraphs);
+  return values.filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
+}
+
+type CountryFilm = { title?: string; description?: string; video_url?: string; thumbnail_url?: string };
+
+function getCountryFilms(content?: Record<string, unknown>): CountryFilm[] {
+  const films = content?.videos;
+  if (!Array.isArray(films)) return [];
+  return films.filter((item): item is CountryFilm => {
+    if (typeof item !== 'object' || item === null) return false;
+    const candidate = item as Record<string, unknown>;
+    return typeof candidate.video_url === 'string' && /^https:\/\//i.test(candidate.video_url);
+  }).slice(0, 10);
+}
+
 export function CountryProfilePage() {
   const { countrySlug = '' } = useParams();
   const countryQuery = useAfricanCountry(countrySlug);
   const country = countryQuery.data;
   const profile = usePublishedCountryProfile(country?.code);
   const sections = usePublishedCountrySections(country?.code);
+  const [activeChapter, setActiveChapter] = useState('overview');
+  const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
 
   const story = useQuery({
     queryKey: ['public-country-story-collection', country?.code],
@@ -72,6 +102,28 @@ export function CountryProfilePage() {
     retry: 1,
   });
 
+  const isKenya = country?.code === 'KE';
+  const publishedSections = sections.data ?? [];
+  const chapters = useMemo<CountryChapter[]>(() => {
+    if (publishedSections.length > 0) {
+      return publishedSections.map(section => ({
+        id: section.section_key,
+        title: section.title,
+        summary: section.summary ?? '',
+        content: section.content,
+        links: getCountrySectionLinks(section.content),
+        icon: SECTION_ICONS[section.section_key] ?? BookOpen,
+      }));
+    }
+    return isKenya ? KENYA_SECTIONS : [];
+  }, [publishedSections, isKenya]);
+
+  const selectedChapter = activeChapter === 'overview'
+    ? null
+    : activeChapter === 'film-video-experience'
+      ? { id: 'film-video-experience', title: 'Film & Video Experience', summary: 'A curated moving-image window into Kenya, featuring destination films and authentic experiences.' }
+      : chapters.find(chapter => chapter.id === activeChapter) ?? null;
+
   if (countryQuery.isLoading) {
     return <main className="min-h-[60vh] bg-[#f6f0e4] px-5 py-20 text-[#1c241b]"><div className="mx-auto max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">AFRICA SPECTACLE · Countries</p><h1 className="mt-4 font-serif text-4xl">Loading country profile…</h1></div></main>;
   }
@@ -80,7 +132,6 @@ export function CountryProfilePage() {
     return <main className="min-h-[60vh] bg-[#f6f0e4] px-5 py-20 text-[#1c241b]"><div className="mx-auto max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">Country not found</p><h1 className="mt-4 font-serif text-4xl">{countryQuery.isError ? 'The country profile could not be loaded.' : 'This country is not in the current African index.'}</h1><Link to="/countries" className="mt-7 inline-flex items-center gap-2 font-bold text-[#76571f] underline">Return to countries <ArrowUpRight className="h-4 w-4" /></Link></div></main>;
   }
 
-  const isKenya = country.code === 'KE';
   const profileData = profile.data;
   const storyData = story.data;
   const heroImage = profileData?.hero_image_url ?? storyData?.hero_image_url;
@@ -88,6 +139,20 @@ export function CountryProfilePage() {
   const introduction = profileData?.introduction ?? storyData?.introduction ?? (isKenya
     ? 'Kenya is the founding home of AFRICA SPECTACLE. This permanent country profile brings together the country’s living planet, people, culture, places, enterprise and visitor information. It is distinct from the time-bound Kenya Experience 2027 edition.'
     : 'This country has a permanent place in the AFRICA SPECTACLE country index. Its national collection will be expanded as researched stories, verified information and rights-cleared media are approved for publication.');
+  const films = getCountryFilms(publishedSections.find(section => section.section_key === 'film-video-experience')?.content);
+
+  const selectChapter = (chapterId: string) => {
+    setActiveChapter(chapterId);
+    setMobileNavigationOpen(false);
+  };
+
+  const chapterButton = (id: string, title: string) => (
+    <button key={id} type="button" onClick={() => selectChapter(id)}
+      aria-current={activeChapter === id ? 'page' : undefined}
+      className={`w-full border-l-2 px-4 py-3 text-left text-[11px] font-extrabold uppercase tracking-[.12em] transition-colors ${activeChapter === id ? 'border-[#98702c] bg-[#eee5d2] text-[#5d451b]' : 'border-transparent text-[#68675c] hover:bg-[#f2ecdf] hover:text-[#1c241b]'}`}>
+      {title}
+    </button>
+  );
 
   return <main className="bg-[#f6f0e4] text-[#1c241b]">
     <section className="relative isolate overflow-hidden bg-[#101810] px-5 pb-16 pt-24 text-white sm:px-10 lg:pb-24 lg:pt-32">
@@ -107,63 +172,91 @@ export function CountryProfilePage() {
       </div>
     </section>
 
-    <nav aria-label="Country profile chapters" className="sticky top-[86px] z-30 border-b border-[#d8cdb6] bg-[#f6f0e4]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1320px] gap-5 overflow-x-auto px-5 py-4 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#76571f] sm:px-10">
-        <a href="#country-overview" className="whitespace-nowrap">Overview</a><a href="#living-planet" className="whitespace-nowrap">Living planet</a><a href="#people-civilisations" className="whitespace-nowrap">People</a><a href="#culture-creativity" className="whitespace-nowrap">Culture</a><a href="#places-journeys" className="whitespace-nowrap">Places</a><a href="#business-enterprise" className="whitespace-nowrap">Enterprise</a><a href="#institutions-opportunities" className="whitespace-nowrap">Institutions</a>
+    <section className="mx-auto max-w-[1320px] px-5 py-10 sm:px-10 lg:py-14">
+      <div className="mb-5 flex items-center justify-between gap-4 lg:hidden">
+        <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">Explore {country.name}</p>
+        <button type="button" onClick={() => setMobileNavigationOpen(open => !open)} aria-expanded={mobileNavigationOpen} className="border border-[#cfc3aa] px-4 py-2 text-[10px] font-extrabold uppercase tracking-wider text-[#76571f]">
+          {mobileNavigationOpen ? 'Close chapters' : 'Choose a chapter'}
+        </button>
       </div>
-    </nav>
-    <section id="country-overview" className="mx-auto grid max-w-[1320px] gap-6 px-5 py-12 sm:px-10 lg:grid-cols-[1.2fr_.8fr]">
-      <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">A country in six dimensions</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">{country.name} · beyond the familiar.</h2><p className="mt-4 max-w-3xl text-sm leading-[1.9] text-[#68675c]">Explore the country through its living planet, people, cultures, destinations, enterprise and institutions. The collection combines the country’s greater story with practical routes for discovery and travel.</p></div>
-      <div className="border border-[#d9cfb9] bg-white p-6"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">Plan a journey</p><h3 className="mt-2 font-serif text-2xl">From country discovery to travel planning.</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Find destination information, accommodation, safari experiences and flight-search resources.</p><Link to={isKenya ? "/countries/kenya/travel" : "/countries"} className="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-[#76571f] underline">Plan your visit <ArrowUpRight className="ml-2 h-4 w-4"/></Link></div>
-    </section>
+      <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+        <aside className="lg:sticky lg:top-28">
+          <div className="hidden border border-[#d9cfb9] bg-white py-3 lg:block">
+            <p className="px-4 pb-3 pt-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">Country chapters</p>
+            {chapterButton('overview', 'Country overview')}
+            {chapters.map(chapter => chapterButton(chapter.id, chapter.title))}
+            {isKenya && chapterButton('film-video-experience', 'Film & video experience')}
+          </div>
+          {mobileNavigationOpen && <div className="border border-[#d9cfb9] bg-white py-3 lg:hidden">
+            {chapterButton('overview', 'Country overview')}
+            {chapters.map(chapter => chapterButton(chapter.id, chapter.title))}
+            {isKenya && chapterButton('film-video-experience', 'Film & video experience')}
+          </div>}
+          <div className="mt-5 hidden border border-[#d9cfb9] bg-[#eee5d2] p-5 lg:block">
+            <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#98702c]">The national edition</p>
+            <h3 className="mt-2 font-serif text-xl">The Kenya Experience · 2027</h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#68675c]">A time-bound national edition within Kenya’s permanent country story.</p>
+            {isKenya && <Link to="/editions/kenya-2027" className="mt-4 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#76571f] underline">Enter the edition <ArrowUpRight className="h-3 w-3" /></Link>}
+          </div>
+        </aside>
 
-    {sections.data && sections.data.length > 0 ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
-      <div className="flex flex-col gap-4 border-b border-[#d8cdb6] pb-8 md:flex-row md:items-end md:justify-between">
-        <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">The permanent country collection</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">{country.name} beyond any single edition.</h2></div>
-        <p className="max-w-xl text-sm leading-relaxed text-[#68675c]">This permanent country profile is managed separately from time-bound national editions.</p>
+        <div className="min-w-0">
+          {activeChapter === 'overview' ? <section aria-labelledby="country-overview-title">
+            <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">The permanent country collection</p>
+            <h2 id="country-overview-title" className="mt-3 font-serif text-3xl sm:text-5xl">{country.name} · the complete story.</h2>
+            <p className="mt-5 max-w-4xl text-sm leading-[2] text-[#68675c]">The country profile brings the national story together in one continuous place: its living planet, people and civilisations, cultures, destinations, enterprise and institutions. Choose a chapter to explore its information without losing sight of the wider country context.</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {chapters.map(chapter => {
+                const Icon = chapter.icon;
+                return <button key={chapter.id} type="button" onClick={() => selectChapter(chapter.id)} className="group border border-[#d9cfb9] bg-white p-6 text-left transition-colors hover:border-[#98702c]">
+                  <Icon className="h-6 w-6 text-[#98702c]" />
+                  <h3 className="mt-4 font-serif text-2xl">{chapter.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#68675c]">{chapter.summary || 'Explore this published country chapter.'}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#76571f]">Explore chapter <ArrowUpRight className="h-3.5 w-3.5" /></span>
+                </button>;
+              })}
+              {isKenya && <button type="button" onClick={() => selectChapter('film-video-experience')} className="group border border-[#cbb98f] bg-[#101810] p-6 text-left text-white transition-colors hover:border-[#e5c579]">
+                <Film className="h-6 w-6 text-[#e5c579]" /><h3 className="mt-4 font-serif text-2xl">Film & Video Experience</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/75">A curated screen experience for Kenya destination films and real journeys.</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#e5c579]">View films <ArrowUpRight className="h-3.5 w-3.5" /></span>
+              </button>}
+            </div>
+            {isKenya && <div className="mt-8 border border-[#cbb98f] bg-[#101810] p-6 text-white sm:p-8">
+              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#e5c579]">A national edition · 23–25 July 2027</p>
+              <h3 className="mt-3 font-serif text-2xl">THE KENYA EXPERIENCE 2027</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">The inaugural national edition is maintained separately from this permanent country profile.</p>
+              <Link to="/editions/kenya-2027" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f0d58f] underline">Enter the edition <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            </div>}
+          </section> : activeChapter === 'film-video-experience' && isKenya ? <section aria-labelledby="country-films-title">
+            <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">Magical Kenya · destination films</p>
+            <h2 id="country-films-title" className="mt-3 font-serif text-3xl sm:text-5xl">Kenya, experienced on screen.</h2>
+            <p className="mt-5 max-w-4xl text-sm leading-[2] text-[#68675c]">A dedicated collection for films that bring Kenya’s destinations, landscapes, wildlife, culture and visitor experiences to life. The films will sit within the country story as an additional way to experience Kenya; they do not replace or interrupt the country information.</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-2">
+              {Array.from({ length: 10 }, (_, index) => {
+                const film = films[index];
+                return <article key={index} className="overflow-hidden border border-[#d9cfb9] bg-white">
+                  <div className="relative aspect-video bg-[#101810]">
+                    {film?.thumbnail_url && <img src={film.thumbnail_url} alt={film.title || `Kenya destination film ${index + 1}`} className="absolute inset-0 h-full w-full object-cover" />}
+                    {film?.video_url ? <a href={film.video_url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${film.title || `Kenya destination film ${index + 1}`}`} className="absolute inset-0 flex items-center justify-center bg-black/20 text-white hover:bg-black/35"><PlayCircle className="h-12 w-12" /></a> : <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white/70"><Film className="h-8 w-8 text-[#e5c579]" /><span className="text-[10px] font-extrabold uppercase tracking-[.2em]">Film position {String(index + 1).padStart(2, '0')}</span></div>}
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">{film ? 'Published film' : 'Awaiting film upload'}</p>
+                    <h3 className="mt-2 font-serif text-xl">{film?.title || 'Title to be added'}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#68675c]">{film?.description || 'This position is reserved for an approved Kenya destination film. Film title, description and viewing link will be added when the media asset is supplied and cleared for publication.'}</p>
+                  </div>
+                </article>;
+              })}
+            </div>
+          </section> : selectedChapter ? <section aria-labelledby="selected-chapter-title">
+            <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">{country.name} · country chapter</p>
+            <h2 id="selected-chapter-title" className="mt-3 font-serif text-3xl sm:text-5xl">{selectedChapter.title}</h2>
+            {selectedChapter.summary && <p className="mt-5 max-w-4xl text-base leading-[1.9] text-[#68675c]">{selectedChapter.summary}</p>}
+            {getPublishedBody(selectedChapter.content).map((paragraph, index) => <p key={index} className="mt-5 max-w-4xl text-sm leading-[2] text-[#68675c]">{paragraph}</p>)}
+            {selectedChapter.links.length > 0 && <div className="mt-8 flex flex-wrap gap-3">{selectedChapter.links.map(link => <Link key={link.to} to={link.to} className="inline-flex items-center gap-2 border border-[#cbb98f] bg-white px-5 py-3 text-[10px] font-extrabold uppercase tracking-wider text-[#76571f]">{link.label}<ArrowUpRight className="h-3.5 w-3.5" /></Link>)}</div>}
+            {!selectedChapter.summary && getPublishedBody(selectedChapter.content).length === 0 && selectedChapter.links.length === 0 && <p className="mt-6 border border-[#d9cfb9] bg-white p-6 text-sm leading-relaxed text-[#68675c]">This chapter has been created in the country navigation. Its detailed information will appear here when researched content is published and approved.</p>}
+          </section> : <section className="border border-[#d9cfb9] bg-white p-8"><h2 className="font-serif text-3xl">Country chapter in development.</h2><p className="mt-4 text-sm leading-relaxed text-[#68675c]">Detailed national information will be published after research, source checks and approval.</p></section>}
+        </div>
       </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {sections.data.map(section => {
-          const Icon = SECTION_ICONS[section.section_key as keyof typeof SECTION_ICONS];
-          const links = getCountrySectionLinks(section.content);
-          return <article id={section.section_key} key={section.id} className="border border-[#d9cfb9] bg-white p-6 sm:p-7">
-            {Icon && <Icon className="h-6 w-6 text-[#98702c]" />}
-            <h3 className="mt-4 font-serif text-2xl">{section.title}</h3>
-            {section.summary && <p className="mt-3 text-sm leading-relaxed text-[#68675c]">{section.summary}</p>}
-            {links.length > 0 && <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">{links.map(link => <Link key={link.to} to={link.to} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f] underline">{link.label}<ArrowUpRight className="h-3.5 w-3.5" /></Link>)}</div>}
-          </article>;
-        })}
-      </div>
-      {isKenya && <div className="mt-8 border border-[#cbb98f] bg-[#101810] p-6 text-white sm:p-8">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#e5c579]">A national edition · 23–25 July 2027</p>
-        <h3 className="mt-3 font-serif text-2xl">THE KENYA EXPERIENCE 2027</h3>
-        <p className="mt-3 text-sm leading-relaxed text-white/75">The inaugural national edition is a time-bound event. Its programme and participation information are maintained separately from this permanent country profile.</p>
-        <Link to="/editions/kenya-2027" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f0d58f] underline">Enter the edition <ArrowUpRight className="h-3.5 w-3.5" /></Link>
-      </div>}
-    </section> : isKenya ? <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
-      <div className="flex flex-col gap-4 border-b border-[#d8cdb6] pb-8 md:flex-row md:items-end md:justify-between">
-        <div><p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">The permanent country collection</p><h2 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya beyond the edition.</h2></div>
-        <p className="max-w-xl text-sm leading-relaxed text-[#68675c]">The Kenya Experience is one national edition. Kenya’s country profile remains a continuing record of the country, its people, capabilities and places.</p>
-      </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {KENYA_SECTIONS.map(({ id, icon: Icon, title, description, links }) => <article id={id} key={id} className="border border-[#d9cfb9] bg-white p-6 sm:p-7">
-          <Icon className="h-6 w-6 text-[#98702c]" />
-          <h3 className="mt-4 font-serif text-2xl">{title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-[#68675c]">{description}</p>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">{links.map(link => <Link key={link.to} to={link.to} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f] underline">{link.label}<ArrowUpRight className="h-3.5 w-3.5" /></Link>)}</div>
-        </article>)}
-      </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        <article className="border border-[#d9cfb9] bg-[#eee5d2] p-6"><h3 className="font-serif text-2xl">Institutions & Opportunities</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Public-facing organisational profiles and opportunities are shown only when their information and publication status have been verified.</p><Link to="/participate/partners" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f] underline">Institutional participation <ArrowUpRight className="h-3.5 w-3.5" /></Link></article>
-        <article className="border border-[#d9cfb9] bg-[#101810] p-6 text-white"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#e5c579]">A national edition · 23–25 July 2027</p><h3 className="mt-3 font-serif text-2xl">THE KENYA EXPERIENCE 2027</h3><p className="mt-3 text-sm leading-relaxed text-white/75">The inaugural national edition is a time-bound event. Its programme and participation information are maintained separately from this permanent country profile.</p><Link to="/editions/kenya-2027" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f0d58f] underline">Enter the edition <ArrowUpRight className="h-3.5 w-3.5" /></Link></article>
-      </div>
-    </section> : <section className="mx-auto max-w-[1320px] px-5 py-14 sm:px-10 lg:py-20">
-      <div className="max-w-3xl border border-[#d9cfb9] bg-white p-7 sm:p-9">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">National collection</p>
-        <h2 className="mt-3 font-serif text-3xl">A country profile in development.</h2>
-        <p className="mt-4 text-sm leading-relaxed text-[#68675c]">This page is the permanent country destination within AFRICA SPECTACLE. Detailed national sections will be published when researched content, source checks and publication approvals are complete. The index entry does not imply that a complete country profile is already available.</p>
-        <Link to="/participate" className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#76571f] underline">Contribute a country story <ArrowUpRight className="h-4 w-4" /></Link>
-      </div>
-    </section>}
+    </section>
   </main>;
 }
