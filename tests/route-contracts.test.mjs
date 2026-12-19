@@ -150,16 +150,19 @@ test('Kenya edition pages use the approved edition and signature-presentation na
 });
 
 
-test('Discover Africa has regional filters and country profile drawers', async () => {
+test('Explore Africa has compact regional discovery and direct country-profile navigation', async () => {
   const [navigation, countries] = await Promise.all([
     read('src/components/navigation/Navigation.tsx'),
     read('src/pages/CountriesPage.tsx'),
   ]);
   assert.match(navigation, /Discover Africa/);
   assert.match(navigation, /to: '\/countries'/);
+  assert.match(countries, /Explore Africa, country by country/);
   assert.match(countries, /Filter countries by region/);
-  assert.match(countries, /country-drawer-title/);
-  assert.match(countries, /Quick country view/);
+  assert.match(countries, /Search a country or region/);
+  assert.match(countries, /Published country profile/);
+  assert.match(countries, /to=\{'\/countries\/' \+ country\.slug\}/);
+  assert.doesNotMatch(countries, /country-drawer-title|Quick country view/);
 });
 
 test('canonical country foundation migration seeds 54 African countries and preserves international country references', async () => {
