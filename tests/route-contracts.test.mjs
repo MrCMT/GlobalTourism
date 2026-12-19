@@ -390,3 +390,27 @@ test('attendance intake stores an unpriced request and protects the staff review
   assert.match(booking, /Attendance requests are not open yet/);
   assert.doesNotMatch(env, /VITE_EVENT_ATTENDANCE_INTAKE_ENABLED|VITE_MAP_STYLE_URL|VITE_MIGRATION_HERO_VIDEO_URL/);
 });
+
+
+test('the platform-wide frozen design rule removes all eyebrow labels from public page components', async () => {
+  const files = [
+    'src/components/common/PageHeader.tsx',
+    'src/pages/PolicyPages.tsx',
+    'src/pages/ExperiencePages.tsx',
+    'src/pages/HomePage.tsx',
+    'src/pages/intelligence/CyclePage.tsx',
+    'src/pages/intelligence/BulletinsPage.tsx',
+    'src/pages/intelligence/SpeciesPage.tsx',
+    'src/pages/intelligence/EvidencePage.tsx',
+    'src/pages/intelligence/HabitatsThreatsPage.tsx',
+    'src/pages/intelligence/IntelligenceHubPage.tsx',
+    'src/pages/observations/MyObservationsPage.tsx',
+    'src/pages/observations/ObservationsPage.tsx',
+    'src/pages/observations/SubmitObservationPage.tsx',
+    'src/index.css',
+  ];
+  const sources = await Promise.all(files.map(read));
+  for (const [index, source] of sources.entries()) {
+    assert.doesNotMatch(source, /eyebrow|spectacle-eyebrow/i, `Eyebrow label remains in ${files[index]}`);
+  }
+});
