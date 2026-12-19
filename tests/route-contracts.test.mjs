@@ -10,9 +10,9 @@ test('primary public visitor journeys have canonical route entries', async () =>
     '/', '/africa-spectacle', '/countries', '/countries/:countrySlug', '/countries/kenya/places',
     '/countries/kenya/culture', '/countries/kenya/business', '/countries/kenya/travel',
     '/countries/kenya/living-planet/great-migration', '/editions', '/editions/kenya-2027',
-    '/editions/kenya-2027/calendar', '/editions/kenya-2027/attend',
+    '/editions/kenya-2027/calendar', '/editions/kenya-2027/attend', '/editions/kenya-2027/tickets',
     '/editions/kenya-2027/register', '/stories', '/media', '/motherland',
-    '/participate', '/participate/partners',
+    '/participate', '/participate/partners', '/host-nations',
   ]) {
     assert.ok(routes.includes(`path="${path}"`), `Missing route: ${path}`);
   }
@@ -38,8 +38,8 @@ test('primary navigation does not repeat founding story or contact menu entries'
   const navigation = await read('src/components/navigation/Navigation.tsx');
   assert.equal((navigation.match(/label: 'Founding Story'/g) ?? []).length, 0);
   assert.equal((navigation.match(/label: 'Founding Declaration'/g) ?? []).length, 0);
-  assert.equal((navigation.match(/label: 'About the institution'/g) ?? []).length, 1);
-  assert.equal((navigation.match(/label: 'Contact'/g) ?? []).length, 1);
+  assert.equal((navigation.match(/label: 'About the institution'/g) ?? []).length, 0);
+  assert.equal((navigation.match(/label: 'Contact'/g) ?? []).length, 0);
 });
 
 test('unreferenced placeholder and unmounted welcome components are retired', async () => {
@@ -101,8 +101,8 @@ test('the institutional navigation exposes the country catalogue and continuous 
   assert.match(navigation, /Explore African countries/);
   assert.match(navigation, /The Kenya Experience/);
   assert.match(navigation, /Films and visual stories/);
-  assert.match(navigation, /Bid to host/);
-  assert.match(navigation, /Host-country voting/);
+  assert.match(navigation, /Host nations & bids/);
+  assert.match(navigation, /The World Chooses/);
   assert.doesNotMatch(navigation, /Kenya Destinations/);
   const countryCodes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map((match) => match[1]);
   assert.equal(countryCodes.length, 54, 'The working index must include 54 countries');
