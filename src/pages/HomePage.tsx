@@ -23,11 +23,11 @@ export function HomePage() {
     <div className="bg-[#f7f2e8]">
       <EventHero />
 
-      <section className="border-y border-[#c7a45d]/35 bg-[#0f2f2a] px-5 py-12 text-[#f8f0dc] sm:px-10 lg:py-16">
-        <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-3 md:gap-10">
-          <div><h2 className="mt-0 font-serif text-2xl sm:text-3xl">A country in the spotlight.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Each edition gives one African country the stage to present its full story to the world.</p></div>
-          <div><h2 className="mt-3 font-serif text-2xl sm:text-3xl">Africa is the story.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">The continent's people, cultures, knowledge, nature and achievements remain visible beyond each edition.</p></div>
-          <div><h2 className="mt-3 font-serif text-2xl sm:text-3xl">A world that takes part.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Visitors, communities, institutions, media and partners connect through one shared gateway.</p></div>
+      <section className="border-y border-[#d8cdb6] bg-[#f7f6f2] px-5 py-10 text-[#242b27] sm:px-10 lg:py-12">
+        <div className="mx-auto grid max-w-[1320px] gap-6 md:grid-cols-3 md:gap-0">
+          <div className="md:pr-8"><h2 className="mt-0 font-serif text-2xl leading-tight text-[#242b27] sm:text-3xl">A country in the spotlight.</h2><p className="mt-3 text-sm leading-relaxed text-[#5b625d]">Each edition gives one African country the stage to present its full story to the world.</p></div>
+          <div className="border-t border-[#d8cdb6] pt-6 md:border-l md:border-t-0 md:px-8 md:pt-0"><h2 className="mt-0 font-serif text-2xl leading-tight text-[#242b27] sm:text-3xl">Africa is the story.</h2><p className="mt-3 text-sm leading-relaxed text-[#5b625d]">The continent's people, cultures, knowledge, nature and achievements remain visible beyond each edition.</p></div>
+          <div className="border-t border-[#d8cdb6] pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0"><h2 className="mt-0 font-serif text-2xl leading-tight text-[#242b27] sm:text-3xl">A world that takes part.</h2><p className="mt-3 text-sm leading-relaxed text-[#5b625d]">Visitors, communities, institutions, media and partners connect through one shared gateway.</p></div>
         </div>
       </section>
 
