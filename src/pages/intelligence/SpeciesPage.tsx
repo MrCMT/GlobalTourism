@@ -15,7 +15,6 @@ export function SpeciesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Migration Intelligence"
         title="Species Intelligence"
         lede="The wildlife of the Serengeti–Mara ecosystem, with common and scientific names, ecological role and — where a credible figure exists — sourced population context. Where no reliable census exists, that is stated instead of a number being invented."
       />
