@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Facebook, Instagram, Linkedin, Youtube, Share2 } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Youtube, Share2, MessageCircle } from 'lucide-react';
 import { useOrganisationProfile } from '../../hooks/useOrganisationProfile';
 
 const DEFAULT_SOCIAL_URLS: Record<string, string> = {
@@ -10,6 +10,7 @@ const DEFAULT_SOCIAL_URLS: Record<string, string> = {
   x: 'https://x.com/africaspectacle',
   youtube: 'https://www.youtube.com/@africaspectacle',
   threads: 'https://www.threads.com/@africaspectacle',
+  whatsapp: 'https://wa.me/254728538676',
 };
 
 const SOCIALS = [
@@ -20,6 +21,7 @@ const SOCIALS = [
   { name: 'X', key: 'x', color: '#111111', mark: '𝕏' },
   { name: 'YouTube', key: 'youtube', color: '#FF0033', icon: Youtube },
   { name: 'Threads', key: 'threads', color: '#171717', mark: '@' },
+  { name: 'WhatsApp', key: 'whatsapp', color: '#25D366', icon: MessageCircle },
 ];
 
 export function SocialDock() {
