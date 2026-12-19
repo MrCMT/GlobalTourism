@@ -1,4 +1,3 @@
-import { TicketPanel } from '../components/common/TicketPanel';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, PlayCircle } from 'lucide-react';
@@ -23,7 +22,6 @@ export function HomePage() {
   return (
     <div className="bg-[#f7f2e8]">
       <EventHero />
-      <TicketPanel />
 
       <section className="border-y border-[#c7a45d]/35 bg-[#0f2f2a] px-5 py-12 text-[#f8f0dc] sm:px-10 lg:py-16">
         <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-3 md:gap-10">
