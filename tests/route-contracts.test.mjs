@@ -357,11 +357,13 @@ test('broadcast and investment pages distinguish plans from approved offers', as
 
 
 test('attendance intake stores an unpriced request and protects the staff review queue', async () => {
-  const [edge, admin, migration, routes] = await Promise.all([
+  const [edge, admin, migration, routes, booking, env] = await Promise.all([
     read('supabase/functions/event-booking-intake/index.ts'),
     read('src/pages/AdminEventBookingsPage.tsx'),
     read('supabase/migrations/20261219190000_make_attendance_intake_fee_neutral.sql'),
     read('src/AppRoutes.tsx'),
+    read('src/pages/EventBookingPage.tsx'),
+    read('.env.example'),
   ]);
   assert.match(edge, /AS-KE27-/);
   assert.match(edge, /status: "received"/);
@@ -378,4 +380,7 @@ test('attendance intake stores an unpriced request and protects the staff review
   assert.match(admin, /update\(\{ status \}\)/);
   assert.doesNotMatch(admin, /total_amount_kes|payment_reference|adult_price_per_day_kes/);
   assert.match(routes, /\/admin\/event-bookings/);
+  assert.match(booking, /VITE_EVENT_ATTENDANCE_INTAKE_ENABLED/);
+  assert.match(booking, /Attendance requests are not open yet/);
+  assert.match(env, /VITE_EVENT_ATTENDANCE_INTAKE_ENABLED=false/);
 });
