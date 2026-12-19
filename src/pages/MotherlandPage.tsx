@@ -81,7 +81,6 @@ export function MotherlandPage() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3a1d3f]/65 via-transparent to-[#101810]/10 lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#3a1d3f]/35" />
           <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 sm:bottom-9 sm:left-9 sm:right-9">
             <p className="max-w-xs font-serif text-xl leading-snug text-white drop-shadow sm:text-2xl">The wisdom of a lifetime. The beginning of many.</p>
-            <span className="hidden text-[9px] font-bold uppercase tracking-[.2em] text-white/70 sm:block">The elder · The origin · The inheritance</span>
           </div>
         </div>
       </section>
