@@ -36,7 +36,7 @@ export function EventBookingPage() {
  const phone=phoneCountryData.dialCode+nationalDigits;
  const attendeeCount=form.adult_count+form.child_count;
  // Keep disabled until the revised Edge Function is deployed and end-to-end tested.
- const attendanceIntakeEnabled=false;
+ const attendanceIntakeEnabled: boolean = false;
  const selectedDayLabels=EVENT_DAYS.filter(day=>days.includes(day.id)).map(day=>day.day+' '+day.date).join(', ');
  function update<K extends keyof typeof form>(key:K,value:(typeof form)[K]){setForm(current=>({...current,[key]:value}));}
  function toggleDay(day:string){setDays(current=>current.includes(day)?current.filter(item=>item!==day):[...current,day]);}
