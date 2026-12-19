@@ -165,6 +165,13 @@ test('Explore Africa uses a compact country master-detail explorer with regional
   assert.match(countries, /All country records/);
   assert.match(countries, /Published profiles/);
   assert.match(countries, /aria-label="Country collection"/);
+  assert.match(countries, /Explore by region/);
+  assert.match(countries, /Choose a region/);
+  assert.match(countries, /regionalCountries\.map/);
+  assert.match(countries, /Find a country, country code or region/);
+  assert.match(countries, /Filter by content/);
+  assert.match(countries, /activeRegion === 'All Africa' && !searchTerm\.trim\(\) && contentFilter === 'all'/);
+  assert.match(countries, /filteredCountries\.find\(country => country\.code === selectedCode\)/);
   assert.match(countries, /aria-label="Selected country information"/);
   assert.match(countries, /selectedCountry\.slug/);
   assert.match(countries, /xl:sticky/);
