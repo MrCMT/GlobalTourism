@@ -100,10 +100,24 @@ function EmptyPublicState({ title, text }: { title: string; text: string }) {
 
 
 export function GreatExperiencePage() {
-  const programme = useQuery({
-    queryKey: ['public-programme-activities'],
+  const edition = useQuery({
+    queryKey: ['kenya-2027-public-edition'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('programme_activities').select('id,title,description,activity_category,venue_name,starts_at,ends_at').eq('publication_status', 'published').order('starts_at', { ascending: true }).limit(40);
+      const { data, error } = await supabase.from('editions')
+        .select('id').eq('edition_year', 2027).eq('edition_type', 'national').maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+  const programme = useQuery({
+    queryKey: ['kenya-2027-published-programme', edition.data?.id],
+    enabled: Boolean(edition.data?.id),
+    queryFn: async () => {
+      const { data, error } = await supabase.from('programme_activities')
+        .select('id,title,description,activity_category,venue_name,starts_at,ends_at')
+        .eq('edition_id', edition.data!.id)
+        .eq('publication_status', 'published')
+        .order('starts_at', { ascending: true }).limit(40);
       if (error) throw error;
       return (data ?? []) as Row[];
     },
@@ -261,9 +275,9 @@ export function GreatExperiencePage() {
             <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Official programme</p><h2 className="mt-1 font-serif text-2xl">Confirmed activities</h2></div>
             <Link to="/editions/kenya-2027/calendar" className="text-xs font-semibold text-[#76591f] underline">Programme updates <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>
           </div>
-          {programme.isLoading ? <div className="h-20 animate-pulse border border-[#e1ddd2] bg-white" /> : programme.error ? <div className="border border-[#e1ddd2] bg-white p-4 text-sm text-[#687066]">Published programme information is temporarily unavailable. Please try again later.</div> : programme.data?.length ? (
+          {edition.isLoading || programme.isLoading ? <div className="h-20 animate-pulse border border-[#e1ddd2] bg-white" /> : edition.error || programme.error ? <div className="border border-[#e1ddd2] bg-white p-4 text-sm text-[#687066]">Published programme information is temporarily unavailable. Please try again later.</div> : !edition.data ? <div className="border border-dashed border-[#d8d4c9] bg-white p-5"><h3 className="font-serif text-lg">The Kenya 2027 edition record is being prepared.</h3><p className="mt-1 text-sm text-[#687066]">No programme can be shown until the national edition is available.</p></div> : programme.data?.length ? (
             <div className="grid gap-3 md:grid-cols-2">{programme.data.map(item => <article key={item.id} className="border border-[#e1ddd2] bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#98702c]">{item.activity_category}</p><h3 className="mt-1 font-serif text-lg">{item.title}</h3>{item.description && <p className="mt-2 text-xs leading-relaxed text-[#687066]">{item.description}</p>}{item.venue_name && <p className="mt-2 text-[11px] text-[#7a8076]">{item.venue_name}</p>}</article>)}</div>
-          ) : <div className="border border-dashed border-[#d8d4c9] bg-white p-5"><h3 className="font-serif text-lg">The official programme is in development.</h3><p className="mt-1 text-sm text-[#687066]">Confirmed activities will be published here as arrangements are formally approved. The three-day themes and signature concept above are not confirmed programme entries.</p></div>}
+          ) : <div className="border border-dashed border-[#d8d4c9] bg-white p-5"><h3 className="font-serif text-lg">The official programme is in development.</h3><p className="mt-1 text-sm text-[#687066]">No activities have been published for the Kenya 2027 edition. Confirmed activities will appear here after approval. The three-day themes and signature concept above are not confirmed programme entries.</p></div>}
         </section>
 
         <section className="flex flex-wrap items-center justify-between gap-4 border border-[#d7c49d] bg-[#eee7d8] p-5">
