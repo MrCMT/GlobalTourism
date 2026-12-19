@@ -402,3 +402,29 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
   .as-country-page .as-explore-card { min-height: 118px; }
   .as-country-page .as-featured-destination { min-height: 210px; }
 }
+
+
+/* Homepage cinematic scene rotation — black is the stage; landscape colour comes
+   from the photography, never from a green-tinted page overlay. */
+.as-home-hero {
+  background: #090d0a !important;
+  isolation: isolate;
+}
+.as-home-hero-scene {
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1.8s ease-in-out, transform 8s ease-out;
+  will-change: opacity, transform;
+  filter: saturate(1.04) contrast(1.04);
+}
+.as-home-hero-scene.is-active {
+  opacity: .78;
+  transform: scale(1.09);
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-home-hero-scene,
+  .as-home-hero-scene.is-active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
