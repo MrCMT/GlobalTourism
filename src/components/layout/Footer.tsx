@@ -7,7 +7,7 @@ const FOOTER_SECTIONS = [
     { label: 'Institutional Overview', to: '/africa-spectacle' },
     { label: 'Founding Declaration', to: '/founding-story' },
     { label: 'Host Nations & Bids', to: '/host-nations' },
-    { label: 'National Host Bids', to: '/host/bid' },
+    { label: 'Authorised National Bid Channel', to: '/host/bid' },
     { label: 'The World Chooses · Vote', to: '/vote/next-africa-destination' },
   ] },
   { heading: 'Countries', links: [
@@ -25,7 +25,7 @@ const FOOTER_SECTIONS = [
     { label: 'Kenya 2027 Media & Live', to: '/editions/kenya-2027/media' },
     { label: 'Attend the Experience', to: '/editions/kenya-2027/attend' },
     { label: 'Tickets & Participation', to: '/editions/kenya-2027/tickets' },
-    { label: 'Registration Request', to: '/editions/kenya-2027/register' },
+    { label: 'Attendance Request Information', to: '/editions/kenya-2027/register' },
     { label: 'Travel & Stay', to: '/editions/kenya-2027/travel' },
   ] },
   { heading: 'Stories & Participation', links: [
