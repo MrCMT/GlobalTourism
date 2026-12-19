@@ -98,12 +98,12 @@ This section supersedes the historical 4 December snapshot below. Work is being 
 |---|---|---|
 | Public experience and information architecture | Implemented across the approved 21-page architecture | Pages 1–21 have route/component coverage. Page 1 was signed off; other pages still require current-preview visual acceptance. |
 | Kenya 2027 programme | Implemented | Three-day themes are explicitly conceptual; the database currently has 18 draft activities and no published activities. |
-| Attendance and ticketing | Implemented with safeguards | Attendance request is separate from tickets. Five registration categories are inactive; ticket sales are closed and no public prices are advertised. |
+| Attendance and ticketing | Implemented with safeguards; intake deliberately gated | Attendance requests are separate from tickets and no prices are calculated. Five registration categories are inactive. A fee-neutral database migration and staff-only review queue are in place. The public intake flag remains false until the revised Edge Function is deployed and end-to-end tested. |
 | Travel and accommodation | Implemented with publication controls | Public pages show approved listings only. Current accommodation listings remain pending; no unapproved providers are advertised. |
 | Media and broadcast | Implemented with publication controls | Media library shows only published, rights-cleared assets. No public media assets are currently published; broadcast remains a production concept, not a live stream. |
 | Host nations and participation | Implemented | Public host register filters to public host-cycle records; bids are restricted to authorised national representatives; public voting is advisory and campaign-dependent. |
 | Partners and investment | Implemented with publication controls | No active sponsor opportunities are currently published. The public page makes no unsupported partnership or investment-return claims. |
-| Supabase baseline | Security review completed | No public-schema tables were found with RLS disabled; public views use security-invoker; private functions use controlled search paths. Auth leaked-password protection remains disabled. |
+| Supabase baseline | Security review completed | No public-schema tables were found with RLS disabled; public views use security-invoker; sensitive intake is restricted by staff RLS and column grants. Auth leaked-password protection remains disabled. |
 | Dependencies and CI | Remediation in progress | Vite and semver advisories were patched; the last recorded audit showed zero vulnerabilities. Latest lint/build workflow must pass on the current branch head before this can be accepted. |
 | Live form and staff workflows | Not fully verified | No controlled end-to-end public form submissions or full staff-role matrix tests have been recorded in this run. |
 | Legal, venue and event operations | Owner/institutional action required | Legal registration, venue feasibility, government approvals, permits, safety, capacity and operational plans remain outstanding. |
@@ -126,7 +126,7 @@ This section supersedes the historical 4 December snapshot below. Work is being 
 
 1. Pull the latest GitHub branch into the AI Studio workspace, then complete visual and route testing on that exact build.
 2. Obtain a green current-head quality workflow covering route contracts, dependency audit, typecheck, lint and production build.
-3. Complete controlled form submissions and verify the database references and anonymous-read restrictions.
+3. Deploy the revised fee-neutral attendance Edge Function only after approval, then complete controlled form submissions and verify the staff review queue, references and anonymous-read restrictions. The public form remains disabled until then.
 4. Provision real least-privilege staff accounts and complete the access matrix.
 5. Confirm the legal entity, governance, privacy/retention and cross-border data-processing arrangements.
 6. Confirm the Nairobi venue, Mara access model, county participation, permits, capacity, security, safety and emergency arrangements.
