@@ -1,3 +1,4 @@
+import { TicketPanel } from '../components/common/TicketPanel';
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -283,41 +284,10 @@ export function BusinessOpportunitiesPage() {
 }
 
 export function AttendPage() {
-  const categories = useQuery({
-    queryKey: ['active-visitor-categories'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('visitor_categories').select('id,code,name,description').eq('active', true).order('name');
-      if (error) throw error;
-      return (data ?? []) as Row[];
-    },
-  });
-  return (
-    <div>
-      <PageIntro eyebrow="Attend · July 2027" title="Attend THE KENYA EXPERIENCE." lede="Plan your visit to the principal public day of THE KENYA EXPERIENCE: Saturday, 24 July 2027." />
-      <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <div className="rounded-xl border border-savannah-200 bg-white px-5 py-4 text-base leading-relaxed text-charcoal-700">The three-day occasion opens on Friday, 23 July, centres on the public experience on Saturday, 24 July, and continues with selected legacy engagements on Sunday, 25 July 2027.</div>
-        <section className="relative mt-8 overflow-hidden rounded-[2rem] bg-[#101810] p-6 text-sand-50 shadow-xl sm:p-10 lg:p-12" aria-labelledby="ticket-section-title">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-gold-400/10 blur-3xl" />
-          <div className="relative">
-            <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-gold-300">AFRICA SPECTACLE · THE KENYA EXPERIENCE</p>
-            <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div><h2 id="ticket-section-title" className="max-w-3xl font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">Your place in the Kenya moment.</h2><p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand-100/75 sm:text-base">Saturday · 24 July 2027. Choose the proposed admission level that best matches the experience you want to have.</p></div><div className="shrink-0 border-l-2 border-gold-300 pl-4"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-gold-200">Ticket sales</p><p className="mt-1 font-serif text-2xl">Opening soon</p></div></div>
-            <div className="mt-9 grid gap-4 lg:grid-cols-3">
-              <article className="relative overflow-hidden border border-gold-300/60 bg-[linear-gradient(145deg,#f1d895,#b78634_48%,#7a531c)] p-6 text-[#171b14] shadow-[0_18px_55px_rgba(0,0,0,.28)] sm:p-7"><div className="absolute -right-10 -top-10 h-36 w-36 rounded-full border border-black/10"/><p className="text-[10px] font-black uppercase tracking-[.22em]">01 · Signature tier</p><h3 className="mt-4 font-serif text-2xl sm:text-3xl">THE SIGNATURE</h3><p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#473719]">Premium admission concept</p><p className="mt-6 font-serif text-5xl tabular-nums sm:text-6xl">$769</p><p className="mt-1 text-xs text-[#473719]">USD · rounded equivalent of KSh 100,000</p><ul className="mt-6 space-y-2 border-t border-black/15 pt-5 text-sm"><li>Proposed premium seating allocation</li><li>Proposed priority event entry</li><li>Proposed curated hospitality experience</li><li>Commemorative event credential concept</li></ul><p className="mt-6 border-t border-black/15 pt-4 text-[10px] font-bold uppercase tracking-[.16em]">Proposed benefits · not yet confirmed</p></article>
-              <article className="relative overflow-hidden border border-gold-200/35 bg-[#f2eee3] p-6 text-[#182018] shadow-lg sm:p-7"><p className="text-[10px] font-black uppercase tracking-[.22em] text-[#8c6829]">02 · Enhanced tier</p><h3 className="mt-4 font-serif text-2xl sm:text-3xl">THE SPECTACLE</h3><p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#77705f]">Enhanced admission concept</p><p className="mt-6 font-serif text-5xl tabular-nums sm:text-6xl">$384</p><p className="mt-1 text-xs text-[#77705f]">USD · rounded equivalent of KSh 50,000</p><ul className="mt-6 space-y-2 border-t border-[#d8cfba] pt-5 text-sm"><li>Proposed enhanced viewing area</li><li>Proposed dedicated admission lane</li><li>Proposed commemorative credential</li></ul><p className="mt-6 border-t border-[#d8cfba] pt-4 text-[10px] font-bold uppercase tracking-[.16em] text-[#8c6829]">Proposed benefits · not yet confirmed</p></article>
-              <article className="relative overflow-hidden border border-white/15 bg-[#202a21] p-6 text-sand-50 shadow-lg sm:p-7"><p className="text-[10px] font-black uppercase tracking-[.22em] text-gold-300">03 · General tier</p><h3 className="mt-4 font-serif text-2xl sm:text-3xl">THE KENYA EXPERIENCE</h3><p className="mt-2 text-xs font-semibold uppercase tracking-wider text-sand-200/60">General admission concept</p><p className="mt-6 font-serif text-5xl tabular-nums sm:text-6xl">$77</p><p className="mt-1 text-xs text-sand-200/60">USD · rounded equivalent of KSh 10,000</p><ul className="mt-6 space-y-2 border-t border-white/15 pt-5 text-sm text-sand-100/85"><li>Proposed general event admission</li><li>Access to public event areas, subject to capacity</li></ul><p className="mt-6 border-t border-white/15 pt-4 text-[10px] font-bold uppercase tracking-[.16em] text-gold-200">Proposed benefits · not yet confirmed</p></article>
-            </div>
-            <div className="mt-7 flex flex-col gap-3 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between"><p className="max-w-2xl text-xs leading-relaxed text-sand-100/65">Prices are indicative USD equivalents of the KSh reference amounts and are rounded. Final prices, ticket entitlements, capacity, taxes, refund terms and sale dates require formal approval. No payment is taken on this page.</p><Link to="/editions/kenya-2027/register" className="inline-flex min-h-12 items-center justify-center gap-2 bg-gold-400 px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-savannah-950 transition hover:bg-gold-300">Register interest <ArrowRight className="h-4 w-4"/></Link></div>
-          </div>
-        </section>
-        <div className="mt-6 rounded-2xl bg-savannah-950 p-7 text-sand-50 sm:flex sm:items-center sm:justify-between sm:gap-6"><div><h2 className="font-serif text-2xl">Represent an organisation?</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-sand-100/75">Partnership, sponsorship, media and institutional enquiries have a separate submission pathway.</p></div><Link to="/participate" className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300 sm:mt-0">Organisation enquiries <ArrowRight className="h-4 w-4" /></Link></div>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-2xl border border-savannah-200 bg-white p-7"><Users className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Who can participate?</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">THE KENYA EXPERIENCE welcomes Kenyan families, schools, young people, communities, cultural creators, businesses, tourism partners, the diaspora and international visitors.</p>{categories.isLoading ? <p className="mt-4 text-xs text-charcoal-500">Loading participation categories…</p> : categories.data?.length ? <ul className="mt-5 space-y-3">{categories.data.map((item) => <li key={item.id}><h3 className="font-semibold text-savannah-900">{item.name}</h3>{item.description && <p className="text-sm text-charcoal-600">{item.description}</p>}</li>)}</ul> : <p className="mt-4 text-sm text-charcoal-500">Participation categories will appear here when available.</p>}</article>
-          <article className="rounded-2xl border border-savannah-200 bg-white p-7"><ShieldCheck className="h-7 w-7 text-savannah-700" /><h2 className="mt-4 font-serif text-2xl text-savannah-950">Safe and responsible access</h2><p className="mt-2 text-sm leading-relaxed text-charcoal-600">An event registration or digital attendance pass does not grant permission to enter a national park, reserve or conservancy. Wildlife-area entry remains subject to the relevant authorities, separate permits, fees, rules and capacity controls.</p><p className="mt-4 text-sm leading-relaxed text-charcoal-600">The platform will distinguish event participation from protected-area access and any separately booked travel services.</p></article>
-        </div>
-
-      </section>
-    </div>
-  );
+  return <div className="bg-[#101810]">
+    <PageIntro eyebrow="The Kenya Experience · 24 July 2027" title="Tickets" lede="Choose your admission category for the Kenya Experience." />
+    <TicketPanel />
+  </div>;
 }
 
 export function TravelStayPage() {
