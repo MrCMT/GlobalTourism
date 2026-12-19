@@ -352,7 +352,7 @@ test('broadcast and investment pages distinguish plans from approved offers', as
     read('src/AppRoutes.tsx'),
   ]);
   assert.match(editionMedia, /30-minute global flagship programme/);
-  assert.match(editionMedia, /No public live player, stream URL/);
+  assert.match(editionMedia, /There is no public live player, stream URL/);
   assert.match(pages, /does not claim endorsement, sponsorship or partnership/);
   assert.match(pages, /No sponsorship packages are currently published/);
   assert.match(media, /rights_status', 'cleared'/);
