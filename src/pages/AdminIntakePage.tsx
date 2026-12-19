@@ -25,6 +25,7 @@ type IntakeRow = {
 };
 
 const STAFF_ROLES = ['super_admin', 'platform_steward', 'edition_manager', 'registration_manager', 'partner_manager', 'media_manager', 'finance_manager'];
+const ATTENDANCE_REVIEW_ROLES = ['super_admin', 'platform_steward', 'edition_manager', 'registration_manager', 'finance_manager'];
 const FILTERS = ['all', 'visitor', 'partner', 'sponsor', 'media', 'institution'] as const;
 
 export function AdminIntakePage() {
@@ -98,7 +99,7 @@ export function AdminIntakePage() {
           <h1 className="mt-2 font-serif text-4xl">Participation applications</h1>
           <p className="mt-3 max-w-2xl text-sm text-sand-100/75">Private review queue for visitor, partner, sponsor, media and institutional expressions of interest.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/admin/event-bookings" className="inline-flex border border-gold-300/50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-gold-200 transition hover:bg-white/5">Review Kenya 2027 attendance requests</Link>
+            {roles.data?.some((role) => ATTENDANCE_REVIEW_ROLES.includes(role)) && <Link to="/admin/event-bookings" className="inline-flex border border-gold-300/50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-gold-200 transition hover:bg-white/5">Review Kenya 2027 attendance requests</Link>}
             {roles.data?.some((role) => role === 'super_admin' || role === 'platform_steward') && <Link to="/admin/africa-spectacle" className="inline-flex border border-gold-300/50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-gold-200 transition hover:bg-white/5">Manage AFRICA SPECTACLE editorial programme</Link>}
           </div>
         </div>
