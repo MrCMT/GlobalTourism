@@ -150,18 +150,22 @@ test('Kenya edition pages use the approved edition and signature-presentation na
 });
 
 
-test('Explore Africa has compact regional discovery and direct country-profile navigation', async () => {
+test('Explore Africa uses a compact country master-detail explorer with regional and content filters', async () => {
   const [navigation, countries] = await Promise.all([
     read('src/components/navigation/Navigation.tsx'),
     read('src/pages/CountriesPage.tsx'),
   ]);
   assert.match(navigation, /Discover Africa/);
   assert.match(navigation, /to: '\/countries'/);
-  assert.match(countries, /Explore Africa, country by country/);
+  assert.match(countries, /Africa, in all its national stories/);
   assert.match(countries, /Filter countries by region/);
-  assert.match(countries, /Search a country or region/);
-  assert.match(countries, /Published country profile/);
-  assert.match(countries, /to=\{'\/countries\/' \+ country\.slug\}/);
+  assert.match(countries, /Find a country, country code or region/);
+  assert.match(countries, /All country records/);
+  assert.match(countries, /Published profiles/);
+  assert.match(countries, /aria-label="Country collection"/);
+  assert.match(countries, /aria-label="Selected country information"/);
+  assert.match(countries, /selectedCountry\.slug/);
+  assert.match(countries, /xl:sticky/);
   assert.doesNotMatch(countries, /country-drawer-title|Quick country view/);
 });
 
