@@ -20,7 +20,7 @@ export function SubmitObservationPage() {
   if (!session) {
     return (
       <div>
-        <PageHeader eyebrow="Participate" title="Submit a Wildlife Observation" />
+        <PageHeader title="Submit a Wildlife Observation" />
         <section className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-2xl rounded-2xl border border-savannah-200 bg-white p-8 shadow-sm">
             <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 border border-gold-300 text-gold-700">
@@ -48,7 +48,7 @@ export function SubmitObservationPage() {
   if (submittedId) {
     return (
       <div>
-        <PageHeader eyebrow="Participate" title="Observation submitted" />
+        <PageHeader title="Observation submitted" />
         <section className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-2xl rounded-2xl border border-savannah-200 bg-white p-8 shadow-sm">
             <span className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-savannah-50 border border-savannah-200 text-savannah-700">
@@ -116,7 +116,6 @@ export function SubmitObservationPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Participate"
         title="Submit a Wildlife Observation"
         lede="Share a genuine, first-hand sighting of a migration species. Every report enters a review process; only verified, non-sensitive observations can appear in the public feed."
       />
