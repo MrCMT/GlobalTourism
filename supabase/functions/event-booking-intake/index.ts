@@ -67,7 +67,6 @@ Deno.serve(async (req: Request) => {
     event_days: eventDays,
     adult_count: adultCount,
     child_count: childCount,
-    attendee_count: attendeeCount,
     accessibility_requirements: accessibility,
     travel_support_interest: travel,
     plans_to_extend_kenya_stay: plansToExtend,
