@@ -354,3 +354,28 @@ test('broadcast and investment pages distinguish plans from approved offers', as
   assert.match(pages, /No sponsorship packages are currently published/);
   assert.match(media, /rights_status', 'cleared'/);
 });
+
+
+test('attendance intake stores an unpriced request and protects the staff review queue', async () => {
+  const [edge, admin, migration, routes] = await Promise.all([
+    read('supabase/functions/event-booking-intake/index.ts'),
+    read('src/pages/AdminEventBookingsPage.tsx'),
+    read('supabase/migrations/20261219190000_make_attendance_intake_fee_neutral.sql'),
+    read('src/AppRoutes.tsx'),
+  ]);
+  assert.match(edge, /AS-KE27-/);
+  assert.match(edge, /status: "received"/);
+  assert.match(edge, /attendance_interest:/);
+  assert.match(edge, /No ticket price has been approved or collected/);
+  assert.doesNotMatch(edge, /adultPrice|childPrice|totalAmount|total_amount_kes|adult_price_per_day_kes|child_price_per_day_kes/);
+  assert.match(migration, /adult_price_per_day_kes drop not null/);
+  assert.match(migration, /child_price_per_day_kes drop not null/);
+  assert.match(migration, /total_amount_kes drop not null/);
+  assert.match(migration, /private\.has_role/);
+  assert.match(migration, /grant select \(/);
+  assert.match(admin, /from\('event_booking_requests'\)/);
+  assert.match(admin, /STAFF_ROLES/);
+  assert.match(admin, /update\(\{ status \}\)/);
+  assert.doesNotMatch(admin, /total_amount_kes|payment_reference|adult_price_per_day_kes/);
+  assert.match(routes, /\/admin\/event-bookings/);
+});
