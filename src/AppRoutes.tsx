@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { CountriesPage } from './pages/CountriesPage';
 import { CountryProfilePage } from './pages/CountryProfilePage';
 import { GlobalCalendarPage } from './pages/GlobalCalendarPage';
+import { HostNationsPage } from './pages/HostNationsPage';
 import { MotherlandPage } from './pages/MotherlandPage';
 import { ContactPage } from './pages/ContactPage';
 import { VisualStoriesPage } from './pages/VisualStoriesPage';
@@ -79,6 +80,7 @@ export function AppRoutes() {
 
       {/* Pan-African editions calendar and reusable national edition routes */}
       <Route path="/editions" element={<GlobalCalendarPage />} />
+      <Route path="/host-nations" element={<HostNationsPage />} />
       <Route path="/editions/kenya-2027" element={<GreatExperiencePage />} />
       <Route path="/editions/kenya-2027/calendar" element={<EventCalendarPage />} />
       <Route path="/editions/kenya-2027/attend" element={<AttendPage />} />
