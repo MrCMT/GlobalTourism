@@ -27,7 +27,6 @@ export function BulletinsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Migration Intelligence"
         title="Intelligence Bulletins"
         lede="Published bulletins from the Intelligence Centre. Every bulletin is labelled verified, historical or developing — so you always know whether you are reading settled information, documented history, or a question still being researched."
       />
