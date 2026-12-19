@@ -36,17 +36,6 @@ const LANGUAGES = [
   { code: 'he', label: 'עברית' },
 ];
 
-const COUNTRY_LANGUAGE: Record<string, string> = {
-  KE: 'sw', TZ: 'sw', UG: 'sw',
-  FR: 'fr', BE: 'fr', SN: 'fr', CI: 'fr', CD: 'fr', CM: 'fr', MG: 'fr',
-  IT: 'it', PT: 'pt', BR: 'pt', ES: 'es', MX: 'es', AR: 'es', CO: 'es',
-  SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', JO: 'ar',
-  CN: 'zh-CN', TW: 'zh-CN', HK: 'zh-CN', JP: 'ja', KR: 'ko',
-  DE: 'de', AT: 'de', CH: 'de', NL: 'nl', RU: 'ru', IN: 'hi', BD: 'bn',
-  PK: 'ur', IR: 'fa', TR: 'tr', ID: 'id', MY: 'ms', VN: 'vi', TH: 'th',
-  PL: 'pl', GR: 'el', IL: 'he',
-};
-
 const RTL_LANGUAGES = new Set(['ar', 'ur', 'fa', 'he']);
 const GOOGLE_LANGUAGES = LANGUAGES.map(item => item.code).join(',');
 
@@ -56,29 +45,10 @@ export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   });
 
   useEffect(() => {
-    let cancelled = false;
-    const manualChoice = (() => {
-      try { const mode = localStorage.getItem('africa-spectacle-language-mode'); return mode === 'manual' || (!mode && !!localStorage.getItem('africa-spectacle-language')); }
-      catch { return false; }
-    })();
-
-    if (!manualChoice) {
-      fetch('https://ipapi.co/json/', { headers: { Accept: 'application/json' } })
-        .then(response => response.ok ? response.json() : Promise.reject(new Error('Location lookup unavailable')))
-        .then(data => {
-          if (cancelled) return;
-          const suggested = COUNTRY_LANGUAGE[String(data.country_code || '').toUpperCase()] || 'en';
-          setLanguage(suggested);
-          try { localStorage.setItem('africa-spectacle-language', suggested); localStorage.setItem('africa-spectacle-language-mode', 'auto'); } catch { /* optional preference */ }
-          document.documentElement.lang = suggested;
-          document.documentElement.dir = RTL_LANGUAGES.has(suggested) ? 'rtl' : 'ltr';
-          if (suggested !== 'en') applyGoogleLanguage(suggested);
-        })
-        .catch(() => { /* Keep English when country lookup is unavailable or blocked. */ });
-    }
-
-    return () => { cancelled = true; };
-  }, []);
+    document.documentElement.lang = language;
+    document.documentElement.dir = RTL_LANGUAGES.has(language) ? 'rtl' : 'ltr';
+    if (language !== 'en') applyGoogleLanguage(language);
+  }, [language]);
 
   useEffect(() => {
     const initialise = () => {
