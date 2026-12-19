@@ -106,100 +106,175 @@ export function GreatExperiencePage() {
     },
   });
 
+  const principles = [
+    { number: '01', title: 'Nature brings us together', text: 'The Great Migration is a remarkable natural event and the inaugural edition’s defining anchor. We present it with respect for wildlife, habitat and the wider Serengeti–Mara ecosystem.' },
+    { number: '02', title: 'A country is its people', text: 'Kenya’s story belongs to its communities, generations, professions, languages, cultures and everyday lives. No single image or identity can represent the whole country.' },
+    { number: '03', title: 'One country. Many worlds.', text: 'From the Mara to mountains, lakes, forests, arid lands, the Indian Ocean coast and cities, Kenya is a country of distinct landscapes and experiences.' },
+    { number: '04', title: 'A nation shaping its future', text: 'Enterprise, agriculture, food, technology, design, creativity and innovation are part of Kenya’s story—not an afterthought to its natural heritage.' },
+    { number: '05', title: 'The world is invited to participate', text: 'Visitors, communities, institutions, media, businesses and partners each have a meaningful place in this national presentation.' },
+  ];
+
   return (
-    <div>
-      <PageIntro eyebrow="Africa Spectacle · Inaugural 2027" title="THE KENYA EXPERIENCE" lede="The inaugural AFRICA SPECTACLE experience is planned around the Great Wildebeest Migration and the wider story of Kenya’s landscapes, people, cultures and contemporary enterprise. The event dates are 23–25 July 2027; detailed programme, venues and participation arrangements will be confirmed through official announcements." />
-      <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        
-        <div className="mb-6"><StatusNote>The three day themes below describe the intended shape of the experience. They are not a published event schedule. Specific activities, speakers, venues and timings will appear only after formal confirmation.</StatusNote></div><div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {KENYA_EXPERIENCE_DAYS.map((day) => (
-            <article key={day.id} className="overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm">
-              <div className="bg-savannah-950 p-6 text-sand-50">
-                <p className="text-[10px] font-semibold uppercase tracking-[.28em] text-gold-300">{day.dayLabel}</p>
-                <h2 className="mt-2 font-serif text-2xl">{day.chapter}</h2>
-              </div>
-              <div className="p-6">
-                <p className="text-sm leading-relaxed text-charcoal-600">{day.theme}</p>
-                <ul className="mt-5 space-y-3">{day.experienceItems.map((item) => <li key={item} className="flex gap-2 text-sm text-charcoal-700"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500" />{item}</li>)}</ul>
-                
-              </div>
-            </article>
-          ))}
+    <div className="bg-[#f7f6f2] text-[#202820]">
+      <section className="relative isolate min-h-[440px] overflow-hidden bg-[#101813] text-[#f7f4ec] sm:min-h-[500px]">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg" alt="Wildebeest in the Maasai Mara landscape" className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-55" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b120d]/95 via-[#0b120d]/65 to-[#0b120d]/20" />
+        <div className="mx-auto flex min-h-[440px] max-w-6xl items-end px-4 py-10 sm:min-h-[500px] sm:px-6 sm:py-14 lg:px-8">
+          <div className="max-w-4xl">
+            <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#d2ad61]">AFRICA SPECTACLE · INAUGURAL NATIONAL EDITION</p>
+            <h1 className="mt-3 max-w-4xl font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">THE WORLD COMES TO <span className="spectacle-gold-text">WITNESS KENYA.</span></h1>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">A national experience revealing the country beyond a single landmark: its living planet, people, cultures, landscapes, creativity, enterprise and future.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/25 pt-4">
+              <span className="text-sm font-semibold tracking-wide">23–25 JULY 2027</span>
+              <span className="hidden h-4 w-px bg-white/35 sm:block" />
+              <span className="text-xs text-white/75">KENYA · INAUGURAL AFRICA SPECTACLE EDITION</span>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/editions/kenya-2027/attend" className="inline-flex items-center gap-2 bg-[#c7a354] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#172016]">Plan to attend <ArrowRight className="h-4 w-4" /></Link>
+              <a href="#why-kenya" className="inline-flex items-center border border-white/45 px-5 py-3 text-xs font-semibold text-white hover:bg-white/10">Understand the experience</a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <section id="kenya-moment" className="mt-16 scroll-mt-28 overflow-hidden rounded-[2rem] bg-[#101810] text-[#f8f0dc] shadow-xl">
-          <div className="relative isolate overflow-hidden px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-            <div className="absolute right-0 top-0 -z-10 h-72 w-72 translate-x-1/4 -translate-y-1/4 rounded-full bg-gold-400/10 blur-3xl" />
-            <p className="text-xs font-extrabold uppercase tracking-[.24em] text-gold-300">Saturday · 24 July 2027 · THE KENYA MOMENT</p>
-            <p className="mt-5 text-sm font-bold uppercase tracking-[.2em] text-sand-100/65">Proposed signature presentation · subject to confirmation</p>
-            <h2 className="mt-3 max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">THE KENYA <span className="spectacle-gold-text">MOMENT.</span></h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sand-100/85 sm:text-xl">Fifteen minutes to experience Kenya. One minute for the world to witness it together.</p>
-            <div className="mt-9 grid gap-4 sm:grid-cols-2">
-              <div className="border border-gold-300/35 bg-white/[.045] p-6">
-                <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The Kenya experience</p>
-                <p className="mt-2 font-serif text-5xl tabular-nums">15<span className="ml-2 text-lg">MIN</span></p>
-                <p className="mt-3 text-sm leading-relaxed text-sand-100/75">A continuous cinematic and live presentation of Kenya’s natural wonders, places, people, creativity and future.</p>
-              </div>
-              <div className="border border-white/20 bg-white/[.045] p-6">
-                <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">The global live moment</p>
-                <p className="mt-2 font-serif text-5xl tabular-nums">01<span className="ml-2 text-lg">MIN</span></p>
-                <p className="mt-3 text-sm leading-relaxed text-sand-100/75">One synchronised live window designed to carry the moment beyond Kenya and invite the world to witness it together.</p>
-              </div>
-            </div>
-            <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-6">
-              <div><p className="text-xs font-bold uppercase tracking-[.2em] text-gold-300">One continuous presentation</p><p className="mt-1 font-serif text-3xl sm:text-4xl">16 minutes. One Kenya.</p></div>
-              <p className="max-w-sm text-sm leading-relaxed text-sand-100/65">The global minute is conceived as a shared live broadcast moment, not simply a recording of the stage programme.</p>
-            </div>
+      <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
+        <section id="why-kenya" className="grid gap-5 border-b border-[#dedbd2] pb-7 md:grid-cols-[.9fr_1.1fr] md:gap-10">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Why Kenya · Why this inaugural edition</p>
+            <h2 className="mt-2 max-w-lg font-serif text-3xl leading-tight sm:text-4xl">The Migration draws the eye. Kenya holds the story.</h2>
           </div>
-
-          <div className="border-t border-white/10 px-6 py-9 sm:px-10 lg:px-14">
-            <div className="mb-7 max-w-3xl">
-              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">Creative concept · 15 minutes · Five movements</p>
-              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">A journey through Kenya.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-sand-100/70">The proposed creative treatment uses five connected movements to build one story. This is a concept for development, not a confirmed stage or broadcast schedule.</p>
-            </div>
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-              {[
-                { number: '01', duration: '03 MIN', title: 'The Land of Wonders', text: 'The Great Migration, the Mara, wildlife and the extraordinary natural heritage of Kenya.' },
-                { number: '02', duration: '03 MIN', title: 'A Country of Many Worlds', text: 'Mountains, lakes, forests, deserts, coastlines, cities and places beyond the familiar.' },
-                { number: '03', duration: '03 MIN', title: 'The People Who Make Kenya', text: 'Communities, generations, heritage, music, dance, fashion, hospitality and everyday life.' },
-                { number: '04', duration: '03 MIN', title: 'The Hands That Build Tomorrow', text: 'Agriculture, food, craftsmanship, enterprise, technology, design and innovation.' },
-                { number: '05', duration: '03 MIN', title: 'The Spirit of Kenya', text: 'A unifying expression of Kenyan creativity, pride, movement and invitation to the world.' },
-              ].map((chapter) => (
-                <article key={chapter.number} className="flex flex-col border border-white/15 bg-white/[.035] p-5">
-                  <div className="flex items-center justify-between gap-2"><span className="font-serif text-3xl text-gold-300">{chapter.number}</span><span className="text-[10px] font-extrabold tracking-[.16em] text-sand-100/55">{chapter.duration}</span></div>
-                  <h4 className="mt-5 font-serif text-xl leading-snug text-sand-50">{chapter.title}</h4>
-                  <p className="mt-3 text-sm leading-relaxed text-sand-100/70">{chapter.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-6 border-t border-white/10 bg-[#0a100b] px-6 py-9 sm:px-10 md:grid-cols-[.8fr_1.2fr] md:items-center lg:px-14">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[.2em] text-gold-300">Proposed closing movement · 01:00</p>
-              <h3 className="mt-3 font-serif text-3xl sm:text-4xl">Kenya meets the world.</h3>
-            </div>
-            <p className="text-base leading-relaxed text-sand-100/75">The concept envisages a synchronised global invitation carried beyond the venue. Broadcast arrangements, production, timing and participating partners remain subject to confirmation.</p>
-          </div>
-          <div className="border-t border-gold-300/25 bg-[#d6b45f] px-6 py-5 text-center text-[#172116] sm:px-10">
-            <p className="text-xs font-extrabold uppercase tracking-[.2em]">AFRICA SPECTACLE</p>
-            <p className="mt-1 font-serif text-2xl sm:text-3xl">THE WORLD COMES TO WITNESS AFRICA.</p>
+          <div className="space-y-3 text-sm leading-relaxed text-[#5f685e]">
+            <p>The Great Migration gives the world a compelling reason to look towards Kenya. But the purpose of this experience is not to reduce a country to one natural spectacle. It is to use that moment of global attention to open a fuller encounter with Kenya.</p>
+            <p>AFRICA SPECTACLE begins in Kenya with a national presentation that brings nature, people, place, culture, enterprise and possibility into one shared story. Kenya is the inaugural chapter; the wider platform will carry the distinct stories of other African countries in their own right.</p>
+            <p className="font-semibold text-[#293329]">This is not only an invitation to visit Kenya. It is an invitation to see, understand and engage with Kenya.</p>
           </div>
         </section>
 
-        <div className="mt-14">
-          <SectionHeading eyebrow="Official programme" title="Confirmed activities" text="Only activities formally published by the event team appear here. The day themes and creative concepts elsewhere on this page are not confirmed programme entries." />
-          {programme.isLoading ? <div className="h-28 animate-pulse rounded-xl bg-savannah-100" /> : programme.error ? <EmptyPublicState title="Programme information unavailable" text="Programme information is temporarily unavailable. Please try again later." /> : programme.data?.length ? (
-            <div className="grid gap-4 md:grid-cols-2">{programme.data.map((item) => <article key={item.id} className="rounded-xl border border-savannah-200 bg-white p-5"><p className="text-xs uppercase tracking-wider text-earth-600">{item.activity_category}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{item.title}</h3><p className="mt-2 text-sm text-charcoal-600">{item.description}</p>{item.venue_name && <p className="mt-3 text-xs text-charcoal-500">{item.venue_name}</p>}</article>)}</div>
-          ) : <EmptyPublicState title="Published activities will appear here" text="The programme team is developing the schedule. Official programme announcements will be published here." />}
-        </div>
-        <div className="mt-14 flex flex-wrap gap-3"><Link to="/editions/kenya-2027/attend" className="rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-savannah-950 hover:bg-gold-300">Plan to attend <ArrowRight className="ml-2 inline h-4 w-4" /></Link><Link to="/participate/partners" className="rounded-full border border-savannah-300 px-6 py-3 text-sm font-semibold text-savannah-900 hover:bg-savannah-50">Explore partnership</Link></div>
-      </section>
+        <section className="py-7">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">The national story</p><h2 className="mt-1 font-serif text-3xl">One country. Many worlds.</h2></div>
+            <Link to="/countries/kenya" className="text-xs font-semibold text-[#76591f] underline">Explore Kenya’s country profile <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>
+          </div>
+          <div className="grid gap-px border border-[#e1ddd2] bg-[#e1ddd2] sm:grid-cols-2 lg:grid-cols-5">
+            {principles.map(item => <article key={item.number} className="bg-white p-4">
+              <span className="font-serif text-2xl text-[#b28a3e]">{item.number}</span>
+              <h3 className="mt-3 font-serif text-lg leading-snug">{item.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#687066]">{item.text}</p>
+            </article>)}
+          </div>
+        </section>
+
+        <section className="grid gap-5 border-y border-[#dedbd2] py-7 md:grid-cols-[1fr_1fr] md:items-center">
+          <div className="relative min-h-[260px] overflow-hidden bg-[#101813]">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg" alt="Wildebeest migration in the Maasai Mara" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b120d]/85 via-transparent to-transparent" />
+            <p className="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-[.2em] text-[#f0d58f]">The natural anchor · Kenya</p>
+          </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">The Great Migration</p>
+            <h2 className="mt-2 font-serif text-3xl leading-tight">A living natural wonder. A shared responsibility.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#626b61]">The annual movement across the Serengeti–Mara ecosystem is one of nature’s extraordinary events. Kenya’s Maasai Mara is a vital part of this connected landscape. Its wildlife and habitats deserve careful, responsible witnessing.</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#626b61]">Wildlife movements vary with ecological and seasonal conditions. Specific sightings and river crossings cannot be guaranteed on fixed dates. The experience must never place spectacle above conservation, animal welfare or community respect.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link to="/countries/kenya/living-planet/great-migration" className="text-xs font-semibold text-[#76591f] underline">Explore the Great Migration <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>
+              <Link to="/responsible-tourism" className="text-xs font-semibold text-[#76591f] underline">Responsible tourism principles</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-7">
+          <div className="mb-4">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">23–25 July 2027 · Three-day concept</p>
+            <h2 className="mt-1 font-serif text-3xl">Three days. One national story.</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#687066]">The three chapters describe the intended character of the inaugural gathering. They are not a confirmed schedule; venues, speakers, activities and timings will be announced only after formal confirmation.</p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {KENYA_EXPERIENCE_DAYS.map((day, index) => <article key={day.id} className="border border-[#e1ddd2] bg-white">
+              <div className="border-b border-[#e8e3d8] bg-[#f1eee6] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#98702c]">{day.dayLabel} · 2027</p>
+                <h3 className="mt-1 font-serif text-xl">{day.chapter}</h3>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-[#667064]">{day.theme}</p>
+              </div>
+              <div className="p-4">
+                <p className="text-sm leading-relaxed text-[#626b61]">{day.calendarDescription}</p>
+                <ul className="mt-3 space-y-2">{day.calendarPoints.map(point => <li key={point} className="flex gap-2 text-xs leading-relaxed text-[#555f54]"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#bd974e]" />{point}</li>)}</ul>
+              </div>
+            </article>)}
+          </div>
+        </section>
+
+        <section id="kenya-moment" className="overflow-hidden border border-[#27352a] bg-[#101813] text-[#f7f4ec]">
+          <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#d2ad61]">Saturday · 24 July 2027 · Signature concept</p>
+              <h2 className="mt-2 font-serif text-4xl leading-tight">THE KENYA <span className="spectacle-gold-text">MOMENT.</span></h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">A proposed signature presentation bringing Kenya’s natural wonders, places, people, creativity and future into one continuous story.</p>
+              <p className="mt-3 text-xs leading-relaxed text-white/55">This is a creative concept under development, not a confirmed stage or broadcast schedule.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <article className="border border-[#d2ad61]/35 bg-white/[.04] p-4">
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#d2ad61]">Signature presentation concept</p>
+                <p className="mt-2 font-serif text-4xl tabular-nums">15 <span className="text-sm">MIN</span></p>
+                <p className="mt-2 text-xs leading-relaxed text-white/65">A proposed cinematic and live expression of the breadth of Kenya.</p>
+              </article>
+              <article className="border border-white/20 bg-white/[.04] p-4">
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#d2ad61]">Shared global moment</p>
+                <p className="mt-2 font-serif text-4xl tabular-nums">01 <span className="text-sm">MIN</span></p>
+                <p className="mt-2 text-xs leading-relaxed text-white/65">A proposed synchronised invitation for audiences beyond the venue.</p>
+              </article>
+            </div>
+          </div>
+          <div className="grid gap-3 border-t border-white/10 p-5 sm:grid-cols-2 lg:grid-cols-5 sm:p-7">
+            {[
+              ['01', 'The land of wonders', 'The Mara, wildlife and Kenya’s natural heritage.'],
+              ['02', 'Many worlds', 'Mountains, lakes, forests, arid lands, coast and cities.'],
+              ['03', 'The people', 'Communities, heritage, generations and contemporary life.'],
+              ['04', 'Building tomorrow', 'Agriculture, enterprise, creativity and innovation.'],
+              ['05', 'The invitation', 'Kenya’s shared spirit and an invitation to the world.'],
+            ].map(([number, title, text]) => <article key={number} className="border-l border-[#d2ad61]/50 pl-3">
+              <span className="font-serif text-xl text-[#d2ad61]">{number}</span>
+              <h3 className="mt-2 font-serif text-base">{title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-white/60">{text}</p>
+            </article>)}
+          </div>
+        </section>
+
+        <section className="grid gap-5 border-b border-[#dedbd2] py-7 md:grid-cols-[.85fr_1.15fr]">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">A national platform of participation</p><h2 className="mt-2 font-serif text-3xl">Many people. One shared invitation.</h2><p className="mt-3 text-sm leading-relaxed text-[#687066]">The Kenya Experience should create room for the country’s people and institutions to contribute to how Kenya is seen and understood.</p></div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {[
+              ['Communities', 'Local voices and living heritage'],
+              ['Counties', 'Distinct places and regional stories'],
+              ['Institutions', 'National and public leadership'],
+              ['Enterprise', 'Businesses, producers and innovators'],
+              ['Culture', 'Artists, creators and cultural practitioners'],
+              ['The world', 'Visitors, media and international partners'],
+            ].map(([title, text]) => <article key={title} className="border border-[#e1ddd2] bg-white p-3"><h3 className="font-serif text-base">{title}</h3><p className="mt-1 text-[11px] leading-relaxed text-[#687066]">{text}</p></article>)}
+          </div>
+        </section>
+
+        <section className="py-7">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Official programme</p><h2 className="mt-1 font-serif text-2xl">Confirmed activities</h2></div>
+            <Link to="/editions/kenya-2027/calendar" className="text-xs font-semibold text-[#76591f] underline">Programme updates <ArrowRight className="ml-1 inline h-3.5 w-3.5" /></Link>
+          </div>
+          {programme.isLoading ? <div className="h-20 animate-pulse border border-[#e1ddd2] bg-white" /> : programme.error ? <div className="border border-[#e1ddd2] bg-white p-4 text-sm text-[#687066]">Published programme information is temporarily unavailable. Please try again later.</div> : programme.data?.length ? (
+            <div className="grid gap-3 md:grid-cols-2">{programme.data.map(item => <article key={item.id} className="border border-[#e1ddd2] bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[#98702c]">{item.activity_category}</p><h3 className="mt-1 font-serif text-lg">{item.title}</h3>{item.description && <p className="mt-2 text-xs leading-relaxed text-[#687066]">{item.description}</p>}{item.venue_name && <p className="mt-2 text-[11px] text-[#7a8076]">{item.venue_name}</p>}</article>)}</div>
+          ) : <div className="border border-dashed border-[#d8d4c9] bg-white p-5"><h3 className="font-serif text-lg">The official programme is in development.</h3><p className="mt-1 text-sm text-[#687066]">Confirmed activities will be published here as arrangements are formally approved. The three-day themes and signature concept above are not confirmed programme entries.</p></div>}
+        </section>
+
+        <section className="flex flex-wrap items-center justify-between gap-4 border border-[#d7c49d] bg-[#eee7d8] p-5">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">23–25 July 2027 · Kenya</p><h2 className="mt-1 font-serif text-2xl">Be part of the inaugural experience.</h2><p className="mt-1 text-xs text-[#687066]">Participation details and official arrangements are published separately.</p></div>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/editions/kenya-2027/attend" className="inline-flex items-center gap-2 bg-[#c7a354] px-4 py-3 text-xs font-bold text-[#172016]">Attend <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/editions/kenya-2027/partners" className="inline-flex items-center gap-2 border border-[#bca875] px-4 py-3 text-xs font-semibold text-[#5d471d]">Partnership</Link>
+            <Link to="/editions/kenya-2027/media" className="inline-flex items-center gap-2 border border-[#bca875] px-4 py-3 text-xs font-semibold text-[#5d471d]">Media</Link>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
-
 const DESTINATIONS = [
   { name: 'Maasai Mara', region: 'South-west Kenya', type: 'Wildlife & migration', category: 'Wildlife', detail: 'The Kenyan chapter of the Serengeti–Mara ecosystem and a defining wildlife landscape.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg', alt: 'Wildebeest moving through the Maasai Mara migration landscape' },
   { name: 'Amboseli', region: 'Kajiado County', type: 'Wildlife & landscapes', category: 'Wildlife', detail: 'Open plains, wetlands and views towards Mount Kilimanjaro across the border.', image: 'https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=1800&q=85', alt: 'African elephant in a natural savannah habitat' },
