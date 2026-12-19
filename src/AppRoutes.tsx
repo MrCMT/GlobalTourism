@@ -16,6 +16,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { ParticipationPage } from './pages/ParticipationPage';
 import { EventBookingPage } from './pages/EventBookingPage';
 import { AdminIntakePage } from './pages/AdminIntakePage';
+import { AdminEventBookingsPage } from './pages/AdminEventBookingsPage';
 import { PrivacyPage, TermsPage, ResponsibleTourismPage } from './pages/PolicyPages';
 import { AuthPage } from './pages/auth/AuthPage';
 import { IntelligenceHubPage } from './pages/intelligence/IntelligenceHubPage';
@@ -121,6 +122,7 @@ export function AppRoutes() {
 
       {/* Policies, intelligence and observation */}
       <Route path="/admin/intake" element={<AdminIntakePage />} />
+      <Route path="/admin/event-bookings" element={<AdminEventBookingsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/responsible-tourism" element={<ResponsibleTourismPage />} />
