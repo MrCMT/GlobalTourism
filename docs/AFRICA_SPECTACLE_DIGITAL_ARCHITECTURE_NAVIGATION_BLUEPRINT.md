@@ -29,8 +29,8 @@ The edition date is a published planning date. Specific programme items, venues,
 
 The approved desktop navigation has five compact groups, with no more than four destinations in each dropdown:
 
-1. **Kenya 2027** — the inaugural national edition, its three-day programme, attendance and travel.
-2. **Discover Africa** — the 54-country index, permanent country profiles, destinations and experience discovery.
+1. **Discover Africa** — the 54-country index, permanent country profiles, destinations and experience discovery.
+2. **Kenya 2027** — the inaugural national edition, its three-day programme, attendance and travel.
 3. **The Global Calendar** — the continental edition cycle, public host-nation register, national bids and public destination vote.
 4. **MOTHERLAND** — the recurring Mother Nature, Motherland and humanity editorial property.
 5. **Take part** — attendance, tickets and participation, partnership enquiries and the media centre.
