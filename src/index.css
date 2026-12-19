@@ -533,3 +533,77 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
     padding-bottom: 1.75rem !important;
   }
 }
+
+
+/* MOTHERLAND — refined editorial scale and compact, cinematic page rhythm. */
+.motherland-page {
+  --motherland-paper: #f2ecdf;
+  --motherland-plum: #241a27;
+  --motherland-gold: #d7ad8d;
+}
+.motherland-page h1 {
+  font-size: clamp(3.8rem, 7.2vw, 6.6rem) !important;
+  line-height: .9 !important;
+  letter-spacing: -.055em !important;
+}
+.motherland-page h2 {
+  font-size: clamp(2.15rem, 3.8vw, 3.55rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.035em !important;
+}
+.motherland-page h3 {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+}
+.motherland-page p {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+.motherland-page figure {
+  background: #25251f;
+}
+.motherland-page figure img {
+  display: block;
+  transition: transform 900ms cubic-bezier(.2,.65,.25,1);
+}
+.motherland-page figure:hover img {
+  transform: scale(1.025);
+}
+.motherland-page .motherland-hero-motion {
+  transform: scale(1.035);
+  animation: motherland-slow-pan 28s ease-in-out infinite alternate;
+}
+.motherland-page section {
+  scroll-margin-top: 5.5rem;
+}
+.motherland-page .motherland-reading-panel {
+  border: 1px solid rgba(112,85,40,.12);
+}
+@media (max-width: 767px) {
+  .motherland-page h1 {
+    font-size: clamp(3.35rem, 15vw, 5.2rem) !important;
+    line-height: .92 !important;
+  }
+  .motherland-page h2 {
+    font-size: clamp(1.95rem, 8vw, 2.65rem) !important;
+    line-height: 1.08 !important;
+  }
+  .motherland-page p {
+    font-size: .96rem;
+    line-height: 1.68;
+  }
+  .motherland-page section {
+    scroll-margin-top: 4.5rem;
+  }
+  .motherland-page .motherland-hero-motion {
+    animation-duration: 36s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motherland-page figure img,
+  .motherland-page .motherland-hero-motion {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
