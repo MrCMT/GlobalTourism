@@ -385,7 +385,7 @@ test('attendance intake stores an unpriced request and protects the staff review
   assert.match(admin, /update\(\{ status \}\)/);
   assert.doesNotMatch(admin, /total_amount_kes|payment_reference|adult_price_per_day_kes/);
   assert.match(routes, /\/admin\/event-bookings/);
-  assert.match(booking, /VITE_EVENT_ATTENDANCE_INTAKE_ENABLED/);
+  assert.match(booking, /const attendanceIntakeEnabled=false/);
   assert.match(booking, /Attendance requests are not open yet/);
-  assert.match(env, /VITE_EVENT_ATTENDANCE_INTAKE_ENABLED=false/);
+  assert.doesNotMatch(env, /VITE_EVENT_ATTENDANCE_INTAKE_ENABLED|VITE_MAP_STYLE_URL|VITE_MIGRATION_HERO_VIDEO_URL/);
 });
