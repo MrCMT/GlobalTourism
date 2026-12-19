@@ -80,7 +80,7 @@ export function Navigation() {
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <button type="button" onClick={() => openGatewayPanel('travel')} className="px-3 py-3 text-[10px] font-bold uppercase tracking-[.08em] text-sand-100 transition hover:text-gold-200">Plan your visit</button>
-            <button type="button" onClick={() => openGatewayPanel('attend')} className="inline-flex items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">BUY TICKETS</button>
+            <button type="button" onClick={() => openGatewayPanel('attend')} className="inline-flex items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-4 py-3 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#11150e] shadow-[0_0_24px_rgba(215,173,70,.16)] transition hover:brightness-110">ATTEND 2027</button>
           </div>
           <button type="button" className="rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">{mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
         </div>
