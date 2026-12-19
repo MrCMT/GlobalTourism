@@ -44,6 +44,7 @@ import {
   CultureFoodPage,
   BusinessOpportunitiesPage,
   AttendPage,
+  TicketsPage,
   TravelStayPage,
   MediaUpdatesPage,
   PartnersPage,
@@ -81,6 +82,7 @@ export function AppRoutes() {
       <Route path="/editions/kenya-2027" element={<GreatExperiencePage />} />
       <Route path="/editions/kenya-2027/calendar" element={<EventCalendarPage />} />
       <Route path="/editions/kenya-2027/attend" element={<AttendPage />} />
+      <Route path="/editions/kenya-2027/tickets" element={<TicketsPage />} />
       <Route path="/editions/kenya-2027/register" element={<EventBookingPage />} />
       <Route path="/editions/kenya-2027/travel" element={<TravelStayPage />} />
       <Route path="/editions/kenya-2027/media" element={<MediaUpdatesPage />} />
