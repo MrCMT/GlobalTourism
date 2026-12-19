@@ -197,7 +197,10 @@ body { top: 0 !important; }
 .spectacle-site-shell main [class*="text-[10px]"],
 .spectacle-site-shell main [class*="text-[11px]"] { font-size: .8125rem; line-height: 1.5; }
 .spectacle-site-shell header nav a { font-size: .78rem; }
-.spectacle-site-shell footer :where(p,li,a) { font-size: .9rem; line-height: 1.6; }
+.spectacle-site-shell footer :where(p,li,a) { font-size: .8125rem; line-height: 1.45; }
+.spectacle-site-shell footer :where(h3) { font-size: .6875rem; line-height: 1.35; }
+.spectacle-site-shell footer :where(ul) { margin: 0; }
+.spectacle-site-shell footer :where(li,a,p) { min-width: 0; }
 .spectacle-site-shell :where(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 767px) {
   .spectacle-site-shell main { font-size: 16px; }
