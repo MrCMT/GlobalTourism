@@ -1,8 +1,8 @@
 # AFRICA SPECTACLE — Release Readiness Report
 
-**Assessment date:** 5 December 2026  
+**Assessment date:** 19 December 2026  
 **Repository:** `MrCMT/GlobalTourism`  
-**Branch:** `feat/release-readiness-visuals`  
+**Branch:** `feat/digital-gateway-proposal-experience`  
 **Supabase project:** `sxjtwgwcxusxebweapod`
 
 ## Executive decision
@@ -10,6 +10,40 @@
 The platform has received a release-readiness improvement tranche, but it is **not yet certified for public production launch**. The website's visual story, map provider default, dependency audit and selected database performance findings have been improved. Several launch-critical items still require account-owner configuration, live browser/device testing or external credentials.
 
 Do not interpret a successful code build as proof of operational readiness.
+
+## Current assessment update — 19 December 2026
+
+**Decision remains: NOT READY for public production launch.** The current branch has expanded coverage of the approved 21-page architecture, but a code commit is not a production release and no merge or deployment is authorised.
+
+### Current verified progress
+
+- Public route coverage now includes the Kenya destination and experience explorers/details, travel planner, Kenya 2027 programme, attendance guidance, tickets, travel, media, global calendar, public host register, participation, MOTHERLAND, founding story, partners/investment and contact.
+- The Kenya 2027 programme page reads only published activities for the 2027 national edition. The live database currently has 18 draft activities and none published.
+- The attendance request is distinct from ticket issuance. Five registration categories are inactive; ticket sales remain closed and the public ticket display does not advertise unapproved prices.
+- Accommodation and transport pages filter to approved listings. Current accommodation listings are pending approval.
+- The media centre filters to published assets with cleared rights. No media assets are currently published; the live broadcast remains a concept, not an active stream.
+- The public host register shows only public host-cycle records. Proposed hosts are not described as confirmed.
+- Public partner copy no longer implies that external national tourism organisations are formal partners. The investment page shows no sponsor packages while none are active.
+- The edition record and related draft text now use the canonical “The Kenya Experience” name.
+- The public schema audit found no tables with RLS disabled. Public views use `security_invoker=true`; sensitive summary views are not readable by `anon`. Public storage access is limited to the approved public-media bucket. Private storage buckets remain private.
+- Supabase issue scan reports no health findings. Security findings are: leaked-password protection disabled, plus an informational RLS-enabled/no-policy finding on the private intake table (client access is intentionally denied).
+- Dependency audit at commit `d238b7ca25f7d06c13c14bbc29a9faa73e165b24` reported **zero vulnerabilities** after updating Vite to 7.3.8 and semver to 6.3.2. TypeScript passed on that run; ESLint failed on unused state/variables and React Hook dependency warnings. Those findings have since been corrected, but a green workflow on the current branch head is still required.
+- The connected AI Studio workspace currently reports that changes from GitHub are available to pull. It is therefore not yet evidence of the current branch preview. The latest branch must be pulled before visual acceptance.
+
+### Remaining release blockers
+
+1. **Current-head CI:** obtain a green run for route contracts, dependency audit, TypeScript, ESLint and production build.
+2. **Browser and device acceptance:** test the current build on desktop, tablet and mobile; verify internal/external links, dropdowns, focus order, keyboard navigation, screen-reader labels, reduced motion, contrast, image crops, maps, loading/error/empty states and browser console/network.
+3. **Public forms:** controlled end-to-end tests for visitor, partner, sponsor, media and institution submissions, plus the attendance request. Verify reference generation, validation, consent, rate limiting, honeypot and that anonymous users cannot read applicant data.
+4. **Staff access:** provision real least-privilege staff accounts and test the full role matrix. The database currently has only the assigned super-admin role; do not create fabricated users or grant universal admin access.
+5. **Auth setting:** enable leaked-password protection if available on the project plan; rerun Supabase security checks.
+6. **Content and provider readiness:** populate country profiles with sourced, approved national content; verify accommodation/transport/business providers, sponsor opportunities and media rights before publication.
+7. **Venue and operations:** confirm the Nairobi venue, capacity, Mara access model, county/community participation, permits, security, safety, accessibility, emergency response and operational budget.
+8. **Broadcast:** secure production partners, rights, distribution, contributors and technical rehearsal before announcing a live stream.
+9. **Legal and institutional:** complete legal registration, governance, privacy/retention and cross-border data-processing review, plus required government and institutional agreements.
+10. **Email and payments:** owner-approved providers, verified sending domain, secrets, webhook controls, refund/settlement rules and sandbox acceptance. These remain disabled.
+11. **Domain and social links:** verify domain DNS/SSL, mailbox delivery and each public social profile from a live browser before launch.
+12. **Release control:** merge and deploy only after explicit owner approval.
 
 ## Completed in this tranche
 
@@ -47,7 +81,7 @@ The review queue is protected by Supabase authentication and row-level policies.
 
 ### 1. Authentication security — owner action required
 
-Supabase reports **Leaked Password Protection Disabled**. Supabase's current documentation says this feature is available on the Pro plan and above; this project is on the Free plan, so the warning cannot be cleared without upgrading. Keep strong password-length/complexity requirements and MFA where available, and rerun the security issue scan if the project plan changes.
+Supabase reports **Leaked Password Protection Disabled**. Supabase reports this feature is disabled. The current project plan has not been independently verified in this assessment; the project owner must enable it if the plan supports it, or evaluate an upgrade and compensating authentication controls. Keep strong password-length/complexity requirements and MFA where available, then rerun the security issue scan.
 
 Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection
 
