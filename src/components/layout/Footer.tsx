@@ -22,10 +22,11 @@ const FOOTER_SECTIONS = [
     { label: 'Global Editions Calendar', to: '/editions' },
     { label: 'THE KENYA EXPERIENCE 2027', to: '/editions/kenya-2027' },
     { label: 'Three-day Calendar', to: '/editions/kenya-2027/calendar' },
+    { label: 'Kenya 2027 Media & Live', to: '/editions/kenya-2027/media' },
     { label: 'Attend the Experience', to: '/editions/kenya-2027/attend' },
     { label: 'Tickets & Participation', to: '/editions/kenya-2027/tickets' },
     { label: 'Registration Request', to: '/editions/kenya-2027/register' },
-    { label: 'Travel to Kenya', to: '/countries/kenya/travel' },
+    { label: 'Travel & Stay', to: '/editions/kenya-2027/travel' },
   ] },
   { heading: 'Stories & Participation', links: [
     { label: 'Africa Stories', to: '/stories' },
