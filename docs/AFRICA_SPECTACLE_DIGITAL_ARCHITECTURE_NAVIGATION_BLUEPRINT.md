@@ -85,6 +85,34 @@ Kenya destinations, Kenya culture, Kenya enterprise, Kenya travel and the Kenya 
 
 Administrative, authentication, observation and intelligence routes remain separate from the public institutional navigation.
 
+### 21-page implementation register
+
+| # | Approved page | Canonical route | Current implementation status |
+|---:|---|---|---|
+| 1 | Explore Africa | `/countries` | Implemented; signed off |
+| 2 | Country Profile | `/countries/:countrySlug` | Implemented; focused Kenya intro refinement, visual review pending |
+| 3 | Destination Discovery | `/countries/kenya/places` | Implemented; visual review pending |
+| 4 | Destination Detail | `/countries/kenya/places/:destinationSlug` | Implemented; visual review pending |
+| 5 | Experience Explorer | `/countries/kenya/experiences` | Implemented; visual review pending |
+| 6 | Experience Detail | `/countries/kenya/experiences/:experienceSlug` | Implemented; visual review pending |
+| 7 | Travel Planner | `/countries/kenya/plan` | Implemented; visual review pending |
+| 8 | Kenya Experience 2027 | `/editions/kenya-2027` | Implemented; visual and editorial sign-off pending |
+| 9 | Kenya 2027 Programme | `/editions/kenya-2027/calendar` | Implemented; published activities remain empty until approved |
+| 10 | Attend & Registration | `/editions/kenya-2027/attend` | Implemented; attendance intake remains gated pending Edge Function deployment and tests |
+| 11 | Tickets & Participation | `/editions/kenya-2027/tickets` | Implemented; ticket categories remain inactive |
+| 12 | Accommodation & Travel | `/editions/kenya-2027/travel` | Implemented; provider listings remain pending approval |
+| 13 | Media & Live Experience | `/editions/kenya-2027/media` | Implemented; broadcast is a concept, no live stream published |
+| 14 | Global Calendar | `/editions` | Implemented; host cycles shown according to publication status |
+| 15 | Host Nations & Bids | `/host-nations` | Implemented; proposed hosts are not represented as confirmed |
+| 16 | Global Participation | `/participate` | Implemented; public intake is separate from attendance requests |
+| 17 | MOTHERLAND | `/motherland` | Implemented; content and media rights review pending |
+| 18 | Africa’s Story | `/founding-story` | Implemented; editorial sign-off pending |
+| 19 | Partners & Investment | `/participate/partners` | Implemented; no unapproved sponsor packages published |
+| 20 | Media Centre | `/media` | Implemented; only published, rights-cleared assets appear |
+| 21 | Contact & Institutional Access | `/contact` | Implemented; mailbox delivery and external link verification pending |
+
+**Important:** “Implemented” means the route and page code exist. It does not mean the page has passed visual acceptance, that its content is fully populated, or that its related event operations are approved. The current AI Studio preview must be pulled from the latest GitHub branch before visual testing.
+
 ## 5. Compatibility policy
 
 Legacy public URLs remain available as redirects to canonical routes. Do not remove these redirects during the navigation refactor; old campaign links, QR codes, bookmarks and search results may still use them.
