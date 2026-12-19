@@ -1,23 +1,43 @@
 # Dependency security review
 
-## Audit observed during the first quality run
+**Last verified audit:** 19 December 2026  
+**Repository:** `MrCMT/GlobalTourism`  
+**Branch:** `feat/digital-gateway-proposal-experience`
 
-The repository's `npm ci` audit reported 14 vulnerabilities:
-- 1 low
-- 4 moderate
-- 8 high
-- 1 critical
+## Current remediation
 
-The npm audit report identified the affected packages as transitive dependencies (no direct dependency was marked vulnerable in that report). The report indicated that a compatible fix was available for each package.
+The initial dependency audit reported 14 vulnerabilities, including one critical issue. The dependency lockfile has since been updated:
 
-Affected transitive package names included `cross-spawn` (critical), `brace-expansion`, `browserslist`, `flatted`, `glob`, `js-yaml`, `minimatch`, `picomatch`, `ws`, `@humanfs/node`, `ajv`, `postcss-selector-parser`, `yaml` and `@eslint/plugin-kit`.
+| Package | Previous version | Patched version | Reason |
+|---|---:|---:|---|
+| `vite` | 7.3.7 | 7.3.8 | Resolve the critical development-server advisory |
+| `semver` | 6.3.1 | 6.3.2 | Resolve the moderate transitive advisory |
 
-## Remediation approach
+The quality workflow's dependency audit step on commit `d238b7ca25f7d06c13c14bbc29a9faa73e165b24` reported:
 
-- Do not blindly upgrade all direct dependencies or apply major-version changes as part of the visual foundation release.
-- Review the full npm advisory paths and minimum fixed versions, then update the lockfile with compatible transitive resolutions.
-- Run `npm ci`, `npm audit`, TypeScript typecheck, ESLint and production build after the lockfile change.
-- Keep dependency remediation in a separately reviewable commit/PR if it changes the dependency graph materially.
-- Do not claim the repository is security-clean until the audit is rerun and the remaining advisories are reviewed.
+```text
+info: 0
+low: 0
+moderate: 0
+high: 0
+critical: 0
+total: 0
+```
 
-The quality workflow reports vulnerability counts without mutating the lockfile. This keeps normal CI deterministic and prevents dependency changes from being silently introduced during a visual/code-quality run.
+The lockfile has not changed since that audit. Code-quality corrections continued afterward; a green current-head quality run is still required before release acceptance.
+
+## Verification requirements
+
+- Keep `package.json` and `package-lock.json` in sync.
+- Run `npm ci` from the committed lockfile.
+- Run `npm audit` and review the full advisory paths if any new issue appears.
+- Run TypeScript typecheck, ESLint and the production build after dependency changes.
+- Do not use a non-blocking audit step as proof of security certification.
+- Do not blindly apply major-version upgrades or mutate dependencies during normal CI.
+- Recheck dependencies immediately before any production release.
+
+## Release status
+
+**Dependency audit:** last verified zero vulnerabilities on the cited commit.  
+**Current branch acceptance:** pending a green quality workflow on the latest branch head.  
+**Application security:** dependency health does not replace Supabase RLS, Auth, storage, Edge Function, browser and operational security checks.
