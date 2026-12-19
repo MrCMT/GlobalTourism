@@ -370,6 +370,7 @@ test('attendance intake stores an unpriced request and protects the staff review
   assert.match(edge, /attendance_interest:/);
   assert.match(edge, /No ticket price has been approved or collected/);
   assert.doesNotMatch(edge, /adultPrice|childPrice|totalAmount|total_amount_kes|adult_price_per_day_kes|child_price_per_day_kes/);
+  assert.doesNotMatch(edge, /^\\s+attendee_count: attendeeCount,/m);
   assert.match(migration, /adult_price_per_day_kes drop not null/);
   assert.match(migration, /child_price_per_day_kes drop not null/);
   assert.match(migration, /total_amount_kes drop not null/);
