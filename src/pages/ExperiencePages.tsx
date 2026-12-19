@@ -2,7 +2,7 @@ import { TicketPanel } from '../components/common/TicketPanel';
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight, CalendarDays, Globe2, Leaf, Music2, Sprout,
@@ -238,12 +238,68 @@ export function DiscoverKenyaPage() {
         </div>
         <p className="mt-3 text-[11px] leading-relaxed text-charcoal-500">These are editorial destination highlights, not a directory of approved tour operators or confirmation of event-organised excursions. Check current access, conservation rules and travel conditions before visiting.</p>
         {visibleDestinations.length ? <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visibleDestinations.map((destination, index) => <article key={destination.name} className="group overflow-hidden rounded-xl border border-savannah-200 bg-white transition hover:-translate-y-0.5 hover:shadow-md">
+          {visibleDestinations.map((destination, index) => <Link to={`/countries/kenya/places/${destination.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} key={destination.name} className="group overflow-hidden rounded-xl border border-savannah-200 bg-white transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500">
             <div className="relative aspect-[5/3] overflow-hidden bg-savannah-900"><img src={destination.image} alt={destination.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"/><div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"/><span className="absolute bottom-2.5 left-3 text-[9px] font-semibold uppercase tracking-[.15em] text-white">KENYA · 0{index + 1}</span></div>
-            <div className="p-4"><p className="text-[10px] font-semibold uppercase tracking-[.13em] text-earth-600">{destination.type}</p><h3 className="mt-1.5 font-serif text-[19px] leading-tight text-savannah-950">{destination.name}</h3><p className="mt-1 flex items-center gap-1 text-[11px] text-charcoal-500"><MapPin className="h-3 w-3"/>{destination.region}</p><p className="mt-2.5 text-[12px] leading-[1.6] text-charcoal-600">{destination.detail}</p></div>
-          </article>)}
+            <div className="p-4"><p className="text-[10px] font-semibold uppercase tracking-[.13em] text-earth-600">{destination.type}</p><h3 className="mt-1.5 font-serif text-[19px] leading-tight text-savannah-950">{destination.name}</h3><p className="mt-1 flex items-center gap-1 text-[11px] text-charcoal-500"><MapPin className="h-3 w-3"/>{destination.region}</p><p className="mt-2.5 text-[12px] leading-[1.6] text-charcoal-600">{destination.detail}</p><span className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-earth-700">Explore destination <ArrowRight className="h-3 w-3"/></span></div>
+          </Link>)}
         </div> : <div className="mt-5 rounded-xl border border-dashed border-savannah-300 bg-sand-50 px-5 py-10 text-center"><h3 className="font-serif text-xl text-savannah-950">No destinations found</h3><p className="mt-1 text-sm text-charcoal-500">Try another search or clear the selected category.</p><button type="button" onClick={() => { setQuery(''); setCategory('All places'); }} className="mt-3 text-xs font-semibold text-earth-700 underline underline-offset-4">Reset filters</button></div>}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-savannah-200 pt-4"><p className="max-w-2xl text-[11px] leading-relaxed text-charcoal-500">This collection currently presents selected Kenyan destinations. Other national collections will be introduced as verified destination content is approved for publication.</p><Link to="/countries" className="text-[11px] font-semibold uppercase tracking-[.12em] text-earth-700 underline underline-offset-4">Explore all African countries <ArrowRight className="ml-1 inline h-3 w-3"/></Link></div>
+      </section>
+    </div>
+  );
+}
+
+
+const destinationSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export function DestinationDetailPage() {
+  const { destinationSlug: selectedSlug } = useParams<{ destinationSlug: string }>();
+  const destination = DESTINATIONS.find(place => destinationSlug(place.name) === selectedSlug);
+
+  if (!destination) {
+    return <section className="mx-auto max-w-content px-4 py-16 sm:px-6 lg:px-8"><h1 className="font-serif text-3xl text-savannah-950">Destination not found</h1><p className="mt-2 text-sm text-charcoal-600">This destination is not part of the current published Kenya collection.</p><Link to="/countries/kenya/places" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-earth-700">Back to destinations <ArrowRight className="h-4 w-4"/></Link></section>;
+  }
+
+  return (
+    <div className="bg-sand-50">
+      <div className="border-b border-savannah-200 bg-white">
+        <div className="mx-auto flex max-w-content items-center gap-2 px-4 py-3 text-xs text-charcoal-500 sm:px-6 lg:px-8">
+          <Link to="/countries" className="hover:text-earth-700">Africa</Link><span>/</span><Link to="/countries/kenya" className="hover:text-earth-700">Kenya</Link><span>/</span><Link to="/countries/kenya/places" className="hover:text-earth-700">Destinations</Link><span>/</span><span className="text-savannah-900">{destination.name}</span>
+        </div>
+      </div>
+      <section className="relative isolate min-h-[300px] overflow-hidden bg-savannah-950 text-white sm:min-h-[370px]">
+        <img src={destination.image} alt={destination.alt} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#101810]/95 via-[#101810]/70 to-[#101810]/20"/>
+        <div className="mx-auto flex min-h-[300px] max-w-content items-end px-4 py-9 sm:min-h-[370px] sm:px-6 sm:py-12 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-gold-300">{destination.type} · {destination.region}</p>
+            <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">{destination.name}</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{destination.detail}</p>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-content gap-7 px-4 py-7 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
+        <div className="space-y-6">
+          <article className="rounded-xl border border-savannah-200 bg-white p-5 sm:p-6">
+            <h2 className="font-serif text-2xl text-savannah-950">About {destination.name}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-charcoal-700">{destination.detail} This destination is presented as part of Kenya’s wider natural and cultural geography. Its character, landscapes and visitor considerations should be understood in their local context.</p>
+            <div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full bg-sand-100 px-3 py-1.5 text-xs text-charcoal-700">{destination.category}</span><span className="rounded-full bg-sand-100 px-3 py-1.5 text-xs text-charcoal-700">{destination.region}</span></div>
+          </article>
+          <article className="rounded-xl border border-savannah-200 bg-white p-5 sm:p-6">
+            <h2 className="font-serif text-xl text-savannah-950">Before you visit</h2>
+            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-charcoal-700">
+              <li>Confirm current access arrangements, conservation requirements and any permits with the relevant authorities.</li>
+              <li>Check seasonal conditions, local guidance and transport arrangements before setting out.</li>
+              <li>Respect local communities, cultural protocols, wildlife and protected habitats.</li>
+            </ul>
+          </article>
+          <div className="rounded-xl border border-gold-300/60 bg-gold-50 p-4 text-xs leading-relaxed text-charcoal-700">AFRICA SPECTACLE provides destination discovery information. This page does not confirm tour availability, operator approval, accommodation, prices, access permissions or event-organised excursions.</div>
+        </div>
+        <aside className="h-fit rounded-xl border border-savannah-200 bg-white p-5 lg:sticky lg:top-24">
+          <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-earth-600">Destination overview</p>
+          <dl className="mt-4 space-y-3 text-sm"><div><dt className="text-xs text-charcoal-500">Country</dt><dd className="mt-0.5 font-medium text-savannah-950">Kenya</dd></div><div><dt className="text-xs text-charcoal-500">Region</dt><dd className="mt-0.5 font-medium text-savannah-950">{destination.region}</dd></div><div><dt className="text-xs text-charcoal-500">Interest</dt><dd className="mt-0.5 font-medium text-savannah-950">{destination.type}</dd></div></dl>
+          <Link to="/countries/kenya/places" className="mt-5 flex min-h-10 items-center justify-center gap-2 rounded-md bg-savannah-900 px-4 text-xs font-semibold text-white hover:bg-savannah-800">Explore more destinations <ArrowRight className="h-3.5 w-3.5"/></Link>
+        </aside>
       </section>
     </div>
   );
