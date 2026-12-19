@@ -319,6 +319,7 @@ test('Kenya 2027 programme and ticket pages never promote draft activities or in
   assert.match(experience, /kenya-2027-published-programme/);
   assert.match(experience, /\.eq\('edition_id', edition\.data!\.id\)/);
   assert.match(tickets, /from\('registration_types'\)/);
+  assert.match(tickets, /\.eq\('edition_id', edition\.data!\.id\)/);
   assert.match(tickets, /\.eq\('active', true\)/);
   assert.match(tickets, /Ticket sales are not yet open/);
   assert.doesNotMatch(tickets, /100,000|50,000|15,000/);
