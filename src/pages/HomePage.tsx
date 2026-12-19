@@ -25,6 +25,9 @@ export function HomePage() {
 
       <section className="border-y border-[#c7a45d]/35 bg-[#0f2f2a] px-5 py-12 text-[#f8f0dc] sm:px-10 lg:py-16">
         <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-3 md:gap-10">
+          <div><h2 className="mt-0 font-serif text-2xl sm:text-3xl">A country in the spotlight.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Each edition gives one African country the stage to present its full story to the world.</p></div>
+          <div><h2 className="mt-3 font-serif text-2xl sm:text-3xl">Africa is the story.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">The continent's people, cultures, knowledge, nature and achievements remain visible beyond each edition.</p></div>
+          <div><h2 className="mt-3 font-serif text-2xl sm:text-3xl">A world that takes part.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Visitors, communities, institutions, media and partners connect through one shared gateway.</p></div>
         </div>
       </section>
 
@@ -35,7 +38,7 @@ export function HomePage() {
           <span className="absolute bottom-6 left-6 text-xs font-bold uppercase tracking-[.18em] text-[#f2d58d]">The Great Migration · Serengeti–Mara ecosystem</span>
         </div>
         <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
-          <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">THE WORLD COMES TO WITNESS KENYA.</h2>
+          <h2 className="mt-0 font-serif text-4xl leading-tight sm:text-5xl">THE WORLD COMES TO WITNESS KENYA.</h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">The Great Migration. A natural phenomenon without borders. Kenya's chapter of the shared Serengeti–Mara ecosystem anchors a wider national presentation of people, landscapes, culture, creativity, institutions and enterprise.</p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/55">Wildlife movement and river crossings cannot be guaranteed on fixed dates. The experience is built around responsible witnessing, conservation and the wider story of Kenya.</p>
           <Link to="/editions/kenya-2027" className="mt-8 inline-flex items-center gap-2 self-start bg-[#e5c579] px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-[#172016]">Explore the Kenya Experience <ArrowUpRight className="h-4 w-4"/></Link>
@@ -44,7 +47,7 @@ export function HomePage() {
 
       <section className="bg-[#f7f2e8] px-5 py-16 sm:px-10 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
-          <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="mt-0 flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div><h2 className="max-w-3xl font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">Discover Africa.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5c5b50]">Choose a region, then explore its countries. Each country has equal place in the continental story.</p></div>
             <Link to="/countries" className="inline-flex shrink-0 items-center gap-2 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#6f501d]">All countries <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
@@ -65,7 +68,7 @@ export function HomePage() {
 
       <section className="grid overflow-hidden bg-[#3a1d3f] text-[#fff5ed] lg:grid-cols-[1.05fr_.95fr]">
         <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-          <h2 className="mt-5 font-serif text-5xl tracking-tight sm:text-7xl">MOTHERLAND</h2>
+          <h2 className="mt-0 font-serif text-5xl tracking-tight sm:text-7xl">MOTHERLAND</h2>
           <p className="mt-6 max-w-xl font-serif text-2xl leading-snug">Mother Nature. Motherland. Humanity.</p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">A continuing collection honouring women across generations, cultures, professions and nations: the women who nurture, teach, create, lead and build.</p>
           <Link to="/motherland" className="mt-8 inline-flex items-center gap-2 self-start border-b border-[#ebaFA4] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#ffe0d8]">Enter MOTHERLAND <ArrowUpRight className="h-4 w-4"/></Link>
@@ -76,6 +79,7 @@ export function HomePage() {
       <section className="bg-[#111810] px-5 py-16 text-[#f8f0dc] sm:px-10 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div><h2 className="mt-0 font-serif text-4xl sm:text-6xl">Watch Africa.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65">A growing screen for the stories, films and presentations of AFRICA SPECTACLE. Live coverage will appear when scheduled and operational.</p></div>
             <Link to="/stories" className="inline-flex shrink-0 items-center gap-2 border-b border-[#c8962b] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#e9cf8b]">Explore films and stories <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
           <div className="mt-9 grid gap-4 md:grid-cols-3">
