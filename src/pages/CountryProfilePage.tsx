@@ -137,7 +137,7 @@ export function CountryProfilePage() {
   const selectChapter = (id: string) => { setActiveChapter(id); setMobileNavigationOpen(false); };
 
   const imageForChapter = (id: string, index: number) => {
-    if (!isKenyaProfile) return heroImage ?? KENYA_IMAGES.hero;
+    if (!isKenyaProfile) return heroImage ?? '';
     const byId: Record<string, string> = {
       'living-planet': KENYA_IMAGES.hero, 'people-civilisations': KENYA_IMAGES.people,
       'culture-creativity': KENYA_IMAGES.culture, 'places-journeys': KENYA_IMAGES.coast,
@@ -185,7 +185,7 @@ export function CountryProfilePage() {
             {chapters.slice(0, 6).map((chapter, index) => {
               const Icon = chapter.icon;
               return <button key={chapter.id} type="button" onClick={() => selectChapter(chapter.id)} className="as-explore-card group relative flex min-h-[122px] items-end overflow-hidden bg-[#152016] text-left sm:min-h-[145px]" aria-label={'Explore ' + chapter.title}>
-                <img src={imageForChapter(chapter.id, index)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                {imageForChapter(chapter.id, index) && <img src={imageForChapter(chapter.id, index)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080e09]/95 via-[#080e09]/30 to-transparent" />
                 <div className="relative z-10 w-full p-3">
                   <Icon className="mb-2 h-4 w-4 text-[#e7c77e]" />
