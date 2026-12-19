@@ -25,22 +25,18 @@ const chapters = [
   { id: 'humanity', number: '06', title: 'Women of One Humanity' },
 ];
 
-function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return <p className={`text-[10px] font-bold uppercase tracking-[.24em] sm:text-xs ${light ? 'text-[#ebaFA4]' : 'text-[#8b6b36]'}`}>{children}</p>;
-}
-
 function ChapterHeading({ number, title, light = false }: { number: string; title: string; light?: boolean }) {
   return (
-    <div className={`mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.2em] ${light ? 'text-[#ebaFA4]' : 'text-[#8b6b36]'}`}>
-      <span>{number}</span><span className="h-px w-10 bg-current opacity-60" /><span className={light ? 'text-white/65' : 'text-[#71654f]'}>{title}</span>
-    </div>
+    <h3 className={`mb-5 flex items-center gap-3 text-sm font-semibold tracking-[.04em] ${light ? 'text-[#f0c6bd]' : 'text-[#80622f]'}`}>
+      <span className="font-sans text-xs tabular-nums opacity-75">{number}</span><span>{title}</span>
+    </h3>
   );
 }
 
-function EditorialImage({ src, alt, className = '', position = 'center' }: { src: string; alt: string; className?: string; position?: string }) {
+function EditorialImage({ src, alt, className = '', position = 'center', motion = false }: { src: string; alt: string; className?: string; position?: string; motion?: boolean }) {
   return (
     <figure className={`relative isolate overflow-hidden bg-[#171b16] ${className}`}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: position }} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" className={`h-full w-full object-cover ${motion ? 'motherland-hero-motion' : ''}`} style={{ objectPosition: position }} />
     </figure>
   );
 }
@@ -73,18 +69,16 @@ export function MotherlandPage() {
     <article className="motherland-page overflow-hidden bg-[#f2ecdf] text-[#20231d]">
       <ChapterProgress />
 
-      <section id="beginning" className="scroll-mt-20 grid min-h-[min(780px,calc(100svh-80px))] bg-[#3a1d3f] text-white lg:grid-cols-[.92fr_1.08fr]">
-        <div className="relative z-10 flex flex-col justify-center px-6 py-16 sm:px-12 sm:py-20 lg:px-16 xl:px-24">
-          <Eyebrow light>AFRICA SPECTACLE · A GLOBAL EDITORIAL PROPERTY</Eyebrow>
-          <h1 className="mt-7 font-serif text-[clamp(4rem,9vw,8rem)] leading-[.82] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
-          <p className="mt-8 max-w-xl font-serif text-2xl leading-snug text-white sm:text-3xl lg:text-[2.55rem]">A world shaped by women.</p>
-          <p className="mt-6 max-w-xl text-base leading-[1.9] text-white/75 sm:text-lg">A tribute to the women who give, guide and sustain life; who carry memory, create culture, do the work that holds communities together, and shape futures across every part of the world.</p>
-          <p className="mt-7 max-w-lg border-l border-[#ebaFA4] pl-5 font-serif text-xl leading-relaxed text-[#f7d9d4] sm:text-2xl">Mother Nature. Motherland. Humanity.</p>
-          <a href="#generations" className="mt-9 inline-flex w-fit items-center gap-3 border border-[#ebaFA4]/75 bg-[#ebaFA4] px-6 py-4 text-[10px] font-bold uppercase tracking-[.18em] text-[#17170f] transition hover:bg-[#f7d9d4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Enter the story <ArrowDown className="h-4 w-4" /></a>
-          <p className="mt-12 text-[10px] uppercase tracking-[.2em] text-white/45">A living tribute · Across generations · Across humanity</p>
+      <section id="beginning" className="scroll-mt-20 grid min-h-[min(680px,calc(100svh-80px))] bg-[#241a27] text-white lg:grid-cols-[.94fr_1.06fr]">
+        <div className="relative z-10 flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
+          <h1 className="font-serif text-[clamp(3.8rem,7.2vw,6.6rem)] leading-[.88] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
+          <p className="mt-6 max-w-xl font-serif text-2xl leading-snug text-white sm:text-[1.8rem] lg:text-[2.1rem]">A world shaped by women.</p>
+          <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-white/78 sm:text-base">A tribute to the women who give, guide and sustain life; who carry memory, create culture, do the work that holds communities together, and shape futures across every part of the world.</p>
+          <p className="mt-6 max-w-lg border-l border-[#d7ad8d] pl-4 font-serif text-xl leading-relaxed text-[#f7d9d4] sm:text-[1.35rem]">Mother Nature. Motherland. Humanity.</p>
+          <a href="#generations" className="mt-7 inline-flex min-h-11 w-fit items-center gap-3 border border-[#d7ad8d]/75 bg-[#d7ad8d] px-5 py-3 text-xs font-semibold uppercase tracking-[.1em] text-[#17170f] transition hover:bg-[#f7d9d4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Enter the story <ArrowDown className="h-4 w-4" /></a>
         </div>
-        <div className="relative min-h-[430px] overflow-hidden bg-[#27291f] sm:min-h-[580px] lg:min-h-[720px]">
-          <EditorialImage src={images.matriarch} alt="An elder woman whose presence evokes the wisdom and continuity of generations" className="absolute inset-0 h-full w-full" position="center 35%" />
+        <div className="relative min-h-[390px] overflow-hidden bg-[#27291f] sm:min-h-[480px] lg:min-h-[600px]">
+          <EditorialImage src={images.matriarch} alt="An elder woman whose presence evokes the wisdom and continuity of generations" className="absolute inset-0 h-full w-full" position="center 35%" motion />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3a1d3f]/65 via-transparent to-[#101810]/10 lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#3a1d3f]/35" />
           <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 sm:bottom-9 sm:left-9 sm:right-9">
             <p className="max-w-xs font-serif text-xl leading-snug text-white drop-shadow sm:text-2xl">The wisdom of a lifetime. The beginning of many.</p>
@@ -93,9 +87,9 @@ export function MotherlandPage() {
         </div>
       </section>
 
-      <section className="bg-[#e9e0ce] px-5 py-12 sm:px-10 lg:py-16">
-        <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
-          <div><Eyebrow>A living inheritance</Eyebrow><h2 className="mt-4 max-w-xl font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl">Not one woman’s story. A world of women.</h2></div>
+      <section className="bg-[#e9e0ce] px-5 py-10 sm:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-[1240px] gap-7 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+          <div><h2 className="max-w-xl font-serif text-3xl leading-tight sm:text-4xl lg:text-[2.8rem]">Not one woman’s story. A world of women.</h2></div>
           <div className="space-y-4 text-base leading-[1.9] text-[#5d594f]">
             <p>There is no single way to be a woman, no single culture to represent, and no one image that can hold the breadth of women’s lives. MOTHERLAND honours that breadth: the intimate and the public, the ordinary and the extraordinary, the inherited and the newly imagined.</p>
             <p>Motherhood is one profound part of this story, but it does not define every woman. We honour mothers and grandmothers, women who are not mothers, women who cannot be, and women whose care, leadership, friendship, work or creativity changes the lives around them.</p>
@@ -105,7 +99,7 @@ export function MotherlandPage() {
 
       <section id="generations" className="scroll-mt-20 grid bg-[#2d1a32] text-[#f5efdf] lg:grid-cols-[1.02fr_.98fr]">
         <EditorialImage src={images.generations} alt="Women of different generations sharing time and knowledge" className="min-h-[360px] sm:min-h-[520px] lg:min-h-[680px]" position="center" />
-        <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
+        <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12 lg:py-16">
           <ChapterHeading number="02" title="Wisdom Across Generations" light />
           <h2 className="font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">We are shaped by those who came before us.</h2>
           <div className="mt-8 space-y-5 text-base leading-[1.9] text-white/75">
@@ -117,7 +111,7 @@ export function MotherlandPage() {
         </div>
       </section>
 
-      <section id="culture" className="scroll-mt-20 bg-[#f2ecdf] px-5 py-16 sm:px-10 lg:py-24">
+      <section id="culture" className="scroll-mt-20 bg-[#f2ecdf] px-5 py-12 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
           <ChapterHeading number="03" title="Worlds We Carry" />
           <div className="grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
@@ -127,15 +121,14 @@ export function MotherlandPage() {
           <div className="mt-12 grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
             <EditorialImage src={images.culture} alt="A woman engaged in a creative or cultural practice" className="min-h-[320px] aspect-[16/10] lg:aspect-auto lg:min-h-[560px]" />
             <div className="flex flex-col justify-center bg-[#e6dcc8] p-7 sm:p-10">
-              <Eyebrow>Living knowledge</Eyebrow>
-              <p className="mt-5 font-serif text-3xl leading-relaxed text-[#26281f] sm:text-4xl">What we inherit is not only what we remember. It is what we choose to renew.</p>
+                            <p className="mt-5 font-serif text-3xl leading-relaxed text-[#26281f] sm:text-4xl">What we inherit is not only what we remember. It is what we choose to renew.</p>
               <p className="mt-6 text-base leading-[1.9] text-[#5d594f]">From community traditions to contemporary art, from local languages to global ideas, women are authors of culture—not simply its custodians.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="builders" className="scroll-mt-20 bg-[#171b14] px-5 py-16 text-[#f5efdf] sm:px-10 lg:py-24">
+      <section id="builders" className="scroll-mt-20 bg-[#171b14] px-5 py-12 text-[#f5efdf] sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
           <ChapterHeading number="04" title="The Work That Shapes Life" light />
           <div className="grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
@@ -146,8 +139,7 @@ export function MotherlandPage() {
             <EditorialImage src={images.builders} alt="Women contributing to work, production or agriculture" className="aspect-[5/4]" />
             <EditorialImage src={images.humanity} alt="Women contributing knowledge and expertise" className="aspect-[5/4]" />
             <div className="flex flex-col justify-center border border-white/15 bg-white/[.04] p-7 sm:p-8">
-              <Eyebrow light>Recognition</Eyebrow>
-              <p className="mt-4 font-serif text-2xl leading-relaxed text-white sm:text-3xl">Contribution deserves to be seen. Leadership deserves to be recognised.</p>
+                            <p className="mt-4 font-serif text-2xl leading-relaxed text-white sm:text-3xl">Contribution deserves to be seen. Leadership deserves to be recognised.</p>
             </div>
           </div>
         </div>
@@ -167,7 +159,7 @@ export function MotherlandPage() {
         <EditorialImage src={images.future} alt="A woman looking toward new possibilities and the future" className="min-h-[360px] sm:min-h-[520px] lg:min-h-[680px]" position="center" />
       </section>
 
-      <section id="humanity" className="scroll-mt-20 bg-[#f7f2e8] px-5 py-16 sm:px-10 lg:py-24">
+      <section id="humanity" className="scroll-mt-20 bg-[#f7f2e8] px-5 py-12 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
           <ChapterHeading number="06" title="Women of One Humanity" />
           <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-end">
@@ -181,8 +173,7 @@ export function MotherlandPage() {
           <div className="mt-12 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <EditorialImage src={images.nature} alt="The natural world that connects human life and generations" className="min-h-[300px] aspect-[16/9] lg:aspect-auto lg:min-h-[480px]" />
             <div className="flex flex-col justify-center bg-[#e9e0ce] p-7 sm:p-10">
-              <Eyebrow>Our editorial promise</Eyebrow>
-              <p className="mt-5 font-serif text-3xl leading-relaxed text-[#26281f] sm:text-4xl">No single face can represent all women. Every woman deserves to be seen in her own truth.</p>
+                            <p className="mt-5 font-serif text-3xl leading-relaxed text-[#26281f] sm:text-4xl">No single face can represent all women. Every woman deserves to be seen in her own truth.</p>
               <p className="mt-6 text-base leading-[1.9] text-[#5d594f]">We will seek stories that are specific, self-defined and responsibly represented. We will not confuse visibility with voice, or representation with permission to speak for someone.</p>
             </div>
           </div>
@@ -190,22 +181,20 @@ export function MotherlandPage() {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-[#090e0a] px-5 py-20 text-center text-[#f7f0df] sm:px-10 lg:py-32">
+      <section className="relative isolate overflow-hidden bg-[#090e0a] px-5 py-14 text-center text-[#f7f0df] sm:px-8 lg:py-20">
         <EditorialImage src={images.nature} alt="" className="absolute inset-0 -z-20 h-full w-full opacity-20" />
         <div className="absolute inset-0 -z-10 bg-[#090e0a]/85" />
         <div className="mx-auto max-w-5xl">
-          <Eyebrow light>A tribute across generations and borders</Eyebrow>
-          <h2 className="mt-7 font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">To the women who came before.<br />To the women shaping today.<br /><span className="spectacle-gold-text">To the women imagining tomorrow.</span></h2>
+                    <h2 className="mt-7 font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">To the women who came before.<br />To the women shaping today.<br /><span className="spectacle-gold-text">To the women imagining tomorrow.</span></h2>
           <p className="mx-auto mt-9 max-w-3xl text-base leading-[1.9] text-white/75 sm:text-lg">We honour the lives that shaped us, the work that sustains us and the possibilities still waiting to be made real. This is not the story of one woman, one nation or one generation. It is a continuing human story.</p>
           <p className="mt-10 font-serif text-2xl uppercase tracking-[.08em] text-[#ebaFA4] sm:text-3xl">We see you. We honour you.</p>
           <div className="mx-auto mt-12 h-px max-w-xs bg-gradient-to-r from-transparent via-[#ebaFA4] to-transparent" />
           <p className="mt-8 text-sm font-bold uppercase tracking-[.18em] text-white/65">Mother Nature · Motherland · Humanity</p>
-          <p className="mt-8 text-[10px] font-bold uppercase tracking-[.3em] text-[#ebaFA4]">MOTHERLAND · AFRICA SPECTACLE</p>
-          <Link to="/" className="mt-10 inline-flex items-center gap-3 border border-[#ebaFA4]/70 px-6 py-4 text-[10px] font-bold uppercase tracking-[.18em] text-[#f7d9d4] transition hover:bg-[#ebaFA4] hover:text-[#17170f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Return to AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4" /></Link>
+          <Link to="/" className="mt-8 inline-flex min-h-11 items-center gap-3 border border-[#d7ad8d]/70 px-5 py-3 text-xs font-semibold uppercase tracking-[.1em] text-[#f7d9d4] transition hover:bg-[#d7ad8d] hover:text-[#17170f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Return to AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
       </section>
 
-      <aside className="bg-[#e9e0ce] px-5 py-6 text-center text-xs leading-relaxed text-[#706858] sm:px-10">
+      <aside className="bg-[#e9e0ce] px-5 py-5 text-center text-sm leading-relaxed text-[#706858] sm:px-8">
         <p className="mx-auto max-w-4xl">MOTHERLAND is a global editorial property. Stories and images will be selected with attention to context, informed consent, dignity and the rights of the people represented. Photography should reflect the real people and stories being told, with appropriate permissions secured before publication or campaign use.</p>
       </aside>
     </article>
