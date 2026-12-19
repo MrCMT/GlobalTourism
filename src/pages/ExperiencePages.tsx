@@ -573,3 +573,115 @@ export function PartnersPage() {
     </div>
   );
 }
+
+
+const PLANNER_INTERESTS = [
+  { id: 'wildlife', label: 'Wildlife & migration' },
+  { id: 'nature', label: 'Nature & landscapes' },
+  { id: 'adventure', label: 'Adventure' },
+  { id: 'coast', label: 'Coast & heritage' },
+  { id: 'culture', label: 'Culture & food' },
+  { id: 'city', label: 'Cities & contemporary life' },
+];
+
+const PLANNER_STOPS: Record<string, { title: string; region: string; days: string; note: string }[]> = {
+  wildlife: [
+    { title: 'Maasai Mara', region: 'South-west Kenya', days: '3–4 days', note: 'Wildlife viewing with a licensed, conservation-minded operator. Migration activity and river crossings are not guaranteed.' },
+    { title: 'Amboseli', region: 'Southern Kenya', days: '2–3 days', note: 'Explore the park’s wildlife and wetland landscapes.' },
+  ],
+  nature: [
+    { title: 'Lake Nakuru & Rift Valley', region: 'Rift Valley', days: '2 days', note: 'Lakes, escarpments and highland scenery.' },
+    { title: 'Mount Kenya region', region: 'Central Kenya', days: '2–4 days', note: 'Choose walks or mountain activities appropriate to your experience and conditions.' },
+  ],
+  adventure: [
+    { title: 'Mount Kenya region', region: 'Central Kenya', days: '3–5 days', note: 'Use qualified guides and match the route to fitness, season and weather.' },
+    { title: 'Hell’s Gate & Naivasha', region: 'Rift Valley', days: '1–2 days', note: 'Outdoor activities subject to park rules and local conditions.' },
+  ],
+  coast: [
+    { title: 'Mombasa & the coast', region: 'Indian Ocean', days: '2–3 days', note: 'Swahili heritage, historic towns and coastal life.' },
+    { title: 'Diani & the south coast', region: 'Kwale County', days: '2–4 days', note: 'Beach and marine experiences with responsible local providers.' },
+  ],
+  culture: [
+    { title: 'Nairobi', region: 'Capital region', days: '1–2 days', note: 'Museums, food, creative spaces and contemporary Kenyan life.' },
+    { title: 'Mombasa & the coast', region: 'Indian Ocean', days: '2–3 days', note: 'Explore Swahili architecture, history and regional cuisine.' },
+  ],
+  city: [
+    { title: 'Nairobi', region: 'Capital region', days: '2 days', note: 'Explore the capital’s culture, enterprise, food and urban wildlife setting.' },
+    { title: 'Kisumu', region: 'Lake Victoria', days: '1–2 days', note: 'Discover lakeside culture, food and the western Kenya region.' },
+  ],
+};
+
+export function TravelPlannerPage() {
+  const [days, setDays] = useState('7');
+  const [pace, setPace] = useState('balanced');
+  const [interests, setInterests] = useState<string[]>(['wildlife', 'culture']);
+  const [start, setStart] = useState('Nairobi');
+  const [generated, setGenerated] = useState(false);
+
+  const recommendations = useMemo(() => {
+    const selected = interests.flatMap(key => PLANNER_STOPS[key] || []);
+    const unique = selected.filter((stop, index) => selected.findIndex(item => item.title === stop.title) === index);
+    return unique.slice(0, Math.max(2, Math.min(5, Math.ceil(Number(days) / 2))));
+  }, [interests, days]);
+
+  const toggleInterest = (id: string) => {
+    setInterests(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+    setGenerated(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f7f6f2] text-[#202820]">
+      <section className="border-b border-[#dedbd2] bg-[#101813] text-[#f7f4ec]">
+        <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 lg:px-8">
+          <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[#d2ad61]">Kenya · Travel planning</p>
+          <h1 className="mt-2 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl">Build a journey through Kenya.</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/70">Shape an initial route around your time, interests and preferred pace. This planner provides editorial guidance—not live availability, prices or confirmed bookings.</p>
+        </div>
+      </section>
+      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-7 sm:px-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:px-8">
+        <section className="h-fit border border-[#e2dfd6] bg-white p-4">
+          <h2 className="font-serif text-xl">Your journey</h2>
+          <label className="mt-4 block text-xs font-semibold text-[#586158]">Trip length</label>
+          <select value={days} onChange={event => { setDays(event.target.value); setGenerated(false); }} className="mt-1 h-10 w-full border border-[#d9d8d1] bg-white px-3 text-sm">
+            <option value="3">3 days</option><option value="5">5 days</option><option value="7">7 days</option><option value="10">10 days</option><option value="14">14 days</option>
+          </select>
+          <label className="mt-4 block text-xs font-semibold text-[#586158]">Starting point</label>
+          <select value={start} onChange={event => setStart(event.target.value)} className="mt-1 h-10 w-full border border-[#d9d8d1] bg-white px-3 text-sm">
+            <option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Coming from outside Kenya</option>
+          </select>
+          <label className="mt-4 block text-xs font-semibold text-[#586158]">Travel pace</label>
+          <div className="mt-2 grid grid-cols-3 gap-1">
+            {[['relaxed','Relaxed'],['balanced','Balanced'],['active','Active']].map(([value,label]) => <button key={value} type="button" onClick={() => { setPace(value); setGenerated(false); }} className={`border px-2 py-2 text-xs ${pace === value ? 'border-[#b58b3b] bg-[#f6f0e3] text-[#5c461d]' : 'border-[#e2dfd6] bg-white text-[#646b63]'}`}>{label}</button>)}
+          </div>
+          <fieldset className="mt-5">
+            <legend className="text-xs font-semibold text-[#586158]">What interests you?</legend>
+            <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-3">
+              {PLANNER_INTERESTS.map(item => <label key={item.id} className="flex items-start gap-2 text-xs leading-snug text-[#414a41]"><input type="checkbox" checked={interests.includes(item.id)} onChange={() => toggleInterest(item.id)} className="mt-0.5 accent-[#a77d31]" />{item.label}</label>)}
+            </div>
+          </fieldset>
+          <button type="button" disabled={!interests.length} onClick={() => setGenerated(true)} className="mt-6 w-full bg-[#c7a354] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#172016] disabled:cursor-not-allowed disabled:opacity-40">Build my route <ArrowRight className="ml-2 inline h-4 w-4" /></button>
+        </section>
+        <section>
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#dedbd2] pb-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Your Kenya route</p><h2 className="mt-1 font-serif text-2xl">A starting itinerary</h2></div>
+            <span className="text-xs text-[#72786f]">{days} days · {pace} pace</span>
+          </div>
+          {!generated ? <div className="mt-4 border border-dashed border-[#d8d4c9] bg-white p-6"><h3 className="font-serif text-lg">Start with your travel priorities</h3><p className="mt-2 max-w-xl text-sm leading-relaxed text-[#6c736a]">Choose your interests and trip length, then build a suggested route. You can adjust the selections at any time.</p></div> : <div className="mt-4 space-y-3" aria-live="polite">
+            <p className="text-sm text-[#626a60]">Suggested starting point: <strong>{start}</strong>. Allow time for transfers; distances and journey times vary by route, season and transport.</p>
+            {recommendations.map((stop, index) => <article key={stop.title} className="grid gap-3 border border-[#e2dfd6] bg-white p-4 sm:grid-cols-[44px_minmax(0,1fr)_auto] sm:items-start">
+              <span className="flex h-9 w-9 items-center justify-center bg-[#f3eddf] font-serif text-lg text-[#8b6828]">{String(index + 1).padStart(2,'0')}</span>
+              <div><h3 className="font-serif text-xl">{stop.title}</h3><p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-[#8a7957]">{stop.region} · Suggested stay {stop.days}</p><p className="mt-2 text-sm leading-relaxed text-[#697066]">{stop.note}</p></div>
+              <Link to="/countries/kenya/places" className="text-xs font-semibold text-[#76591f] underline">Explore places</Link>
+            </article>)}
+            <div className="border border-[#d9cfb7] bg-[#f5f0e5] p-4 text-xs leading-relaxed text-[#5d5a50]">This is an indicative route, not a day-by-day booking itinerary. Confirm park access, permits, transport, accommodation, seasonal conditions and operator credentials directly. Do not assume wildlife sightings or migration river crossings on fixed dates.</div>
+          </div>}
+          <div className="mt-5 flex flex-wrap gap-3 border-t border-[#dedbd2] pt-4">
+            <Link to="/countries/kenya/places" className="text-xs font-semibold text-[#76591f] underline">Browse destinations</Link>
+            <Link to="/countries/kenya/experiences" className="text-xs font-semibold text-[#76591f] underline">Explore experiences</Link>
+            <Link to="/editions/kenya-2027/travel" className="text-xs font-semibold text-[#76591f] underline">Travel for Kenya 2027</Link>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
