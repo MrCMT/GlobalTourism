@@ -303,11 +303,12 @@ test('MOTHERLAND and Watch retain distinct editorial treatment and cleared-media
 
 
 test('Kenya 2027 programme and ticket pages never promote draft activities or inactive prices', async () => {
-  const [programme, tickets, booking, routes] = await Promise.all([
+  const [programme, tickets, booking, routes, experience] = await Promise.all([
     read('src/pages/EventCalendarPage.tsx'),
     read('src/components/common/TicketPanel.tsx'),
     read('src/pages/EventBookingPage.tsx'),
     read('src/AppRoutes.tsx'),
+    read('src/pages/ExperiencePages.tsx'),
   ]);
   assert.match(programme, /from\('programme_activities'\)/);
   assert.match(programme, /\.eq\('edition_id', edition\.data!\.id\)/);
@@ -315,6 +316,8 @@ test('Kenya 2027 programme and ticket pages never promote draft activities or in
   assert.match(programme, /KENYA_EXPERIENCE_DAYS/);
   assert.match(programme, /Africa\/Nairobi/);
   assert.match(programme, /Proposed concepts and draft activities are intentionally not displayed/);
+  assert.match(experience, /kenya-2027-published-programme/);
+  assert.match(experience, /\.eq\('edition_id', edition\.data!\.id\)/);
   assert.match(tickets, /from\('registration_types'\)/);
   assert.match(tickets, /\.eq\('active', true\)/);
   assert.match(tickets, /Ticket sales are not yet open/);
