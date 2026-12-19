@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, X, Compass, Hotel, Binoculars, Plane, MapPin, ExternalLink } from 'lucide-react';
-import { openGatewayPanel, type GatewayPanelName } from '../../lib/gateway-panel-events';
+import type { GatewayPanelName } from '../../lib/gateway-panel-events';
 
 type PanelName = GatewayPanelName | null;
 const participationLinks = [
