@@ -42,7 +42,7 @@ Do not interpret a successful code build as proof of operational readiness.
 8. **Broadcast:** secure production partners, rights, distribution, contributors and technical rehearsal before announcing a live stream.
 9. **Legal and institutional:** complete legal registration, governance, privacy/retention and cross-border data-processing review, plus required government and institutional agreements.
 10. **Email and payments:** owner-approved providers, verified sending domain, secrets, webhook controls, refund/settlement rules and sandbox acceptance. These remain disabled.
-11. **Domain and social links:** verify domain DNS/SSL, mailbox delivery and each public social profile from a live browser before launch.
+11. **Domain and social links:** the latest public lookup for `africaspectacle.com` reports an OLITT/Truehost coming-soon landing page at the domain, not the AFRICA SPECTACLE application. Select the approved hosting target, configure the web A/CNAME records and SSL, and verify both apex and `www`. Preserve existing MX/SPF records while the Truehost mailbox is in use. Then verify mailbox delivery and each public social profile from a live browser before launch.
 12. **Release control:** merge and deploy only after explicit owner approval.
 
 ## Completed in this tranche
