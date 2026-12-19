@@ -144,7 +144,7 @@ test('canonical routes keep the institution, country profile and Kenya edition s
 
 test('Kenya edition pages use the approved edition and signature-presentation names', async () => {
   const experience = await read('src/pages/ExperiencePages.tsx');
-  assert.match(experience, /title="THE KENYA EXPERIENCE"/);
+  assert.match(experience, /THE WORLD COMES TO/);\n  assert.match(experience, /WITNESS KENYA/);
   assert.match(experience, /THE KENYA MOMENT/);
   assert.doesNotMatch(experience, /THE GRAND SPECTACLE/);
 });
