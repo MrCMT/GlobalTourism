@@ -22,7 +22,7 @@ export function VisualStoriesPage() {
     },
     staleTime: 5 * 60 * 1000,
   });
-  const assets = media.data ?? [];
+  const assets = useMemo(() => media.data ?? [], [media.data]);
   const filtered = useMemo(() => assets.filter(item => filter === 'all' || (filter === 'video' ? isVideo(item) : !isVideo(item))), [assets, filter]);
   const featured = selected ?? assets.find(isVideo) ?? null;
 
