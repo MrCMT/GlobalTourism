@@ -37,14 +37,9 @@ Deno.serve(async (req: Request) => {
   if (!phoneRule || !callingCode || callingCode !== phoneRule.dialCode || !phone.startsWith(phoneRule.dialCode)) return respond(400, { error: "The selected phone country and calling code do not match." });
   if (phoneRule.lengths.length > 0 && !phoneRule.lengths.includes(nationalDigits.length)) return respond(400, { error: "The phone number length is not valid for the selected country." });
   if (!category || !categories.has(category)) return respond(400, { error: "Select a valid booking category." });
-  if (!Number.isInteger(adultCount) || !Number.isInteger(childCount) || adultCount < 0 || childCount < 0 || attendeeCount < 1 || attendeeCount > 1000) return respond(400, { error: "Adult and child ticket counts must be whole numbers. Total attendees must be between 1 and 1,000." });
+  if (!Number.isInteger(adultCount) || !Number.isInteger(childCount) || adultCount < 0 || childCount < 0 || attendeeCount < 1 || attendeeCount > 1000) return respond(400, { error: "Adult and child attendee counts must be whole numbers. Total attendees must be between 1 and 1,000." });
   if (!eventDays.length || eventDays.length > 3 || new Set(eventDays).size !== eventDays.length || eventDays.some(day => typeof day !== "string" || !validDays.has(day))) return respond(400, { error: "Select one or more valid event days." });
   if (body.privacy_consent !== true) return respond(400, { error: "Privacy consent is required." });
-  const adultPrice = citizenshipCountry === "KE" ? 10000 : 15000;
-  const childPrice = 5000;
-  const totalAmount = (adultCount * adultPrice + childCount * childPrice) * eventDays.length;
-  if (!Number.isSafeInteger(totalAmount) || totalAmount < 1 || totalAmount > 45000000) return respond(400, { error: "The calculated ticket total is outside the permitted range." });
-
   const url = Deno.env.get("SUPABASE_URL");
   const secretKeys = Deno.env.get("SUPABASE_SECRET_KEYS");
   const key = secretKeys ? JSON.parse(secretKeys)["default"] as string | undefined : Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -59,7 +54,7 @@ Deno.serve(async (req: Request) => {
   if ((count ?? 0) >= 5) return respond(429, { error: "Too many booking requests. Please wait 15 minutes before trying again." });
   const { error: rateInsertError } = await supabase.from("public_intake_rate_limits").insert({ ip_hash: ipHash });
   if (rateInsertError) return respond(503, { error: "The booking service is temporarily unavailable." });
-  const reference = `AS-KS27-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
+  const reference = `AS-KE27-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
   const { error } = await supabase.from("event_booking_requests").insert({
     reference_code: reference,
     booking_category: category,
@@ -72,22 +67,20 @@ Deno.serve(async (req: Request) => {
     event_days: eventDays,
     adult_count: adultCount,
     child_count: childCount,
-    adult_price_per_day_kes: adultPrice,
-    child_price_per_day_kes: childPrice,
-    total_amount_kes: totalAmount,
+    attendee_count: attendeeCount,
     accessibility_requirements: accessibility,
     travel_support_interest: travel,
     plans_to_extend_kenya_stay: plansToExtend,
     privacy_consent: true,
-    status: "awaiting_payment_setup"
+    status: "received"
   });
   if (error) { console.error("Event booking insert failed:", error.code); return respond(500, { error: "We could not save your booking request. Please try again." }); }
   return respond(201, {
     accepted: true,
     reference,
-    status: "awaiting_payment_setup",
+    status: "received",
     event: { start_date: "2027-07-23", end_date: "2027-07-25", selected_days: eventDays },
-    tickets: { adult_count: adultCount, child_count: childCount, adult_price_per_day_kes: adultPrice, child_price_per_day_kes: childPrice, total_amount_kes: totalAmount, currency: "KES" },
-    payment: { enabled: false, message: "This is a booking request with an indicative KES amount. No payment has been collected." }
+    attendance_interest: { adult_count: adultCount, child_count: childCount, attendee_count: attendeeCount },
+    payment: { enabled: false, message: "No ticket price has been approved or collected. The team will confirm availability and approved terms before any booking or payment." }
   });
 });
