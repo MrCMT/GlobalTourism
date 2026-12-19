@@ -81,7 +81,8 @@ export function CountriesPage() {
     });
   }, [countries, activeRegion, searchTerm, contentFilter, profileByCode, storyByCode, cyclesByCode]);
 
-  const selectedCountry = filteredCountries.find(country => country.code === selectedCode) ?? filteredCountries[0] ?? countries.find(country => country.code === selectedCode) ?? countries[0] ?? null;
+  const isRegionOverview = activeRegion === 'All Africa' && !searchTerm.trim() && contentFilter === 'all';
+  const selectedCountry = isRegionOverview ? null : (filteredCountries.find(country => country.code === selectedCode) ?? filteredCountries[0] ?? countries.find(country => country.code === selectedCode) ?? countries[0] ?? null);
   const selectedProfile = selectedCountry ? profileByCode.get(selectedCountry.code) : undefined;
   const selectedStory = selectedCountry ? storyByCode.get(selectedCountry.code) : undefined;
   const selectedCycle = selectedCountry ? cyclesByCode.get(selectedCountry.code) : undefined;
@@ -193,7 +194,7 @@ export function CountriesPage() {
                 {selectedImage ? <img src={selectedImage} alt={selectedProfile?.hero_image_alt ?? selectedStory?.hero_image_alt ?? selectedCountry.name} className="absolute inset-0 h-full w-full object-cover" /> : <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(211,177,105,.28),transparent_42%),linear-gradient(135deg,#17231a,#53634d)]" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#101810] via-[#101810]/25 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
-                  <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#e2c47e]">{selectedCountry.region_name} <span className="px-1 text-white/40">/</span> COUNTRY PROFILE</p><h2 className="mt-1 font-serif text-[32px] leading-none tracking-[-.025em] sm:text-[36px]">{selectedTitle}</h2></div>
+                  <div><h2 className="font-serif text-[32px] leading-none tracking-[-.025em] sm:text-[36px]">{selectedTitle}</h2><p className="mt-1 text-[10px] text-white/65">{selectedCountry.region_name} · {selectedCountry.code}</p></div>
                   <span className="mb-0.5 rounded border border-white/30 bg-black/20 px-2 py-1 text-[10px] font-semibold tracking-[.12em] text-white/90">{selectedCountry.code}</span>
                 </div>
               </div>
