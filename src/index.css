@@ -428,3 +428,114 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
     transform: none !important;
   }
 }
+
+
+
+/* AFRICA SPECTACLE — compact editorial density system.
+   A site-wide rhythm inspired by information-rich travel platforms:
+   more useful content per screen, measured typography, and consistent spacing. */
+:root {
+  --as-section-space: clamp(2.25rem, 4.2vw, 3.75rem);
+  --as-card-space: clamp(.9rem, 1.5vw, 1.35rem);
+  --as-content-gap: clamp(.75rem, 1.4vw, 1.25rem);
+  --as-heading-1: clamp(2.35rem, 3.8vw, 3.55rem);
+  --as-heading-2: clamp(1.85rem, 2.7vw, 2.55rem);
+  --as-heading-3: clamp(1.25rem, 1.65vw, 1.6rem);
+  --as-heading-4: clamp(1.05rem, 1.25vw, 1.25rem);
+}
+.spectacle-site-shell main {
+  font-size: 15px;
+}
+.spectacle-site-shell main :where(p, li, label) {
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.spectacle-site-shell main :where(h1) {
+  font-size: var(--as-heading-1) !important;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.spectacle-site-shell main :where(h2) {
+  font-size: var(--as-heading-2) !important;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.spectacle-site-shell main :where(h3) {
+  font-size: var(--as-heading-3) !important;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.spectacle-site-shell main :where(h4) {
+  font-size: var(--as-heading-4) !important;
+  line-height: 1.25;
+}
+.spectacle-site-shell main :where(.spectacle-eyebrow) {
+  font-size: .68rem;
+  letter-spacing: .15em;
+}
+/* Reduce oversized section bands while retaining dedicated cinematic hero heights. */
+.spectacle-site-shell main section[class~="py-32"]:not(.as-home-hero):not(.as-country-hero),
+.spectacle-site-shell main section[class~="py-28"]:not(.as-home-hero):not(.as-country-hero) {
+  padding-top: var(--as-section-space) !important;
+  padding-bottom: var(--as-section-space) !important;
+}
+.spectacle-site-shell main section[class~="py-24"]:not(.as-home-hero):not(.as-country-hero) {
+  padding-top: clamp(2rem, 3.5vw, 3.1rem) !important;
+  padding-bottom: clamp(2rem, 3.5vw, 3.1rem) !important;
+}
+.spectacle-site-shell main section[class~="py-20"]:not(.as-home-hero):not(.as-country-hero) {
+  padding-top: clamp(1.75rem, 3vw, 2.65rem) !important;
+  padding-bottom: clamp(1.75rem, 3vw, 2.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="md:py-32"],[class~="lg:py-32"],[class~="xl:py-32"]) {
+  padding-top: var(--as-section-space) !important;
+  padding-bottom: var(--as-section-space) !important;
+}
+.spectacle-site-shell main :where([class~="md:py-24"],[class~="lg:py-24"],[class~="xl:py-24"]) {
+  padding-top: clamp(2rem, 3.5vw, 3.1rem) !important;
+  padding-bottom: clamp(2rem, 3.5vw, 3.1rem) !important;
+}
+/* Cards and content panels: compact padding, not oversized empty frames. */
+.spectacle-site-shell main :where([class~="p-12"],[class~="p-10"]) {
+  padding: clamp(1.1rem, 1.8vw, 1.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="p-8"]) {
+  padding: clamp(1rem, 1.5vw, 1.35rem) !important;
+}
+.spectacle-site-shell main :where([class~="md:p-12"],[class~="lg:p-12"],[class~="xl:p-12"]) {
+  padding: clamp(1.1rem, 1.8vw, 1.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="md:p-10"],[class~="lg:p-10"],[class~="xl:p-10"]) {
+  padding: clamp(1rem, 1.6vw, 1.45rem) !important;
+}
+.spectacle-site-shell main :where([class~="gap-12"],[class~="gap-10"]) {
+  gap: clamp(1rem, 1.8vw, 1.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="gap-8"]) {
+  gap: clamp(.8rem, 1.4vw, 1.25rem) !important;
+}
+.spectacle-site-shell main :where([class~="space-y-12"] > :not([hidden]) ~ :not([hidden])) {
+  margin-top: clamp(1.25rem, 2vw, 1.75rem) !important;
+}
+.spectacle-site-shell main :where([class~="space-y-10"] > :not([hidden]) ~ :not([hidden])) {
+  margin-top: clamp(1rem, 1.7vw, 1.5rem) !important;
+}
+.spectacle-site-shell main :where([class~="space-y-8"] > :not([hidden]) ~ :not([hidden])) {
+  margin-top: clamp(.85rem, 1.4vw, 1.2rem) !important;
+}
+@media (max-width: 767px) {
+  :root {
+    --as-section-space: 2rem;
+    --as-heading-1: clamp(2rem, 8vw, 2.65rem);
+    --as-heading-2: clamp(1.6rem, 6vw, 2rem);
+    --as-heading-3: 1.2rem;
+    --as-heading-4: 1.05rem;
+  }
+  .spectacle-site-shell main :where(p, li, label) { line-height: 1.55; }
+  .spectacle-site-shell main section[class~="py-16"],
+  .spectacle-site-shell main section[class~="py-20"],
+  .spectacle-site-shell main section[class~="py-24"] {
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.75rem !important;
+  }
+}
