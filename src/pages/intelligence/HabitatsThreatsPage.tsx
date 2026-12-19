@@ -63,7 +63,6 @@ export function HabitatsThreatsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Migration Intelligence"
         title="Habitats & Threats"
         lede="The migration is only as healthy as the land it crosses. These are the habitat nodes that sustain the journey — and the documented threats that could unmake it, each paired with what the evidence actually says."
       />
