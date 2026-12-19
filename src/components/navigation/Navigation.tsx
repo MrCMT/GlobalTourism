@@ -7,8 +7,8 @@ const NAV_ITEMS = [
   { label: 'Kenya 2027', to: '/editions/kenya-2027', children: [
     { label: 'The Kenya Experience', to: '/editions/kenya-2027' },
     { label: 'The three-day programme', to: '/editions/kenya-2027/calendar' },
-    { label: 'Attend the experience', to: '/editions/kenya-2027/attend' },
-    { label: 'Plan your visit', to: '/countries/kenya/travel' },
+    { label: 'Attend & registration', to: '/editions/kenya-2027/attend' },
+    { label: 'Travel & stay', to: '/editions/kenya-2027/travel' },
   ] },
   { label: 'Discover Africa', to: '/countries', children: [
     { label: 'Explore African countries', to: '/countries' },
@@ -16,18 +16,19 @@ const NAV_ITEMS = [
     { label: 'Places, nature and journeys', to: '/countries/kenya/places' },
     { label: 'Experiences & discovery', to: '/countries/kenya/experiences' },
   ] },
+  { label: 'The Global Calendar', to: '/editions', children: [
+    { label: 'Global editions calendar', to: '/editions' },
+    { label: 'Host nations & bids', to: '/host-nations' },
+    { label: 'The World Chooses', to: '/vote/next-africa-destination' },
+  ] },
   { label: 'MOTHERLAND', to: '/motherland', children: [
     { label: 'The MOTHERLAND story', to: '/motherland' },
   ] },
-  { label: 'Watch', to: '/stories', children: [
-    { label: 'Films and visual stories', to: '/stories' },
-    { label: 'Media centre', to: '/media' },
-  ] },
   { label: 'Take part', to: '/participate', children: [
     { label: 'Attend the Kenya Experience', to: '/editions/kenya-2027/attend' },
-    { label: 'Host nations & bids', to: '/host-nations' },
-    { label: 'The World Chooses', to: '/vote/next-africa-destination' },
+    { label: 'Tickets & participation', to: '/editions/kenya-2027/tickets' },
     { label: 'Partnership & enquiries', to: '/participate' },
+    { label: 'Media centre', to: '/media' },
   ] },
 ];
 
