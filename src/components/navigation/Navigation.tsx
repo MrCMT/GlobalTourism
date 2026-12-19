@@ -28,7 +28,7 @@ const NAV_ITEMS = [
     { label: 'Attend the Kenya Experience', to: '/editions/kenya-2027/attend' },
     { label: 'Tickets & participation', to: '/editions/kenya-2027/tickets' },
     { label: 'Partnership & enquiries', to: '/participate' },
-    { label: 'Media centre', to: '/media' },
+    { label: 'Media & live experience', to: '/editions/kenya-2027/media' },
   ] },
 ];
 
