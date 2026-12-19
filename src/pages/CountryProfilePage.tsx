@@ -82,7 +82,7 @@ const DESTINATIONS = [
     stay: 'Visitors can choose from safari lodges, tented camps, smaller camps and public or private accommodation options in the wider area. Compare distance to park gates, transfer arrangements, meal plans, guiding standards and conservation contributions.',
     explore: 'Game drives are the principal visitor activity. Wetland and birdlife viewing, landscape photography and carefully arranged cultural visits can add context. Cultural encounters should be arranged with community consent and fair local benefit.',
     booking: 'https://www.safaribookings.com/kenya',
-    accommodation: 'https://www.booking.com/searchresults.html?ss=Amboseli%2C%20Kenya',
+    accommodation: 'https://www.booking.com/city/ke/amboseli.html',
     official: 'https://kws.go.ke/park/amboseli-national-park/',
   },
   {
