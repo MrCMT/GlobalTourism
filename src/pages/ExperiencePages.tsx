@@ -526,10 +526,72 @@ export function BusinessOpportunitiesPage() {
 }
 
 export function AttendPage() {
-  return <div className="bg-[#101810]">
-    <PageIntro eyebrow="The Kenya Experience · 24 July 2027" title="Tickets" lede="Choose your admission category for the Kenya Experience." />
-    <TicketPanel />
-  </div>;
+  return (
+    <div className="bg-[#f7f6f2] text-[#202820]">
+      <PageIntro eyebrow="AFRICA SPECTACLE · KENYA 2027" title="Be part of the Kenya Experience." lede="The inaugural national edition is an invitation to witness Kenya’s living planet, people, cultures, landscapes and future. This page explains the ways to take part; confirmed access and ticket terms will be published only after approval." />
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <section className="grid gap-3 md:grid-cols-3" aria-label="The three-day experience">
+          {[
+            { date: 'Friday · 23 July 2027', title: 'THE INAUGURAL', text: 'The opening chapter introduces AFRICA SPECTACLE and its founding vision. Formal invitations and participation arrangements will be confirmed separately.' },
+            { date: 'Saturday · 24 July 2027', title: 'THE KENYA MOMENT', text: 'The defining public-facing chapter brings Kenya’s natural and cultural worlds, creativity, enterprise and innovation into one shared national story.' },
+            { date: 'Sunday · 25 July 2027', title: 'THE STORY CONTINUES', text: 'A continuation focused on relationships, selected engagements and the lasting work of connecting Kenya with the world.' },
+          ].map(day => <article key={day.date} className="border border-[#dedbd2] bg-white p-4">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#98702c]">{day.date}</p>
+            <h2 className="mt-2 font-serif text-xl">{day.title}</h2>
+            <p className="mt-2 text-xs leading-relaxed text-[#626b61]">{day.text}</p>
+          </article>)}
+        </section>
+
+        <section className="mt-8 grid gap-5 lg:grid-cols-[1fr_1fr]">
+          <div className="border border-[#dedbd2] bg-white p-5 sm:p-6">
+            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#98702c]">Participation pathways</p>
+            <h2 className="mt-2 font-serif text-2xl">There is more than one way to take part.</h2>
+            <div className="mt-4 divide-y divide-[#eeeae1]">
+              {[
+                ['Visitors and families', 'Register an attendance request and receive confirmed information when available.'],
+                ['Institutions and counties', 'Make an institutional enquiry about representation, collaboration or formal participation.'],
+                ['Media and creative professionals', 'Use the media pathway for information about editorial access and accreditation.'],
+                ['Businesses and partners', 'Enquire about enterprise participation, partnership and sponsorship opportunities.'],
+              ].map(([title, text]) => <div key={title} className="py-3"><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-xs leading-relaxed text-[#626b61]">{text}</p></div>)}
+            </div>
+            <Link to="/editions/kenya-2027/register" className="mt-5 inline-flex min-h-10 items-center gap-2 bg-[#172116] px-4 py-2 text-xs font-bold text-[#f0d58f]">Submit an attendance request <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="border border-[#dedbd2] bg-[#eee9dd] p-5 sm:p-6">
+            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#98702c]">Before you make plans</p>
+            <h2 className="mt-2 font-serif text-2xl">Clear information before commitment.</h2>
+            <ul className="mt-4 space-y-3 text-xs leading-relaxed text-[#555f54]">
+              <li>Attendance requests are not tickets, confirmed reservations or guarantees of entry.</li>
+              <li>Ticket categories, fees, capacities and conditions will be published only after formal approval.</li>
+              <li>Event attendance does not include national park, reserve or conservancy entry permits.</li>
+              <li>Accommodation, flights, ground transport, insurance and personal travel arrangements are separate.</li>
+              <li>Wildlife sightings and river crossings cannot be guaranteed on fixed dates.</li>
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold">
+              <Link to="/editions/kenya-2027/tickets" className="text-[#76591f] underline underline-offset-4">Ticket information</Link>
+              <Link to="/editions/kenya-2027/travel" className="text-[#76591f] underline underline-offset-4">Travel and stay</Link>
+              <Link to="/editions/kenya-2027/calendar" className="text-[#76591f] underline underline-offset-4">Programme framework</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export function TicketsPage() {
+  return (
+    <div className="bg-[#101810]">
+      <PageIntro eyebrow="THE KENYA EXPERIENCE · 23–25 JULY 2027" title="Tickets & participation." lede="Ticket categories and conditions are governed by the approved edition record. Only active categories published for the Kenya 2027 edition appear below; no unapproved price or availability is advertised." />
+      <TicketPanel />
+      <section className="mx-auto max-w-6xl px-4 py-7 text-[#f7f4ec] sm:px-6 lg:px-8">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <article className="border border-white/15 p-4"><h2 className="font-serif text-lg">What event admission covers</h2><p className="mt-2 text-xs leading-relaxed text-white/65">The final ticket terms will state the specific event access, dates, conditions and inclusions for each approved category. Do not assume access to every venue or activity.</p></article>
+          <article className="border border-white/15 p-4"><h2 className="font-serif text-lg">What is arranged separately</h2><p className="mt-2 text-xs leading-relaxed text-white/65">Flights, accommodation, ground transport, insurance and protected-area permits are separate unless an approved ticket description explicitly says otherwise.</p></article>
+        </div>
+        <Link to="/editions/kenya-2027/attend" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[#e5c579] underline underline-offset-4">Attendance information <ArrowRight className="h-4 w-4" /></Link>
+      </section>
+    </div>
+  );
 }
 
 export function TravelStayPage() {
