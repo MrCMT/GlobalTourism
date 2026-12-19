@@ -279,18 +279,16 @@ export function CountryProfilePage() {
 
         <section id="featured-destinations" className="mt-8 scroll-mt-28 border border-[#d8cbb2] bg-[#fffdf8] p-4 sm:p-5">
           <div className="mb-4 flex items-end justify-between gap-4 border-b border-[#e7dece] pb-3"><div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#9a742f]">KENYA · SELECTED PLACES</p><h2 className="mt-1 font-serif text-3xl">Featured Destinations</h2></div><Link to="/countries/kenya/places" className="text-[10px] font-extrabold uppercase tracking-wider text-[#795b23] underline">Explore all places</Link></div>
-          <div className="grid gap-3 lg:grid-cols-[1.45fr_1fr]">
-            <button type="button" onClick={() => setSelectedDestination('mara')} className="group relative min-h-[260px] overflow-hidden bg-[#101810] text-left sm:min-h-[310px]">
-              <img src={KENYA_IMAGES.mara} alt="Maasai Mara landscape" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080d08]/90 via-[#080d08]/10 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-5 text-white sm:p-7"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#efd18a]">Featured destination</p><span className="mt-1 block font-serif text-4xl">Maasai Mara</span><span className="mt-3 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#f0d58f]">Open destination profile <ArrowRight className="h-4 w-4" /></span></div>
-            </button>
-            <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
-              {DESTINATIONS.slice(1).map(place => <button key={place.id} type="button" onClick={() => setSelectedDestination(place.id)} className="group grid min-w-0 grid-cols-1 overflow-hidden border border-[#e4dac8] bg-[#f7f2e8] text-left sm:grid-cols-[42%_1fr] lg:grid-cols-[42%_1fr]">
-                <div className="relative min-h-[92px] overflow-hidden bg-[#101810] sm:min-h-[100px]"><img src={place.image} alt={place.name} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
-                <div className="flex flex-col justify-center p-2 sm:p-3"><span className="font-serif text-sm leading-tight sm:text-lg">{place.name}</span><span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-wide text-[#8b7650] sm:block">{place.eyebrow}</span><span className="mt-2 hidden items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-[#76571f] sm:inline-flex">View profile <ArrowUpRight className="h-3 w-3" /></span></div>
-              </button>)}
-            </div>
+          <div className="relative min-h-[230px] overflow-hidden bg-[#101810] sm:min-h-[290px]">
+            {films[0]?.video_url && /\.(mp4|webm|ogg)(\?|$)/i.test(films[0].video_url)
+              ? <video className="absolute inset-0 h-full w-full object-cover" controls playsInline preload="metadata" poster={films[0].thumbnail_url || KENYA_IMAGES.mara}><source src={films[0].video_url} /></video>
+              : <><img src={films[0]?.thumbnail_url || KENYA_IMAGES.mara} alt={films[0]?.title || "Maasai Mara, Kenya"} className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#080d08]/90 via-[#080d08]/15 to-transparent" /><div className="absolute bottom-0 left-0 p-5 text-white sm:p-7"><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#efd18a]">{films[0] ? 'Featured Kenya film' : 'Featured destination'}</p><h3 className="mt-1 font-serif text-3xl sm:text-4xl">{films[0]?.title || 'Maasai Mara'}</h3>{films[0]?.video_url ? <a href={films[0].video_url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#f0d58f]">Watch featured film <PlayCircle className="h-4 w-4" /></a> : <button type="button" onClick={() => setSelectedDestination('mara')} className="mt-3 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#f0d58f]">Explore Maasai Mara <ArrowRight className="h-4 w-4" /></button>}</div></>}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-3">
+            {DESTINATIONS.slice(1).map(place => <button key={place.id} type="button" onClick={() => setSelectedDestination(place.id)} className="group min-w-0 overflow-hidden border border-[#e4dac8] bg-[#f7f2e8] text-left">
+              <div className="relative aspect-[1.75/1] overflow-hidden bg-[#101810]"><img src={place.image} alt={place.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <div className="p-2 sm:p-3"><span className="block font-serif text-base leading-tight sm:text-lg">{place.name}</span><span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-wide text-[#8b7650] sm:block">{place.eyebrow}</span><span className="mt-2 inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-[#76571f]">View profile <ArrowUpRight className="h-3 w-3" /></span></div>
+            </button>)}
           </div>
         </section>
 
