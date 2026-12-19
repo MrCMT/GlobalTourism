@@ -39,6 +39,7 @@ import {
   DiscoverKenyaPage,
   ExperienceExplorerPage,
   ExperienceDetailPage,
+  TravelPlannerPage,
   DestinationDetailPage,
   CultureFoodPage,
   BusinessOpportunitiesPage,
@@ -69,6 +70,7 @@ export function AppRoutes() {
       <Route path="/countries/kenya/places/:destinationSlug" element={<DestinationDetailPage />} />
       <Route path="/countries/kenya/experiences" element={<ExperienceExplorerPage />} />
       <Route path="/countries/kenya/experiences/:experienceSlug" element={<ExperienceDetailPage />} />
+      <Route path="/countries/kenya/plan" element={<TravelPlannerPage />} />
       <Route path="/countries/kenya/culture" element={<CultureFoodPage />} />
       <Route path="/countries/kenya/business" element={<BusinessOpportunitiesPage />} />
       <Route path="/countries/kenya/travel" element={<TravelStayPage />} />
