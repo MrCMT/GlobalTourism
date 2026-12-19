@@ -300,3 +300,54 @@ test('MOTHERLAND and Watch retain distinct editorial treatment and cleared-media
   assert.match(watch, /Filter media/);
   assert.match(watch, /No live broadcast is implied/);
 });
+
+
+test('Kenya 2027 programme and ticket pages never promote draft activities or inactive prices', async () => {
+  const [programme, tickets, booking, routes] = await Promise.all([
+    read('src/pages/EventCalendarPage.tsx'),
+    read('src/components/common/TicketPanel.tsx'),
+    read('src/pages/EventBookingPage.tsx'),
+    read('src/AppRoutes.tsx'),
+  ]);
+  assert.match(programme, /from\('programme_activities'\)/);
+  assert.match(programme, /\.eq\('edition_id', edition\.data!\.id\)/);
+  assert.match(programme, /\.eq\('publication_status', 'published'\)/);
+  assert.match(programme, /KENYA_EXPERIENCE_DAYS/);
+  assert.match(programme, /Africa\/Nairobi/);
+  assert.match(programme, /Proposed concepts and draft activities are intentionally not displayed/);
+  assert.match(tickets, /from\('registration_types'\)/);
+  assert.match(tickets, /\.eq\('active', true\)/);
+  assert.match(tickets, /Ticket sales are not yet open/);
+  assert.doesNotMatch(tickets, /100,000|50,000|15,000/);
+  assert.match(booking, /KENYA_EXPERIENCE_DAYS/);
+  assert.match(booking, /THE KENYA MOMENT/);
+  assert.doesNotMatch(booking, /THE GRAND SPECTACLE/);
+  assert.match(routes, /\/editions\/kenya-2027\/tickets/);
+});
+
+test('host nations register publishes only public records and keeps public voting advisory', async () => {
+  const [host, routes, navigation] = await Promise.all([
+    read('src/pages/HostNationsPage.tsx'),
+    read('src/AppRoutes.tsx'),
+    read('src/components/navigation/Navigation.tsx'),
+  ]);
+  assert.match(host, /from\('africa_spectacle_host_cycles'\)/);
+  assert.match(host, /\.eq\('is_public', true\)/);
+  assert.match(host, /public vote is advisory/i);
+  assert.match(host, /Only a representative formally authorised/);
+  assert.match(routes, /\/host-nations/);
+  assert.match(navigation, /The Global Calendar/);
+  assert.match(navigation, /Host nations & bids/);
+});
+
+test('broadcast and investment pages distinguish plans from approved offers', async () => {
+  const [pages, media] = await Promise.all([
+    read('src/pages/ExperiencePages.tsx'),
+    read('src/pages/VisualStoriesPage.tsx'),
+  ]);
+  assert.match(pages, /30-minute global flagship programme/);
+  assert.match(pages, /No live player or stream link is currently published/);
+  assert.match(pages, /does not claim endorsement, sponsorship or partnership/);
+  assert.match(pages, /No sponsorship packages are currently published/);
+  assert.match(media, /rights_status', 'cleared'/);
+});
