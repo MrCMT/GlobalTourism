@@ -140,7 +140,8 @@ export function AdminEventBookingsPage() {
             </div>
             {row.accessibility_requirements && <p className="mt-3 bg-sand-50 p-3 text-xs leading-relaxed text-charcoal-700"><strong>Accessibility:</strong> {row.accessibility_requirements}</p>}
             {row.travel_support_interest && <p className="mt-2 bg-sand-50 p-3 text-xs leading-relaxed text-charcoal-700"><strong>Travel support interest:</strong> {row.travel_support_interest}</p>}
-            <div className="mt-4 flex flex-wrap gap-2">
+            <p className="mt-4 text-[11px] leading-relaxed text-charcoal-500">Only mark a request confirmed after availability, approved terms and the required arrangements have been checked. This status does not issue a ticket or authorise protected-area entry.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
               {STATUSES.map(status => <button key={status} type="button" disabled={updateStatus.isPending || row.status === status} onClick={() => updateStatus.mutate({ id: row.id, status })} className="border border-savannah-300 px-3 py-1.5 text-[10px] font-semibold capitalize text-savannah-800 hover:bg-savannah-50 disabled:opacity-40">{status.replace(/_/g, ' ')}</button>)}
             </div>
           </article>)}</div> :
