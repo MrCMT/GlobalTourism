@@ -6,7 +6,7 @@ const FOOTER_SECTIONS = [
   { heading: 'AFRICA SPECTACLE', links: [
     { label: 'Institutional Overview', to: '/africa-spectacle' },
     { label: 'Founding Declaration', to: '/founding-story' },
-    { label: 'Host Nations', to: '/africa-spectacle#hosts' },
+    { label: 'Host Nations & Bids', to: '/host-nations' },
     { label: 'National Host Bids', to: '/host/bid' },
     { label: 'The World Chooses · Vote', to: '/vote/next-africa-destination' },
   ] },
