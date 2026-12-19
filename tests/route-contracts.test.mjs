@@ -194,7 +194,7 @@ test('country index, country profiles and homepage selector use the canonical co
   ]);
   assert.match(index, /useAfricanCountries/);
   assert.match(index, /from\('country_profiles'\)/);
-  assert.match(index, /Published country profile/);
+  assert.match(index, /eq\('publication_status', 'published'\)/);
   assert.match(index, /country\.slug/);
   assert.doesNotMatch(index, /AFRICAN_COUNTRIES/);
   assert.match(profile, /useAfricanCountry/);
