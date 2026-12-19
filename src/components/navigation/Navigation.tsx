@@ -14,8 +14,7 @@ const NAV_ITEMS = [
     { label: 'Explore African countries', to: '/countries' },
     { label: 'Kenya country profile', to: '/countries/kenya' },
     { label: 'Places, nature and journeys', to: '/countries/kenya/places' },
-    { label: 'People, culture and heritage', to: '/countries/kenya/culture' },
-    { label: 'Enterprise and opportunity', to: '/countries/kenya/business' },
+    { label: 'Experiences & discovery', to: '/countries/kenya/experiences' },
   ] },
   { label: 'MOTHERLAND', to: '/motherland', children: [
     { label: 'The MOTHERLAND story', to: '/motherland' },
@@ -25,13 +24,10 @@ const NAV_ITEMS = [
     { label: 'Media centre', to: '/media' },
   ] },
   { label: 'Take part', to: '/participate', children: [
-    { label: 'Attend', to: '/editions/kenya-2027/attend' },
-    { label: 'Bid to host', to: '/host/bid' },
-    { label: 'Host-country voting', to: '/vote/next-africa-destination' },
-    { label: 'Partner with us', to: '/participate/partners' },
-    { label: 'Media enquiries', to: '/media' },
-    { label: 'About the institution', to: '/africa-spectacle' },
-    { label: 'Contact', to: '/contact' },
+    { label: 'Attend the Kenya Experience', to: '/editions/kenya-2027/attend' },
+    { label: 'Host nations & bids', to: '/host-nations' },
+    { label: 'The World Chooses', to: '/vote/next-africa-destination' },
+    { label: 'Partnership & enquiries', to: '/participate' },
   ] },
 ];
 
