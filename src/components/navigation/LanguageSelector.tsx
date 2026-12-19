@@ -41,7 +41,7 @@ const GOOGLE_LANGUAGES = LANGUAGES.map(item => item.code).join(',');
 
 export function LanguageSelector({ compact = false }: { compact?: boolean }) {
   const [language, setLanguage] = useState(() => {
-    try { return localStorage.getItem('africa-spectacle-language') || 'en'; } catch { return 'en'; }
+    try { return localStorage.getItem('africa-spectacle-language-mode') === 'manual' ? (localStorage.getItem('africa-spectacle-language') || 'en') : 'en'; } catch { return 'en'; }
   });
 
   useEffect(() => {
