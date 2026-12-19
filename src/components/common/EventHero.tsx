@@ -97,7 +97,6 @@ export function EventHero() {
           alt=""
           aria-hidden="true"
           decoding="async"
-          fetchPriority={index === 0 ? 'high' : 'auto'}
           loading={index === 0 ? 'eager' : 'lazy'}
           style={{ objectPosition: item.position }}
           className={`as-home-hero-scene absolute inset-0 -z-10 h-full w-full object-cover ${activeScene === index ? 'is-active' : ''}`}
