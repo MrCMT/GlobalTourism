@@ -50,7 +50,11 @@ export function ContactPage() {
           <p className="text-sm font-extrabold uppercase tracking-[.2em] text-[#a77c2e]">Enquiries · AFRICA SPECTACLE</p>
           <h2 className="mt-3 max-w-2xl font-serif text-3xl text-[#182016] sm:text-4xl">One continent. A world of connections.</h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6c6859]">For visitor, partnership, sponsorship, media and institutional enquiries, select the relevant pathway so your message reaches the appropriate team.</p>
-          <Link to="/participate" className="mt-7 inline-flex min-h-11 items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-extrabold uppercase tracking-[.14em] text-[#6f501d]">Explore participation pathways <ArrowUpRight className="h-4 w-4"/></Link>
+          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+            <Link to="/participate" className="inline-flex min-h-11 items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-extrabold uppercase tracking-[.14em] text-[#6f501d]">Partnership & institutional enquiries <ArrowUpRight className="h-4 w-4"/></Link>
+            <Link to="/host-nations" className="inline-flex min-h-11 items-center gap-2 border-b border-[#a77c2e] pb-2 text-sm font-extrabold uppercase tracking-[.14em] text-[#6f501d]">Host nations & bids <ArrowUpRight className="h-4 w-4"/></Link>
+          </div>
+          <p className="mt-5 text-xs leading-relaxed text-[#777366]">National candidature submissions are restricted to representatives formally authorised by the AFRICA SPECTACLE Secretariat. General enquiries do not grant bidding access.</p>
         </div>
       </section>
     </div>
