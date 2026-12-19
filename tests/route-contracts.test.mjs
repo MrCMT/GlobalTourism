@@ -101,7 +101,7 @@ test('the institutional navigation exposes the country catalogue and continuous 
   assert.match(navigation, /Explore African countries/);
   assert.match(navigation, /The Kenya Experience/);
   assert.match(navigation, /Global editions calendar/);
-  assert.match(navigation, /Media centre/);
+  assert.match(navigation, /Media & live experience/);
   assert.match(navigation, /Host nations & bids/);
   assert.match(navigation, /The World Chooses/);
   assert.doesNotMatch(navigation, /Kenya Destinations/);
@@ -344,15 +344,18 @@ test('host nations register publishes only public records and keeps public votin
 });
 
 test('broadcast and investment pages distinguish plans from approved offers', async () => {
-  const [pages, media] = await Promise.all([
+  const [pages, media, editionMedia, routes] = await Promise.all([
     read('src/pages/ExperiencePages.tsx'),
     read('src/pages/VisualStoriesPage.tsx'),
+    read('src/pages/KenyaEditionMediaPage.tsx'),
+    read('src/AppRoutes.tsx'),
   ]);
-  assert.match(pages, /30-minute global flagship programme/);
-  assert.match(pages, /No live player or stream link is currently published/);
+  assert.match(editionMedia, /30-minute global flagship programme/);
+  assert.match(editionMedia, /No public live player, stream URL/);
   assert.match(pages, /does not claim endorsement, sponsorship or partnership/);
   assert.match(pages, /No sponsorship packages are currently published/);
   assert.match(media, /rights_status', 'cleared'/);
+  assert.match(routes, /\/editions\/kenya-2027\/media/);
 });
 
 
