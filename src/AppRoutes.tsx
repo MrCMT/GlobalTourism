@@ -37,6 +37,7 @@ import { EventCalendarPage } from './pages/EventCalendarPage';
 import {
   GreatExperiencePage,
   DiscoverKenyaPage,
+  DestinationDetailPage,
   CultureFoodPage,
   BusinessOpportunitiesPage,
   AttendPage,
@@ -63,6 +64,7 @@ export function AppRoutes() {
       <Route path="/countries" element={<CountriesPage />} />
       <Route path="/countries/:countrySlug" element={<CountryProfilePage />} />
       <Route path="/countries/kenya/places" element={<DiscoverKenyaPage />} />
+      <Route path="/countries/kenya/places/:destinationSlug" element={<DestinationDetailPage />} />
       <Route path="/countries/kenya/culture" element={<CultureFoodPage />} />
       <Route path="/countries/kenya/business" element={<BusinessOpportunitiesPage />} />
       <Route path="/countries/kenya/travel" element={<TravelStayPage />} />
