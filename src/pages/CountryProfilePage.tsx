@@ -139,7 +139,6 @@ export function CountryProfilePage() {
   const sections = usePublishedCountrySections(country?.code);
   const [activeChapter, setActiveChapter] = useState('overview');
   const [selectedDestination, setSelectedDestination] = useState<string | null>(null);
-  const [showFilm, setShowFilm] = useState(false);
   const [shareStatus, setShareStatus] = useState('');
   const { data: organisation } = useOrganisationProfile();
   const socialUrls = organisation?.social_links ?? {};
@@ -160,7 +159,7 @@ export function CountryProfilePage() {
   });
 
   const isKenya = country?.code === 'KE';
-  const publishedSections = sections.data ?? [];
+  const publishedSections = useMemo(() => sections.data ?? [], [sections.data]);
   const chapters = useMemo<CountryChapter[]>(() => {
     if (publishedSections.length > 0) {
       const mapped = publishedSections
