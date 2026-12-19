@@ -2,7 +2,7 @@
 
 **Status:** Approved architecture · implementation reference  
 **Scope:** Public information architecture, navigation and URL ownership  
-**Implementation branch:** `feat/kenya-spectacle-bookings-payments`
+**Implementation branch:** `feat/digital-gateway-proposal-experience`
 
 ## 1. Governing separation
 
@@ -27,48 +27,63 @@ The edition date is a published planning date. Specific programme items, venues,
 
 ## 3. Primary navigation
 
-1. **AFRICA SPECTACLE** — institutional overview, founding declaration, host nations and official host channels.
-2. **Discover Africa** — pan-African themes and discovery pathways.
-3. **Countries** — all-country index and permanent country profiles.
-4. **Editions & Events** — global editions calendar and individual national editions.
-5. **Stories & Media** — editorial stories, media centre and MOTHERLAND.
-6. **Participate** — visitor, partner, sponsor, media, institutional and contribution pathways.
+The approved desktop navigation has five compact groups, with no more than four destinations in each dropdown:
+
+1. **Kenya 2027** — the inaugural national edition, its three-day programme, attendance and travel.
+2. **Discover Africa** — the 54-country index, permanent country profiles, destinations and experience discovery.
+3. **The Global Calendar** — the continental edition cycle, public host-nation register, national bids and public destination vote.
+4. **MOTHERLAND** — the recurring Mother Nature, Motherland and humanity editorial property.
+5. **Take part** — attendance, tickets and participation, partnership enquiries and the media centre.
+
+The gold emblem and stacked AFRICA / SPECTACLE identity remain the home link. The top strip remains limited to “23–25 July 2027 · THE KENYA EXPERIENCE” and the language selector. The global calendar is a primary destination, not a secondary anchor.
 
 Kenya destinations, Kenya culture, Kenya enterprise, Kenya travel and the Kenya chapter of the Great Migration belong under the Kenya country profile. They must not be presented as pan-African categories.
 
 ## 4. Canonical public routes
 
-### Institution
+### Institution and story
 - `/` — AFRICA SPECTACLE gateway
 - `/africa-spectacle` — institutional overview
-- `/founding-story` — founding declaration
+- `/founding-story` — founding declaration and Africa’s story
 
-### Countries
-- `/countries` — country index
+### Countries and discovery
+- `/countries` — 54-country index
 - `/countries/:countrySlug` — reusable permanent country profile
-- `/countries/kenya/places` — Kenya destinations
+- `/countries/kenya/places` — Kenya destination discovery
+- `/countries/kenya/places/:destinationSlug` — destination detail
+- `/countries/kenya/experiences` — Kenya experience explorer
+- `/countries/kenya/experiences/:experienceSlug` — experience detail
+- `/countries/kenya/plan` — Kenya travel planner
 - `/countries/kenya/culture` — Kenya culture and food
 - `/countries/kenya/business` — Kenya business and enterprise
-- `/countries/kenya/travel` — travel to Kenya
+- `/countries/kenya/travel` — permanent country travel information
 - `/countries/kenya/living-planet/great-migration` — Great Migration knowledge and Kenya chapter
 
-### Editions and events
-- `/editions` — pan-African global editions calendar
+### Kenya national edition
 - `/editions/kenya-2027` — THE KENYA EXPERIENCE 2027
-- `/editions/kenya-2027/calendar` — three-day edition framework
-- `/editions/kenya-2027/attend` — attendance information
-- `/editions/kenya-2027/register` — registration / expression-of-interest pathway
-- `/editions/kenya-2027/travel` — edition travel information
-- `/editions/kenya-2027/media` — edition media information
-- `/editions/kenya-2027/partners` — edition partner information
+- `/editions/kenya-2027/calendar` — three-day programme framework and published activities
+- `/editions/kenya-2027/attend` — attendance information and registration pathways
+- `/editions/kenya-2027/tickets` — approved ticket categories and participation terms
+- `/editions/kenya-2027/register` — attendance request / expression of interest
+- `/editions/kenya-2027/travel` — edition travel and stay information
+- `/editions/kenya-2027/media` — edition media and broadcast information
+- `/editions/kenya-2027/partners` — edition partner and sponsorship information
 
-### Stories, media and participation
-- `/stories` — Africa editorial and visual stories
-- `/media` — official media centre and cleared media assets
+### Global calendar and host nations
+- `/editions` — pan-African global calendar
+- `/host-nations` — public host-cycle register and national candidature process
+- `/host/bid` — restricted official national bid channel
+- `/vote/next-africa-destination` — public destination vote, when a campaign is open
+
+### Participation, stories and media
+- `/participate` — visitor, partner, sponsor, media and institutional pathways
+- `/participate/partners` — partnership and investment enquiries
 - `/motherland` — recurring MOTHERLAND editorial property
-- `/participate` — participation pathways
-- `/participate/partners` — partner and sponsor enquiries
-- `/contact` — contact
+- `/stories` — films and visual stories
+- `/media` — media centre, announcements and rights-cleared assets
+- `/contact` — public contact and institutional access
+
+Administrative, authentication, observation and intelligence routes remain separate from the public institutional navigation.
 
 ## 5. Compatibility policy
 
@@ -104,12 +119,15 @@ New internal links should use canonical URLs. Compatibility redirects are for le
 
 ## 7. Acceptance criteria
 
-- The six approved primary navigation destinations appear consistently on desktop and mobile.
+- The five approved primary navigation groups appear consistently on desktop and mobile; each dropdown stays focused and compact.
 - The homepage offers direct country selection and edition/event selection.
 - Country selection resolves to the matching permanent country profile.
 - Kenya destinations and country-specific content are not in the pan-African Discover Africa dropdown.
 - The Kenya country profile links to, but is not merged with, THE KENYA EXPERIENCE 2027.
-- The global editions calendar is distinct from the Kenya three-day edition calendar.
+- The Global Calendar is a primary navigation destination and remains distinct from the Kenya three-day edition calendar.
+- Host-nation proposals are displayed only when marked public; formal host selection remains distinct from advisory public voting.
+- Ticket categories and fees appear only when active and approved for the Kenya 2027 edition.
+- The public media centre displays only published, rights-cleared media; broadcast concepts are not presented as live streams.
 - THE KENYA MOMENT is presented as the Saturday signature presentation on 24 July 2027.
 - All legacy URLs redirect to their canonical destination.
 - Internal navigation and footer links use canonical URLs.
