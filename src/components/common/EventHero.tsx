@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { openGatewayPanel } from './GatewayPanels';
+import { openGatewayPanel } from '../../lib/gateway-panel-events';
 
 type Countdown = { days: number; hours: number; minutes: number; seconds: number };
 const EVENT_START = new Date('2027-07-23T00:00:00+03:00').getTime();
