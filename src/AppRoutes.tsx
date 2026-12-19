@@ -8,6 +8,7 @@ import { CountriesPage } from './pages/CountriesPage';
 import { CountryProfilePage } from './pages/CountryProfilePage';
 import { GlobalCalendarPage } from './pages/GlobalCalendarPage';
 import { HostNationsPage } from './pages/HostNationsPage';
+import { KenyaEditionMediaPage } from './pages/KenyaEditionMediaPage';
 import { MotherlandPage } from './pages/MotherlandPage';
 import { ContactPage } from './pages/ContactPage';
 import { VisualStoriesPage } from './pages/VisualStoriesPage';
@@ -88,6 +89,7 @@ export function AppRoutes() {
       <Route path="/editions/kenya-2027/tickets" element={<TicketsPage />} />
       <Route path="/editions/kenya-2027/register" element={<EventBookingPage />} />
       <Route path="/editions/kenya-2027/travel" element={<TravelStayPage />} />
+      <Route path="/editions/kenya-2027/media" element={<KenyaEditionMediaPage />} />
       <Route path="/editions/kenya-2027/media" element={<MediaUpdatesPage />} />
       <Route path="/editions/kenya-2027/partners" element={<PartnersPage />} />
 
