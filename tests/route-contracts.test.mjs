@@ -340,6 +340,7 @@ test('host nations register publishes only public records and keeps public votin
   assert.match(host, /Only a representative formally authorised/);
   assert.match(routes, /\/host-nations/);
   assert.match(navigation, /The Global Calendar/);
+  assert.ok(navigation.indexOf("label: 'Discover Africa'") < navigation.indexOf("label: 'Kenya 2027'"));
   assert.match(navigation, /Host nations & bids/);
 });
 
