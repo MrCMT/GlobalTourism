@@ -683,19 +683,29 @@ export function PartnersPage() {
       return (data ?? []) as Row[];
     },
   });
-  const opportunities = [
+  const partnershipPathways = [
     { icon: HeartHandshake, title: 'Institutional & public-interest partners', body: 'Collaboration on responsible tourism, conservation, community participation and national visibility.' },
     { icon: Building2, title: 'Corporate & commercial partners', body: 'Sponsorship, business showcases, hospitality, travel, technology and service partnerships.' },
     { icon: Sprout, title: 'County & community partners', body: 'Local participation, cultural representation, enterprise development and place-based experiences.' },
     { icon: Camera, title: 'Media & creative partners', body: 'Broadcast, storytelling, production, photography, journalism and creative collaboration.' },
   ];
+  const sponsorOpportunities = useQuery({
+    queryKey: ['published-active-sponsor-opportunities'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('sponsor_opportunities')
+        .select('id,opportunity_name,sponsorship_tier,description,indicative_value,currency')
+        .eq('active', true).limit(20);
+      if (error) throw error;
+      return (data ?? []) as Row[];
+    },
+  });
 
   return (
     <div>
       <PageIntro eyebrow="Partners & Sponsors" title="Partnership begins with a clear purpose." lede="AFRICA SPECTACLE is an independent platform seeking purposeful collaboration across conservation, tourism, culture, enterprise, communities and media." />
       <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeading title="Partnership pathways" text="Partnership conversations will be governed by clear scopes, written agreements, due diligence and transparent recognition. No organisation is presented as a sponsor or official partner until an agreement is confirmed and approved for publication. A verified organisation profile alone does not establish a partnership." />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{opportunities.map((item) => <PillarCard key={item.title} {...item} />)}</div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">{partnershipPathways.map((item) => <PillarCard key={item.title} {...item} />)}</div>
         <section className="mt-12 overflow-hidden rounded-2xl border border-gold-300/40 bg-[#101810] p-7 text-sand-50 sm:p-9" aria-labelledby="official-destination-partners">
           <p className="text-[10px] font-extrabold uppercase tracking-[.24em] text-gold-300">NATIONAL DESTINATION REFERENCES</p>
           <h2 id="official-destination-partners" className="mt-3 font-serif text-3xl">Kenya’s national destination resources.</h2>
@@ -703,6 +713,20 @@ export function PartnersPage() {
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             <a href="https://www.ktb.go.ke/" target="_blank" rel="noopener noreferrer" className="group border border-white/15 bg-white/[.045] p-6 transition hover:border-gold-300/60"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold-300">National tourism institution</p><h3 className="mt-3 font-serif text-2xl">Kenya Tourism Board</h3><p className="mt-2 text-sm text-sand-100/70">Kenya’s national tourism marketing institution.</p><span className="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-gold-200">Visit KTB ↗</span></a>
             <a href="https://magicalkenya.com/" target="_blank" rel="noopener noreferrer" className="group border border-white/15 bg-white/[.045] p-6 transition hover:border-gold-300/60"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold-300">National destination brand</p><h3 className="mt-3 font-serif text-2xl">Magical Kenya</h3><p className="mt-2 text-sm text-sand-100/70">Kenya’s destination identity and visitor inspiration platform.</p><span className="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-gold-200">Discover Kenya ↗</span></a>
+          </div>
+        </section>
+        <section className="mt-14 border border-savannah-200 bg-white p-6 sm:p-8" aria-labelledby="investment-opportunities-heading">
+          <div className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
+            <div><p className="text-xs font-bold uppercase tracking-[.2em] text-earth-600">Investment & sponsorship</p><h2 id="investment-opportunities-heading" className="mt-2 font-serif text-3xl text-savannah-950">A clear proposition before a commitment.</h2><p className="mt-3 text-sm leading-relaxed text-charcoal-600">AFRICA SPECTACLE welcomes conversations about sponsorship, strategic collaboration and responsible commercial participation. Any opportunity requires due diligence, a defined scope, written terms and approval.</p></div>
+            <div>
+              {sponsorOpportunities.isLoading ? <div className="h-20 animate-pulse bg-savannah-50" /> :
+                sponsorOpportunities.error ? <EmptyPublicState title="Sponsorship information unavailable" text="The opportunity register could not be loaded. Please contact the partnerships team." /> :
+                sponsorOpportunities.data?.length ? <div className="divide-y divide-savannah-100">{sponsorOpportunities.data.map(item => <article key={item.id} className="py-3 first:pt-0 last:pb-0"><p className="text-[10px] font-bold uppercase tracking-wider text-earth-600">{item.sponsorship_tier || 'Published opportunity'}</p><h3 className="mt-1 font-serif text-xl text-savannah-950">{item.opportunity_name}</h3><p className="mt-1 text-sm leading-relaxed text-charcoal-600">{item.description}</p>{item.indicative_value != null && <p className="mt-2 text-xs font-semibold text-savannah-800">Indicative value: {String(item.currency || '').trim()} {item.indicative_value}</p>}</article>)}</div> :
+                <div className="border border-dashed border-savannah-300 bg-sand-50 p-5"><h3 className="font-serif text-xl text-savannah-950">No sponsorship packages are currently published.</h3><p className="mt-2 text-sm leading-relaxed text-charcoal-600">Package names, financial terms, commercial rights and any investment structure will be published only after approval. Expressions of interest do not create an offer or guarantee of return.</p></div>
+              }
+              <p className="mt-4 text-[11px] leading-relaxed text-charcoal-500">This page is not an offer of securities, an investment fund or a promise of financial return. Any proposed financing or commercial arrangement is subject to separate legal, financial and institutional review.</p>
+              <Link to="/participate" className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-earth-700 underline">Submit a partnership or sponsorship enquiry <ArrowRight className="h-4 w-4" /></Link>
+            </div>
           </div>
         </section>
         <div className="mt-14">
