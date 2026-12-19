@@ -7,6 +7,7 @@ import {
   Facebook, Instagram, Linkedin, Youtube, ExternalLink,
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
+import { useOrganisationProfile } from '../hooks/useOrganisationProfile';
 import {
   useAfricanCountry,
   usePublishedCountryProfile,
@@ -54,14 +55,14 @@ const KENYA_IMAGES = {
   city: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=82',
 };
 const SOCIAL_LINKS = [
-  { name: 'Facebook', href: 'https://www.facebook.com/africaspectacle/', color: '#1877F2', icon: Facebook },
-  { name: 'Instagram', href: 'https://www.instagram.com/africaspectacle/', color: '#D62976', icon: Instagram },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@africaspectacle', color: '#111111', mark: '♪' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/africaspectacle/', color: '#0A66C2', icon: Linkedin },
-  { name: 'X', href: 'https://x.com/africaspectacle', color: '#111111', mark: '𝕏' },
-  { name: 'YouTube', href: 'https://www.youtube.com/@africaspectacle', color: '#FF0033', icon: Youtube },
-  { name: 'Threads', href: 'https://www.threads.com/@africaspectacle', color: '#171717', mark: '@' },
-  { name: 'Pinterest', href: 'https://www.pinterest.com/africaspectacle/', color: '#BD081C', mark: 'P' },
+  { name: 'Facebook', key: 'facebook', href: 'https://www.facebook.com/africaspectacle/', color: '#1877F2', icon: Facebook },
+  { name: 'Instagram', key: 'instagram', href: 'https://www.instagram.com/africaspectacle/', color: '#D62976', icon: Instagram },
+  { name: 'TikTok', key: 'tiktok', href: 'https://www.tiktok.com/@africaspectacle', color: '#111111', mark: '♪' },
+  { name: 'LinkedIn', key: 'linkedin', href: 'https://www.linkedin.com/company/africaspectacle/', color: '#0A66C2', icon: Linkedin },
+  { name: 'X', key: 'x', href: 'https://x.com/africaspectacle', color: '#111111', mark: '𝕏' },
+  { name: 'YouTube', key: 'youtube', href: 'https://www.youtube.com/@africaspectacle', color: '#FF0033', icon: Youtube },
+  { name: 'Threads', key: 'threads', href: 'https://www.threads.com/@africaspectacle', color: '#171717', mark: '@' },
+  { name: 'Pinterest', key: 'pinterest', href: 'https://www.pinterest.com/africaspectacle/', color: '#BD081C', mark: 'P' },
 ];
 const DESTINATIONS = [
   {
@@ -70,7 +71,7 @@ const DESTINATIONS = [
     detail: 'The Mara experience is shaped by the reserve and surrounding conservancies. Private conservancies can offer a more limited-vehicle setting and distinct community conservation models; access rules, activities and vehicle limits differ by location. The annual wildebeest movement is seasonal, but its precise location and river crossings cannot be guaranteed on fixed dates.',
     stay: 'Accommodation ranges from established safari lodges and luxury tented camps to smaller conservancy camps and community-linked stays. Choose by location, conservation model, access rules, transfer time and the style of guiding—not by the word “luxury” alone.',
     explore: 'Plan around wildlife viewing, guided game drives and the landscape itself. Confirm park or conservancy fees, flight or road transfers, camp location, vehicle policy and what is included before booking.',
-    booking: 'https://www.safaribookings.com/kenya',
+    booking: 'https://www.safaribookings.com/tours/kenya',
     accommodation: 'https://www.booking.com/searchresults.html?ss=Maasai%20Mara%2C%20Kenya',
     official: 'https://www.kws.go.ke/',
   },
@@ -140,6 +141,8 @@ export function CountryProfilePage() {
   const [selectedDestination, setSelectedDestination] = useState<string | null>(null);
   const [showFilm, setShowFilm] = useState(false);
   const [shareStatus, setShareStatus] = useState('');
+  const { data: organisation } = useOrganisationProfile();
+  const socialUrls = organisation?.social_links ?? {};
 
   const story = useQuery({
     queryKey: ['public-country-story-collection', country?.code],
@@ -365,7 +368,7 @@ export function CountryProfilePage() {
         <section id="social-media" className="mt-8 scroll-mt-28 border border-[#d8cbb2] bg-[#fffdf8] p-5 sm:p-6">
           <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">Stay connected</p><h2 className="mt-1 font-serif text-3xl">Social Media</h2><p className="mt-2 text-sm text-[#68675c]">Follow AFRICA SPECTACLE for country stories, films and announcements.</p></div><button type="button" onClick={sharePage} className="inline-flex items-center gap-2 border border-[#bda979] px-4 py-3 text-[10px] font-extrabold uppercase tracking-wider text-[#5d471d]">Share this page <ArrowUpRight className="h-3.5 w-3.5" /></button></div>
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
-            {SOCIAL_LINKS.map(({ name, href, color, icon: Icon, mark }) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={'AFRICA SPECTACLE on ' + name} className="flex min-w-0 items-center justify-center gap-2 border border-[#e4dac8] bg-[#f8f4eb] px-2 py-3 text-xs font-bold text-[#282b22] transition hover:-translate-y-0.5 hover:border-[#b68b3b]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: color }}>{Icon ? <Icon className="h-4 w-4" /> : <span className="text-sm">{mark}</span>}</span><span className="truncate">{name}</span></a>)}
+            {SOCIAL_LINKS.map(({ name, key, href, color, icon: Icon, mark }) => <a key={name} href={socialUrls[key] || href} target="_blank" rel="noopener noreferrer" aria-label={'AFRICA SPECTACLE on ' + name} className="flex min-w-0 items-center justify-center gap-2 border border-[#e4dac8] bg-[#f8f4eb] px-2 py-3 text-xs font-bold text-[#282b22] transition hover:-translate-y-0.5 hover:border-[#b68b3b]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: color }}>{Icon ? <Icon className="h-4 w-4" /> : <span className="text-sm">{mark}</span>}</span><span className="truncate">{name}</span></a>)}
           </div>
           {shareStatus && <p role="status" className="mt-3 text-xs text-[#76571f]">{shareStatus}</p>}
         </section>
