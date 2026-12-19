@@ -32,7 +32,7 @@ Do not interpret a successful code build as proof of operational readiness.
 
 ### Remaining release blockers
 
-1. **Current-head CI:** obtain a green run for route contracts, dependency audit, TypeScript, ESLint and production build.
+1. **Current-head CI:** passed on code commit `30188c93c9ca8f12d87b987dd9fd86f2964ee49b` (workflow #1255). Rerun after any further code changes.
 2. **Browser and device acceptance:** test the current build on desktop, tablet and mobile; verify internal/external links, dropdowns, focus order, keyboard navigation, screen-reader labels, reduced motion, contrast, image crops, maps, loading/error/empty states and browser console/network.
 3. **Public forms:** controlled end-to-end tests for visitor, partner, sponsor, media and institution submissions. The attendance request form is intentionally disabled by default until the revised fee-neutral Edge Function is deployed; then test reference generation, validation, consent, rate limiting, honeypot and the staff review queue. Verify that anonymous users cannot read applicant data.
 4. **Staff access:** provision real least-privilege staff accounts and test the full role matrix. The database currently has only the assigned super-admin role; do not create fabricated users or grant universal admin access.
