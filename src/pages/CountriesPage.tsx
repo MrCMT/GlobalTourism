@@ -50,7 +50,7 @@ export function CountriesPage() {
     },
   });
 
-  const countries = countriesQuery.data ?? [];
+  const countries = useMemo(() => countriesQuery.data ?? [], [countriesQuery.data]);
   const regions = useMemo(() => {
     const available = new Set(countries.map(country => country.region_name));
     return REGION_ORDER.filter(region => available.has(region));
