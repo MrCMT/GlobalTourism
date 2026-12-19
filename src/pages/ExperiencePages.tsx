@@ -566,7 +566,7 @@ export function AttendPage() {
             <h2 className="mt-2 font-serif text-2xl">There is more than one way to take part.</h2>
             <div className="mt-4 divide-y divide-[#eeeae1]">
               {[
-                ['Visitors and families', 'Register an attendance request and receive confirmed information when available.'],
+                ['Visitors and families', 'Review attendance information. The request form will open after the intake service and staff review process are ready.'],
                 ['Institutions and counties', 'Make an institutional enquiry about representation, collaboration or formal participation.'],
                 ['Media and creative professionals', 'Use the media pathway for information about editorial access and accreditation.'],
                 ['Businesses and partners', 'Enquire about enterprise participation, partnership and sponsorship opportunities.'],
