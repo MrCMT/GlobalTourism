@@ -187,6 +187,7 @@ export function GreatExperiencePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b120d]/85 via-transparent to-transparent" />
             <p className="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-[.2em] text-[#f0d58f]">The natural anchor · Kenya</p>
           </div>
+          <p className="text-[10px] leading-relaxed text-[#7b8076]">Image: Kidoleeee / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Maasai_Mara_Wildebeest_Migrations.jpg" target="_blank" rel="noreferrer" className="underline">Original image and licence</a>.</p>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">The Great Migration</p>
             <h2 className="mt-2 font-serif text-3xl leading-tight">A living natural wonder. A shared responsibility.</h2>
