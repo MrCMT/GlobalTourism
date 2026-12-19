@@ -31,6 +31,9 @@ type Row = {
   website?: string | null;
   name?: string | null;
   code?: string | null;
+  opportunity_name?: string | null;
+  sponsorship_tier?: string | null;
+  indicative_value?: number | null;
   fee_amount?: number | null;
   currency?: string | null;
   capacity?: number | null;
