@@ -124,7 +124,7 @@ This section supersedes the historical 4 December snapshot below. Work is being 
 
 ### Current release blockers
 
-1. Pull the latest GitHub branch into the AI Studio workspace, then complete visual and route testing on that exact build.
+1. Pull the latest GitHub branch into the AI Studio workspace, then complete visual and route testing on that exact build. Automated code-quality checks have passed on the verified code commit.
 2. Obtain a green current-head quality workflow covering route contracts, dependency audit, typecheck, lint and production build.
 3. Deploy the revised fee-neutral attendance Edge Function only after approval, then complete controlled form submissions and verify the staff review queue, references and anonymous-read restrictions. The public form remains disabled until then.
 4. Provision real least-privilege staff accounts and complete the access matrix.
