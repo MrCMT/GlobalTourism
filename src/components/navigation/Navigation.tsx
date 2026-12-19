@@ -4,17 +4,17 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 import { openGatewayPanel } from '../../lib/gateway-panel-events';
 
 const NAV_ITEMS = [
-  { label: 'Kenya 2027', to: '/editions/kenya-2027', children: [
-    { label: 'The Kenya Experience', to: '/editions/kenya-2027' },
-    { label: 'The three-day programme', to: '/editions/kenya-2027/calendar' },
-    { label: 'Attend & registration', to: '/editions/kenya-2027/attend' },
-    { label: 'Travel & stay', to: '/editions/kenya-2027/travel' },
-  ] },
   { label: 'Discover Africa', to: '/countries', children: [
     { label: 'Explore African countries', to: '/countries' },
     { label: 'Kenya country profile', to: '/countries/kenya' },
     { label: 'Places, nature and journeys', to: '/countries/kenya/places' },
     { label: 'Experiences & discovery', to: '/countries/kenya/experiences' },
+  ] },
+  { label: 'Kenya 2027', to: '/editions/kenya-2027', children: [
+    { label: 'The Kenya Experience', to: '/editions/kenya-2027' },
+    { label: 'The three-day programme', to: '/editions/kenya-2027/calendar' },
+    { label: 'Attend & registration', to: '/editions/kenya-2027/attend' },
+    { label: 'Travel & stay', to: '/editions/kenya-2027/travel' },
   ] },
   { label: 'The Global Calendar', to: '/editions', children: [
     { label: 'Global editions calendar', to: '/editions' },
