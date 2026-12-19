@@ -572,7 +572,7 @@ export function AttendPage() {
                 ['Businesses and partners', 'Enquire about enterprise participation, partnership and sponsorship opportunities.'],
               ].map(([title, text]) => <div key={title} className="py-3"><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-xs leading-relaxed text-[#626b61]">{text}</p></div>)}
             </div>
-            <Link to="/editions/kenya-2027/register" className="mt-5 inline-flex min-h-10 items-center gap-2 bg-[#172116] px-4 py-2 text-xs font-bold text-[#f0d58f]">Submit an attendance request <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/editions/kenya-2027/register" className="mt-5 inline-flex min-h-10 items-center gap-2 bg-[#172116] px-4 py-2 text-xs font-bold text-[#f0d58f]">Attendance request information <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="border border-[#dedbd2] bg-[#eee9dd] p-5 sm:p-6">
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#98702c]">Before you make plans</p>
@@ -588,6 +588,7 @@ export function AttendPage() {
               <Link to="/editions/kenya-2027/tickets" className="text-[#76591f] underline underline-offset-4">Ticket information</Link>
               <Link to="/editions/kenya-2027/travel" className="text-[#76591f] underline underline-offset-4">Travel and stay</Link>
               <Link to="/editions/kenya-2027/calendar" className="text-[#76591f] underline underline-offset-4">Programme framework</Link>
+              <Link to="/editions/kenya-2027/media" className="text-[#76591f] underline underline-offset-4">Media and live experience</Link>
             </div>
           </div>
         </section>
