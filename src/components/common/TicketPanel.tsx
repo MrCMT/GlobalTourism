@@ -73,7 +73,7 @@ export function TicketPanel() {
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#e5c579]">Registration status</p>
             <h3 className="mt-2 font-serif text-2xl">Ticket sales are not yet open.</h3>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">Participation categories, confirmed fees, capacity and ticket conditions will be published after formal approval. No ticket price or availability is being advertised at this stage.</p>
-            <Link to="/editions/kenya-2027/register" className="mt-5 inline-flex min-h-10 items-center gap-2 border border-[#e5c579] px-4 py-2 text-xs font-bold text-[#f0d58f]">Submit an attendance request <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/editions/kenya-2027/register" className="mt-5 inline-flex min-h-10 items-center gap-2 border border-[#e5c579] px-4 py-2 text-xs font-bold text-[#f0d58f]">Attendance request information <ArrowRight className="h-4 w-4" /></Link>
           </div>
         }
       </div>
