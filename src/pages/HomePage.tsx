@@ -15,7 +15,7 @@ const REGION_COPY: Record<string, string> = {
 
 export function HomePage() {
   const countriesQuery = useAfricanCountries();
-  const countries = countriesQuery.data ?? [];
+  const countries = useMemo(() => countriesQuery.data ?? [], [countriesQuery.data]);
   const regions = useMemo(() => [...new Set(countries.map(country => country.region_name))], [countries]);
   const [activeRegion, setActiveRegion] = useState('All regions');
   const visibleCountries = activeRegion === 'All regions' ? countries : countries.filter(country => country.region_name === activeRegion);
