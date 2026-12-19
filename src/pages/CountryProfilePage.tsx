@@ -206,11 +206,12 @@ export function CountryProfilePage() {
             <div><p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a742f]">02 / Featured destinations</p><h3 className="mt-1 font-serif text-2xl">Places to experience</h3></div>
             <Link to="/countries/kenya/places" className="text-[10px] font-extrabold uppercase tracking-wider text-[#795b23] underline">All places</Link>
           </div>
-          <Link to="/countries/kenya/places" className="as-featured-destination group relative block min-h-[210px] overflow-hidden bg-[#101810] sm:min-h-[250px]">
-            <img src={KENYA_IMAGES.mara} alt="African savannah wildlife landscape representing the Maasai Mara" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080d08]/90 via-transparent to-black/5" />
-            <div className="absolute bottom-0 left-0 p-5 text-white sm:p-6"><p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#efd18a]">The wild heart of Kenya</p><h4 className="mt-1 font-serif text-3xl sm:text-4xl">Maasai Mara</h4><span className="mt-2 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-white">Explore destination <ArrowRight className="h-3.5 w-3.5" /></span></div>
-          </Link>
+          <div className="as-featured-destination group relative block min-h-[210px] overflow-hidden bg-[#101810] sm:min-h-[250px]">
+            <img src={films[0]?.thumbnail_url || KENYA_IMAGES.mara} alt={films[0]?.title || "Maasai Mara landscape"} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080d08]/90 via-[#080d08]/15 to-black/5" />
+            {films[0]?.video_url ? <a href={films[0].video_url} target="_blank" rel="noopener noreferrer" aria-label="Watch the featured Kenya destination film" className="absolute inset-0 flex items-center justify-center text-white"><span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/75 bg-black/35 backdrop-blur-sm"><PlayCircle className="h-8 w-8" /></span></a> : <Link to="/stories" aria-label="Explore Kenya films" className="absolute inset-0 flex items-center justify-center text-white"><span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/75 bg-black/35 backdrop-blur-sm"><PlayCircle className="h-8 w-8" /></span></Link>}
+            <div className="absolute bottom-0 left-0 p-5 text-white sm:p-6"><p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#efd18a]">{films[0] ? "Featured Kenya film" : "Featured destination"}</p><h4 className="mt-1 font-serif text-3xl sm:text-4xl">{films[0]?.title || "Maasai Mara"}</h4><Link to="/countries/kenya/places" className="mt-2 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-white">Explore destination <ArrowRight className="h-3.5 w-3.5" /></Link></div>
+          </div>
           <div className="mt-3 grid grid-cols-3 gap-3">
             {[
               { name: 'Amboseli', image: KENYA_IMAGES.amboseli, note: 'Kilimanjaro views' },
