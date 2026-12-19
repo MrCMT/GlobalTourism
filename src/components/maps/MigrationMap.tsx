@@ -30,8 +30,6 @@ const PHASE_COLORS: Record<string, string> = {
   'return-south': '#785242',
 };
 
-const hostedMapStyle = import.meta.env.VITE_MAP_STYLE_URL as string | undefined;
-
 const DEFAULT_MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 
 export function MigrationMap() {
@@ -50,7 +48,7 @@ export function MigrationMap() {
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: hostedMapStyle || DEFAULT_MAP_STYLE,
+      style: DEFAULT_MAP_STYLE,
       center: [34.8, -2.2],
       zoom: 7.2,
       minZoom: 4,
