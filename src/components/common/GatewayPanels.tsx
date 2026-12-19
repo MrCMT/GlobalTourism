@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, X, Compass, Hotel, Binoculars, Plane, MapPin, ExternalLink } from 'lucide-react';
+import { openGatewayPanel, type GatewayPanelName } from '../../lib/gateway-panel-events';
 
-type PanelName = 'attend' | 'travel' | 'participate' | null;
-declare global { interface WindowEventMap { 'as:gateway-panel': CustomEvent<{ panel: Exclude<PanelName, null> }> } }
-export function openGatewayPanel(panel: Exclude<PanelName, null>) {
-  window.dispatchEvent(new CustomEvent('as:gateway-panel', { detail: { panel } }));
-}
+type PanelName = GatewayPanelName | null;
 const participationLinks = [
   { label: 'Host-country bid', to: '/host/bid', note: 'For authorised national representatives' },
   { label: 'Destination vote', to: '/vote/next-africa-destination', note: 'Public voting campaign and launch status' },
