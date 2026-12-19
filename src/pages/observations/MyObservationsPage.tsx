@@ -79,7 +79,7 @@ export function MyObservationsPage() {
   if (!session) {
     return (
       <div>
-        <PageHeader eyebrow="Participate" title="My Observations" />
+        <PageHeader title="My Observations" />
         <section className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-2xl rounded-2xl border border-savannah-200 bg-white p-8 shadow-sm">
             <p className="text-charcoal-700 leading-relaxed mb-6">
@@ -101,7 +101,6 @@ export function MyObservationsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Participate"
         title="My Observations"
         lede="Every observation you have submitted, with its current place in the review pipeline. Only verified observations marked public appear on the public observations page."
       />
