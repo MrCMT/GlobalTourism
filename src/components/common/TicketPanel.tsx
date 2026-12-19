@@ -19,7 +19,7 @@ export function TicketPanel() {
           <p className="text-xs font-bold uppercase tracking-[.18em]">0{i + 1} · {tier.label}</p>
           <h3 className="mt-4 font-serif text-2xl">{tier.name}</h3>
           <p className="mt-6 font-serif text-4xl tabular-nums">KSh {tier.price}</p>
-          <p className="mt-1 text-xs">Per person</p>
+          <p className="mt-1 text-xs">Indicative price per person</p>
           <Link to="/editions/kenya-2027/register" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#101810] px-4 py-3 text-sm font-bold text-[#f1d58c] transition hover:bg-[#283325] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c99d42]">Request booking <ArrowRight className="h-4 w-4" /></Link>
         </article>)}
       </div>
