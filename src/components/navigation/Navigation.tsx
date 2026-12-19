@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { openGatewayPanel } from '../common/GatewayPanels';
+import { openGatewayPanel } from '../../lib/gateway-panel-events';
 
 const NAV_ITEMS = [
   { label: 'Kenya 2027', to: '/editions/kenya-2027', children: [
@@ -90,7 +90,7 @@ export function Navigation() {
         </div>
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           <button type="button" onClick={() => openGatewayPanel('travel')} className="min-h-12 border border-white/30 px-5 py-3.5 text-sm font-bold uppercase tracking-[.08em] text-sand-100">Plan your visit</button>
-          <button type="button" onClick={() => openGatewayPanel('attend')} className="min-h-12 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[.09em] text-[#11150e]">BUY TICKETS</button>
+          <button type="button" onClick={() => openGatewayPanel('attend')} className="min-h-12 bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-5 py-3.5 text-sm font-extrabold uppercase tracking-[.09em] text-[#11150e]">ATTEND 2027</button>
         </div>
         <button type="button" onClick={() => openGatewayPanel('participate')} className="mt-3 w-full border border-gold-300/30 px-4 py-3 text-sm font-semibold text-gold-100">Other ways to take part</button>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-4 text-sm text-sand-200/70"><Link to="/editions" className="hover:text-gold-200">Global editions calendar</Link><Link to="/africa-spectacle" className="hover:text-gold-200">Institutional overview</Link><Link to="/contact" className="hover:text-gold-200">Contact</Link></div>
