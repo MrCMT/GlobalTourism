@@ -336,7 +336,7 @@ test('host nations register publishes only public records and keeps public votin
   ]);
   assert.match(host, /from\('africa_spectacle_host_cycles'\)/);
   assert.match(host, /\.eq\('is_public', true\)/);
-  assert.match(host, /public vote is advisory/i);
+  assert.match(host, /Public voting is advisory/i);
   assert.match(host, /Only a representative formally authorised/);
   assert.match(routes, /\/host-nations/);
   assert.match(navigation, /The Global Calendar/);
