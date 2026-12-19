@@ -192,7 +192,7 @@ export function GreatExperiencePage() {
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#687066]">The three chapters describe the intended character of the inaugural gathering. They are not a confirmed schedule; venues, speakers, activities and timings will be announced only after formal confirmation.</p>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            {KENYA_EXPERIENCE_DAYS.map((day, index) => <article key={day.id} className="border border-[#e1ddd2] bg-white">
+            {KENYA_EXPERIENCE_DAYS.map(day => <article key={day.id} className="border border-[#e1ddd2] bg-white">
               <div className="border-b border-[#e8e3d8] bg-[#f1eee6] px-4 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#98702c]">{day.dayLabel} · 2027</p>
                 <h3 className="mt-1 font-serif text-xl">{day.chapter}</h3>
