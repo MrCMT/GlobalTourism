@@ -100,7 +100,8 @@ test('the institutional navigation exposes the country catalogue and continuous 
   }
   assert.match(navigation, /Explore African countries/);
   assert.match(navigation, /The Kenya Experience/);
-  assert.match(navigation, /Global editions calendar/);\n  assert.match(navigation, /Media centre/);
+  assert.match(navigation, /Global editions calendar/);
+  assert.match(navigation, /Media centre/);
   assert.match(navigation, /Host nations & bids/);
   assert.match(navigation, /The World Chooses/);
   assert.doesNotMatch(navigation, /Kenya Destinations/);
