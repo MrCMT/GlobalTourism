@@ -95,12 +95,12 @@ test('the institutional navigation exposes the country catalogue and continuous 
     read('src/data/african-countries.ts'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
-  for (const label of ['Kenya 2027', 'Discover Africa', 'MOTHERLAND', 'Watch', 'Take part']) {
+  for (const label of ['Kenya 2027', 'Discover Africa', 'The Global Calendar', 'MOTHERLAND', 'Take part']) {
     assert.ok(navigation.includes(`label: '${label}'`), `Primary navigation is missing ${label}`);
   }
   assert.match(navigation, /Explore African countries/);
   assert.match(navigation, /The Kenya Experience/);
-  assert.match(navigation, /Films and visual stories/);
+  assert.match(navigation, /Global editions calendar/);\n  assert.match(navigation, /Media centre/);
   assert.match(navigation, /Host nations & bids/);
   assert.match(navigation, /The World Chooses/);
   assert.doesNotMatch(navigation, /Kenya Destinations/);
