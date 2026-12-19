@@ -45,7 +45,6 @@ export function ObservationsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Observations"
         title="Verified Observations"
         lede="Community-reported wildlife sightings, published only after review. Every card here was submitted by a signed-in contributor and verified by a reviewer — nothing unreviewed appears on this page."
       />
