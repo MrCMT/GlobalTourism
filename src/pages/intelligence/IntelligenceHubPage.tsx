@@ -44,7 +44,6 @@ export function IntelligenceHubPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Migration Intelligence"
         title="Migration Intelligence Centre"
         lede="Sourced, honestly labelled intelligence about the Great Migration — species, cycle, habitats, threats, evidence and bulletins. Every item carries its status and source. Nothing on these pages is live tracking, and nothing is invented."
       />
