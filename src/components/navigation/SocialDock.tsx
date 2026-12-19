@@ -10,7 +10,6 @@ const DEFAULT_SOCIAL_URLS: Record<string, string> = {
   x: 'https://x.com/africaspectacle',
   youtube: 'https://www.youtube.com/@africaspectacle',
   threads: 'https://www.threads.com/@africaspectacle',
-  pinterest: 'https://www.pinterest.com/africaspectacle/',
 };
 
 const SOCIALS = [
@@ -21,7 +20,6 @@ const SOCIALS = [
   { name: 'X', key: 'x', color: '#111111', mark: '𝕏' },
   { name: 'YouTube', key: 'youtube', color: '#FF0033', icon: Youtube },
   { name: 'Threads', key: 'threads', color: '#171717', mark: '@' },
-  { name: 'Pinterest', key: 'pinterest', color: '#BD081C', mark: 'P' },
 ];
 
 export function SocialDock() {
