@@ -253,13 +253,30 @@ export function CountryProfilePage() {
 
       <div className="min-w-0">
         <section id="explore-country" className="scroll-mt-28">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#98702c]">AFRICA SPECTACLE · KENYA</p>
-              <h1 className="mt-1 font-serif text-4xl leading-none text-[#182117] sm:text-5xl"><span className="border-b-[3px] border-[#c49a45] pb-1">Explore</span> the Country</h1>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#68675c]">{introduction}</p>
+          <div className="mb-4 grid gap-3 border-b border-[#d8cbb2] pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+            <div className="min-w-0">
+              <h1 className="font-serif text-[30px] leading-[1.08] tracking-[-.025em] text-[#182117] sm:text-[34px]"><span className="border-b-2 border-[#c49a45] pb-0.5">Explore</span> the Country</h1>
+              <p className="mt-2.5 max-w-3xl text-[13px] leading-[1.65] text-[#68675c]">{introduction}</p>
             </div>
-            <Link to="/countries" className="mb-1 inline-flex shrink-0 items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#76571f] underline">All African countries <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            <div className="flex items-center justify-between gap-4 sm:justify-end">
+              <div className="flex h-12 items-center gap-2.5" aria-label="Kenya national map and flag">
+                <svg viewBox="0 0 100 112" role="img" aria-label="Outline map of Kenya" className="h-11 w-10 shrink-0 drop-shadow-sm">
+                  <path d="M22 4 39 8 51 4 63 13 78 17 75 31 87 42 80 54 84 68 72 79 67 96 54 104 42 95 29 99 22 86 11 79 16 64 8 53 15 41 11 29Z" fill="#d1ad63" stroke="#8b6c32" strokeWidth="2" strokeLinejoin="round"/>
+                </svg>
+                <div className="relative h-7 w-10 overflow-hidden rounded-[2px] border border-black/15 shadow-sm" aria-label="Flag of Kenya">
+                  <div className="absolute inset-x-0 top-0 h-[30%] bg-black"/>
+                  <div className="absolute inset-x-0 top-[35%] h-[30%] bg-[#bb1828]"/>
+                  <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[#006b3f]"/>
+                  <div className="absolute inset-x-0 top-[30%] h-[5%] bg-white"/>
+                  <div className="absolute inset-x-0 top-[65%] h-[5%] bg-white"/>
+                  <svg viewBox="0 0 40 28" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                    <path d="M20 5 C14 8 14 20 20 23 C26 20 26 8 20 5Z" fill="#fff" stroke="#111" strokeWidth="1.2"/>
+                    <path d="M20 6 20 22" stroke="#bb1828" strokeWidth="1.4"/>
+                  </svg>
+                </div>
+              </div>
+              <Link to="/countries" className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#b18b43] pb-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#76571f] transition hover:text-[#182117]">All Africa <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -299,7 +316,7 @@ export function CountryProfilePage() {
         </section>}
 
         <section id="featured-destinations" className="mt-8 scroll-mt-28 border border-[#d8cbb2] bg-[#fffdf8] p-4 sm:p-5">
-          <div className="mb-4 flex items-end justify-between gap-4 border-b border-[#e7dece] pb-3"><div><p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#9a742f]">KENYA · SELECTED PLACES</p><h2 className="mt-1 font-serif text-3xl">Featured Destinations</h2></div><Link to="/countries/kenya/places" className="text-[10px] font-extrabold uppercase tracking-wider text-[#795b23] underline">Explore all places</Link></div>
+          <div className="mb-4 flex items-end justify-between gap-4 border-b border-[#e7dece] pb-3"><h2 className="font-serif text-[26px] leading-tight tracking-[-.02em]">Featured Destinations</h2><Link to="/countries/kenya/places" className="text-[10px] font-extrabold uppercase tracking-wider text-[#795b23] underline">Explore all places</Link></div>
           <div className="relative min-h-[230px] overflow-hidden bg-[#101810] sm:min-h-[290px]">
             {films[0]?.video_url && /\.(mp4|webm|ogg)(\?|$)/i.test(films[0].video_url)
               ? <video className="absolute inset-0 h-full w-full object-cover" controls playsInline preload="metadata" poster={films[0].thumbnail_url || KENYA_IMAGES.mara}><source src={films[0].video_url} /></video>
