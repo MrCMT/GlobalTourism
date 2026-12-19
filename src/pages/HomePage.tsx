@@ -1,127 +1,99 @@
+import { TicketPanel } from '../components/common/TicketPanel';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, HeartHandshake, PawPrint, Sparkles, Users } from 'lucide-react';
+import { ArrowUpRight, PlayCircle } from 'lucide-react';
 import { EventHero } from '../components/common/EventHero';
-import { SHARED_VISUAL_STORIES } from '../data/visual-stories';
+import { useAfricanCountries } from '../hooks/useAfricanCountries';
 
-const PILLARS = [
-  { icon: PawPrint, title: 'Nature & the Living Planet', text: 'Wildlife, migration, biodiversity and extraordinary natural places.' },
-  { icon: Users, title: 'People & Culture', text: 'Living heritage, music, art, food, creativity and African stories.' },
-  { icon: Globe2, title: 'Tourism & Discovery', text: 'Destinations, hospitality, adventure and meaningful visitor journeys.' },
-  { icon: HeartHandshake, title: 'Enterprise & Opportunity', text: 'Innovation, agriculture, investment, trade and African enterprise.' },
-  { icon: Sparkles, title: 'Global Celebration', text: 'Signature experiences that connect communities and audiences worldwide.' },
-];
-
-const VISUAL_STORIES = [
-  { eyebrow: 'The living migration', title: 'A journey written by nature', text: 'Witness the movement of immense herds across the connected Serengeti–Mara ecosystem.', image: 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000', alt: 'A vast herd of wildebeest moving across the African savannah', credit: 'Photo: Doina Gavrilov / Unsplash · Serengeti, Tanzania', href: '/countries/kenya/living-planet/great-migration' },
-  { ...SHARED_VISUAL_STORIES.elephant, href: '/countries/kenya/places' },
-  { ...SHARED_VISUAL_STORIES.sunrise, href: '/editions/kenya-2027' },
-  { eyebrow: 'The women of our world', title: 'Heritage carried forward', text: 'Celebrate women whose artistry, knowledge, leadership and care help shape communities.', image: 'https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/mothers.jpeg', alt: 'A mother and child sharing a moment of care and connection', credit: 'AFRICA SPECTACLE · Motherland collection', href: '/motherland' },
-  { ...SHARED_VISUAL_STORIES.dianiCoast, href: '/countries/kenya/places' },
-  { ...SHARED_VISUAL_STORIES.maraRiver, href: '/countries/kenya/living-planet/great-migration' },
-  { ...SHARED_VISUAL_STORIES.victoriaFalls, href: '/countries/kenya/places' },
-  { eyebrow: 'People and possibility', title: 'A continent shaped by its people', text: 'Meet the creativity, confidence and everyday brilliance that move African communities forward.', image: 'https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/builders.webp', alt: 'African women contributing to their communities and building the future', credit: 'AFRICA SPECTACLE · Motherland collection', href: '/motherland' },
-  { eyebrow: 'The living continent', title: 'Landscapes without limits', text: 'From open plains to ancient horizons, discover the scale and diversity of Africa’s natural world.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85', alt: 'African wildlife in a wide natural landscape', credit: 'Photo: Unsplash', href: '/countries/kenya/places' },
-];
+const REGION_COPY: Record<string, string> = {
+  'Northern Africa': 'Mediterranean shores, desert worlds, ancient civilisations and contemporary cities.',
+  'Western Africa': 'Creative capitals, coastal communities, living heritage and enterprise.',
+  'Central Africa': 'Rainforests, river systems, biodiversity and extraordinary cultural worlds.',
+  'Eastern Africa': 'The Great Rift, the savannah, the Indian Ocean and remarkable human stories.',
+  'Southern Africa': 'Distinct landscapes, cultures, innovation and shared natural heritage.',
+};
 
 export function HomePage() {
+  const countriesQuery = useAfricanCountries();
+  const countries = countriesQuery.data ?? [];
+  const regions = useMemo(() => [...new Set(countries.map(country => country.region_name))], [countries]);
+  const [activeRegion, setActiveRegion] = useState('All regions');
+  const visibleCountries = activeRegion === 'All regions' ? countries : countries.filter(country => country.region_name === activeRegion);
+
   return (
     <div className="bg-[#f7f2e8]">
       <EventHero />
-      <section className="relative z-10 border-y border-[#c7a45d]/35 bg-[#0b100c] text-[#f8f0dc]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-5 gap-y-8 px-5 py-9 sm:px-10 lg:grid-cols-5 lg:gap-7 lg:px-16 lg:py-11">
-          {PILLARS.map(({ icon: Icon, title, text }) => <div key={title} className="flex items-start gap-3"><span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-gold-300/50 text-gold-300"><Icon className="h-4 w-4" strokeWidth={1.5}/></span><div><h2 className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-gold-200 sm:text-[10px]">{title}</h2><p className="mt-2 text-sm leading-relaxed text-sand-100/75">{text}</p></div></div>)}
+      <TicketPanel />
+
+      <section className="border-y border-[#c7a45d]/35 bg-[#0f2f2a] px-5 py-12 text-[#f8f0dc] sm:px-10 lg:py-16">
+        <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-3 md:gap-10">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c8962b]">01 · One country</p><h2 className="mt-3 font-serif text-2xl sm:text-3xl">A country in the spotlight.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Each edition gives one African country the stage to present its full story to the world.</p></div>
+          <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c8962b]">02 · A continuing story</p><h2 className="mt-3 font-serif text-2xl sm:text-3xl">Africa is the story.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">The continent's people, cultures, knowledge, nature and achievements remain visible beyond each edition.</p></div>
+          <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c8962b]">03 · The world chooses</p><h2 className="mt-3 font-serif text-2xl sm:text-3xl">A world that takes part.</h2><p className="mt-3 text-sm leading-relaxed text-white/70">Visitors, communities, institutions, media and partners connect through one shared gateway.</p></div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#f7f2e8] px-5 py-20 sm:px-10 lg:py-28">
-        <div className="pointer-events-none absolute -right-16 top-8 w-72 opacity-[.07]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
-        <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-          <div><p className="spectacle-eyebrow">A permanent global brand · Founded in Kenya</p><h2 className="mt-5 font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">THE WORLD COMES<br/><span className="spectacle-gold-text">TO WITNESS AFRICA.</span></h2></div>
-          <div className="max-w-2xl">
-            <p className="text-lg leading-relaxed text-[#4c4b3f]">AFRICA SPECTACLE is a permanent Africa-wide platform and recurring global showcase. It brings together the continent’s natural worlds, people, cultures, destinations, knowledge, creativity, industries, achievements and opportunities — connecting African audiences with the wider world.</p>
-            <p className="mt-5 text-sm leading-relaxed text-[#6c6859]">Kenya is the founding home and the first national edition. THE KENYA EXPERIENCE, 23–25 July 2027, places the Great Wildebeest Migration at the centre of a wider presentation of Kenya’s landscapes, communities, culture and enterprise. The migration is the anchor of this edition, not the limit of the AFRICA SPECTACLE platform.</p>
-            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4"><Link to="/founding-story" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover our founding story <ArrowUpRight className="h-4 w-4"/></Link><Link to="/editions/kenya-2027" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Discover the experience <ArrowUpRight className="h-4 w-4"/></Link><Link to="/editions" className="inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-[#6f501d] transition hover:gap-5">Explore the Global Calendar <ArrowUpRight className="h-4 w-4"/></Link></div>
-          </div>
+      <section className="grid bg-[#111810] text-[#f8f0dc] lg:grid-cols-2">
+        <div className="relative min-h-[340px] overflow-hidden sm:min-h-[500px]">
+          <img src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=1800&q=85" alt="Wildebeest moving across the East African savannah" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080c08]/75 via-transparent to-transparent"/>
+          <span className="absolute bottom-6 left-6 text-xs font-bold uppercase tracking-[.18em] text-[#f2d58d]">The Great Migration · Serengeti–Mara ecosystem</span>
         </div>
-      </section>
-      <section className="bg-[#f7f2e8] px-5 py-16 sm:px-10 lg:py-20" aria-labelledby="africa-pathways-heading">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="max-w-3xl">
-            <p className="spectacle-eyebrow">One continent · Many worlds</p>
-            <h2 id="africa-pathways-heading" className="mt-4 font-serif text-4xl leading-tight text-[#182016] sm:text-5xl">Discover the Africa beyond the headlines.</h2>
-            <p className="mt-5 text-base leading-relaxed text-[#5c5b50]">Explore the places, people, cultures, knowledge, industries and ideas that make every African country distinct. AFRICA SPECTACLE connects these stories in one growing platform.</p>
-          </div>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Link to="/countries" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">01 · National stories</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">African countries</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Explore the national stories of Africa through a growing, evidence-led country catalogue.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore countries <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-            <Link to="/countries/kenya/places" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">02 · Places & nature</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Kenya destinations</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Begin with Kenya’s landscapes, wildlife, natural wonders, cities and journeys as the wider Africa catalogue grows.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore destinations <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-            <Link to="/countries/kenya/culture" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">03 · People & identity</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Kenyan culture & food</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Explore Kenyan traditions, contemporary creativity, food, music and community knowledge.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore culture <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-            <Link to="/countries/kenya/business" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">04 · Capability & enterprise</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Kenya enterprise & opportunity</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Explore Kenya’s enterprise, agriculture, innovation, production and trade capabilities.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore enterprise <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-            <Link to="/stories" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">05 · Stories & media</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Africa stories</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Experience the continent through visual stories, films, people and places.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">View the stories <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-            <Link to="/participate" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">06 · People-powered</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Participate & contribute</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Take part as a visitor, school, community, contributor or African ambassador.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Get involved <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-            <Link to="/partners" className="group border border-[#d8cdb6] bg-white p-6 transition hover:-translate-y-1 hover:border-[#b58a3a] hover:shadow-lg">
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#9a7129]">07 · Collaboration</p><h3 className="mt-3 font-serif text-2xl text-[#182016]">Partner with us</h3><p className="mt-3 text-sm leading-relaxed text-[#68675c]">Connect as a government, institution, business, sponsor, media or delivery partner.</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#77551f]">Explore partnership <ArrowUpRight className="h-4 w-4"/></span>
-            </Link>
-          </div>
+        <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
+          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c8962b]">The inaugural edition · Kenya · 23–25 July 2027</p>
+          <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">THE WORLD COMES TO WITNESS KENYA.</h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75">The Great Migration. A natural phenomenon without borders. Kenya's chapter of the shared Serengeti–Mara ecosystem anchors a wider national presentation of people, landscapes, culture, creativity, institutions and enterprise.</p>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/55">Wildlife movement and river crossings cannot be guaranteed on fixed dates. The experience is built around responsible witnessing, conservation and the wider story of Kenya.</p>
+          <Link to="/editions/kenya-2027" className="mt-8 inline-flex items-center gap-2 self-start bg-[#e5c579] px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-[#172016]">Explore the Kenya Experience <ArrowUpRight className="h-4 w-4"/></Link>
         </div>
       </section>
 
-      <section className="bg-[#111810] px-5 py-20 text-[#f8f0dc] sm:px-10 lg:py-24">
+      <section className="bg-[#f7f2e8] px-5 py-16 sm:px-10 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
-          <p className="spectacle-eyebrow text-gold-300">The inaugural national edition · Kenya · 23–25 July 2027</p>
-          <div className="mt-5 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <h2 className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Kenya opens the stage.<br/><span className="spectacle-gold-text">Africa tells its story.</span></h2>
-
-          </div>
-          <p className="mt-8 max-w-3xl text-base leading-relaxed text-sand-100/80">The inaugural Kenya experience takes place across 23–25 July 2027: THE INAUGURAL on Friday, THE KENYA MOMENT on Saturday and THE STORY CONTINUES on Sunday.</p><p className="mt-4 max-w-3xl text-sm leading-relaxed text-sand-100/55">The Great Wildebeest Migration is the central natural attraction of the inaugural Kenya experience. Kenya’s wider landscapes, cultures, creativity and enterprise complete the story.</p><Link to="/editions/kenya-2027/calendar" className="mt-7 inline-flex items-center gap-3 border-b border-gold-300 pb-2 text-xs font-extrabold uppercase tracking-[0.17em] text-gold-200">Explore the three-day framework <ArrowUpRight className="h-4 w-4"/></Link>
-        </div>
-      </section>
-      <section className="bg-[#111810] px-5 pb-20 pt-16 text-[#f8f0dc] sm:px-10 lg:pb-28 lg:pt-24" aria-labelledby="visual-stories-heading">
-        <div className="mx-auto max-w-[1320px]">
-          <p className="spectacle-eyebrow text-gold-300">AFRICA SPECTACLE</p>
+          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#9a7129]">Five regional worlds</p>
           <div className="mt-4 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <h2 id="visual-stories-heading" className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Some journeys are<br/><span className="spectacle-gold-text">felt, not just seen.</span></h2>
-            <p className="max-w-md text-sm leading-relaxed text-[#e8dfc9]/70">Begin with the Great Migration, then explore the wider natural, cultural and human story of Africa.</p>
+            <div><h2 className="max-w-3xl font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">Discover Africa.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5c5b50]">Choose a region, then explore its countries. Each country has equal place in the continental story.</p></div>
+            <Link to="/countries" className="inline-flex shrink-0 items-center gap-2 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#6f501d]">All countries <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {VISUAL_STORIES.map((story, index) => (
-              <Link key={story.eyebrow} to={story.href} className="group relative isolate min-h-[420px] overflow-hidden bg-[#20271d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8c777]">
-                <img src={story.image} alt={story.alt} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080c08] via-[#080c08]/35 to-transparent" />
-                <div className="absolute left-5 top-5 border border-white/35 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[.18em] text-[#f5e8c5] backdrop-blur-sm">0{index + 1} / 09</div>
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#e8c777]">{story.eyebrow}</p>
-                  <h3 className="mt-3 font-serif text-3xl leading-tight text-white">{story.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/75">{story.text}</p>
-                  <p className="mt-5 text-[9px] tracking-wide text-white/50">{story.credit}</p>
-                </div>
-              </Link>
-            ))}
+          <div className="mt-7 flex flex-wrap gap-2" aria-label="Filter countries by region">
+            {['All regions', ...regions].map(region => <button key={region} type="button" onClick={() => setActiveRegion(region)} aria-pressed={activeRegion === region} className={`border px-4 py-2.5 text-xs font-bold transition ${activeRegion === region ? 'border-[#0f2f2a] bg-[#0f2f2a] text-white' : 'border-[#cfc3aa] bg-white text-[#4d5147] hover:border-[#a77c2e]'}`}>{region}</button>)}
           </div>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {visibleCountries.map(country => <Link key={country.code} to={`/countries/${country.slug}`} className="group flex min-h-[112px] flex-col justify-between border border-[#d8cdb6] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#b58a3a] hover:shadow-md">
+              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#98702c]">{country.region_name}</span>
+              <span className="mt-3 flex items-center justify-between gap-2 font-serif text-xl text-[#182016]">{country.name}<ArrowUpRight className="h-4 w-4 text-[#9a7129] opacity-0 transition group-hover:opacity-100"/></span>
+            </Link>)}
+          </div>
+          {countriesQuery.isLoading && <p className="mt-5 text-sm text-[#68675c]">Loading the country collection…</p>}
+          {countriesQuery.isError && <p role="alert" className="mt-5 text-sm text-[#68675c]">Country information is temporarily unavailable. The full country index remains accessible.</p>}
+          <p className="mt-5 text-xs leading-relaxed text-[#777366]">{REGION_COPY[activeRegion] ?? 'A continent of five regional worlds, explored through its countries and their stories.'}</p>
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-y border-[#d6c9a9] bg-[#eee5d2] px-5 py-16 sm:px-10 lg:py-20" aria-labelledby="motherland-dedication-heading">
-        <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-[.9fr_1.1fr] md:items-center">
-          <div><p className="spectacle-eyebrow">A dedication to the women of our world</p><h2 id="motherland-dedication-heading" className="mt-4 max-w-xl font-serif text-4xl leading-tight text-[#182016] sm:text-5xl">To the women who have helped make the world a home for humanity.</h2></div>
-          <div className="max-w-2xl">
-            <p className="text-base leading-relaxed text-[#4c4b3f]">We honour women across every nation and generation: mothers and daughters, caregivers and teachers, farmers and builders, scientists and artists, entrepreneurs and leaders. We celebrate their dignity, contribution, creativity and right to shape the future.</p>
-            <Link to="/motherland" className="mt-7 inline-flex items-center gap-3 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-[.17em] text-[#6f501d] transition hover:gap-5">Read our Motherland dedication <ArrowUpRight className="h-4 w-4"/></Link>
+      <section className="grid overflow-hidden bg-[#3a1d3f] text-[#fff5ed] lg:grid-cols-[1.05fr_.95fr]">
+        <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
+          <p className="text-xs font-bold uppercase tracking-[.24em] text-[#ebaFA4]">A distinct editorial experience</p>
+          <h2 className="mt-5 font-serif text-5xl tracking-tight sm:text-7xl">MOTHERLAND</h2>
+          <p className="mt-6 max-w-xl font-serif text-2xl leading-snug">Mother Nature. Motherland. Humanity.</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">A continuing collection honouring women across generations, cultures, professions and nations: the women who nurture, teach, create, lead and build.</p>
+          <Link to="/motherland" className="mt-8 inline-flex items-center gap-2 self-start border-b border-[#ebaFA4] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#ffe0d8]">Enter MOTHERLAND <ArrowUpRight className="h-4 w-4"/></Link>
+        </div>
+        <div className="relative min-h-[340px] sm:min-h-[500px]"><img src="https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/motherland-hero.webp" alt="Women gathered together in the MOTHERLAND collection" loading="lazy" className="absolute inset-0 h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-r from-[#3a1d3f]/55 via-transparent to-transparent"/></div>
+      </section>
+
+      <section className="bg-[#111810] px-5 py-16 text-[#f8f0dc] sm:px-10 lg:py-20">
+        <div className="mx-auto max-w-[1320px]">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#c8962b]">Films · Presentations · Live when available</p><h2 className="mt-4 font-serif text-4xl sm:text-6xl">Watch Africa.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65">A growing screen for the stories, films and presentations of AFRICA SPECTACLE. Live coverage will appear when scheduled and operational.</p></div>
+            <Link to="/stories" className="inline-flex shrink-0 items-center gap-2 border-b border-[#c8962b] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#e9cf8b]">Explore films and stories <ArrowUpRight className="h-4 w-4"/></Link>
+          </div>
+          <div className="mt-9 grid gap-4 md:grid-cols-3">
+            <Link to="/stories" className="group relative flex min-h-[260px] items-end overflow-hidden bg-[#20271d] p-6"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85" alt="" className="absolute inset-0 h-full w-full object-cover opacity-65 transition group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent"/><div className="relative"><PlayCircle className="h-8 w-8 text-[#e5c579]"/><h3 className="mt-4 font-serif text-2xl">Africa visual stories</h3><p className="mt-2 text-sm text-white/70">People, places and the living planet.</p></div></Link>
+            <Link to="/motherland" className="group relative flex min-h-[260px] items-end overflow-hidden bg-[#20271d] p-6"><img src="https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/builders.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-65 transition group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent"/><div className="relative"><PlayCircle className="h-8 w-8 text-[#e5c579]"/><h3 className="mt-4 font-serif text-2xl">MOTHERLAND</h3><p className="mt-2 text-sm text-white/70">Portraits and stories of women.</p></div></Link>
+            <Link to="/editions/kenya-2027" className="group relative flex min-h-[260px] items-end overflow-hidden bg-[#20271d] p-6"><img src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=1000&q=85" alt="" className="absolute inset-0 h-full w-full object-cover opacity-65 transition group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent"/><div className="relative"><PlayCircle className="h-8 w-8 text-[#e5c579]"/><h3 className="mt-4 font-serif text-2xl">The Kenya Experience</h3><p className="mt-2 text-sm text-white/70">The inaugural national edition.</p></div></Link>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

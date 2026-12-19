@@ -37,7 +37,8 @@ test('the annual migration phase timeline has one detailed page owner', async ()
 test('primary navigation does not repeat founding story or contact menu entries', async () => {
   const navigation = await read('src/components/navigation/Navigation.tsx');
   assert.equal((navigation.match(/label: 'Founding Story'/g) ?? []).length, 0);
-  assert.equal((navigation.match(/label: 'Founding Declaration'/g) ?? []).length, 1);
+  assert.equal((navigation.match(/label: 'Founding Declaration'/g) ?? []).length, 0);
+  assert.equal((navigation.match(/label: 'About the institution'/g) ?? []).length, 1);
   assert.equal((navigation.match(/label: 'Contact'/g) ?? []).length, 1);
 });
 
@@ -59,9 +60,12 @@ test('homepage and visual stories share one canonical source for repeated story 
     read('src/data/visual-stories.ts'),
   ]);
   for (const key of ['maraRiver', 'victoriaFalls', 'elephant', 'sunrise', 'dianiCoast']) {
-    assert.ok(home.includes(`SHARED_VISUAL_STORIES.${key}`), `Homepage is missing shared story ${key}`);
-    assert.ok(visualStories.includes(`SHARED_VISUAL_STORIES.${key}`), `Visual Stories is missing shared story ${key}`);
+    assert.ok(visualStories.includes(`SHARED_VISUAL_STORIES.${key}`), `Watch is missing shared story ${key}`);
   }
+  assert.match(home, /The Great Migration/);
+  assert.match(home, /Discover Africa/);
+  assert.match(visualStories, /watch-cleared-public-media/);
+  assert.match(visualStories, /rights_status', 'cleared'/);
   for (const imageId of ['Maasai_Mara_Wildebeest_Migrations.jpg', 'Victoria_Falls_Image.jpg', 'photo-1745526180300', 'photo-1756475471671', 'photo-1691161510065']) {
     assert.ok(shared.includes(imageId), `Canonical story media is missing ${imageId}`);
     assert.ok(!home.includes(imageId), `Homepage duplicates shared media ${imageId}`);
@@ -91,16 +95,14 @@ test('the institutional navigation exposes the country catalogue and continuous 
     read('src/data/african-countries.ts'),
     read('src/pages/GlobalCalendarPage.tsx'),
   ]);
-  assert.match(navigation, /African Countries/);
-  assert.match(navigation, /THE KENYA EXPERIENCE 2027/);
-  assert.match(navigation, /Stories & Media/);
-  assert.doesNotMatch(navigation, /Kenya Destinations/);
-  assert.match(navigation, /Global Calendar/);
-  assert.match(navigation, /Discover Africa/);
-  assert.match(navigation, /Countries/);
-  assert.match(navigation, /Editions & Events/);
-  assert.match(navigation, /Stories & Media/);
-  assert.match(navigation, /Participate/);
+  for (const label of ['Kenya 2027', 'Discover Africa', 'MOTHERLAND', 'Watch', 'Take part']) {
+    assert.ok(navigation.includes(`label: '${label}'`), `Primary navigation is missing ${label}`);
+  }
+  assert.match(navigation, /Explore African countries/);
+  assert.match(navigation, /The Kenya Experience/);
+  assert.match(navigation, /Films and visual stories/);
+  assert.match(navigation, /Bid to host/);
+  assert.match(navigation, /Host-country voting/);
   assert.doesNotMatch(navigation, /Kenya Destinations/);
   const countryCodes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map((match) => match[1]);
   assert.equal(countryCodes.length, 54, 'The working index must include 54 countries');
@@ -115,15 +117,19 @@ test('the institutional navigation exposes the country catalogue and continuous 
 });
 
 
-test('homepage discovery controls load country choices from the canonical database service', async () => {
-  const hero = await read('src/components/common/EventHero.tsx');
-  assert.match(hero, /Choose a country/);
-  assert.match(hero, /Find an edition or event/);
-  assert.match(hero, /useAfricanCountries/);
-  assert.match(hero, /countries\.map\(country =>/);
-  assert.match(hero, /value=\{country\.slug\}/);
-  assert.doesNotMatch(hero, /AFRICAN_COUNTRIES/);
-  assert.match(hero, /\/editions\/kenya-2027/);
+test('homepage uses the proposal spotlight and the country discovery filters', async () => {
+  const [hero, home] = await Promise.all([
+    read('src/components/common/EventHero.tsx'),
+    read('src/pages/HomePage.tsx'),
+  ]);
+  assert.match(hero, /EVENT_START/);
+  assert.match(hero, /setInterval/);
+  assert.match(hero, /The Kenya Experience/);
+  assert.match(hero, /Days to go/);
+  assert.match(hero, /Explore the Kenya Experience/);
+  assert.match(hero, /openGatewayPanel\('travel'\)/);
+  assert.match(home, /Filter countries by region/);
+  assert.match(home, /country\.slug/);
 });
 
 test('canonical routes keep the institution, country profile and Kenya edition separate', async () => {
@@ -144,19 +150,24 @@ test('Kenya edition pages use the approved edition and signature-presentation na
 });
 
 
-test('Discover Africa theme links resolve to stable institutional section anchors', async () => {
-  const [navigation, institution] = await Promise.all([
+test('Explore Africa uses a compact country master-detail explorer with regional and content filters', async () => {
+  const [navigation, countries] = await Promise.all([
     read('src/components/navigation/Navigation.tsx'),
-    read('src/pages/AfricaSpectaclePage.tsx'),
+    read('src/pages/CountriesPage.tsx'),
   ]);
-  for (const id of ['living-planet', 'people-civilisations', 'discovery-experience', 'human-excellence-innovation']) {
-    assert.ok(navigation.includes(`#discover-${id}`), `Navigation is missing the ${id} theme link`);
-  }
-  assert.match(institution, /id=\{`discover-\$\{item\.id\}`\}/);
-  assert.match(navigation, /African Countries/);
+  assert.match(navigation, /Discover Africa/);
   assert.match(navigation, /to: '\/countries'/);
+  assert.match(countries, /Africa, in all its national stories/);
+  assert.match(countries, /Filter countries by region/);
+  assert.match(countries, /Find a country, country code or region/);
+  assert.match(countries, /All country records/);
+  assert.match(countries, /Published profiles/);
+  assert.match(countries, /aria-label="Country collection"/);
+  assert.match(countries, /aria-label="Selected country information"/);
+  assert.match(countries, /selectedCountry\.slug/);
+  assert.match(countries, /xl:sticky/);
+  assert.doesNotMatch(countries, /country-drawer-title|Quick country view/);
 });
-
 
 test('canonical country foundation migration seeds 54 African countries and preserves international country references', async () => {
   const migration = await read('supabase/migrations/20261216184150_create_canonical_country_foundation.sql');
@@ -174,23 +185,23 @@ test('canonical country foundation migration seeds 54 African countries and pres
 });
 
 test('country index, country profiles and homepage selector use the canonical country hooks', async () => {
-  const [index, profile, hero, service, hooks] = await Promise.all([
+  const [index, profile, home, service, hooks] = await Promise.all([
     read('src/pages/CountriesPage.tsx'),
     read('src/pages/CountryProfilePage.tsx'),
-    read('src/components/common/EventHero.tsx'),
+    read('src/pages/HomePage.tsx'),
     read('src/services/countries/countries.service.ts'),
     read('src/hooks/useAfricanCountries.ts'),
   ]);
   assert.match(index, /useAfricanCountries/);
   assert.match(index, /from\('country_profiles'\)/);
-  assert.match(index, /Published country profile/);
+  assert.match(index, /eq\('publication_status', 'published'\)/);
   assert.match(index, /country\.slug/);
   assert.doesNotMatch(index, /AFRICAN_COUNTRIES/);
   assert.match(profile, /useAfricanCountry/);
   assert.match(profile, /usePublishedCountryProfile/);
   assert.match(profile, /usePublishedCountrySections/);
   assert.doesNotMatch(profile, /AFRICAN_COUNTRIES/);
-  assert.match(hero, /useAfricanCountries/);
+  assert.match(home, /useAfricanCountries/);
   assert.match(service, /from\('countries'\)/);
   assert.match(service, /from\('country_profiles'\)/);
   assert.match(service, /from\('country_profile_sections'\)/);
@@ -249,4 +260,41 @@ test('Batch 2 edition foundation links one canonical host cycle to one time-boun
   assert.match(publicGrantMigration, /grant select on public\.editions to anon, authenticated/);
   assert.match(calendar, /edition:editions!editions_host_cycle_id_fkey/);
   assert.match(calendar, /host\.edition\?\.length && host\.country_code === 'KE'/);
+});
+
+
+test('gateway actions preserve the date strip and expose the proposal pop-ups and travel drawer', async () => {
+  const [strip, navigation, layout, panels] = await Promise.all([
+    read('src/components/common/TopAnnouncementStrip.tsx'),
+    read('src/components/navigation/Navigation.tsx'),
+    read('src/components/layout/Layout.tsx'),
+    read('src/components/common/GatewayPanels.tsx'),
+  ]);
+  assert.match(strip, /23–25 July 2027 · THE KENYA EXPERIENCE/);
+  assert.match(strip, /LanguageSelector compact/);
+  assert.match(navigation, /openGatewayPanel\('attend'\)/);
+  assert.match(navigation, /openGatewayPanel\('travel'\)/);
+  assert.match(navigation, /openGatewayPanel\('participate'\)/);
+  assert.match(layout, /<GatewayPanels \/>/);
+  assert.match(panels, /Attend the Kenya Experience/);
+  assert.match(panels, /role="dialog"/);
+  assert.match(panels, /role="dialog"/);
+  for (const route of ['/host/bid', '/vote/next-africa-destination', '/participate/partners', '/media']) {
+    assert.ok(panels.includes(route), `Participation popup is missing ${route}`);
+  }
+});
+
+test('MOTHERLAND and Watch retain distinct editorial treatment and cleared-media controls', async () => {
+  const [motherland, watch] = await Promise.all([
+    read('src/pages/MotherlandPage.tsx'),
+    read('src/pages/VisualStoriesPage.tsx'),
+  ]);
+  assert.match(motherland, /bg-\[#3a1d3f\]/);
+  assert.match(motherland, /#ebaFA4/i);
+  assert.match(motherland, /const chapters = \[/);
+  assert.match(watch, /watch-cleared-public-media/);
+  assert.match(watch, /rights_status', 'cleared'/);
+  assert.match(watch, /<video/);
+  assert.match(watch, /Filter media/);
+  assert.match(watch, /No live broadcast is implied/);
 });
