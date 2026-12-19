@@ -369,3 +369,36 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
 .spectacle-site-shell > header nav[aria-label="Mobile navigation"] {
   background-color: #080b08 !important;
 }
+
+
+/* Country profile — Kenya discovery gateway, laptop-first composition */
+.as-country-page { --as-country-forest: #101810; --as-country-gold: #c49a45; --as-country-ivory: #f6f0e4; }
+.as-country-page .as-country-hero { min-height: clamp(440px, 42vw, 590px); }
+.as-country-page .as-discovery-panel,
+.as-country-page .as-destinations-panel { min-height: 100%; }
+.as-country-page .as-explore-card { isolation: isolate; border: 1px solid rgba(196,154,69,.22); }
+.as-country-page .as-explore-card:focus-visible,
+.as-country-page a:focus-visible,
+.as-country-page button:focus-visible { outline: 2px solid #a77d31; outline-offset: 3px; }
+.as-country-page .as-featured-destination { isolation: isolate; }
+.as-country-page .as-featured-destination img,
+.as-country-page .as-explore-card img { display: block; }
+@media (min-width: 1280px) {
+  .as-country-page #kenya-discovery { max-width: 1480px; }
+  .as-country-page .as-discovery-panel,
+  .as-country-page .as-destinations-panel { padding: 1.15rem; }
+  .as-country-page .as-explore-card { min-height: 132px; }
+  .as-country-page .as-featured-destination { min-height: 220px; }
+}
+@media (min-width: 1440px) {
+  .as-country-page .as-explore-card { min-height: 148px; }
+  .as-country-page .as-featured-destination { min-height: 250px; }
+}
+@media (max-width: 1279px) {
+  .as-country-page .as-country-hero { min-height: 450px; }
+}
+@media (max-width: 639px) {
+  .as-country-page .as-country-hero { min-height: 510px; }
+  .as-country-page .as-explore-card { min-height: 118px; }
+  .as-country-page .as-featured-destination { min-height: 210px; }
+}
