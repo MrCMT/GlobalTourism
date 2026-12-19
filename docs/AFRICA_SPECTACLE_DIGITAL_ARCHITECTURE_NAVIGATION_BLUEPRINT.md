@@ -39,6 +39,11 @@ The gold emblem and stacked AFRICA / SPECTACLE identity remain the home link. Th
 
 Kenya destinations, Kenya culture, Kenya enterprise, Kenya travel and the Kenya chapter of the Great Migration belong under the Kenya country profile. They must not be presented as pan-African categories.
 
+
+## 3A. Frozen visual rule — no eyebrow labels
+
+No page, section, hero, card group or editorial block may use eyebrow/kicker text or eyebrow labels above its heading. This is a platform-wide frozen design rule across AFRICA SPECTACLE, all permanent country profiles and every national edition. Use the heading and its supporting sentence directly; do not replace removed eyebrows with another small uppercase overline, category kicker or decorative label. Functional metadata inside cards, captions, navigation labels and form labels remain distinct and may be retained where they serve a genuine information or accessibility purpose.
+
 ## 4. Canonical public routes
 
 ### Institution and story
