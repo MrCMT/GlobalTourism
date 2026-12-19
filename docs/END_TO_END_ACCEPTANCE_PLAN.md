@@ -2,20 +2,20 @@
 
 ## Founding configuration (approved)
 - Brand: AFRICA SPECTACLE
-- Flagship: THE GREAT KENYA EXPERIENCE — INAUGURAL 2027
+- Flagship: THE KENYA EXPERIENCE 2027 — AFRICA SPECTACLE’s inaugural national edition
 - Main festival hub: Nairobi flagship venue (specific venue subject to feasibility and approval)
 - Migration experience: authorised Maasai Mara-region activities with conservation-led access
 - National participation: county and community activations
 - Broadcast: global 30-minute flagship programme plus continuous live coverage
 - Participation gateway: visitors, partners, sponsors, media and institutions
-- Public contact: info@africaspectacle.com (mailbox creation and verification still required)
-- Dates: unconfirmed; no countdown or fixed date until approved
+- Public contact: the organisation profile stores info@africaspectacle.com; end-to-end mailbox delivery verification remains outstanding
+- Dates: 23–25 July 2027 are the published edition dates; individual activities, venue, access windows and wildlife encounters remain subject to confirmation
 - Friday, Saturday and Sunday are the three programme days
 - External email delivery: DISABLED pending explicit user approval
 - Real payment collection: DISABLED pending explicit user approval
 
 ## Delivery rules
-1. Implement in isolated sections on `feat/africa-spectacle-end-to-end`.
+1. Implement in isolated sections on `feat/digital-gateway-proposal-experience`.
 2. Preserve the existing Vite + React + TypeScript stack and current Supabase project.
 3. Reconcile every database change against live schema, constraints, policies and current migration history.
 4. Never disable RLS, expose service-role credentials, or create anonymous read access to applicant data.
@@ -34,7 +34,7 @@
 ### WP1 — Brand, content and public experience
 - Review all public routes, navigation, mobile menu, footer, metadata, accessibility and status wording.
 - Ensure Nairobi flagship / Mara experience / counties / global digital stage are represented accurately.
-- Keep dates configurable and countdown hidden.
+- Keep the approved 23–25 July 2027 edition dates visible and the countdown active; never imply unconfirmed programme times, venues or wildlife sightings.
 - Acceptance: all routes render; no broken internal links; keyboard navigation and mobile navigation work; no unsupported confirmed claims.
 
 ### WP2 — Participation gateway (five pathways)
@@ -90,7 +90,51 @@
 - Acceptance target: at least 99% of the agreed automated acceptance checks pass, with zero open critical security issues and zero failed critical user journeys. Remaining noncritical items are listed transparently.
 - Provide a runnable preview on port 3000 and/or a verified hosted preview URL. A preview link is not a production launch.
 
-## Current implementation status (4 December 2026)
+## Current implementation status (19 December 2026)
+
+This section supersedes the historical 4 December snapshot below. Work is being carried out on `feat/digital-gateway-proposal-experience`; PR #10 remains unmerged. No production deployment, payment activation, email activation or merge has been authorised.
+
+| Work area | Current status | Verified position / remaining |
+|---|---|---|
+| Public experience and information architecture | Implemented across the approved 21-page architecture | Pages 1–21 have route/component coverage. Page 1 was signed off; other pages still require current-preview visual acceptance. |
+| Kenya 2027 programme | Implemented | Three-day themes are explicitly conceptual; the database currently has 18 draft activities and no published activities. |
+| Attendance and ticketing | Implemented with safeguards | Attendance request is separate from tickets. Five registration categories are inactive; ticket sales are closed and no public prices are advertised. |
+| Travel and accommodation | Implemented with publication controls | Public pages show approved listings only. Current accommodation listings remain pending; no unapproved providers are advertised. |
+| Media and broadcast | Implemented with publication controls | Media library shows only published, rights-cleared assets. No public media assets are currently published; broadcast remains a production concept, not a live stream. |
+| Host nations and participation | Implemented | Public host register filters to public host-cycle records; bids are restricted to authorised national representatives; public voting is advisory and campaign-dependent. |
+| Partners and investment | Implemented with publication controls | No active sponsor opportunities are currently published. The public page makes no unsupported partnership or investment-return claims. |
+| Supabase baseline | Security review completed | No public-schema tables were found with RLS disabled; public views use security-invoker; private functions use controlled search paths. Auth leaked-password protection remains disabled. |
+| Dependencies and CI | Remediation in progress | Vite and semver advisories were patched; the last recorded audit showed zero vulnerabilities. Latest lint/build workflow must pass on the current branch head before this can be accepted. |
+| Live form and staff workflows | Not fully verified | No controlled end-to-end public form submissions or full staff-role matrix tests have been recorded in this run. |
+| Legal, venue and event operations | Owner/institutional action required | Legal registration, venue feasibility, government approvals, permits, safety, capacity and operational plans remain outstanding. |
+| Email and payments | Deliberately disabled | Requires owner-approved providers, credentials, policy decisions and sandbox tests. No live email or payment is active. |
+| Browser and device QA | Outstanding | AI Studio preview reports that GitHub changes are available to pull. Current-commit desktop/tablet/mobile, accessibility, browser-console and route journey acceptance is not recorded. |
+
+### Verified current database posture
+
+- 54 active African country identities are present; this does not mean 54 fully populated and verified national profiles are ready.
+- The Kenya 2027 edition record now uses the canonical name “The Kenya Experience — Inaugural Edition”.
+- 18 programme activities are draft; none are published.
+- Five registration categories are inactive.
+- No sponsor opportunities are active.
+- Accommodation listings are pending approval; no provider is shown publicly unless approved.
+- No media assets are currently published with cleared rights.
+- Public host-cycle records include the Kenya inaugural edition and proposed future cycles; proposed hosts are not represented as confirmed hosts.
+- Supabase reports one Auth warning: leaked-password protection is disabled. This requires account-owner configuration and a fresh security scan.
+
+### Current release blockers
+
+1. Pull the latest GitHub branch into the AI Studio workspace, then complete visual and route testing on that exact build.
+2. Obtain a green current-head quality workflow covering route contracts, dependency audit, typecheck, lint and production build.
+3. Complete controlled form submissions and verify the database references and anonymous-read restrictions.
+4. Provision real least-privilege staff accounts and complete the access matrix.
+5. Confirm the legal entity, governance, privacy/retention and cross-border data-processing arrangements.
+6. Confirm the Nairobi venue, Mara access model, county participation, permits, capacity, security, safety and emergency arrangements.
+7. Complete the media rights register and upload approved campaign/broadcast assets.
+8. Configure and verify the public mailbox and social profile links.
+9. Obtain explicit owner approval before activating email delivery, payments, merging or production deployment.
+
+## Historical implementation snapshot (4 December 2026)
 
 | Work package | Status | Evidence / remaining |
 |---|---|---|
