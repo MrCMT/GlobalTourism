@@ -305,6 +305,63 @@ export function DestinationDetailPage() {
   );
 }
 
+
+const EXPERIENCE_COLLECTION = [
+  { title: 'Wildlife & the living planet', category: 'Wildlife', region: 'Across Kenya', description: 'Explore wildlife habitats, conservation landscapes and the ecological stories that connect Kenya’s protected areas.', tags: 'wildlife conservation nature safari', icon: Leaf, href: '/countries/kenya/places' },
+  { title: 'Nature & landscapes', category: 'Nature', region: 'Across Kenya', description: 'Discover mountains, lakes, forests, escarpments, savannahs and the country’s varied natural environments.', tags: 'mountain lake forest landscape rift valley', icon: Globe2, href: '/countries/kenya/places' },
+  { title: 'Outdoor & adventure', category: 'Adventure', region: 'Across Kenya', description: 'Find the landscapes associated with walking, climbing, outdoor exploration and active travel. Check local conditions and permissions before planning an activity.', tags: 'hiking climbing walking outdoor adventure', icon: MapPin, href: '/countries/kenya/places' },
+  { title: 'Coast & ocean', category: 'Coast', region: 'Indian Ocean', description: 'Explore coastal places, marine environments, historic towns and the cultures shaped by the Indian Ocean.', tags: 'beach ocean marine coast swahili', icon: Globe2, href: '/countries/kenya/places' },
+  { title: 'Culture & living heritage', category: 'Culture', region: 'Across Kenya', description: 'Encounter Kenya through its communities, languages, heritage, creative expression and contemporary cultural life.', tags: 'culture people heritage music dance art', icon: Users, href: '/countries/kenya/culture' },
+  { title: 'Food & regional flavours', category: 'Food', region: 'Across Kenya', description: 'Explore food traditions, regional ingredients, markets and the people and places behind Kenya’s diverse food cultures.', tags: 'food cuisine markets ingredients agriculture', icon: Sprout, href: '/countries/kenya/culture' },
+  { title: 'Cities & contemporary life', category: 'Cities', region: 'Urban Kenya', description: 'Discover Kenya’s urban centres through creativity, enterprise, architecture, institutions and everyday life.', tags: 'city urban creativity enterprise architecture', icon: Building2, href: '/countries/kenya/business' },
+  { title: 'Community & conservation', category: 'Community', region: 'Across Kenya', description: 'Learn about the relationship between local communities, stewardship, livelihoods and the conservation of natural heritage.', tags: 'community conservation stewardship livelihoods', icon: HeartHandshake, href: '/countries/kenya/places' },
+];
+const EXPERIENCE_FILTERS = ['All experiences', 'Wildlife', 'Nature', 'Adventure', 'Coast', 'Culture', 'Food', 'Cities', 'Community'];
+
+export function ExperienceExplorerPage() {
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('All experiences');
+  const results = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return EXPERIENCE_COLLECTION.filter(item =>
+      (filter === 'All experiences' || item.category === filter) &&
+      (!term || [item.title, item.category, item.region, item.description, item.tags].some(value => value.toLowerCase().includes(term)))
+    );
+  }, [query, filter]);
+
+  return (
+    <div className="bg-sand-50">
+      <PageIntro eyebrow="Experience discovery · Kenya" title="Explore Kenya through its experiences." lede="From wildlife and natural landscapes to culture, food, coastal life and contemporary enterprise, explore the different ways to understand Kenya. These are discovery themes, not confirmed tours or bookable activities." />
+      <section className="mx-auto max-w-content px-4 py-7 sm:px-6 lg:px-8">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-savannah-200 pb-4">
+          <div><h2 className="font-serif text-2xl text-savannah-950">Browse experiences</h2><p className="mt-1 text-xs text-charcoal-500">Editorial discovery themes · Kenya</p></div>
+          <span className="text-xs tabular-nums text-charcoal-500">{results.length} themes</span>
+        </div>
+        <div className="grid gap-3 md:grid-cols-[minmax(220px,1fr)_auto] md:items-center">
+          <label className="relative block"><span className="sr-only">Search experiences</span><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400"/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search experiences, interests or places" className="h-10 w-full rounded-md border border-savannah-200 bg-white pl-9 pr-9 text-sm outline-none focus:border-gold-500"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400"><X className="h-4 w-4"/></button>}</label>
+          <button type="button" onClick={() => { setQuery(''); setFilter('All experiences'); }} className="h-10 rounded-md border border-savannah-200 bg-white px-3 text-xs font-semibold text-savannah-800 hover:bg-savannah-50">Reset filters</button>
+        </div>
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-2" aria-label="Filter experiences">
+          {EXPERIENCE_FILTERS.map(item => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={`shrink-0 rounded-full border px-3 py-2 text-xs font-medium transition ${filter === item ? 'border-savannah-900 bg-savannah-900 text-white' : 'border-savannah-200 bg-white text-charcoal-700 hover:border-gold-500'}`}>{item}</button>)}
+        </div>
+        {results.length ? <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {results.map(item => { const Icon = item.icon; return <article key={item.title} className="flex min-h-[190px] flex-col rounded-xl border border-savannah-200 bg-white p-4 transition hover:border-gold-400 hover:shadow-sm">
+            <div className="flex items-start justify-between gap-3"><span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gold-50 text-savannah-800"><Icon className="h-4 w-4" strokeWidth={1.7}/></span><span className="text-[10px] font-medium uppercase tracking-wider text-charcoal-400">{item.region}</span></div>
+            <h3 className="mt-4 font-serif text-lg leading-snug text-savannah-950">{item.title}</h3>
+            <p className="mt-2 flex-1 text-xs leading-relaxed text-charcoal-600">{item.description}</p>
+            <Link to={item.href} className="mt-4 inline-flex items-center gap-1 border-t border-savannah-100 pt-3 text-xs font-semibold text-savannah-800 hover:text-earth-700">Explore related stories <ArrowRight className="h-3 w-3"/></Link>
+          </article>; })}
+        </div> : <div className="mt-5 rounded-xl border border-dashed border-savannah-300 bg-white p-8 text-center"><h3 className="font-serif text-lg text-savannah-950">No matching experiences</h3><p className="mt-1 text-sm text-charcoal-600">Try another search or clear the selected filter.</p><button type="button" onClick={() => { setQuery(''); setFilter('All experiences'); }} className="mt-4 text-xs font-semibold text-savannah-800 underline">Clear search and filters</button></div>}
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
+          <Link to="/countries/kenya/places" className="flex items-center justify-between rounded-xl border border-savannah-200 bg-white p-4 hover:border-gold-400"><span><span className="block text-xs text-charcoal-500">Explore the country</span><span className="mt-1 block font-serif text-lg text-savannah-950">Kenya destinations</span></span><ArrowRight className="h-4 w-4 text-earth-700"/></Link>
+          <Link to="/countries/kenya/culture" className="flex items-center justify-between rounded-xl border border-savannah-200 bg-white p-4 hover:border-gold-400"><span><span className="block text-xs text-charcoal-500">People & identity</span><span className="mt-1 block font-serif text-lg text-savannah-950">Culture & food</span></span><ArrowRight className="h-4 w-4 text-earth-700"/></Link>
+        </div>
+        <p className="mt-5 text-[11px] leading-relaxed text-charcoal-500">Experience themes provide editorial discovery only. They do not confirm a specific operator, excursion, admission, price, availability, safety condition or event inclusion. Confirm arrangements with the relevant authorised provider before travel.</p>
+      </section>
+    </div>
+  );
+}
+
 export function CultureFoodPage() {
   const exhibitors = useQuery({
     queryKey: ['public-cultural-exhibitors'],
