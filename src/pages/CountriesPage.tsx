@@ -206,7 +206,7 @@ export function CountriesPage() {
               const story = storyByCode.get(country.code);
               const cycle = cyclesByCode.get(country.code);
               const state = profile
-                ? 'Profile published'
+                ? 'Published country profile'
                 : story
                   ? 'Story collection published'
                   : cycle
