@@ -17,6 +17,16 @@ function getCountdown(): Countdown {
 
 const HERO_SCENES = [
   {
+    label: 'Antelope and cheetah · The Maasai Mara',
+    image: 'https://images.pexels.com/photos/29339541/pexels-photo-29339541.jpeg?auto=compress&cs=tinysrgb&w=2400',
+    position: 'center 48%',
+  },
+  {
+    label: 'The Big Five · Lion, leopard, elephant, rhino and buffalo',
+    image: 'https://i0.wp.com/meektrailssafaris.com/wp-content/uploads/2025/10/the-Big-5-animals-in-kenya-pictures.jpg',
+    position: 'center 50%',
+  },
+  {
     label: 'The Living Planet',
     image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2400&q=85',
     position: 'center 52%',
@@ -43,12 +53,12 @@ const HERO_SCENES = [
   },
   {
     label: 'The capital · Nairobi',
-    image: 'https://www.kids-world-travel-guide.com/images/kenya_header-2.png',
-    position: 'left center',
+    image: 'https://www.bullutmaitha.co.ke/_next/image?q=100&url=%2F_next%2Fstatic%2Fmedia%2Fnairobi.4b4dcc3b.jpg&w=3840',
+    position: 'center 50%',
   },
   {
     label: 'Kenya’s people and living cultures',
-    image: 'https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=2400&q=85',
+    image: 'https://www.wafugajifestival.co.ke/img/gallery-1.jpg',
     position: 'center 50%',
   },
 ];
