@@ -81,7 +81,7 @@ export function CountriesPage() {
     });
   }, [countries, activeRegion, searchTerm, contentFilter, profileByCode, storyByCode, cyclesByCode]);
 
-  const selectedCountry = countries.find(country => country.code === selectedCode) ?? filteredCountries[0] ?? countries[0] ?? null;
+  const selectedCountry = filteredCountries.find(country => country.code === selectedCode) ?? filteredCountries[0] ?? countries.find(country => country.code === selectedCode) ?? countries[0] ?? null;
   const selectedProfile = selectedCountry ? profileByCode.get(selectedCountry.code) : undefined;
   const selectedStory = selectedCountry ? storyByCode.get(selectedCountry.code) : undefined;
   const selectedCycle = selectedCountry ? cyclesByCode.get(selectedCountry.code) : undefined;
@@ -102,8 +102,7 @@ export function CountriesPage() {
       <section className="mx-auto max-w-[1600px] px-4 pb-5 pt-5 sm:px-6 lg:px-8 lg:pt-6">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#dcd9d0] pb-4">
           <div>
-            <p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#9a783d]">AFRICA SPECTACLE <span className="px-1.5 text-[#b6ad9a]">/</span> THE COUNTRIES</p>
-            <h1 className="mt-1 font-serif text-[27px] leading-tight tracking-[-.025em] text-[#172119] sm:text-[32px]">Africa, in all its national stories.</h1>
+            <h1 className="font-serif text-[27px] leading-tight tracking-[-.025em] text-[#172119] sm:text-[32px]">Africa, in all its national stories.</h1>
             <p className="mt-1 text-[12px] text-[#687168]">Explore the continent through its countries, regions, people and places.</p>
           </div>
           <div className="flex items-center gap-2 pb-0.5 text-[10px] font-semibold uppercase tracking-[.12em] text-[#76613a]">
@@ -148,12 +147,28 @@ export function CountriesPage() {
         <div className="mt-3 grid items-start gap-3 xl:grid-cols-[minmax(0,1.28fr)_minmax(330px,.72fr)]">
           <section className="min-w-0 overflow-hidden rounded-lg border border-[#dfddd5] bg-white" aria-label="Country collection">
             <div className="flex items-center justify-between border-b border-[#e9e7e0] px-3.5 py-3 sm:px-4">
-              <div className="flex items-center gap-2.5"><h2 className="font-serif text-[19px] leading-none text-[#202820]">{activeRegion === 'All Africa' ? 'The country collection' : activeRegion}</h2><span className="rounded-full border border-[#e4e1d8] bg-[#f8f7f3] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#6d756b]">{filteredCountries.length}</span></div>
-              <span className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#8a8d83]">Select a country</span>
+              <div className="flex items-center gap-2.5"><h2 className="font-serif text-[19px] leading-none text-[#202820]">{activeRegion === 'All Africa' ? (searchTerm.trim() || contentFilter !== 'all' ? 'Matching countries' : 'Explore by region') : activeRegion}</h2><span className="rounded-full border border-[#e4e1d8] bg-[#f8f7f3] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#6d756b]">{activeRegion === 'All Africa' && !searchTerm.trim() && contentFilter === 'all' ? regions.length : filteredCountries.length}</span></div>
+              <span className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#8a8d83]">{activeRegion === 'All Africa' && !searchTerm.trim() && contentFilter === 'all' ? 'Choose a region' : 'Select a country'}</span>
             </div>
             {countriesQuery.isLoading && <div className="p-8 text-center text-xs text-[#777d75]">Loading the country collection…</div>}
             {countriesQuery.isError && <div role="alert" className="p-6 text-sm text-[#6a6255]">The country index could not be loaded. Please try again shortly.</div>}
-            {!countriesQuery.isLoading && !countriesQuery.isError && filteredCountries.length > 0 && (
+            {!countriesQuery.isLoading && !countriesQuery.isError && activeRegion === 'All Africa' && !searchTerm.trim() && contentFilter === 'all' && (
+              <div className="grid gap-2 p-2.5 sm:grid-cols-2 sm:gap-2.5 sm:p-3 lg:grid-cols-3">
+                {regions.map(region => {
+                  const regionalCountries = countries.filter(country => country.region_name === region);
+                  return <button key={region} type="button" onClick={() => setActiveRegion(region)}
+                    className="group flex min-h-[112px] flex-col justify-between rounded-md border border-[#e8e5dc] bg-[#fbfaf7] p-3 text-left transition hover:border-[#b99551] hover:bg-[#f7f3e9]">
+                    <span className="flex w-full items-center justify-between gap-2">
+                      <span className="font-serif text-[17px] leading-tight text-[#253027]">{region}</span>
+                      <span className="rounded-full border border-[#e2ded3] bg-white px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#697267]">{regionalCountries.length}</span>
+                    </span>
+                    <span className="mt-3 line-clamp-2 text-[10px] leading-relaxed text-[#858980]">{regionalCountries.slice(0, 4).map(country => country.name).join(' · ')}{regionalCountries.length > 4 ? ' · …' : ''}</span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[.1em] text-[#806333] group-hover:text-[#493718]">Explore region <ArrowUpRight className="h-3 w-3" /></span>
+                  </button>;
+                })}
+              </div>
+            )}
+            {!countriesQuery.isLoading && !countriesQuery.isError && filteredCountries.length > 0 && (activeRegion !== 'All Africa' || searchTerm.trim() || contentFilter !== 'all') && (
               <div className="grid grid-cols-2 gap-1.5 p-2.5 sm:grid-cols-3 sm:gap-2 sm:p-3">
                 {filteredCountries.map(country => {
                   const isSelected = selectedCountry?.code === country.code;
@@ -169,7 +184,7 @@ export function CountriesPage() {
               </div>
             )}
             {!countriesQuery.isLoading && !countriesQuery.isError && filteredCountries.length === 0 && <div className="px-5 py-12 text-center"><Search className="mx-auto h-5 w-5 text-[#92978f]" /><h3 className="mt-2 font-serif text-lg text-[#202820]">No countries match those filters.</h3><button type="button" onClick={clearFilters} className="mt-2 text-[11px] font-semibold text-[#72551f] underline underline-offset-4">Clear filters</button></div>}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eeece6] bg-[#fbfaf7] px-3.5 py-2.5 text-[9px] text-[#858980] sm:px-4"><span>Country selection opens the national story alongside the collection.</span><span className="font-medium tabular-nums">{activeRegionCount} in {activeRegion === 'All Africa' ? 'Africa' : activeRegion}</span></div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eeece6] bg-[#fbfaf7] px-3.5 py-2.5 text-[9px] text-[#858980] sm:px-4"><span>{activeRegion === 'All Africa' && !searchTerm.trim() && contentFilter === 'all' ? 'Choose a region to browse its countries. Search and content filters remain available above.' : 'Country selection opens the national story alongside the collection.'}</span><span className="font-medium tabular-nums">{activeRegionCount} in {activeRegion === 'All Africa' ? 'Africa' : activeRegion}</span></div>
           </section>
 
           <aside className="min-w-0 overflow-hidden rounded-lg border border-[#cfc6b0] bg-[#17231a] text-[#f7f4eb] xl:sticky xl:top-24" aria-label="Selected country information" aria-live="polite">
