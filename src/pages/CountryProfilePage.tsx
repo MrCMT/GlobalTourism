@@ -3,8 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight, ArrowUpRight, BookOpen, Building2, Compass, Film, Globe2,
-  Landmark, Leaf, MapPin, PlayCircle, Sparkles, Users, X, Plane, CalendarDays,
-  Facebook, Instagram, Linkedin, Youtube, ExternalLink, Clock3, Wallet,
+  Landmark, Leaf, MapPin, PlayCircle, Sparkles, Users, X, Plane,
+  Facebook, Instagram, Linkedin, Youtube, ExternalLink,
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import {
@@ -204,21 +204,12 @@ export function CountryProfilePage() {
 
   const profileData = profile.data;
   const storyData = story.data;
-  const isKenyaProfile = isKenya;
-  const heroImage = profileData?.hero_image_url ?? storyData?.hero_image_url ?? KENYA_IMAGES.hero;
-  const introduction = profileData?.introduction ?? storyData?.introduction ?? 'From the Great Rift Valley to the Indian Ocean, Kenya brings together extraordinary landscapes, wildlife, living cultures, vibrant cities and a spirit of enterprise. This is the permanent story of the country — distinct from the Kenya Experience 2027 national edition.';
+  const countryIntroduction = profileData?.introduction ?? storyData?.introduction ?? 'From the Great Rift Valley to the Indian Ocean, Kenya brings together extraordinary landscapes, wildlife, living cultures, vibrant cities and a spirit of enterprise. This is the permanent story of the country — distinct from the Kenya Experience 2027 national edition.';
+  const introduction = countryIntroduction;
   const films = getCountryFilms(publishedSections.find(section => section.section_key === 'film-video-experience')?.content);
   const active = chapters.find(chapter => chapter.id === activeChapter);
   const destination = DESTINATIONS.find(item => item.id === selectedDestination);
   const selectChapter = (id: string) => setActiveChapter(id);
-  const chapterImage = (id: string, index: number) => {
-    const byId: Record<string, string> = {
-      'living-planet': KENYA_IMAGES.hero, 'people-civilisations': KENYA_IMAGES.people,
-      'culture-creativity': KENYA_IMAGES.culture, 'places-journeys': KENYA_IMAGES.coast,
-      'business-enterprise': KENYA_IMAGES.city, 'institutions-opportunities': KENYA_IMAGES.amboseli,
-    };
-    return byId[id] ?? [KENYA_IMAGES.hero, KENYA_IMAGES.people, KENYA_IMAGES.culture, KENYA_IMAGES.coast][index % 4];
-  };
   const sharePage = async () => {
     const url = window.location.href;
     try {
