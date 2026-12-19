@@ -1,12 +1,13 @@
 import { TicketPanel } from '../components/common/TicketPanel';
 import type { ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight, CalendarDays, Globe2, Leaf, Music2, Sprout,
   Building2, Users, Plane, BedDouble, CarFront, Newspaper, Handshake,
-  ShieldCheck, Camera, HeartHandshake,
+  ShieldCheck, Camera, HeartHandshake, Search, SlidersHorizontal, X, MapPin,
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import { KENYA_EXPERIENCE_DAYS } from '../data/kenya-experience';
@@ -200,30 +201,49 @@ export function GreatExperiencePage() {
 }
 
 const DESTINATIONS = [
-  { name: 'Maasai Mara', region: 'South-west Kenya', type: 'Wildlife & migration', detail: 'The Kenyan chapter of the Serengeti–Mara ecosystem and the flagship wildlife story of this inaugural experience.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg', alt: 'Wildebeest moving through the Maasai Mara migration landscape' },
-  { name: 'Amboseli', region: 'Kajiado County', type: 'Wildlife & landscapes', detail: 'Open plains, wetlands and iconic views towards Mount Kilimanjaro across the border.', image: 'https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=1800&q=85', alt: 'African elephant in a natural savannah habitat' },
-  { name: 'Tsavo', region: 'South-eastern Kenya', type: 'Wilderness', detail: 'A vast wilderness landscape connecting distinctive ecosystems, wildlife and volcanic terrain.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85', alt: 'Wide African wilderness landscape' },
-  { name: 'Samburu', region: 'Northern Kenya', type: 'Wildlife & culture', detail: 'Arid-country landscapes, riverine habitats and distinctive northern Kenyan heritage.', image: 'https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&w=1800&q=85', alt: 'African savannah at sunrise' },
-  { name: 'Lake Nakuru & the Rift Valley', region: 'Rift Valley', type: 'Lakes & escarpments', detail: 'A dramatic landscape of lakes, escarpments, wildlife habitats and highland scenery.', image: 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=1800&q=85', alt: 'Wide East African plains' },
-  { name: 'Mount Kenya', region: 'Central Kenya', type: 'Mountain adventure', detail: 'High-altitude landscapes, forest ecosystems and one of Africa’s great mountain environments.', image: 'https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1800&q=85', alt: 'Natural landscape in East Africa' },
-  { name: 'Kenyan Coast', region: 'Indian Ocean', type: 'Coast & heritage', detail: 'Indian Ocean beaches, Swahili heritage, marine experiences and historic coastal towns.', image: 'https://images.unsplash.com/photo-1691161510065-298039a5b51b?auto=format&fit=crop&w=1800&q=85', alt: 'Palm-lined Indian Ocean coastline' },
-  { name: 'Nairobi', region: 'Capital region', type: 'City & culture', detail: 'A dynamic capital with urban culture, enterprise, national institutions and a remarkable wildlife setting.', image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85', alt: 'Portrait celebrating African people and culture' },
+  { name: 'Maasai Mara', region: 'South-west Kenya', type: 'Wildlife & migration', category: 'Wildlife', detail: 'The Kenyan chapter of the Serengeti–Mara ecosystem and a defining wildlife landscape.', image: 'https://upload.wikimedia.org/wikipedia/commons/7/7b/Maasai_Mara_Wildebeest_Migrations.jpg', alt: 'Wildebeest moving through the Maasai Mara migration landscape' },
+  { name: 'Amboseli', region: 'Kajiado County', type: 'Wildlife & landscapes', category: 'Wildlife', detail: 'Open plains, wetlands and views towards Mount Kilimanjaro across the border.', image: 'https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=1800&q=85', alt: 'African elephant in a natural savannah habitat' },
+  { name: 'Tsavo', region: 'South-eastern Kenya', type: 'Wilderness', category: 'Wildlife', detail: 'A vast wilderness landscape of distinctive ecosystems, wildlife and volcanic terrain.', image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1800&q=85', alt: 'Wide African wilderness landscape' },
+  { name: 'Samburu', region: 'Northern Kenya', type: 'Wildlife & culture', category: 'Wildlife', detail: 'Arid-country landscapes, riverine habitats and distinctive northern Kenyan heritage.', image: 'https://images.unsplash.com/photo-1756475471671-48813cf5ea5b?auto=format&fit=crop&w=1800&q=85', alt: 'African savannah at sunrise' },
+  { name: 'Lake Nakuru & the Rift Valley', region: 'Rift Valley', type: 'Lakes & escarpments', category: 'Nature', detail: 'A dramatic landscape of lakes, escarpments, wildlife habitats and highland scenery.', image: 'https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?auto=format&fit=crop&w=1800&q=85', alt: 'Wide East African plains' },
+  { name: 'Mount Kenya', region: 'Central Kenya', type: 'Mountain adventure', category: 'Adventure', detail: 'High-altitude landscapes, forest ecosystems and one of Africa’s great mountain environments.', image: 'https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=1800&q=85', alt: 'Natural landscape in East Africa' },
+  { name: 'Kenyan Coast', region: 'Indian Ocean', type: 'Coast & heritage', category: 'Coast & heritage', detail: 'Indian Ocean beaches, Swahili heritage, marine experiences and historic coastal towns.', image: 'https://images.unsplash.com/photo-1691161510065-298039a5b51b?auto=format&fit=crop&w=1800&q=85', alt: 'Palm-lined Indian Ocean coastline' },
+  { name: 'Nairobi', region: 'Capital region', type: 'City & culture', category: 'Cities & culture', detail: 'A dynamic capital with urban culture, enterprise, national institutions and a remarkable wildlife setting.', image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1800&q=85', alt: 'African city and culture' },
 ];
 
+const DESTINATION_CATEGORIES = ['All places', 'Wildlife', 'Nature', 'Adventure', 'Coast & heritage', 'Cities & culture'];
+
 export function DiscoverKenyaPage() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('All places');
+  const visibleDestinations = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return DESTINATIONS.filter(place =>
+      (category === 'All places' || place.category === category) &&
+      (!term || [place.name, place.region, place.type, place.detail].some(value => value.toLowerCase().includes(term)))
+    );
+  }, [query, category]);
+
   return (
     <div>
-      <PageIntro eyebrow="Discover Kenya" title="The migration is the beginning. Explore Kenya beyond it." lede="From savannah and mountain to lake, city and coast, Kenya’s natural and cultural diversity gives the inaugural experience a wider national context." />
-      <section className="mx-auto max-w-content px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mb-8 max-w-3xl rounded-xl border-l-4 border-[#a8751d] bg-[#f7f2e8] px-6 py-5 shadow-sm">
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-[.18em] text-[#81550f]">Kenya · Destination highlights</p>
-          <h2 className="font-serif text-3xl font-semibold leading-tight text-[#182016] sm:text-4xl">Explore the breadth of <span className="text-[#81550f]">Kenya</span></h2>
-          <p className="mt-3 text-base leading-relaxed text-[#45483e]">These are editorial destination highlights, not a directory of approved tour operators or a confirmation of event-organised excursions. Check current access, conservation rules and travel conditions before visiting.</p>
+      <PageIntro eyebrow="Destination discovery" title="Find the places that make Kenya extraordinary." lede="Explore Kenya’s wildlife landscapes, mountains, lakes, coast and cities. This is the first national destination collection within AFRICA SPECTACLE’s wider African discovery platform." />
+      <section className="mx-auto max-w-content px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-savannah-200 pb-4">
+          <div><h2 className="font-serif text-2xl text-savannah-950 sm:text-[28px]">Explore destinations</h2><p className="mt-1 text-xs text-charcoal-500">Kenya · Published editorial highlights</p></div>
+          <span className="text-xs tabular-nums text-charcoal-500">{visibleDestinations.length} places</span>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {DESTINATIONS.map((destination, index) => <article key={destination.name} className="group overflow-hidden rounded-2xl border border-savannah-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><div className="relative h-40 overflow-hidden bg-savannah-900"><img src={destination.image} alt={destination.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"/><span className="absolute bottom-3 left-4 text-[11px] font-semibold uppercase tracking-[.18em] text-white">Kenya · 0{index + 1}</span></div><div className="px-5 pb-6 pt-5"><p className="text-xs font-semibold uppercase tracking-[.18em] text-earth-600">{destination.type}</p><h3 className="mt-2 font-serif text-xl text-savannah-950">{destination.name}</h3><p className="mt-1 text-sm text-charcoal-500">{destination.region}</p><p className="mt-3 text-base leading-relaxed text-charcoal-600">{destination.detail}</p></div></article>)}
+        <div className="grid gap-3 md:grid-cols-[minmax(220px,1fr)_auto] md:items-center">
+          <label className="relative block"><span className="sr-only">Search destinations</span><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-400"/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search places, landscapes or regions" className="h-10 w-full rounded-md border border-savannah-200 bg-white pl-9 pr-9 text-sm outline-none focus:border-gold-500"/>{query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-charcoal-500"><X className="h-4 w-4"/></button>}</label>
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="Filter destinations by type"><SlidersHorizontal className="mr-1 h-4 w-4 shrink-0 text-charcoal-500"/>{DESTINATION_CATEGORIES.map(item => <button key={item} type="button" onClick={() => setCategory(item)} aria-pressed={category === item} className={category === item ? 'shrink-0 rounded-full bg-savannah-900 px-3 py-2 text-[10px] font-semibold text-white' : 'shrink-0 rounded-full border border-savannah-200 bg-white px-3 py-2 text-[10px] font-medium text-charcoal-600 hover:border-gold-500'}>{item}</button>)}</div>
         </div>
-        <div className="mt-12 rounded-2xl bg-savannah-950 p-8 text-sand-50 sm:p-10"><h2 className="font-serif text-2xl sm:text-3xl">A connected journey across Kenya</h2><p className="mt-3 max-w-2xl text-sm leading-relaxed text-sand-100/75">Future releases will connect destination profiles to verified visitor information, approved operators, accommodation and transport. Listings will not appear as endorsed until verification and publication checks are complete.</p></div>
+        <p className="mt-3 text-[11px] leading-relaxed text-charcoal-500">These are editorial destination highlights, not a directory of approved tour operators or confirmation of event-organised excursions. Check current access, conservation rules and travel conditions before visiting.</p>
+        {visibleDestinations.length ? <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {visibleDestinations.map((destination, index) => <article key={destination.name} className="group overflow-hidden rounded-xl border border-savannah-200 bg-white transition hover:-translate-y-0.5 hover:shadow-md">
+            <div className="relative aspect-[5/3] overflow-hidden bg-savannah-900"><img src={destination.image} alt={destination.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"/><div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"/><span className="absolute bottom-2.5 left-3 text-[9px] font-semibold uppercase tracking-[.15em] text-white">KENYA · 0{index + 1}</span></div>
+            <div className="p-4"><p className="text-[10px] font-semibold uppercase tracking-[.13em] text-earth-600">{destination.type}</p><h3 className="mt-1.5 font-serif text-[19px] leading-tight text-savannah-950">{destination.name}</h3><p className="mt-1 flex items-center gap-1 text-[11px] text-charcoal-500"><MapPin className="h-3 w-3"/>{destination.region}</p><p className="mt-2.5 text-[12px] leading-[1.6] text-charcoal-600">{destination.detail}</p></div>
+          </article>)}
+        </div> : <div className="mt-5 rounded-xl border border-dashed border-savannah-300 bg-sand-50 px-5 py-10 text-center"><h3 className="font-serif text-xl text-savannah-950">No destinations found</h3><p className="mt-1 text-sm text-charcoal-500">Try another search or clear the selected category.</p><button type="button" onClick={() => { setQuery(''); setCategory('All places'); }} className="mt-3 text-xs font-semibold text-earth-700 underline underline-offset-4">Reset filters</button></div>}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-savannah-200 pt-4"><p className="max-w-2xl text-[11px] leading-relaxed text-charcoal-500">This collection currently presents selected Kenyan destinations. Other national collections will be introduced as verified destination content is approved for publication.</p><Link to="/countries" className="text-[11px] font-semibold uppercase tracking-[.12em] text-earth-700 underline underline-offset-4">Explore all African countries <ArrowRight className="ml-1 inline h-3 w-3"/></Link></div>
       </section>
     </div>
   );
