@@ -9,7 +9,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return respond(405, { error: "Method not allowed." });
   if (Number(req.headers.get("content-length") ?? "0") > 12000) return respond(413, { error: "Submission is too large." });
   let body: Record<string, unknown>;
-  try { body = await req.json(); if (!body || typeof body !== "object" || Array.isArray(body)) return respond(400, { error: "Invalid booking request." }); }
+  try { body = await req.json(); if (!body || typeof body !== "object" || Array.isArray(body)) return respond(400, { error: "Invalid attendance request." }); }
   catch { return respond(400, { error: "Please submit valid form data." }); }
   if (clean(body.website, 300)) return respond(202, { accepted: true, reference: "AS-RECEIVED" });
   const fullName = clean(body.full_name, 120);
@@ -36,22 +36,22 @@ Deno.serve(async (req: Request) => {
   const nationalDigits = phone && callingCode ? phone.slice(callingCode.length).replace(/\D/g, "") : "";
   if (!phoneRule || !callingCode || callingCode !== phoneRule.dialCode || !phone.startsWith(phoneRule.dialCode)) return respond(400, { error: "The selected phone country and calling code do not match." });
   if (phoneRule.lengths.length > 0 && !phoneRule.lengths.includes(nationalDigits.length)) return respond(400, { error: "The phone number length is not valid for the selected country." });
-  if (!category || !categories.has(category)) return respond(400, { error: "Select a valid booking category." });
+  if (!category || !categories.has(category)) return respond(400, { error: "Select a valid participation category." });
   if (!Number.isInteger(adultCount) || !Number.isInteger(childCount) || adultCount < 0 || childCount < 0 || attendeeCount < 1 || attendeeCount > 1000) return respond(400, { error: "Adult and child attendee counts must be whole numbers. Total attendees must be between 1 and 1,000." });
   if (!eventDays.length || eventDays.length > 3 || new Set(eventDays).size !== eventDays.length || eventDays.some(day => typeof day !== "string" || !validDays.has(day))) return respond(400, { error: "Select one or more valid event days." });
   if (body.privacy_consent !== true) return respond(400, { error: "Privacy consent is required." });
   const url = Deno.env.get("SUPABASE_URL");
   const secretKeys = Deno.env.get("SUPABASE_SECRET_KEYS");
   const key = secretKeys ? JSON.parse(secretKeys)["default"] as string | undefined : Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !key) return respond(503, { error: "The booking service is not configured." });
+  if (!url || !key) return respond(503, { error: "The attendance request service is not configured." });
   const supabase = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
   const forwardedFor = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? req.headers.get("cf-connecting-ip") ?? "unknown";
   const ipDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(forwardedFor));
   const ipHash = Array.from(new Uint8Array(ipDigest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
   const rateWindowStart = new Date(Date.now() - 15 * 60 * 1000).toISOString();
   const { count, error: rateCheckError } = await supabase.from("public_intake_rate_limits").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", rateWindowStart);
-  if (rateCheckError) return respond(503, { error: "The booking service is temporarily unavailable." });
-  if ((count ?? 0) >= 5) return respond(429, { error: "Too many booking requests. Please wait 15 minutes before trying again." });
+  if (rateCheckError) return respond(503, { error: "The attendance request service is temporarily unavailable." });
+  if ((count ?? 0) >= 5) return respond(429, { error: "Too many attendance requests. Please wait 15 minutes before trying again." });
   const { error: rateInsertError } = await supabase.from("public_intake_rate_limits").insert({ ip_hash: ipHash });
   if (rateInsertError) return respond(503, { error: "The booking service is temporarily unavailable." });
   const reference = `AS-KE27-${crypto.randomUUID().slice(0,8).toUpperCase()}`;
