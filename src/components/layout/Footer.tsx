@@ -23,6 +23,7 @@ const FOOTER_SECTIONS = [
     { label: 'THE KENYA EXPERIENCE 2027', to: '/editions/kenya-2027' },
     { label: 'Three-day Calendar', to: '/editions/kenya-2027/calendar' },
     { label: 'Attend the Experience', to: '/editions/kenya-2027/attend' },
+    { label: 'Tickets & Participation', to: '/editions/kenya-2027/tickets' },
     { label: 'Registration Request', to: '/editions/kenya-2027/register' },
     { label: 'Travel to Kenya', to: '/countries/kenya/travel' },
   ] },
