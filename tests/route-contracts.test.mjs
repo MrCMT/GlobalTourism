@@ -106,8 +106,8 @@ test('the institutional navigation exposes the country catalogue and continuous 
   assert.match(navigation, /The World Chooses/);
   assert.doesNotMatch(navigation, /Kenya Destinations/);
   const countryCodes = [...countryData.matchAll(/code: '([A-Z]{2})'/g)].map((match) => match[1]);
-  assert.equal(countryCodes.length, 54, 'The working index must include 54 countries');
-  assert.equal(new Set(countryCodes).size, 54, 'Country codes must be unique');
+  assert.equal(countryCodes.length, 55, 'The working index must include all 55 African Union member states');
+  assert.equal(new Set(countryCodes).size, 55, 'Country codes must be unique');
   for (const region of ['Northern Africa', 'Western Africa', 'Central Africa', 'Eastern Africa', 'Southern Africa']) {
     assert.ok(countryData.includes(region), `Country data is missing ${region}`);
   }
@@ -167,7 +167,8 @@ test('Explore Africa uses a compact country master-detail explorer with regional
   assert.match(countries, /aria-label="Country collection"/);
   assert.match(countries, /Explore by region/);
   assert.match(countries, /Choose a region/);
-  assert.match(countries, /regionalCountries\.map/);
+  assert.match(countries, /regionalCountries(?:\.slice\(0,\s*4\))?\.map/);
+  assert.match(countries, /CountryFlagMap/);
   assert.match(countries, /Find a country, country code or region/);
   assert.match(countries, /Filter by content/);
   assert.match(countries, /activeRegion === 'All Africa' && !searchTerm\.trim\(\) && contentFilter === 'all'/);
@@ -298,7 +299,8 @@ test('MOTHERLAND and Watch retain distinct editorial treatment and cleared-media
     read('src/pages/MotherlandPage.tsx'),
     read('src/pages/VisualStoriesPage.tsx'),
   ]);
-  assert.match(motherland, /bg-\[#3a1d3f\]/);
+  assert.match(motherland, /bg-\[#090e0a\]/);
+  assert.match(motherland, /bg-\[#e9e0ce\]/);
   assert.match(motherland, /#ebaFA4/i);
   assert.match(motherland, /const chapters = \[/);
   assert.match(watch, /watch-cleared-public-media/);
