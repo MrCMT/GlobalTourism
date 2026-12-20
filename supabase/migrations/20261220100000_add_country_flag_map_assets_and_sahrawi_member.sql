@@ -18,7 +18,7 @@ from (values
 ('EG','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Egypt.svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Egypt.svg'),
 ('LY','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Libya.svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Libya.svg'),
 ('MR','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Mauritania.svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Mauritania.svg'),
-('MA','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Morocco%20(de%20facto).svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Morocco%20(de%20facto).svg'),
+('MA','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Morocco.svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Morocco.svg'),
 ('SD','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Sudan.svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Sudan.svg'),
 ('TN','https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Tunisia.svg','https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Tunisia.svg'),
 ('EH','https://commons.wikimedia.org/wiki/Special:FilePath/Flag-map%20of%20Western%20Sahara%20-%20UN%20version.svg','https://commons.wikimedia.org/wiki/File:Flag-map%20of%20Western%20Sahara%20-%20UN%20version.svg'),
