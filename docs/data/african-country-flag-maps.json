@@ -1,0 +1,391 @@
+{
+  "generated_from": "public.countries",
+  "note": "Reference export only; the live Supabase countries table remains the source of truth.",
+  "countries": [
+    {
+      "country_name": "Algeria",
+      "iso_code": "DZ",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Algeria.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Algeria.svg"
+    },
+    {
+      "country_name": "Egypt",
+      "iso_code": "EG",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Egypt.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Egypt.svg"
+    },
+    {
+      "country_name": "Libya",
+      "iso_code": "LY",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Libya.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Libya.svg"
+    },
+    {
+      "country_name": "Mauritania",
+      "iso_code": "MR",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Mauritania.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Mauritania.svg"
+    },
+    {
+      "country_name": "Morocco",
+      "iso_code": "MA",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Morocco%20(de%20facto).svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Morocco%20(de%20facto).svg"
+    },
+    {
+      "country_name": "Sudan",
+      "iso_code": "SD",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Sudan.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Sudan.svg"
+    },
+    {
+      "country_name": "Tunisia",
+      "iso_code": "TN",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Tunisia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Tunisia.svg"
+    },
+    {
+      "country_name": "Sahrawi Republic",
+      "iso_code": "EH",
+      "region": "Northern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag-map%20of%20Western%20Sahara%20-%20UN%20version.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag-map%20of%20Western%20Sahara%20-%20UN%20version.svg"
+    },
+    {
+      "country_name": "Benin",
+      "iso_code": "BJ",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Benin.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Benin.svg"
+    },
+    {
+      "country_name": "Burkina Faso",
+      "iso_code": "BF",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Burkina%20Faso.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Burkina%20Faso.svg"
+    },
+    {
+      "country_name": "Cabo Verde",
+      "iso_code": "CV",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Cape%20Verde%20(Coat%20of%20arms%2C%20White)%20Map.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20of%20Cape%20Verde%20(Coat%20of%20arms%2C%20White)%20Map.svg"
+    },
+    {
+      "country_name": "Côte d’Ivoire",
+      "iso_code": "CI",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Ivory%20Coast.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Ivory%20Coast.svg"
+    },
+    {
+      "country_name": "The Gambia",
+      "iso_code": "GM",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20The%20Gambia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20The%20Gambia.svg"
+    },
+    {
+      "country_name": "Ghana",
+      "iso_code": "GH",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Ghana.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Ghana.svg"
+    },
+    {
+      "country_name": "Guinea",
+      "iso_code": "GN",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Guinea.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Guinea.svg"
+    },
+    {
+      "country_name": "Guinea-Bissau",
+      "iso_code": "GW",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Guinea-Bissau.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Guinea-Bissau.svg"
+    },
+    {
+      "country_name": "Liberia",
+      "iso_code": "LR",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Liberia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Liberia.svg"
+    },
+    {
+      "country_name": "Mali",
+      "iso_code": "ML",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Mali.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Mali.svg"
+    },
+    {
+      "country_name": "Niger",
+      "iso_code": "NE",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Niger.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Niger.svg"
+    },
+    {
+      "country_name": "Nigeria",
+      "iso_code": "NG",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Nigeria.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Nigeria.svg"
+    },
+    {
+      "country_name": "Senegal",
+      "iso_code": "SN",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Senegal.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Senegal.svg"
+    },
+    {
+      "country_name": "Sierra Leone",
+      "iso_code": "SL",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Sierra%20Leone.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Sierra%20Leone.svg"
+    },
+    {
+      "country_name": "Togo",
+      "iso_code": "TG",
+      "region": "Western Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Togo.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Togo.svg"
+    },
+    {
+      "country_name": "Angola",
+      "iso_code": "AO",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Angola.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Angola.svg"
+    },
+    {
+      "country_name": "Cameroon",
+      "iso_code": "CM",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Cameroon.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Cameroon.svg"
+    },
+    {
+      "country_name": "Central African Republic",
+      "iso_code": "CF",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20the%20Central%20African%20Republic.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20the%20Central%20African%20Republic.svg"
+    },
+    {
+      "country_name": "Chad",
+      "iso_code": "TD",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Chad.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Chad.svg"
+    },
+    {
+      "country_name": "Republic of the Congo",
+      "iso_code": "CG",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20the%20Republic%20of%20the%20Congo.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20the%20Republic%20of%20the%20Congo.svg"
+    },
+    {
+      "country_name": "Democratic Republic of the Congo",
+      "iso_code": "CD",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20the%20Democratic%20Republic%20of%20the%20Congo.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20the%20Democratic%20Republic%20of%20the%20Congo.svg"
+    },
+    {
+      "country_name": "Equatorial Guinea",
+      "iso_code": "GQ",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Equatorial%20Guinea.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Equatorial%20Guinea.svg"
+    },
+    {
+      "country_name": "Gabon",
+      "iso_code": "GA",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Gabon.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Gabon.svg"
+    },
+    {
+      "country_name": "São Tomé and Príncipe",
+      "iso_code": "ST",
+      "region": "Central Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20S%C3%A3o%20Tom%C3%A9%20and%20Pr%C3%ADncipe.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20S%C3%A3o%20Tom%C3%A9%20and%20Pr%C3%ADncipe.svg"
+    },
+    {
+      "country_name": "Burundi",
+      "iso_code": "BI",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Burundi.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Burundi.svg"
+    },
+    {
+      "country_name": "Comoros",
+      "iso_code": "KM",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20the%20Comoros.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20the%20Comoros.svg"
+    },
+    {
+      "country_name": "Djibouti",
+      "iso_code": "DJ",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Djibouti.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Djibouti.svg"
+    },
+    {
+      "country_name": "Eritrea",
+      "iso_code": "ER",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Eritrea.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Eritrea.svg"
+    },
+    {
+      "country_name": "Ethiopia",
+      "iso_code": "ET",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Ethiopia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Ethiopia.svg"
+    },
+    {
+      "country_name": "Kenya",
+      "iso_code": "KE",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Kenya.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Kenya.svg"
+    },
+    {
+      "country_name": "Madagascar",
+      "iso_code": "MG",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Madagascar.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Madagascar.svg"
+    },
+    {
+      "country_name": "Malawi",
+      "iso_code": "MW",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Malawi.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Malawi.svg"
+    },
+    {
+      "country_name": "Mauritius",
+      "iso_code": "MU",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Mauritius%20(all).svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Mauritius%20(all).svg"
+    },
+    {
+      "country_name": "Mozambique",
+      "iso_code": "MZ",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Mozambique.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Mozambique.svg"
+    },
+    {
+      "country_name": "Rwanda",
+      "iso_code": "RW",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Rwanda.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Rwanda.svg"
+    },
+    {
+      "country_name": "Seychelles",
+      "iso_code": "SC",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Seychelles.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Seychelles.svg"
+    },
+    {
+      "country_name": "Somalia",
+      "iso_code": "SO",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Somalia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Somalia.svg"
+    },
+    {
+      "country_name": "South Sudan",
+      "iso_code": "SS",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20South%20Sudan.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20South%20Sudan.svg"
+    },
+    {
+      "country_name": "Tanzania",
+      "iso_code": "TZ",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Tanzania.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Tanzania.svg"
+    },
+    {
+      "country_name": "Uganda",
+      "iso_code": "UG",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Uganda.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Uganda.svg"
+    },
+    {
+      "country_name": "Zambia",
+      "iso_code": "ZM",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Zambia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Zambia.svg"
+    },
+    {
+      "country_name": "Zimbabwe",
+      "iso_code": "ZW",
+      "region": "Eastern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Zimbabwe.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Zimbabwe.svg"
+    },
+    {
+      "country_name": "Botswana",
+      "iso_code": "BW",
+      "region": "Southern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Botswana.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Botswana.svg"
+    },
+    {
+      "country_name": "Eswatini",
+      "iso_code": "SZ",
+      "region": "Southern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Eswatini.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Eswatini.svg"
+    },
+    {
+      "country_name": "Lesotho",
+      "iso_code": "LS",
+      "region": "Southern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Lesotho.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Lesotho.svg"
+    },
+    {
+      "country_name": "Namibia",
+      "iso_code": "NA",
+      "region": "Southern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20Namibia.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20Namibia.svg"
+    },
+    {
+      "country_name": "South Africa",
+      "iso_code": "ZA",
+      "region": "Southern Africa",
+      "flag_map_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag%20map%20of%20South%20Africa.svg",
+      "flag_map_source_url": "https://commons.wikimedia.org/wiki/File:Flag%20map%20of%20South%20Africa.svg"
+    }
+  ]
+}
