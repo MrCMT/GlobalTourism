@@ -64,7 +64,7 @@ export async function getAfricanCountries(): Promise<AfricanCountry[]> {
 
 export async function getAfricanCountryBySlug(slug: string): Promise<AfricanCountry | null> {
   const { data, error } = await supabase.from('countries')
-    .select('code,name,slug,region_code,display_order')
+    .select('code,name,slug,region_code,display_order,flag_map_url,flag_map_source_url')
     .eq('slug', slug)
     .eq('is_african', true)
     .eq('is_active', true)
