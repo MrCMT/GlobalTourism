@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, ChevronDown, Globe2, Search, SlidersHorizontal, X 
 import { Link } from 'react-router-dom';
 import { supabase } from '../services/supabase/client';
 import { useAfricanCountries } from '../hooks/useAfricanCountries';
+import { CountryFlagMap } from '../components/CountryFlagMap';
 
 type CountryStory = { country_code: string; introduction: string; hero_image_url: string | null; hero_image_alt: string | null };
 type CountryProfileSummary = { country_code: string; title?: string | null; tagline?: string | null; introduction: string | null; hero_image_url: string | null; hero_image_alt: string | null };
@@ -177,7 +178,7 @@ export function CountriesPage() {
                   const hasStory = storyByCode.has(country.code);
                   return <button key={country.code} type="button" onClick={() => setSelectedCode(country.code)} aria-pressed={isSelected}
                     className={isSelected ? 'group flex min-h-[54px] min-w-0 items-center gap-2 rounded-md border border-[#b99551] bg-[#f8f4e9] px-2.5 py-2 text-left shadow-[inset_0_0_0_1px_rgba(185,149,81,.12)]' : 'group flex min-h-[54px] min-w-0 items-center gap-2 rounded-md border border-[#eeece6] bg-white px-2.5 py-2 text-left transition hover:border-[#c9b47e] hover:bg-[#fbfaf6]'}>
-                    <span className={isSelected ? 'flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#1d2b21] font-serif text-[10px] font-semibold tracking-wide text-[#e5c77f]' : 'flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#f0efe9] font-serif text-[10px] font-semibold tracking-wide text-[#687268] group-hover:bg-[#e9e5d9]'}>{country.code}</span>
+                    <CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-9 w-10 shrink-0 rounded-sm bg-[#f7f6f2] p-0.5 object-contain" />
                     <span className="min-w-0 flex-1"><span className="block truncate text-[12px] font-semibold leading-tight text-[#273128]">{country.name}</span><span className="mt-1 block truncate text-[9px] leading-none text-[#8b9087]">{country.region_name}</span></span>
                     {isSelected ? <Check className="h-3.5 w-3.5 shrink-0 text-[#94702f]" /> : (hasProfile || hasStory) ? <span title="Published country content" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9b8655]" /> : null}
                   </button>;
