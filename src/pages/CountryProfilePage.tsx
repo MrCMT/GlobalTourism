@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '../services/supabase/client';
 import { useOrganisationProfile } from '../hooks/useOrganisationProfile';
+import { CountryFlagMap } from '../components/CountryFlagMap';
 import {
   useAfricanCountry,
   usePublishedCountryProfile,
@@ -183,7 +184,7 @@ export function CountryProfilePage() {
     return <main className="min-h-screen bg-[#f6f0e4] px-4 py-8 text-[#1c241b] sm:px-8">
       <div className="mx-auto max-w-[1320px]">
         <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">AFRICA SPECTACLE · COUNTRY PROFILE · {country.code}</p>
-        <h1 className="mt-3 font-serif text-5xl">{publishedProfile?.title || country.name}</h1>
+        <div className="mt-3 flex items-center gap-4"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-24 w-24 shrink-0 rounded-md border border-[#d8cbb2] bg-white p-2 object-contain" /><div className="min-w-0"><h1 className="font-serif text-5xl">{publishedProfile?.title || country.name}</h1><a href={country.flag_map_source_url || undefined} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[10px] text-[#76571f] underline underline-offset-2">Map source and licence</a></div></div>
         {publishedProfile?.tagline && <p className="mt-3 text-sm font-bold uppercase tracking-wider text-[#98702c]">{publishedProfile.tagline}</p>}
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#68675c]">{countryIntroduction}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -258,22 +259,7 @@ export function CountryProfilePage() {
               <p className="mt-2.5 max-w-3xl text-[13px] leading-[1.65] text-[#68675c]">{introduction}</p>
             </div>
             <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <div className="flex h-12 items-center gap-2.5" aria-label="Kenya national map and flag">
-                <svg viewBox="0 0 100 112" role="img" aria-label="Outline map of Kenya" className="h-11 w-10 shrink-0 drop-shadow-sm">
-                  <path d="M22 4 39 8 51 4 63 13 78 17 75 31 87 42 80 54 84 68 72 79 67 96 54 104 42 95 29 99 22 86 11 79 16 64 8 53 15 41 11 29Z" fill="#d1ad63" stroke="#8b6c32" strokeWidth="2" strokeLinejoin="round"/>
-                </svg>
-                <div className="relative h-7 w-10 overflow-hidden rounded-[2px] border border-black/15 shadow-sm" aria-label="Flag of Kenya">
-                  <div className="absolute inset-x-0 top-0 h-[30%] bg-black"/>
-                  <div className="absolute inset-x-0 top-[35%] h-[30%] bg-[#bb1828]"/>
-                  <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[#006b3f]"/>
-                  <div className="absolute inset-x-0 top-[30%] h-[5%] bg-white"/>
-                  <div className="absolute inset-x-0 top-[65%] h-[5%] bg-white"/>
-                  <svg viewBox="0 0 40 28" className="absolute inset-0 h-full w-full" aria-hidden="true">
-                    <path d="M20 5 C14 8 14 20 20 23 C26 20 26 8 20 5Z" fill="#fff" stroke="#111" strokeWidth="1.2"/>
-                    <path d="M20 6 20 22" stroke="#bb1828" strokeWidth="1.4"/>
-                  </svg>
-                </div>
-              </div>
+              <div className="flex h-12 items-center gap-2.5" aria-label="Kenya national flag map"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-12 w-12 shrink-0 object-contain" /></div>
               <Link to="/countries" className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#b18b43] pb-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#76571f] transition hover:text-[#182117]">All Africa <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
           </div>
