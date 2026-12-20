@@ -7,7 +7,6 @@ export function ExplorePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="The Great Wildebeest Migration · Serengeti–Mara ecosystem"
         title="A living journey shaped by rain, grass and water"
         lede="The Great Wildebeest Migration is a vast, seasonal movement across the connected Serengeti–Mara ecosystem. Explore its broad annual patterns and the Kenyan chapter in the Maasai Mara."
       />

@@ -8,6 +8,7 @@ export const AFRICAN_COUNTRIES: AfricanCountry[] = [
   { code: 'MA', name: 'Morocco', region: 'Northern Africa' },
   { code: 'SD', name: 'Sudan', region: 'Northern Africa' },
   { code: 'TN', name: 'Tunisia', region: 'Northern Africa' },
+  { code: 'EH', name: 'Sahrawi Republic', region: 'Northern Africa' },
   { code: 'BJ', name: 'Benin', region: 'Western Africa' },
   { code: 'BF', name: 'Burkina Faso', region: 'Western Africa' },
   { code: 'CV', name: 'Cabo Verde', region: 'Western Africa' },

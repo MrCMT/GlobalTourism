@@ -7,6 +7,8 @@ export interface AfricanCountry {
   region_code: string;
   region_name: string;
   display_order: number;
+  flag_map_url: string | null;
+  flag_map_source_url: string | null;
 }
 
 export interface CountryProfile {
@@ -40,7 +42,7 @@ const REGION_LABELS: Record<string, string> = {
 export async function getAfricanCountries(): Promise<AfricanCountry[]> {
   const [{ data: countries, error: countriesError }, { data: regions, error: regionsError }] = await Promise.all([
     supabase.from('countries')
-      .select('code,name,slug,region_code,display_order')
+      .select('code,name,slug,region_code,display_order,flag_map_url,flag_map_source_url')
       .eq('is_african', true)
       .eq('is_active', true)
       .order('display_order'),
@@ -62,7 +64,7 @@ export async function getAfricanCountries(): Promise<AfricanCountry[]> {
 
 export async function getAfricanCountryBySlug(slug: string): Promise<AfricanCountry | null> {
   const { data, error } = await supabase.from('countries')
-    .select('code,name,slug,region_code,display_order')
+    .select('code,name,slug,region_code,display_order,flag_map_url,flag_map_source_url')
     .eq('slug', slug)
     .eq('is_african', true)
     .eq('is_active', true)

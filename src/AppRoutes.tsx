@@ -7,6 +7,8 @@ import { HomePage } from './pages/HomePage';
 import { CountriesPage } from './pages/CountriesPage';
 import { CountryProfilePage } from './pages/CountryProfilePage';
 import { GlobalCalendarPage } from './pages/GlobalCalendarPage';
+import { HostNationsPage } from './pages/HostNationsPage';
+import { KenyaEditionMediaPage } from './pages/KenyaEditionMediaPage';
 import { MotherlandPage } from './pages/MotherlandPage';
 import { ContactPage } from './pages/ContactPage';
 import { VisualStoriesPage } from './pages/VisualStoriesPage';
@@ -15,6 +17,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { ParticipationPage } from './pages/ParticipationPage';
 import { EventBookingPage } from './pages/EventBookingPage';
 import { AdminIntakePage } from './pages/AdminIntakePage';
+import { AdminEventBookingsPage } from './pages/AdminEventBookingsPage';
 import { PrivacyPage, TermsPage, ResponsibleTourismPage } from './pages/PolicyPages';
 import { AuthPage } from './pages/auth/AuthPage';
 import { IntelligenceHubPage } from './pages/intelligence/IntelligenceHubPage';
@@ -37,9 +40,14 @@ import { EventCalendarPage } from './pages/EventCalendarPage';
 import {
   GreatExperiencePage,
   DiscoverKenyaPage,
+  ExperienceExplorerPage,
+  ExperienceDetailPage,
+  TravelPlannerPage,
+  DestinationDetailPage,
   CultureFoodPage,
   BusinessOpportunitiesPage,
   AttendPage,
+  TicketsPage,
   TravelStayPage,
   MediaUpdatesPage,
   PartnersPage,
@@ -63,6 +71,10 @@ export function AppRoutes() {
       <Route path="/countries" element={<CountriesPage />} />
       <Route path="/countries/:countrySlug" element={<CountryProfilePage />} />
       <Route path="/countries/kenya/places" element={<DiscoverKenyaPage />} />
+      <Route path="/countries/kenya/places/:destinationSlug" element={<DestinationDetailPage />} />
+      <Route path="/countries/kenya/experiences" element={<ExperienceExplorerPage />} />
+      <Route path="/countries/kenya/experiences/:experienceSlug" element={<ExperienceDetailPage />} />
+      <Route path="/countries/kenya/plan" element={<TravelPlannerPage />} />
       <Route path="/countries/kenya/culture" element={<CultureFoodPage />} />
       <Route path="/countries/kenya/business" element={<BusinessOpportunitiesPage />} />
       <Route path="/countries/kenya/travel" element={<TravelStayPage />} />
@@ -70,11 +82,14 @@ export function AppRoutes() {
 
       {/* Pan-African editions calendar and reusable national edition routes */}
       <Route path="/editions" element={<GlobalCalendarPage />} />
+      <Route path="/host-nations" element={<HostNationsPage />} />
       <Route path="/editions/kenya-2027" element={<GreatExperiencePage />} />
       <Route path="/editions/kenya-2027/calendar" element={<EventCalendarPage />} />
       <Route path="/editions/kenya-2027/attend" element={<AttendPage />} />
+      <Route path="/editions/kenya-2027/tickets" element={<TicketsPage />} />
       <Route path="/editions/kenya-2027/register" element={<EventBookingPage />} />
       <Route path="/editions/kenya-2027/travel" element={<TravelStayPage />} />
+      <Route path="/editions/kenya-2027/media" element={<KenyaEditionMediaPage />} />
       <Route path="/editions/kenya-2027/media" element={<MediaUpdatesPage />} />
       <Route path="/editions/kenya-2027/partners" element={<PartnersPage />} />
 
@@ -109,6 +124,7 @@ export function AppRoutes() {
 
       {/* Policies, intelligence and observation */}
       <Route path="/admin/intake" element={<AdminIntakePage />} />
+      <Route path="/admin/event-bookings" element={<AdminEventBookingsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/responsible-tourism" element={<ResponsibleTourismPage />} />

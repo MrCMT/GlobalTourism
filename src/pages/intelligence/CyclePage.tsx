@@ -9,7 +9,6 @@ export function CyclePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Migration Intelligence"
         title="The Migration Cycle"
         lede="The annual journey, in five broad phases. It is driven by rainfall and the green growth that follows it — which is why the timing shifts year to year, and why no honest platform can promise the herds will be in one place on a given date."
       />

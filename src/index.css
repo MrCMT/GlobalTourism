@@ -38,7 +38,6 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 18px 60px rgba(0,0,0,.12);
   }
   .spectacle-gold-rule { height: 1px; background: linear-gradient(90deg,transparent,rgba(247,231,173,.85),rgba(215,173,70,.25),transparent); }
-  .spectacle-eyebrow { color: #b68b37; font-size: .68rem; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; }
 }
 
 @keyframes spectacle-metal { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
@@ -97,9 +96,8 @@ body { top: 0 !important; }
 .spectacle-site-shell main[data-route="/contact"] > div > section:first-child {
   background-image: radial-gradient(ellipse at 78% 30%,rgba(215,173,70,.16),transparent 48%),linear-gradient(115deg,#080d09,#111a11 58%,#080d09) !important;
 }
-.spectacle-site-shell main[data-route="/motherland"] > div > section:first-child {
-  background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.38)),url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=2200&q=85') !important;
-}
+/* Motherland owns its editorial hero composition. Do not layer a second global
+   background photograph behind its lead portrait. */
 .spectacle-site-shell main[data-route="/experience"] > div > section:first-child,
 .spectacle-site-shell main[data-route="/discover"] > div > section:first-child {
   background-image: linear-gradient(90deg,rgba(5,9,6,.88),rgba(5,9,6,.42)),url('https://images.unsplash.com/photo-1745526180300-443ef46e6a73?auto=format&fit=crop&w=2200&q=85') !important;
@@ -199,7 +197,10 @@ body { top: 0 !important; }
 .spectacle-site-shell main [class*="text-[10px]"],
 .spectacle-site-shell main [class*="text-[11px]"] { font-size: .8125rem; line-height: 1.5; }
 .spectacle-site-shell header nav a { font-size: .78rem; }
-.spectacle-site-shell footer :where(p,li,a) { font-size: .9rem; line-height: 1.6; }
+.spectacle-site-shell footer :where(p,li,a) { font-size: .8125rem; line-height: 1.45; }
+.spectacle-site-shell footer :where(h3) { font-size: .6875rem; line-height: 1.35; }
+.spectacle-site-shell footer :where(ul) { margin: 0; }
+.spectacle-site-shell footer :where(li,a,p) { min-width: 0; }
 .spectacle-site-shell :where(button,a,input,select,textarea) { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 767px) {
   .spectacle-site-shell main { font-size: 16px; }
@@ -228,7 +229,6 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
 .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-[11px]"] { font-size: var(--spectacle-text-meta); line-height: 1.5; }
 .spectacle-site-shell main :where(h1, h2, h3, h4) { font-family: var(--spectacle-font-display); text-wrap: balance; }
 .spectacle-site-shell main :where(p, li) { max-width: 75ch; }
-.spectacle-site-shell main :where(.spectacle-eyebrow) { font-family: var(--spectacle-font-body); font-size: .75rem; line-height: 1.45; letter-spacing: .16em; }
 @media (max-width: 640px) {
   .spectacle-site-shell main :where(p, li) { line-height: 1.7; }
   .spectacle-site-shell main :where(p, li, span, a, label)[class*="text-xs"],
@@ -369,4 +369,244 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
 }
 .spectacle-site-shell > header nav[aria-label="Mobile navigation"] {
   background-color: #080b08 !important;
+}
+
+
+/* Country profile — Kenya discovery gateway, laptop-first composition */
+.as-country-page { --as-country-forest: #101810; --as-country-gold: #c49a45; --as-country-ivory: #f6f0e4; }
+.as-country-page .as-country-hero { min-height: clamp(440px, 42vw, 590px); }
+.as-country-page .as-discovery-panel,
+.as-country-page .as-destinations-panel { min-height: 100%; }
+.as-country-page .as-explore-card { isolation: isolate; border: 1px solid rgba(196,154,69,.22); }
+.as-country-page .as-explore-card:focus-visible,
+.as-country-page a:focus-visible,
+.as-country-page button:focus-visible { outline: 2px solid #a77d31; outline-offset: 3px; }
+.as-country-page .as-featured-destination { isolation: isolate; }
+.as-country-page .as-featured-destination img,
+.as-country-page .as-explore-card img { display: block; }
+@media (min-width: 1280px) {
+  .as-country-page #kenya-discovery { max-width: 1480px; }
+  .as-country-page .as-discovery-panel,
+  .as-country-page .as-destinations-panel { padding: 1.15rem; }
+  .as-country-page .as-explore-card { min-height: 132px; }
+  .as-country-page .as-featured-destination { min-height: 220px; }
+}
+@media (min-width: 1440px) {
+  .as-country-page .as-explore-card { min-height: 148px; }
+  .as-country-page .as-featured-destination { min-height: 250px; }
+}
+@media (max-width: 1279px) {
+  .as-country-page .as-country-hero { min-height: 450px; }
+}
+@media (max-width: 639px) {
+  .as-country-page .as-country-hero { min-height: 510px; }
+  .as-country-page .as-explore-card { min-height: 118px; }
+  .as-country-page .as-featured-destination { min-height: 210px; }
+}
+
+
+/* Homepage cinematic scene rotation — black is the stage; landscape colour comes
+   from the photography, never from a green-tinted page overlay. */
+.as-home-hero {
+  background: #090d0a !important;
+  isolation: isolate;
+}
+.as-home-hero-scene {
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1.8s ease-in-out, transform 8s ease-out;
+  will-change: opacity, transform;
+  filter: saturate(1.04) contrast(1.04);
+}
+.as-home-hero-scene.is-active {
+  opacity: .78;
+  transform: scale(1.09);
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-home-hero-scene,
+  .as-home-hero-scene.is-active {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+
+/* AFRICA SPECTACLE — compact editorial density system.
+   A site-wide rhythm inspired by information-rich travel platforms:
+   more useful content per screen, measured typography, and consistent spacing. */
+:root {
+  --as-section-space: clamp(2.25rem, 4.2vw, 3.75rem);
+  --as-card-space: clamp(.9rem, 1.5vw, 1.35rem);
+  --as-content-gap: clamp(.75rem, 1.4vw, 1.25rem);
+  --as-heading-1: clamp(2.35rem, 3.8vw, 3.55rem);
+  --as-heading-2: clamp(1.85rem, 2.7vw, 2.55rem);
+  --as-heading-3: clamp(1.25rem, 1.65vw, 1.6rem);
+  --as-heading-4: clamp(1.05rem, 1.25vw, 1.25rem);
+}
+.spectacle-site-shell main {
+  font-size: 15px;
+}
+.spectacle-site-shell main :where(p, li, label) {
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.spectacle-site-shell main :where(h1) {
+  font-size: var(--as-heading-1) !important;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.spectacle-site-shell main :where(h2) {
+  font-size: var(--as-heading-2) !important;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.spectacle-site-shell main :where(h3) {
+  font-size: var(--as-heading-3) !important;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.spectacle-site-shell main :where(h4) {
+  font-size: var(--as-heading-4) !important;
+  line-height: 1.25;
+}
+/* Reduce oversized section bands while retaining dedicated cinematic hero heights. */
+.spectacle-site-shell main section[class~="py-32"]:not(.as-home-hero):not(.as-country-hero),
+.spectacle-site-shell main section[class~="py-28"]:not(.as-home-hero):not(.as-country-hero) {
+  padding-top: var(--as-section-space) !important;
+  padding-bottom: var(--as-section-space) !important;
+}
+.spectacle-site-shell main section[class~="py-24"]:not(.as-home-hero):not(.as-country-hero) {
+  padding-top: clamp(2rem, 3.5vw, 3.1rem) !important;
+  padding-bottom: clamp(2rem, 3.5vw, 3.1rem) !important;
+}
+.spectacle-site-shell main section[class~="py-20"]:not(.as-home-hero):not(.as-country-hero) {
+  padding-top: clamp(1.75rem, 3vw, 2.65rem) !important;
+  padding-bottom: clamp(1.75rem, 3vw, 2.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="md:py-32"],[class~="lg:py-32"],[class~="xl:py-32"]) {
+  padding-top: var(--as-section-space) !important;
+  padding-bottom: var(--as-section-space) !important;
+}
+.spectacle-site-shell main :where([class~="md:py-24"],[class~="lg:py-24"],[class~="xl:py-24"]) {
+  padding-top: clamp(2rem, 3.5vw, 3.1rem) !important;
+  padding-bottom: clamp(2rem, 3.5vw, 3.1rem) !important;
+}
+/* Cards and content panels: compact padding, not oversized empty frames. */
+.spectacle-site-shell main :where([class~="p-12"],[class~="p-10"]) {
+  padding: clamp(1.1rem, 1.8vw, 1.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="p-8"]) {
+  padding: clamp(1rem, 1.5vw, 1.35rem) !important;
+}
+.spectacle-site-shell main :where([class~="md:p-12"],[class~="lg:p-12"],[class~="xl:p-12"]) {
+  padding: clamp(1.1rem, 1.8vw, 1.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="md:p-10"],[class~="lg:p-10"],[class~="xl:p-10"]) {
+  padding: clamp(1rem, 1.6vw, 1.45rem) !important;
+}
+.spectacle-site-shell main :where([class~="gap-12"],[class~="gap-10"]) {
+  gap: clamp(1rem, 1.8vw, 1.65rem) !important;
+}
+.spectacle-site-shell main :where([class~="gap-8"]) {
+  gap: clamp(.8rem, 1.4vw, 1.25rem) !important;
+}
+.spectacle-site-shell main :where([class~="space-y-12"] > :not([hidden]) ~ :not([hidden])) {
+  margin-top: clamp(1.25rem, 2vw, 1.75rem) !important;
+}
+.spectacle-site-shell main :where([class~="space-y-10"] > :not([hidden]) ~ :not([hidden])) {
+  margin-top: clamp(1rem, 1.7vw, 1.5rem) !important;
+}
+.spectacle-site-shell main :where([class~="space-y-8"] > :not([hidden]) ~ :not([hidden])) {
+  margin-top: clamp(.85rem, 1.4vw, 1.2rem) !important;
+}
+@media (max-width: 767px) {
+  :root {
+    --as-section-space: 2rem;
+    --as-heading-1: clamp(2rem, 8vw, 2.65rem);
+    --as-heading-2: clamp(1.6rem, 6vw, 2rem);
+    --as-heading-3: 1.2rem;
+    --as-heading-4: 1.05rem;
+  }
+  .spectacle-site-shell main :where(p, li, label) { line-height: 1.55; }
+  .spectacle-site-shell main section[class~="py-16"],
+  .spectacle-site-shell main section[class~="py-20"],
+  .spectacle-site-shell main section[class~="py-24"] {
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.75rem !important;
+  }
+}
+
+
+/* MOTHERLAND — refined editorial scale and compact, cinematic page rhythm. */
+.motherland-page {
+  --motherland-paper: #f2ecdf;
+  --motherland-plum: #241a27;
+  --motherland-gold: #d7ad8d;
+}
+.motherland-page h1 {
+  font-size: clamp(3.8rem, 7.2vw, 6.6rem) !important;
+  line-height: .9 !important;
+  letter-spacing: -.055em !important;
+}
+.motherland-page h2 {
+  font-size: clamp(2.15rem, 3.8vw, 3.55rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.035em !important;
+}
+.motherland-page h3 {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+}
+.motherland-page p {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+.motherland-page figure {
+  background: #25251f;
+}
+.motherland-page figure img {
+  display: block;
+  transition: transform 900ms cubic-bezier(.2,.65,.25,1);
+}
+.motherland-page figure:hover img {
+  transform: scale(1.025);
+}
+.motherland-page .motherland-hero-motion {
+  transform: scale(1.035);
+  animation: motherland-slow-pan 28s ease-in-out infinite alternate;
+}
+.motherland-page section {
+  scroll-margin-top: 5.5rem;
+}
+.motherland-page .motherland-reading-panel {
+  border: 1px solid rgba(112,85,40,.12);
+}
+@media (max-width: 767px) {
+  .motherland-page h1 {
+    font-size: clamp(3.35rem, 15vw, 5.2rem) !important;
+    line-height: .92 !important;
+  }
+  .motherland-page h2 {
+    font-size: clamp(1.95rem, 8vw, 2.65rem) !important;
+    line-height: 1.08 !important;
+  }
+  .motherland-page p {
+    font-size: .96rem;
+    line-height: 1.68;
+  }
+  .motherland-page section {
+    scroll-margin-top: 4.5rem;
+  }
+  .motherland-page .motherland-hero-motion {
+    animation-duration: 36s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motherland-page figure img,
+  .motherland-page .motherland-hero-motion {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }

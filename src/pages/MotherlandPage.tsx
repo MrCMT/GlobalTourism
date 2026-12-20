@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
@@ -7,43 +6,36 @@ const storageImage = (path: string) =>
   `https://sxjtwgwcxusxebweapod.supabase.co/storage/v1/object/public/gkme-public-media/motherland/${path}`;
 
 const images = {
-  hero: storageImage('motherland-hero.webp'),
-  mothers: storageImage('mothers.jpeg'),
+  matriarch: storageImage('mothers.jpeg'),
   generations: storageImage('generations.webp'),
   culture: storageImage('culture.webp'),
   builders: storageImage('builders.webp'),
   future: storageImage('tomorrow.webp'),
-  science: storageImage('humanity.webp'),
+  humanity: storageImage('humanity.webp'),
   nature: storageImage('nature.jpeg'),
 };
 
 const chapters = [
-  { id: 'beginning', number: '01', title: 'The Beginning of Life', line: 'Before we became who we are, someone helped us become.' },
-  { id: 'generations', number: '02', title: 'The Keepers of Generations', line: 'We carry the people who carried us.' },
-  { id: 'culture', number: '03', title: 'The Keepers of Culture', line: 'We inherit more than names. We inherit worlds.' },
-  { id: 'builders', number: '04', title: 'The Builders of Nations', line: 'The hands that build the future are already at work.' },
-  { id: 'tomorrow', number: '05', title: 'The Architects of Tomorrow', line: 'What becomes possible when every woman can shape the future?' },
-  { id: 'humanity', number: '06', title: 'The Women of One Humanity', line: 'Different roots. Different journeys. One human family.' },
+  { id: 'beginning', number: '01', title: 'The First Home' },
+  { id: 'generations', number: '02', title: 'Wisdom Across Generations' },
+  { id: 'culture', number: '03', title: 'Worlds We Carry' },
+  { id: 'builders', number: '04', title: 'The Work That Shapes Life' },
+  { id: 'tomorrow', number: '05', title: 'The Future We Make' },
+  { id: 'humanity', number: '06', title: 'Women of One Humanity' },
 ];
-
-function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-[10px] font-bold uppercase tracking-[.28em] text-[#d6b36c] sm:text-xs">{children}</p>;
-}
 
 function ChapterHeading({ number, title, light = false }: { number: string; title: string; light?: boolean }) {
   return (
-    <div className="mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#bd9148]">
-      <span>{number}</span><span className="h-px w-10 bg-current opacity-60" /><span className={light ? 'text-white/65' : 'text-[#71654f]'}>{title}</span>
-    </div>
+    <h3 className={`mb-5 flex items-center gap-3 text-sm font-semibold tracking-[.04em] ${light ? 'text-[#f0c6bd]' : 'text-[#80622f]'}`}>
+      <span className="font-sans text-xs tabular-nums opacity-75">{number}</span><span>{title}</span>
+    </h3>
   );
 }
 
-function EditorialImage({ src, alt, credit, className = '' }: { src: string; alt: string; credit?: string; className?: string }) {
+function EditorialImage({ src, alt, className = '', position = 'center', motion = false }: { src: string; alt: string; className?: string; position?: string; motion?: boolean }) {
   return (
-    <figure className={`group relative isolate overflow-hidden bg-[#191a15] ${className}`}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-      {credit && <figcaption className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-8 text-[9px] tracking-wide text-white/70">{credit}</figcaption>}
+    <figure className={`relative isolate overflow-hidden bg-[#171b16] ${className}`}>
+      <img src={src} alt={alt} loading="lazy" decoding="async" className={`h-full w-full object-cover ${motion ? 'motherland-hero-motion' : ''}`} style={{ objectPosition: position }} />
     </figure>
   );
 }
@@ -53,7 +45,7 @@ function ChapterProgress() {
 
   useEffect(() => {
     const nodes = chapters.map(({ id }) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    if (!nodes.length) return;
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
       if (visible[0]) setActive(visible[0].target.id);
@@ -63,9 +55,9 @@ function ChapterProgress() {
   }, []);
 
   return (
-    <nav aria-label="Story progress" className="fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 rounded-full border border-white/15 bg-[#10130f]/70 px-2.5 py-4 backdrop-blur-md md:flex">
+    <nav aria-label="Motherland story chapters" className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 rounded-full border border-white/15 bg-[#10130f]/80 px-3 py-4 backdrop-blur-md md:flex">
       {chapters.map((chapter) => (
-        <a key={chapter.id} href={`#${chapter.id}`} aria-label={chapter.title} aria-current={active === chapter.id ? 'step' : undefined} title={chapter.title} className={`block h-2 w-2 rounded-full transition-all duration-300 ${active === chapter.id ? 'scale-125 bg-[#e4c27b] ring-4 ring-[#e4c27b]/20' : 'bg-white/35 hover:bg-white/80'}`} />
+        <a key={chapter.id} href={`#${chapter.id}`} aria-label={chapter.title} aria-current={active === chapter.id ? 'step' : undefined} title={chapter.title} className={`block h-2.5 w-2.5 rounded-full transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e7c985] ${active === chapter.id ? 'bg-[#ebaFA4] ring-4 ring-[#ebaFA4]/20' : 'bg-white/40 hover:bg-white/90'}`} />
       ))}
     </nav>
   );
@@ -73,142 +65,135 @@ function ChapterProgress() {
 
 export function MotherlandPage() {
   return (
-    <article className="motherland-page overflow-hidden bg-[#f1eadb] text-[#211f19]">
+    <article className="motherland-page overflow-hidden bg-[#f2ecdf] text-[#20231d]">
       <ChapterProgress />
 
-      <section id="beginning" className="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-[#10140f] text-white sm:min-h-[86svh]">
-        <img src={images.hero} alt="Women gathered together in an outdoor setting" decoding="async" className="motherland-hero-motion absolute inset-0 -z-30 h-full w-full object-cover object-[center_38%]" />
-        <div className="motherland-hero-shade absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(8,11,8,.82)_0%,rgba(8,11,8,.42)_48%,rgba(8,11,8,.08)_100%),linear-gradient(0deg,rgba(8,11,8,.88)_0%,rgba(8,11,8,.08)_68%)]" />
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] border-l border-[#d4b16c]/25 lg:block">
-          <div className="grid h-full grid-cols-2 grid-rows-2 gap-px opacity-80">
-            <EditorialImage src={images.generations} alt="Women working together outdoors" className="row-span-2 min-h-0" />
-            <EditorialImage src={images.mothers} alt="A mother and child sharing a close moment" className="min-h-0" />
-            <EditorialImage src={images.culture} alt="A woman artisan at work" className="min-h-0" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#10140f]/75" />
+      <section id="beginning" className="scroll-mt-20 grid min-h-[min(680px,calc(100svh-80px))] bg-[#241a27] text-white lg:grid-cols-[.94fr_1.06fr]">
+        <div className="relative z-10 flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
+          <h1 className="font-serif text-[clamp(3.8rem,7.2vw,6.6rem)] leading-[.88] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
+          <p className="mt-6 max-w-xl font-serif text-2xl leading-snug text-white sm:text-[1.8rem] lg:text-[2.1rem]">A world shaped by women.</p>
+          <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-white/78 sm:text-base">A tribute to the women who give, guide and sustain life; who carry memory, create culture, do the work that holds communities together, and shape futures across every part of the world.</p>
+          <p className="mt-6 max-w-lg border-l border-[#d7ad8d] pl-4 font-serif text-xl leading-relaxed text-[#f7d9d4] sm:text-[1.35rem]">Mother Nature. Motherland. Humanity.</p>
+          <a href="#generations" className="mt-7 inline-flex min-h-11 w-fit items-center gap-3 border border-[#d7ad8d]/75 bg-[#d7ad8d] px-5 py-3 text-xs font-semibold uppercase tracking-[.1em] text-[#17170f] transition hover:bg-[#f7d9d4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Enter the story <ArrowDown className="h-4 w-4" /></a>
         </div>
-        <div className="mx-auto w-full max-w-[1480px] px-5 pb-16 pt-32 sm:px-10 lg:px-16 lg:pb-24">
-          <div className="max-w-4xl">
-            <Eyebrow>AFRICA SPECTACLE · A RECURRING GLOBAL EDITORIAL PROPERTY</Eyebrow>
-            <h1 className="mt-6 font-serif text-[clamp(3.8rem,10vw,8.5rem)] leading-[.78] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
-            <p className="mt-8 max-w-3xl font-serif text-2xl leading-snug text-white/95 sm:text-3xl lg:text-4xl">The Women Who Birth, Nurture and Build Nations.</p>
-            <p className="mt-6 max-w-2xl text-base leading-[1.8] text-white/90 sm:text-lg">To the woman who gave us life. To the woman who raised us. To the woman who taught us. To the woman who stood when others could not. To every woman who imagined what did not yet exist, built what others thought impossible, and opened doors for generations she might never meet.</p>
-            <p className="mt-6 font-serif text-xl text-[#f2d58d] sm:text-2xl">Before the world knew us, someone believed in us.</p>
-            <a href="#generations" className="mt-9 inline-flex items-center gap-3 border border-[#e5c47e]/75 bg-[#d0a34d] px-6 py-4 text-[10px] font-bold uppercase tracking-[.2em] text-[#17170f] transition hover:bg-[#f0d99f]">Enter the story <ArrowDown className="h-4 w-4" /></a>
+        <div className="relative min-h-[390px] overflow-hidden bg-[#27291f] sm:min-h-[480px] lg:min-h-[600px]">
+          <EditorialImage src={images.matriarch} alt="An elder woman whose presence evokes the wisdom and continuity of generations" className="absolute inset-0 h-full w-full" position="center 35%" motion />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3a1d3f]/65 via-transparent to-[#101810]/10 lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#3a1d3f]/35" />
+          <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 sm:bottom-9 sm:left-9 sm:right-9">
+            <p className="max-w-xs font-serif text-xl leading-snug text-white drop-shadow sm:text-2xl">The wisdom of a lifetime. The beginning of many.</p>
           </div>
-          <div className="mt-14 flex items-center gap-4 text-[9px] uppercase tracking-[.22em] text-white/55"><span className="h-px w-12 bg-[#d6b36c]" />Mother Nature · Motherland · Humanity</div>
-        </div>
-        <a href="#generations" aria-label="Scroll to the story" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/35 p-3 text-white/80 transition hover:border-[#e5c47e] hover:text-[#e5c47e] sm:block"><ArrowDown className="h-5 w-5" /></a>
-      </section>
-
-      <section className="relative bg-[#171b14] px-5 py-10 text-[#f5eddd] sm:px-10 lg:py-14">
-        <div className="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-          <div><Eyebrow>A living inheritance</Eyebrow><h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">Mother Nature. Motherland. Humanity.</h2></div>
-          <p className="max-w-3xl text-sm leading-[1.9] text-white/70 sm:text-base">Mother Nature gives us a world. Motherland honours the women who nurture, teach, cultivate, invent, create and build. Humanity carries the responsibility forward. This is the thread that connects every story in MOTHERLAND—and every generation that follows.</p>
         </div>
       </section>
 
-      <section id="generations" className="scroll-mt-20 grid bg-[#111710] text-[#f5efdf] lg:grid-cols-[1.05fr_.95fr]">
-        <EditorialImage src={images.generations} alt="Women of different generations sharing knowledge and time together" className="min-h-[360px] sm:min-h-[520px] lg:min-h-[690px]" />
-        <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-          <ChapterHeading number="02" title="The Keepers of Generations" light />
-          <h2 className="font-serif text-5xl leading-[1.02] sm:text-6xl">We carry the people who carried us.</h2>
+      <section className="bg-[#e9e0ce] px-5 py-10 sm:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-[1240px] gap-7 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
+          <div><h2 className="max-w-xl font-serif text-3xl leading-tight sm:text-4xl lg:text-[2.8rem]">Not one woman’s story. A world of women.</h2></div>
+          <div className="space-y-4 text-base leading-[1.9] text-[#5d594f]">
+            <p>There is no single way to be a woman, no single culture to represent, and no one image that can hold the breadth of women’s lives. MOTHERLAND honours that breadth: the intimate and the public, the ordinary and the extraordinary, the inherited and the newly imagined.</p>
+            <p>Motherhood is one profound part of this story, but it does not define every woman. We honour mothers and grandmothers, women who are not mothers, women who cannot be, and women whose care, leadership, friendship, work or creativity changes the lives around them.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="generations" className="scroll-mt-20 grid bg-[#2d1a32] text-[#f5efdf] lg:grid-cols-[1.02fr_.98fr]">
+        <EditorialImage src={images.generations} alt="Women of different generations sharing time and knowledge" className="min-h-[360px] sm:min-h-[520px] lg:min-h-[680px]" position="center" />
+        <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12 lg:py-16">
+          <ChapterHeading number="02" title="Wisdom Across Generations" light />
+          <h2 className="font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">We are shaped by those who came before us.</h2>
           <div className="mt-8 space-y-5 text-base leading-[1.9] text-white/75">
-            <p>Before a language is written down, someone speaks it. Before a skill becomes a profession, someone teaches it. Before a tradition becomes part of a culture, someone keeps it alive.</p>
-            <p>Across generations, women have carried stories, songs, values, practical knowledge and the wisdom of experience. Some are mothers and grandmothers. Others are adoptive and foster mothers, caregivers, teachers, mentors and women who guide people beyond their own families.</p>
-            <p>A generation does not begin from nothing. It stands upon the care, courage and wisdom of those who came before.</p>
+            <p>Before knowledge enters a book, it is lived. Before a language is recorded, it is spoken. Before a child finds their way, someone may have walked beside them.</p>
+            <p>Grandmothers, mothers, aunties, sisters, guardians, teachers, mentors and elders carry memory in different ways. Their influence may be quiet or public, within a family or across an entire community.</p>
+            <p>Age is not an ending to the story. It can bring perspective, authority, humour, invention and a wisdom that only time can make possible.</p>
           </div>
-          <p className="mt-9 border-t border-white/15 pt-6 font-serif text-2xl text-[#f0d58e]">Some of the greatest things we inherit are never written down.</p>
+          <p className="mt-9 border-t border-white/15 pt-6 font-serif text-2xl text-[#f7d9d4]">A lifetime of experience is part of humanity’s inheritance.</p>
         </div>
       </section>
 
-      <section id="culture" className="scroll-mt-20 bg-[#e9e0ce] px-5 py-16 sm:px-10 lg:py-24">
+      <section id="culture" className="scroll-mt-20 bg-[#f2ecdf] px-5 py-12 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
-          <ChapterHeading number="03" title="The Keepers of Culture" />
+          <ChapterHeading number="03" title="Worlds We Carry" />
           <div className="grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
-            <h2 className="max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">We inherit more than names. We inherit worlds.</h2>
-            <p className="max-w-xl text-base leading-[1.9] text-[#5a554a] sm:text-lg">Culture lives in what people remember, make, speak, cook, sing, teach, celebrate and pass on. Women have helped keep these living worlds in motion—not as relics of the past, but as creators of what culture becomes next.</p>
+            <h2 className="max-w-4xl font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-7xl">Every culture is alive with women’s knowledge and imagination.</h2>
+            <p className="max-w-xl text-base leading-[1.9] text-[#5a554a] sm:text-lg">Languages, food, music, faith, design, craft, science, memory and celebration are not museum pieces. They are living expressions, shaped by women who preserve what matters and make room for what comes next.</p>
           </div>
-          <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_.75fr]">
-            <EditorialImage src={images.culture} alt="A woman creating a handmade work in her craft practice" className="aspect-[16/10] lg:aspect-auto lg:min-h-[510px]" />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="flex flex-col justify-center bg-[#171b14] p-7 text-[#f4eddf] sm:p-9"><Eyebrow>Living memory</Eyebrow><p className="mt-4 font-serif text-2xl leading-relaxed sm:text-3xl">Languages. Music. Food. Design. Craft. Stories. Knowledge.</p><p className="mt-5 text-sm leading-[1.8] text-white/65">From family kitchens to studios, from community gatherings to universities, culture is made and remade every day.</p></div>
-              <EditorialImage src={images.hero} alt="Women gathered in a shared community moment" className="min-h-[210px]" />
+          <div className="mt-12 grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
+            <EditorialImage src={images.culture} alt="A woman engaged in a creative or cultural practice" className="min-h-[320px] aspect-[16/10] lg:aspect-auto lg:min-h-[560px]" />
+            <div className="flex flex-col justify-center bg-[#e6dcc8] p-7 sm:p-10">
+                            <p className="mt-5 font-serif text-3xl leading-relaxed text-[#26281f] sm:text-4xl">What we inherit is not only what we remember. It is what we choose to renew.</p>
+              <p className="mt-6 text-base leading-[1.9] text-[#5d594f]">From community traditions to contemporary art, from local languages to global ideas, women are authors of culture—not simply its custodians.</p>
             </div>
           </div>
-          <p className="mt-10 max-w-3xl font-serif text-2xl leading-relaxed text-[#765b2c] sm:text-3xl">The past lives in what we pass forward. The future begins with what we choose to preserve—and what we dare to create.</p>
         </div>
       </section>
 
-      <section id="builders" className="scroll-mt-20 bg-[#171b14] px-5 py-16 text-[#f5efdf] sm:px-10 lg:py-24">
+      <section id="builders" className="scroll-mt-20 bg-[#171b14] px-5 py-12 text-[#f5efdf] sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
-          <ChapterHeading number="04" title="The Builders of Nations" light />
+          <ChapterHeading number="04" title="The Work That Shapes Life" light />
           <div className="grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
-            <h2 className="max-w-4xl font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">The hands that build the future are already at work.</h2>
-            <p className="max-w-xl text-base leading-[1.9] text-white/70 sm:text-lg">Look closely at the foundations of every society. Women are growing food, educating children, caring for the sick, advancing science, creating art, building companies, developing industries and leading institutions. Their work is not peripheral to progress. It is part of its foundation.</p>
+            <h2 className="max-w-4xl font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-7xl">The world is held together by work we do not always see.</h2>
+            <p className="max-w-xl text-base leading-[1.9] text-white/70 sm:text-lg">Women grow food, care for families, teach, heal, research, build businesses, lead institutions, make art, organise communities and advance industries. Their contribution is found in paid and unpaid work, in public leadership and in the daily labour that sustains life.</p>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <EditorialImage src={images.builders} alt="Women contributing to food production and agriculture" className="aspect-[5/4]" />
-            <EditorialImage src={images.science} alt="Women from different backgrounds sharing a moment of solidarity" className="aspect-[5/4]" />
-            <EditorialImage src={images.culture} alt="A woman artisan shaping a creative work" className="aspect-[5/4]" />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.1fr_.9fr_1fr]">
+            <EditorialImage src={images.builders} alt="Women contributing to work, production or agriculture" className="aspect-[5/4]" />
+            <EditorialImage src={images.humanity} alt="Women contributing knowledge and expertise" className="aspect-[5/4]" />
+            <div className="flex flex-col justify-center border border-white/15 bg-white/[.04] p-7 sm:p-8">
+                            <p className="mt-4 font-serif text-2xl leading-relaxed text-white sm:text-3xl">Contribution deserves to be seen. Leadership deserves to be recognised.</p>
+            </div>
           </div>
-          <p className="mt-10 font-serif text-2xl leading-relaxed text-[#f0d58e] sm:text-3xl">The strength of a nation is also found in the women who build it.</p>
         </div>
       </section>
 
       <section id="tomorrow" className="scroll-mt-20 grid bg-[#e9e0ce] lg:grid-cols-[.95fr_1.05fr]">
         <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16 lg:py-24">
-          <ChapterHeading number="05" title="The Architects of Tomorrow" />
-          <h2 className="font-serif text-5xl leading-[1.02] sm:text-6xl">What becomes possible when every woman can shape the future?</h2>
+          <ChapterHeading number="05" title="The Future We Make" />
+          <h2 className="font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">The future changes when every voice has room to shape it.</h2>
           <div className="mt-8 space-y-5 text-base leading-[1.9] text-[#5a554a]">
-            <p>In classrooms, laboratories, farms, studios, workshops and boardrooms, women and girls are asking new questions, testing new ideas and building solutions to challenges that matter.</p>
-            <p>They are entering fields once closed to them, creating enterprises, advancing technology, protecting ecosystems, shaping policy and imagining possibilities that previous generations were denied.</p>
-            <p>The future is not something we wait for. It is something we build—and more voices must have the opportunity to shape it.</p>
+            <p>In classrooms, laboratories, farms, studios, workshops, public institutions and boardrooms, women and girls are asking new questions and creating new possibilities.</p>
+            <p>They are advancing knowledge, protecting ecosystems, developing technology, building enterprises, shaping policy and opening pathways that were closed to earlier generations.</p>
+            <p>Progress is not complete when women are merely present. It grows when women have agency, opportunity, safety, resources and the power to influence decisions.</p>
           </div>
-          <p className="mt-9 border-t border-[#b9a98b] pt-6 font-serif text-2xl text-[#765b2c]">The future changes when more voices help shape it.</p>
+          <p className="mt-9 border-t border-[#d7b5b0] pt-6 font-serif text-2xl text-[#6f456f]">A future worthy of all of us must be shaped by all of us.</p>
         </div>
-        <EditorialImage src={images.future} alt="A young woman focused on work that will shape the future" className="min-h-[360px] sm:min-h-[520px] lg:min-h-[690px]" />
+        <EditorialImage src={images.future} alt="A woman looking toward new possibilities and the future" className="min-h-[360px] sm:min-h-[520px] lg:min-h-[680px]" position="center" />
       </section>
 
-      <section id="humanity" className="scroll-mt-20 bg-[#f1eadb] px-5 py-16 sm:px-10 lg:py-24">
+      <section id="humanity" className="scroll-mt-20 bg-[#f7f2e8] px-5 py-12 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
-          <ChapterHeading number="06" title="The Women of One Humanity" />
+          <ChapterHeading number="06" title="Women of One Humanity" />
           <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-end">
-            <h2 className="font-serif text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Different roots. Different journeys. One human family.</h2>
+            <h2 className="font-serif text-4xl leading-[1.04] sm:text-5xl lg:text-7xl">Many lives. Many worlds. Equal human dignity.</h2>
             <div className="space-y-5 text-base leading-[1.9] text-[#5a554a] sm:text-lg">
-              <p>Across Africa, Asia, Europe, the Americas and Oceania, women live different lives, speak different languages, carry different histories and imagine different futures.</p>
-              <p>There is no single image that can represent them all. Their stories deserve to be seen in their own complexity: as individuals, contributors, leaders, creators, carers and human beings with their own hopes and choices.</p>
-              <p>We honour the differences. We recognise the shared humanity.</p>
+              <p>Across Africa, Asia, Europe, the Americas, Oceania and every community between, women live different histories and make different choices. Their stories should never be reduced to one image, one role, one age or one experience.</p>
+              <p>MOTHERLAND will make room for women across generations, cultures, abilities, professions and circumstances: rural and urban, celebrated and unsung, young and old, visible and too often overlooked.</p>
+              <p>We will tell these stories with context, consent and respect—letting women appear as full human beings, not symbols selected to fill a frame.</p>
             </div>
           </div>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <EditorialImage src={images.hero} alt="A group of women sharing a moment together" className="aspect-[4/5]" />
-            <EditorialImage src={images.culture} alt="A woman expressing creativity through craft" className="aspect-[4/5]" />
-            <EditorialImage src={images.science} alt="Women from different backgrounds sharing a moment of solidarity" className="aspect-[4/5]" />
-            <EditorialImage src={images.future} alt="A woman looking toward new possibilities" className="aspect-[4/5]" />
+          <div className="mt-12 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+            <EditorialImage src={images.nature} alt="The natural world that connects human life and generations" className="min-h-[300px] aspect-[16/9] lg:aspect-auto lg:min-h-[480px]" />
+            <div className="flex flex-col justify-center bg-[#e9e0ce] p-7 sm:p-10">
+                            <p className="mt-5 font-serif text-3xl leading-relaxed text-[#26281f] sm:text-4xl">No single face can represent all women. Every woman deserves to be seen in her own truth.</p>
+              <p className="mt-6 text-base leading-[1.9] text-[#5d594f]">We will seek stories that are specific, self-defined and responsibly represented. We will not confuse visibility with voice, or representation with permission to speak for someone.</p>
+            </div>
           </div>
-          <p className="mt-12 text-center font-serif text-3xl leading-tight text-[#705528] sm:text-4xl">Every woman has a story. Every story deserves dignity.</p>
+          <p className="mt-12 text-center font-serif text-3xl leading-tight text-[#705528] sm:text-4xl">Different journeys. Shared humanity. A world made richer by women.</p>
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-[#090e0a] px-5 py-20 text-center text-[#f7f0df] sm:px-10 lg:py-32">
-        <img src={images.nature} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25" />
-        <div className="absolute inset-0 -z-10 bg-[#090e0a]/75" />
+      <section className="relative isolate overflow-hidden bg-[#090e0a] px-5 py-14 text-center text-[#f7f0df] sm:px-8 lg:py-20">
+        <EditorialImage src={images.nature} alt="" className="absolute inset-0 -z-20 h-full w-full opacity-20" />
+        <div className="absolute inset-0 -z-10 bg-[#090e0a]/85" />
         <div className="mx-auto max-w-5xl">
-          <Eyebrow>A dedication to the women who shaped our world</Eyebrow>
-          <h2 className="mt-7 font-serif text-5xl leading-[1.04] sm:text-7xl">To those who gave us life.<br />To those who nurtured us.<br /><span className="spectacle-gold-text">To those who built, imagined and led.</span></h2>
-          <p className="mx-auto mt-9 max-w-3xl text-base leading-[1.9] text-white/75 sm:text-lg">We honour those who came before us. We celebrate those who walk beside us. And we commit to building a world worthy of those who come after us.</p>
-          <p className="mt-10 font-serif text-2xl uppercase tracking-[.08em] text-[#f2d58d] sm:text-3xl">We honour you.</p>
-          <div className="mx-auto mt-12 h-px max-w-xs bg-gradient-to-r from-transparent via-[#d7ad46] to-transparent" />
-          <p className="mt-8 text-sm font-bold uppercase tracking-[.18em] text-white/65">We are all sons and daughters of this planet.</p>
-          <p className="mt-8 text-[10px] font-bold uppercase tracking-[.3em] text-[#f2d58d]">MOTHERLAND · AFRICA SPECTACLE</p>
-          <p className="mt-3 font-serif text-xl text-white/70">The World Comes to Witness Africa.</p>
-          <Link to="/" className="mt-10 inline-flex items-center gap-3 border border-[#d7ad46]/70 px-6 py-4 text-[10px] font-bold uppercase tracking-[.18em] text-[#f3dfaa] transition hover:bg-[#d7ad46] hover:text-[#17170f]">Return to AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4" /></Link>
+                    <h2 className="mt-7 font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">To the women who came before.<br />To the women shaping today.<br /><span className="spectacle-gold-text">To the women imagining tomorrow.</span></h2>
+          <p className="mx-auto mt-9 max-w-3xl text-base leading-[1.9] text-white/75 sm:text-lg">We honour the lives that shaped us, the work that sustains us and the possibilities still waiting to be made real. This is not the story of one woman, one nation or one generation. It is a continuing human story.</p>
+          <p className="mt-10 font-serif text-2xl uppercase tracking-[.08em] text-[#ebaFA4] sm:text-3xl">We see you. We honour you.</p>
+          <div className="mx-auto mt-12 h-px max-w-xs bg-gradient-to-r from-transparent via-[#ebaFA4] to-transparent" />
+          <p className="mt-8 text-sm font-bold uppercase tracking-[.18em] text-white/65">Mother Nature · Motherland · Humanity</p>
+          <Link to="/" className="mt-8 inline-flex min-h-11 items-center gap-3 border border-[#d7ad8d]/70 px-5 py-3 text-xs font-semibold uppercase tracking-[.1em] text-[#f7d9d4] transition hover:bg-[#d7ad8d] hover:text-[#17170f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Return to AFRICA SPECTACLE <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
       </section>
 
-      <aside className="bg-[#e9e0ce] px-5 py-6 text-center text-[10px] leading-relaxed text-[#706858] sm:px-10">
-        <p className="mx-auto max-w-4xl">Photography is illustrative editorial imagery and does not claim to depict the specific people or stories described. Image availability and licence terms can change; confirm the current licence and any required model, property or third-party permissions before paid campaign use.</p>
+      <aside className="bg-[#e9e0ce] px-5 py-5 text-center text-sm leading-relaxed text-[#706858] sm:px-8">
+        <p className="mx-auto max-w-4xl">MOTHERLAND is a global editorial property. Stories and images will be selected with attention to context, informed consent, dignity and the rights of the people represented. Photography should reflect the real people and stories being told, with appropriate permissions secured before publication or campaign use.</p>
       </aside>
     </article>
   );

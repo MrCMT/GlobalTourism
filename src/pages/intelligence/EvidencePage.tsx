@@ -14,7 +14,6 @@ export function EvidencePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Migration Intelligence"
         title="Evidence Library"
         lede="The research, monitoring programmes and assessments behind everything on this platform. Each record names its source organisation, scope and verification status — including where a question is still open."
       />
