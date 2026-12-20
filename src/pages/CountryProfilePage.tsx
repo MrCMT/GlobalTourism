@@ -259,7 +259,7 @@ export function CountryProfilePage() {
               <p className="mt-2.5 max-w-3xl text-[13px] leading-[1.65] text-[#68675c]">{introduction}</p>
             </div>
             <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <div className="flex h-12 items-center gap-2.5" aria-label="Kenya national flag map"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-12 w-12 shrink-0 object-contain" /></div>
+              <div className="flex h-12 items-center gap-2.5" aria-label="Kenya national flag map"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-12 w-12 shrink-0 object-contain" /><a href={country.flag_map_source_url || undefined} target="_blank" rel="noreferrer" className="max-w-[88px] text-[9px] leading-tight text-[#d8c18a] underline underline-offset-2">Map source &amp; licence</a></div>
               <Link to="/countries" className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#b18b43] pb-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#76571f] transition hover:text-[#182117]">All Africa <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
           </div>
