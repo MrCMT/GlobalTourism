@@ -49,19 +49,11 @@ export function Navigation() {
   }, [location.pathname, location.hash]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `whitespace-nowrap text-[9px] font-bold uppercase tracking-[.045em] transition-colors 2xl:text-[10px] ${isActive ? 'text-gold-200' : 'text-sand-100/90 hover:text-gold-200'}`;
+    `whitespace-nowrap text-[9px] font-medium uppercase tracking-[.035em] transition-colors 2xl:text-[10px] ${isActive ? 'text-gold-200' : 'text-sand-100/90 hover:text-gold-200'}`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold-300/20 bg-[#080b08]/96 text-sand-100 shadow-lg shadow-black/20 backdrop-blur-2xl">
-      <div className="border-b border-gold-300/10 bg-black/20">
-        <div className="mx-auto flex h-7 max-w-[1600px] items-center justify-end px-3 sm:px-5 2xl:px-8">
-          <Link to="/#kenya-countdown" className="text-[9px] font-bold uppercase tracking-[.14em] text-gold-200/90 transition hover:text-[#fff0bd]" aria-label="Jump to The Kenya Experience countdown">
-            23–25 July 2027 <span className="px-1.5 text-gold-200/45">·</span> The Kenya Experience
-          </Link>
-        </div>
-      </div>
-
-      <div className="mx-auto flex min-h-[68px] max-w-[1600px] items-center gap-3 px-3 py-2 sm:px-5 2xl:gap-5 2xl:px-8">
+      <div className="mx-auto flex min-h-[64px] max-w-[1600px] items-center gap-3 px-3 py-2 sm:px-5 2xl:gap-5 2xl:px-8">
         <Link to="/" className="group flex w-[150px] shrink-0 items-center gap-1.5 sm:w-[164px]" aria-label="Africa Spectacle home">
           <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE golden Africa emblem" className="spectacle-logo-glow h-[43px] w-[43px] shrink-0 object-contain sm:h-[46px] sm:w-[46px]" />
           <span className="flex min-w-0 flex-col justify-center leading-[.98]" aria-label="AFRICA SPECTACLE">
@@ -70,7 +62,7 @@ export function Navigation() {
           </span>
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-2 2xl:gap-3 xl:flex" aria-label="Primary navigation">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 2xl:gap-2 xl:flex" aria-label="Primary navigation">
           {NAV_ITEMS.map(item => (
             <div key={item.label} className="relative flex h-[44px] shrink-0 items-center" onMouseEnter={() => setDesktopOpen(item.label)} onMouseLeave={() => setDesktopOpen(null)} onFocusCapture={() => setDesktopOpen(item.label)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDesktopOpen(null); }}>
               <NavLink to={item.to} onClick={() => setDesktopOpen(null)} aria-expanded={desktopOpen === item.label} aria-haspopup="true" className={linkClass}>
@@ -87,8 +79,8 @@ export function Navigation() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-1.5 xl:flex 2xl:gap-2">
-          <button type="button" onClick={() => openGatewayPanel('travel')} className="whitespace-nowrap px-2 py-2 text-[9px] font-bold uppercase tracking-[.045em] text-sand-100 transition hover:text-gold-200 2xl:text-[10px]">Plan your visit</button>
-          <button type="button" onClick={() => openGatewayPanel('attend')} className="inline-flex whitespace-nowrap items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-3 py-2 text-[9px] font-extrabold uppercase tracking-[.045em] text-[#11150e] shadow-[0_0_16px_rgba(215,173,70,.12)] transition hover:brightness-110 2xl:text-[10px]">Attend</button>
+          <button type="button" onClick={() => openGatewayPanel('travel')} className="whitespace-nowrap px-1.5 py-2 text-[9px] font-medium uppercase tracking-[.035em] text-sand-100 transition hover:text-gold-200 2xl:text-[10px]">Plan your visit</button>
+          <button type="button" onClick={() => openGatewayPanel('attend')} className="inline-flex whitespace-nowrap items-center justify-center border border-[#e5c46d] bg-[linear-gradient(115deg,#9b6c20,#f4dc91_48%,#c29437)] px-2.5 py-2 text-[9px] font-semibold uppercase tracking-[.035em] text-[#11150e] shadow-[0_0_16px_rgba(215,173,70,.12)] transition hover:brightness-110 2xl:text-[10px]">Attend</button>
         </div>
 
         <button type="button" className="ml-auto rounded-md p-2 text-sand-50 transition hover:bg-white/5 hover:text-gold-200 xl:hidden" onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} aria-controls="mobile-primary-navigation">
