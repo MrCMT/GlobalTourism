@@ -55,7 +55,7 @@ export function Navigation() {
     <header className="sticky top-0 z-50 border-b border-gold-300/20 bg-[#080b08]/96 text-sand-100 shadow-lg shadow-black/20 backdrop-blur-2xl">
       <div className="border-b border-gold-300/10 bg-black/20">
         <div className="mx-auto flex h-7 max-w-[1600px] items-center justify-end px-3 sm:px-5 2xl:px-8">
-          <Link to="/editions/kenya-2027" className="text-[9px] font-bold uppercase tracking-[.14em] text-gold-200/90 transition hover:text-[#fff0bd]" aria-label="Open The Kenya Experience 2027 countdown and details">
+          <Link to="/#kenya-countdown" className="text-[9px] font-bold uppercase tracking-[.14em] text-gold-200/90 transition hover:text-[#fff0bd]" aria-label="Jump to The Kenya Experience countdown">
             23–25 July 2027 <span className="px-1.5 text-gold-200/45">·</span> The Kenya Experience
           </Link>
         </div>
