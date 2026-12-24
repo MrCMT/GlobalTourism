@@ -88,7 +88,7 @@ export function EventHero() {
   const scene = HERO_SCENES[activeScene];
 
   return (
-    <section className="as-home-hero relative isolate min-h-[min(760px,calc(100svh-136px))] overflow-hidden bg-[#090d0a] text-white" aria-label="AFRICA SPECTACLE — The Kenya Experience countdown">
+    <section id="kenya-countdown" className="as-home-hero relative isolate min-h-[min(760px,calc(100svh-136px))] overflow-hidden bg-[#090d0a] text-white" aria-label="AFRICA SPECTACLE — The Kenya Experience countdown">
       <div className="absolute inset-0 -z-20 bg-[#090d0a]" />
       {HERO_SCENES.map((item, index) => (
         <img
