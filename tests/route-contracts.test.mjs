@@ -167,7 +167,8 @@ test('Explore Africa uses a compact country master-detail explorer with regional
   assert.match(countries, /aria-label="Country collection"/);
   assert.match(countries, /Explore by region/);
   assert.match(countries, /Choose a region/);
-  assert.match(countries, /regionalCountries(?:\.slice\(0,\s*4\))?\.map/);
+  assert.match(countries, /regionalCountries\.length/);
+  assert.doesNotMatch(countries, /regionalCountries\.slice\(0,\s*4\)/);
   assert.match(countries, /CountryFlagMap/);
   assert.match(countries, /Find a country, country code or region/);
   assert.match(countries, /Filter by content/);

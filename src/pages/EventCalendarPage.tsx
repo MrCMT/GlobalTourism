@@ -68,7 +68,7 @@ export function EventCalendarPage() {
             <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">The programme.</h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75">Three days provide the framework for Kenya’s inaugural national presentation. Confirmed activities will appear here only after they have been formally approved and published.</p>
           </div>
-          <Link to="/editions/kenya-2027" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#e6c77e] underline underline-offset-4">Return to the Kenya Experience <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/editions/kenya-2027" className="inline-flex min-h-11 items-center gap-2 border border-[#d8bd7d]/70 bg-[#c99d42] px-4 py-3 text-[11px] font-semibold uppercase tracking-[.07em] text-[#171b14] transition hover:bg-[#e4c77d]">Explore the Kenya Experience <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 
@@ -76,7 +76,7 @@ export function EventCalendarPage() {
         <section className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
           <div className="border border-[#dedbd2] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#98702c]">Event dates</p><h2 className="mt-1 font-serif text-2xl">July 2027</h2></div>
+              <div><p className="text-xs font-medium text-[#98702c]">The three event days</p><h2 className="mt-1 font-serif text-2xl">July 2027</h2></div>
               <CalendarDays className="h-6 w-6 text-[#98702c]" />
             </div>
             <div className="mt-4 grid grid-cols-7 gap-1 text-center">
@@ -90,7 +90,7 @@ export function EventCalendarPage() {
             </div>
           </div>
           <div className="flex flex-col justify-center border border-[#dedbd2] bg-white p-5 sm:p-7">
-            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">The three-day framework</p>
+            
             <h2 className="mt-2 max-w-xl font-serif text-3xl leading-tight">A national story, told in three chapters.</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#626b61]">The day themes describe the intended character of the gathering. They are editorial direction, not a confirmed running order. Venues, speakers, activities, timings and access arrangements will be shown as confirmed only when approved.</p>
             <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold">
@@ -101,7 +101,7 @@ export function EventCalendarPage() {
         </section>
 
         <section className="mt-8">
-          <div className="mb-4"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Intended day themes</p><h2 className="mt-1 font-serif text-2xl">Three days. One shared experience.</h2></div>
+          <div className="mb-4"><h2 className="font-serif text-2xl sm:text-3xl">Three days. One shared experience.</h2></div>
           <div className="grid gap-3 md:grid-cols-3">
             {KENYA_EXPERIENCE_DAYS.map((day, index) => <article key={day.id} className={`border p-4 ${index === 1 ? 'border-[#c7a45d] bg-[#f4eedf]' : 'border-[#dedbd2] bg-white'}`}>
               <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#98702c]">{day.dateLabel}</p>
@@ -116,7 +116,7 @@ export function EventCalendarPage() {
 
         <section className="mt-9 border border-[#dedbd2] bg-white p-5 sm:p-7" aria-labelledby="confirmed-programme-heading">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#98702c]">Official schedule</p><h2 id="confirmed-programme-heading" className="mt-1 font-serif text-2xl">Confirmed programme activities</h2></div>
+            <div><h2 id="confirmed-programme-heading" className="mt-1 font-serif text-2xl">Confirmed programme activities</h2></div>
             <span className="text-[10px] font-semibold uppercase tracking-wider text-[#667064]">Published entries only</span>
           </div>
           {edition.isLoading || programme.isLoading ? <div className="mt-5 h-20 animate-pulse bg-[#f1efe9]" /> :

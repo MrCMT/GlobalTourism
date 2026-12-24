@@ -31,7 +31,6 @@ const FOOTER_SECTIONS = [
     { label: 'MOTHERLAND', to: '/motherland' },
     { label: 'Participation', to: '/participate' },
     { label: 'Partners & Sponsors', to: '/participate/partners' },
-    { label: 'Contact', to: '/contact' },
   ] },
 ];
 
@@ -43,30 +42,34 @@ export function Footer() {
     : (organisation?.official_phone ? [{ number: organisation.official_phone, label: 'General enquiries', purpose: 'Organisation contact line' }] : []);
 
   return <footer className="relative overflow-hidden border-t border-gold-300/20 bg-[#080b08] text-sand-100">
-    <div className="pointer-events-none absolute -right-16 -top-16 w-72 opacity-[.045]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
-    <div className="relative mx-auto max-w-[1440px] px-5 py-9 sm:px-8 sm:py-10 lg:px-10 lg:py-11">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:gap-x-8 lg:gap-y-6">
+    <div className="pointer-events-none absolute -right-14 -top-14 w-56 opacity-[.04]"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" /></div>
+    <div className="relative mx-auto max-w-[1600px] px-5 py-7 sm:px-7 sm:py-8 lg:px-9 lg:py-9">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-[1.05fr_1fr_1fr_1fr_1.15fr_1fr] lg:gap-x-5 lg:gap-y-5">
         <div className="col-span-2 min-w-0 sm:col-span-1">
           <Link to="/" className="inline-flex max-w-full items-center" aria-label="Africa Spectacle home">
-            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE" className="spectacle-logo-glow h-auto w-[142px] max-w-full object-contain sm:w-[150px]" />
+            <img src="/africa-spectacle-golden-emblem.svg" alt="AFRICA SPECTACLE" className="spectacle-logo-glow h-auto w-[112px] max-w-full object-contain sm:w-[120px]" />
           </Link>
-          <p className="mt-3 max-w-[15rem] text-[13px] leading-snug text-sand-200/70">THE WORLD COMES TO WITNESS AFRICA.</p>
-          {organisation?.profile_tagline && <p className="mt-2 max-w-[17rem] text-xs leading-relaxed text-sand-200/55">{organisation.profile_tagline}</p>}
-          <div className="mt-4 space-y-2.5 text-[13px] leading-snug text-sand-200/70">
-            {primaryEmails.map(email => <a key={email.address} href={`mailto:${email.address}`} className="flex min-w-0 items-start gap-2.5 transition hover:text-gold-200"><Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-300" /><span className="min-w-0 break-words">{email.address}</span></a>)}
-            {phones.map(phone => <a key={phone.number} href={`tel:${phone.number.replace(/[^\\d+]/g, '')}`} className="flex min-w-0 items-start gap-2.5 transition hover:text-gold-200"><Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-300" /><span className="min-w-0 break-words">{phone.number}</span></a>)}
-          </div>
+          <p className="mt-2 max-w-[13rem] font-serif text-[15px] leading-snug text-[#e5c579]">Africa is the story.</p>
+          {organisation?.profile_tagline && <p className="mt-1.5 max-w-[14rem] text-[11px] leading-relaxed text-sand-200/55">{organisation.profile_tagline}</p>}
         </div>
         {FOOTER_SECTIONS.map(section => <div key={section.heading} className="min-w-0">
-          <h3 className="mb-3 text-[10px] font-bold uppercase tracking-[.13em] text-gold-300">{section.heading}</h3>
-          <ul className="space-y-2">
-            {section.links.map(link => <li key={link.to} className="min-w-0"><Link to={link.to} className="block text-[13px] leading-[1.45] text-sand-200/75 transition [overflow-wrap:anywhere] hover:text-gold-200">{link.label}</Link></li>)}
+          <h3 className="mb-2.5 text-[9px] font-bold uppercase tracking-[.13em] text-gold-300">{section.heading}</h3>
+          <ul className="space-y-1.5">
+            {section.links.map(link => <li key={link.to} className="min-w-0"><Link to={link.to} className="block text-[11px] leading-[1.45] text-sand-200/75 transition [overflow-wrap:anywhere] hover:text-gold-200">{link.label}</Link></li>)}
           </ul>
         </div>)}
+        <div className="min-w-0">
+          <h3 className="mb-2.5 text-[9px] font-bold uppercase tracking-[.13em] text-gold-300">Contact</h3>
+          <ul className="space-y-2 text-[11px] leading-[1.45] text-sand-200/75">
+            <li><Link to="/contact" className="transition hover:text-gold-200">Contact office</Link></li>
+            {primaryEmails.map(email => <li key={email.address}><a href={`mailto:${email.address}`} className="flex min-w-0 items-start gap-1.5 transition hover:text-gold-200"><Mail className="mt-0.5 h-3 w-3 shrink-0 text-gold-300" /><span className="min-w-0 break-words">{email.address}</span></a></li>)}
+            {phones.map(phone => <li key={phone.number}><a href={`tel:${phone.number.replace(/[^\\d+]/g, '')}`} className="flex min-w-0 items-start gap-1.5 transition hover:text-gold-200"><Phone className="mt-0.5 h-3 w-3 shrink-0 text-gold-300" /><span className="min-w-0 break-words">{phone.number}</span></a></li>)}
+          </ul>
+        </div>
       </div>
-      <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-sand-200/55 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-4 text-[10px] leading-relaxed text-sand-200/55 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} AFRICA SPECTACLE</p>
-        <nav aria-label="Legal links" className="flex flex-wrap gap-x-5 gap-y-2">
+        <nav aria-label="Legal links" className="flex flex-wrap gap-x-4 gap-y-1.5">
           <Link to="/privacy" className="transition hover:text-gold-200">Privacy</Link>
           <Link to="/terms" className="transition hover:text-gold-200">Terms</Link>
           <Link to="/responsible-tourism" className="transition hover:text-gold-200">Responsible Tourism</Link>

@@ -610,3 +610,13 @@ html, body, button, input, select, textarea { font-family: var(--spectacle-font-
     transform: none !important;
   }
 }
+
+
+/* Countdown emblem: a restrained, slow pulse rather than a large breathing effect. */
+@keyframes as-countdown-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-home-hero [class*="as-countdown-pulse"] { animation: none !important; }
+}

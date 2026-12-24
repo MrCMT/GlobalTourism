@@ -71,16 +71,16 @@ export function MotherlandPage() {
       <section id="beginning" className="scroll-mt-20 grid min-h-[min(680px,calc(100svh-80px))] bg-[#241a27] text-white lg:grid-cols-[.94fr_1.06fr]">
         <div className="relative z-10 flex flex-col justify-center px-6 py-12 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
           <h1 className="font-serif text-[clamp(3.8rem,7.2vw,6.6rem)] leading-[.88] tracking-[-.055em]">MOTHER<span className="spectacle-gold-text">LAND</span></h1>
-          <p className="mt-6 max-w-xl font-serif text-2xl leading-snug text-white sm:text-[1.8rem] lg:text-[2.1rem]">A world shaped by women.</p>
-          <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-white/78 sm:text-base">A tribute to the women who give, guide and sustain life; who carry memory, create culture, do the work that holds communities together, and shape futures across every part of the world.</p>
+          <p className="mt-6 max-w-xl font-serif text-2xl leading-snug text-white sm:text-[1.8rem] lg:text-[2.1rem]">Where women, nature and belonging meet.</p>
+          <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-white/78 sm:text-base">MOTHERLAND explores the living relationship between women, the natural world and the places we call home. It honours women’s knowledge, care, creativity and leadership, while recognising that human life and possibility are inseparable from the land, water, climate and ecosystems that sustain us.</p>
           <p className="mt-6 max-w-lg border-l border-[#d7ad8d] pl-4 font-serif text-xl leading-relaxed text-[#f7d9d4] sm:text-[1.35rem]">Mother Nature. Motherland. Humanity.</p>
           <a href="#generations" className="mt-7 inline-flex min-h-11 w-fit items-center gap-3 border border-[#d7ad8d]/75 bg-[#d7ad8d] px-5 py-3 text-xs font-semibold uppercase tracking-[.1em] text-[#17170f] transition hover:bg-[#f7d9d4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Enter the story <ArrowDown className="h-4 w-4" /></a>
         </div>
         <div className="relative min-h-[390px] overflow-hidden bg-[#27291f] sm:min-h-[480px] lg:min-h-[600px]">
-          <EditorialImage src={images.matriarch} alt="An elder woman whose presence evokes the wisdom and continuity of generations" className="absolute inset-0 h-full w-full" position="center 35%" motion />
+          <EditorialImage src={images.matriarch} alt="An elder woman within a story of place, memory and connection to the natural world" className="absolute inset-0 h-full w-full" position="center 35%" motion />\n          <EditorialImage src={images.nature} alt="The landscape and living ecosystems that sustain communities" className="absolute bottom-6 left-6 z-10 h-28 w-40 border-2 border-[#f2e5c9] shadow-2xl sm:bottom-9 sm:left-9 sm:h-36 sm:w-52" position="center" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#3a1d3f]/65 via-transparent to-[#101810]/10 lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#3a1d3f]/35" />
           <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 sm:bottom-9 sm:left-9 sm:right-9">
-            <p className="max-w-xs font-serif text-xl leading-snug text-white drop-shadow sm:text-2xl">The wisdom of a lifetime. The beginning of many.</p>
+            <p className="max-w-xs font-serif text-xl leading-snug text-white drop-shadow sm:text-2xl">Rooted in the living world. Carried across generations.</p>
           </div>
         </div>
       </section>

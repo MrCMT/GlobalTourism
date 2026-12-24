@@ -164,7 +164,7 @@ export function CountriesPage() {
                       <span className="font-serif text-[17px] leading-tight text-[#253027]">{region}</span>
                       <span className="rounded-full border border-[#e2ded3] bg-white px-2 py-0.5 text-[10px] font-semibold tabular-nums text-[#697267]">{regionalCountries.length}</span>
                     </span>
-                    <span className="mt-3 line-clamp-2 text-[10px] leading-relaxed text-[#858980]">{regionalCountries.slice(0, 4).map(country => country.name).join(' · ')}{regionalCountries.length > 4 ? ' · …' : ''}</span>
+                    <span className="mt-3 line-clamp-2 text-[10px] leading-relaxed text-[#858980]">Explore the countries, people and stories of this region.</span>
                     <span className="mt-2 inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[.1em] text-[#806333] group-hover:text-[#493718]">Explore region <ArrowUpRight className="h-3 w-3" /></span>
                   </button>;
                 })}
