@@ -51,7 +51,7 @@ export function HomePage() {
             <div><h2 className="max-w-3xl font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">Discover Africa.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5c5b50]">Choose a region, then explore its countries. Each country has equal place in the continental story.</p></div>
             <Link to="/countries" className="inline-flex shrink-0 items-center gap-2 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#6f501d]">All countries <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="Explore African regions">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="Filter countries by region">
             {['All regions', ...regions].map(region => {
               const count = region === 'All regions' ? countries.length : countries.filter(country => country.region_name === region).length;
               return <button key={region} type="button" onClick={() => setActiveRegion(region)} aria-pressed={activeRegion === region} className={`group flex min-h-[104px] flex-col justify-between border p-4 text-left transition hover:-translate-y-0.5 hover:border-[#b58a3a] hover:shadow-md ${activeRegion === region ? 'border-[#0f2f2a] bg-[#0f2f2a] text-white' : 'border-[#d8cdb6] bg-white text-[#182016]'}`}>
