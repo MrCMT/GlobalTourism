@@ -118,7 +118,7 @@ export function EventHero() {
         </div>
         <div className="relative mx-auto flex w-full max-w-[390px] items-center justify-center py-5 lg:py-0">
           <div className="absolute aspect-square w-[min(70vw,360px)] rounded-full bg-[#c8962b]/20 blur-3xl" />
-          <div className="relative flex aspect-square w-[min(82vw,440px)] flex-col items-center justify-center rounded-full border border-[#f5dfa0]/80 bg-[radial-gradient(circle_at_50%_42%,#fff0bd_0%,#e3b94f_28%,#c8962b_52%,#7c5319_76%,#3b2a14_100%)] px-5 text-center text-[#172019] shadow-[0_0_0_8px_rgba(200,150,43,.08),0_0_48px_rgba(200,150,43,.24),inset_0_0_34px_rgba(255,247,210,.32)]">
+          <div className="relative flex aspect-square w-[min(68vw,360px)] animate-[as-countdown-pulse_8s_ease-in-out_infinite] flex-col items-center justify-center rounded-full border border-[#f5dfa0]/80 bg-[radial-gradient(circle_at_50%_42%,#fff0bd_0%,#e3b94f_28%,#c8962b_52%,#7c5319_76%,#3b2a14_100%)] px-5 text-center text-[#172019] shadow-[0_0_0_8px_rgba(200,150,43,.08),0_0_48px_rgba(200,150,43,.24),inset_0_0_34px_rgba(255,247,210,.32)]">
             <p className="text-[9px] font-extrabold uppercase tracking-[.25em] text-[#4d3715] sm:text-[10px]">The Kenya Experience</p>
             <p className="mt-2 font-serif text-4xl font-semibold tabular-nums sm:text-5xl lg:text-6xl">{countdown.days.toLocaleString('en-US')}</p>
             <p className="mt-1 text-[9px] font-extrabold uppercase tracking-[.2em] text-[#4d3715] sm:text-[10px]">Days to go</p>
