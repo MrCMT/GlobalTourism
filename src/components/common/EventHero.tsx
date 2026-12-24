@@ -17,19 +17,14 @@ function getCountdown(): Countdown {
 
 const HERO_SCENES = [
   {
-    label: 'Antelope and cheetah · The Maasai Mara',
-    image: 'https://images.pexels.com/photos/29339541/pexels-photo-29339541.jpeg?auto=compress&cs=tinysrgb&w=2400',
-    position: 'center 48%',
-  },
-  {
-    label: 'The Big Five · Lion, leopard, elephant, rhino and buffalo',
-    image: 'https://i0.wp.com/meektrailssafaris.com/wp-content/uploads/2025/10/the-Big-5-animals-in-kenya-pictures.jpg',
+    label: 'Coffee country · Mount Kenya and the central highlands',
+    image: 'https://cafenairobi.com/cdn/shop/articles/c12_a79eb9e5-9fee-4aba-8d1b-4dd1ed1fc6af_1024x1024.webp?v=1738526765',
     position: 'center 50%',
   },
   {
-    label: 'The Living Planet',
-    image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2400&q=85',
-    position: 'center 52%',
+    label: 'The capital · Nairobi',
+    image: 'https://www.bullutmaitha.co.ke/_next/image?q=100&url=%2F_next%2Fstatic%2Fmedia%2Fnairobi.4b4dcc3b.jpg&w=3840',
+    position: 'center 50%',
   },
   {
     label: 'Kenya’s green highlands',
@@ -39,21 +34,6 @@ const HERO_SCENES = [
   {
     label: 'Tea country · Kericho and the highlands',
     image: 'https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=2400&q=85',
-    position: 'center 50%',
-  },
-  {
-    label: 'Coffee country · Mount Kenya and the central highlands',
-    image: 'https://cafenairobi.com/cdn/shop/articles/c12_a79eb9e5-9fee-4aba-8d1b-4dd1ed1fc6af_1024x1024.webp?v=1738526765',
-    position: 'center 50%',
-  },
-  {
-    label: 'Livestock, pastoral heritage and open rangelands',
-    image: 'https://kevevapi.or.ke/assets/cattle-DVd4dMNt.webp',
-    position: 'center 48%',
-  },
-  {
-    label: 'The capital · Nairobi',
-    image: 'https://www.bullutmaitha.co.ke/_next/image?q=100&url=%2F_next%2Fstatic%2Fmedia%2Fnairobi.4b4dcc3b.jpg&w=3840',
     position: 'center 50%',
   },
   {
@@ -104,7 +84,6 @@ export function EventHero() {
       ))}
       <div className="absolute inset-0 -z-[4] bg-[linear-gradient(90deg,rgba(5,7,6,.94)_0%,rgba(5,7,6,.78)_44%,rgba(5,7,6,.43)_100%)]" />
       <div className="absolute inset-0 -z-[3] bg-[linear-gradient(0deg,rgba(5,7,6,.58)_0%,transparent_32%,rgba(5,7,6,.16)_100%)]" />
-      <div className="absolute right-[7%] top-[12%] hidden w-[min(34vw,440px)] opacity-[.13] lg:block"><img src="/africa-spectacle-golden-emblem.svg" alt="" aria-hidden="true" className="spectacle-logo-glow w-full" /></div>
       <div className="relative mx-auto grid min-h-[min(760px,calc(100svh-136px))] max-w-[1600px] items-center gap-4 px-5 py-10 sm:px-10 lg:grid-cols-[1.12fr_.88fr] lg:gap-3 lg:px-16 lg:py-12">
         <div className="max-w-3xl">
           
