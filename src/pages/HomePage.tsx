@@ -17,7 +17,7 @@ export function HomePage() {
   const countries = useMemo(() => countriesQuery.data ?? [], [countriesQuery.data]);
   const regions = useMemo(() => [...new Set(countries.map(country => country.region_name))], [countries]);
   const [activeRegion, setActiveRegion] = useState('All regions');
-  const visibleCountries = activeRegion === 'All regions' ? countries : countries.filter(country => country.region_name === activeRegion);
+  const visibleCountries = activeRegion === 'All regions' ? [] : countries.filter(country => country.region_name === activeRegion);
 
   return (
     <div className="bg-[#f7f2e8]">
@@ -51,15 +51,18 @@ export function HomePage() {
             <div><h2 className="max-w-3xl font-serif text-4xl leading-tight text-[#182016] sm:text-6xl">Discover Africa.</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5c5b50]">Choose a region, then explore its countries. Each country has equal place in the continental story.</p></div>
             <Link to="/countries" className="inline-flex shrink-0 items-center gap-2 border-b border-[#a77c2e] pb-2 text-xs font-extrabold uppercase tracking-wider text-[#6f501d]">All countries <ArrowUpRight className="h-4 w-4"/></Link>
           </div>
-          <div className="mt-7 flex flex-wrap gap-2" aria-label="Filter countries by region">
-            {['All regions', ...regions].map(region => <button key={region} type="button" onClick={() => setActiveRegion(region)} aria-pressed={activeRegion === region} className={`border px-4 py-2.5 text-xs font-bold transition ${activeRegion === region ? 'border-[#0f2f2a] bg-[#0f2f2a] text-white' : 'border-[#cfc3aa] bg-white text-[#4d5147] hover:border-[#a77c2e]'}`}>{region}</button>)}
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="Explore African regions">
+            {['All regions', ...regions].map(region => {
+              const count = region === 'All regions' ? countries.length : countries.filter(country => country.region_name === region).length;
+              return <button key={region} type="button" onClick={() => setActiveRegion(region)} aria-pressed={activeRegion === region} className={`group flex min-h-[104px] flex-col justify-between border p-4 text-left transition hover:-translate-y-0.5 hover:border-[#b58a3a] hover:shadow-md ${activeRegion === region ? 'border-[#0f2f2a] bg-[#0f2f2a] text-white' : 'border-[#d8cdb6] bg-white text-[#182016]'}`}>
+                <span className="font-serif text-lg">{region}</span>
+                <span className={`flex items-center justify-between text-[10px] font-semibold ${activeRegion === region ? 'text-white/75' : 'text-[#777366]'}`}><span>{count} countries</span><ArrowUpRight className="h-4 w-4"/></span>
+              </button>;
+            })}
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleCountries.map(country => <Link key={country.code} to={`/countries/${country.slug}`} className="group flex min-h-[112px] flex-col justify-between border border-[#d8cdb6] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#b58a3a] hover:shadow-md">
-              <span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#98702c]">{country.region_name}</span>
-              <span className="mt-3 flex items-center justify-between gap-2 font-serif text-xl text-[#182016]">{country.name}<ArrowUpRight className="h-4 w-4 text-[#9a7129] opacity-0 transition group-hover:opacity-100"/></span>
-            </Link>)}
-          </div>
+          {activeRegion !== 'All regions' && <div className="mt-5 flex flex-wrap gap-2" aria-live="polite">
+            {visibleCountries.map(country => <Link key={country.code} to={`/countries/${country.slug}`} className="inline-flex items-center gap-2 border border-[#d8cdb6] bg-white px-3.5 py-2.5 text-sm text-[#182016] transition hover:border-[#b58a3a] hover:bg-[#fbf8f0]">{country.name}<ArrowUpRight className="h-3.5 w-3.5 text-[#9a7129]"/></Link>)}
+          </div>}
           {countriesQuery.isLoading && <p className="mt-5 text-sm text-[#68675c]">Loading the country collection…</p>}
           {countriesQuery.isError && <p role="alert" className="mt-5 text-sm text-[#68675c]">Country information is temporarily unavailable. The full country index remains accessible.</p>}
           <p className="mt-5 text-xs leading-relaxed text-[#777366]">{REGION_COPY[activeRegion] ?? 'A continent of five regional worlds, explored through its countries and their stories.'}</p>
