@@ -9,6 +9,7 @@ import {
 import { supabase } from '../services/supabase/client';
 import { useOrganisationProfile } from '../hooks/useOrganisationProfile';
 import { CountryFlagMap } from '../components/CountryFlagMap';
+import { CountryProfileTemplate } from './CountryProfileTemplate';
 import {
   useAfricanCountry,
   usePublishedCountryProfile,
@@ -178,31 +179,13 @@ export function CountryProfilePage() {
   if (countryQuery.isLoading) return <main className="min-h-[60vh] bg-[#f6f0e4] px-6 py-24 text-[#1c241b]"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">AFRICA SPECTACLE · Countries</p><h1 className="mt-4 font-serif text-5xl">Loading country profile…</h1></div></main>;
   if (countryQuery.isError || !country) return <main className="min-h-[60vh] bg-[#f6f0e4] px-6 py-24 text-[#1c241b]"><div className="mx-auto max-w-4xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#98702c]">Country not found</p><h1 className="mt-4 font-serif text-4xl">{countryQuery.isError ? 'The country profile could not be loaded.' : 'This country is not in the current African index.'}</h1><Link to="/countries" className="mt-7 inline-flex items-center gap-2 font-bold text-[#76571f] underline">Return to countries <ArrowUpRight className="h-4 w-4" /></Link></div></main>;
   if (!isKenya) {
-    const publishedProfile = profile.data;
-    const publishedStory = story.data;
-    const countryIntroduction = publishedProfile?.introduction ?? publishedStory?.introduction ?? 'Explore this country’s published stories, people, living planet, destinations and opportunities.';
-    return <main className="min-h-screen bg-[#f6f0e4] px-4 py-8 text-[#1c241b] sm:px-8">
-      <div className="mx-auto max-w-[1320px]">
-        <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#98702c]">AFRICA SPECTACLE · COUNTRY PROFILE · {country.code}</p>
-        <div className="mt-3 flex items-center gap-4"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-24 w-24 shrink-0 rounded-md border border-[#d8cbb2] bg-white p-2 object-contain" /><div className="min-w-0"><h1 className="font-serif text-5xl">{publishedProfile?.title || country.name}</h1><a href={country.flag_map_source_url || undefined} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[10px] text-[#76571f] underline underline-offset-2">Map source and licence</a></div></div>
-        {publishedProfile?.tagline && <p className="mt-3 text-sm font-bold uppercase tracking-wider text-[#98702c]">{publishedProfile.tagline}</p>}
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#68675c]">{countryIntroduction}</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {chapters.map(chapter => {
-            const Icon = chapter.icon;
-            return <article key={chapter.id} className="border border-[#d8cbb2] bg-white p-5">
-              <Icon className="h-6 w-6 text-[#98702c]" />
-              <h2 className="mt-3 font-serif text-2xl">{chapter.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#68675c]">{chapter.summary}</p>
-              <div className="mt-4 flex flex-wrap gap-3">{chapter.links.map(link => <Link key={link.to} to={link.to} className="text-xs font-bold text-[#76571f] underline">{link.label}</Link>)}</div>
-            </article>;
-          })}
-        </div>
-        <Link to="/countries" className="mt-8 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#76571f] underline">All African countries <ArrowUpRight className="h-4 w-4" /></Link>
-      </div>
-    </main>;
+    return <CountryProfileTemplate
+      country={{ code: country.code, name: country.name, slug: country.slug, flag_map_url: country.flag_map_url }}
+      profile={profile.data}
+      story={story.data}
+      chapters={chapters}
+    />;
   }
-
 
 
   const profileData = profile.data;
@@ -259,7 +242,7 @@ export function CountryProfilePage() {
               <p className="mt-2.5 max-w-3xl text-[13px] leading-[1.65] text-[#68675c]">{introduction}</p>
             </div>
             <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <div className="flex h-12 items-center gap-2.5" aria-label="Kenya national flag map"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-12 w-12 shrink-0 object-contain" /><a href={country.flag_map_source_url || undefined} target="_blank" rel="noreferrer" className="max-w-[88px] text-[9px] leading-tight text-[#d8c18a] underline underline-offset-2">Map source &amp; licence</a></div>
+              <div className="flex h-12 items-center" aria-label="Kenya national flag map"><CountryFlagMap countryCode={country.code} countryName={country.name} imageUrl={country.flag_map_url} className="h-12 w-12 shrink-0 object-contain" /></div>
               <Link to="/countries" className="inline-flex shrink-0 items-center gap-1.5 border-b border-[#b18b43] pb-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#76571f] transition hover:text-[#182117]">All Africa <ArrowUpRight className="h-3.5 w-3.5" /></Link>
             </div>
           </div>
