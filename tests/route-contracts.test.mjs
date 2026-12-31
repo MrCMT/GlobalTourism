@@ -423,3 +423,20 @@ test('the platform-wide frozen design rule removes all eyebrow labels from publi
     assert.doesNotMatch(source, /eyebrow|spectacle-eyebrow/i, `Eyebrow label remains in ${files[index]}`);
   }
 });
+
+
+test('all non-Kenyan country profiles use the Kenya-aligned universal profile structure without visible map-source credits', async () => {
+  const [profile, template] = await Promise.all([
+    read('src/pages/CountryProfilePage.tsx'),
+    read('src/pages/CountryProfileTemplate.tsx'),
+  ]);
+  assert.match(profile, /CountryProfileTemplate/);
+  assert.doesNotMatch(profile, /Map source|flag_map_source_url/);
+  assert.match(template, /Explore the Country/);
+  assert.match(template, /Featured Destinations/);
+  assert.match(template, /National Edition/);
+  assert.match(template, /Plan Your Travel/);
+  assert.match(template, /at a Glance/);
+  assert.match(template, /Social Media/);
+  assert.doesNotMatch(template, /Map source|flag_map_source_url/);
+});
