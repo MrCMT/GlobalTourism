@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { ArrowUpRight, ExternalLink, Globe2, MapPin, Plane } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CountryFlagMap } from '../components/CountryFlagMap';
@@ -8,7 +9,7 @@ type Chapter = {
   summary: string;
   content?: Record<string, unknown>;
   links: { label: string; to: string }[];
-  icon: React.ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string }>;
 };
 
 type CountryProfileTemplateProps = {
